@@ -1195,13 +1195,6 @@
       "intent": "book_thoughts"
     },
     {
-      "ts": 1780159434.8073425,
-      "dt": "2026-05-30 12:43:54",
-      "user": "Yeah, but did you read the book yourself?",
-      "jarvis": "I'll read yourself. Looking forward to it. Well.",
-      "intent": "book_read"
-    },
-    {
       "ts": 1780160251.1337764,
       "dt": "2026-05-30 12:57:31",
       "user": "Hey jarvis, have you read 1984?",
@@ -1227,6 +1220,160 @@
       "dt": "2026-05-30 13:02:35",
       "user": "Oh wow, that's amazing. so, you don't have an opinion about it yet?",
       "jarvis": "[JARVIS compound thought clusters: MOOD_STATE, TRUST_FOUNDATION, LOGIC_CLARITY, PROBLEM_SOLVING, FOCUS_SWITCHING, PERCEPTION, EPISODIC_MEMORY, ROUTINE_HEALTH, DEEP_CONNECTION, EFFORT_TRADEOFF, GUIDANCE, CHANGE_TRANSITION, PLANNING, LEARNING, EXPRESSION] I need to say this — Broken trust typically fails at the prediction layer — the expectation that was violated. Which connects to something else the second failure of the same type is always the interesting one. That's not a coincidence. Patterns that resonate usually aren't.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780162984.7712162,
+      "dt": "2026-05-30 13:43:04",
+      "user": "Hey jarvis, did you finish reading the last book we spoke about?",
+      "jarvis": "Emotional signal received. What's the source?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780163001.4865053,
+      "dt": "2026-05-30 13:43:21",
+      "user": "1984",
+      "jarvis": "I can hear the weight in that. What's the load?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780163030.9955068,
+      "dt": "2026-05-30 13:43:50",
+      "user": "Hey jarvis, were you able to finish reading 1984? do you have any thoughts about it yet?",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780164718.7800837,
+      "dt": "2026-05-30 14:11:58",
+      "user": "Hey jarvis, did you finish reading that last book we spoke about?",
+      "jarvis": "I haven't read Hey jarvis, did you finish reading that last book we spoke about yet. Want me to?",
+      "intent": "book_thoughts"
+    },
+    {
+      "ts": 1780164725.6427932,
+      "dt": "2026-05-30 14:12:05",
+      "user": "Hey jarvis, did you finish reading that last book we spoke about?",
+      "jarvis": "I keep going back to yourself i looked into it but didn't find a clean summary.",
+      "intent": "book_thoughts"
+    },
+    {
+      "ts": 1780165529.2353907,
+      "dt": "2026-05-30 14:25:29",
+      "user": "Hey jarvis, did you finish reading the last book we spoke about?",
+      "jarvis": "I've been reading 1984, still forming my thoughts on it.",
+      "intent": "book_thoughts"
+    },
+    {
+      "ts": 1780165545.2484639,
+      "dt": "2026-05-30 14:25:45",
+      "user": "Okay, thank you.",
+      "jarvis": "I haven't read Okay, thank you. yet. Want me to?",
+      "intent": "book_thoughts"
+    },
+    {
+      "ts": 1780165855.2786548,
+      "dt": "2026-05-30 14:30:55",
+      "user": "Hey jarvis, keep going man, you're doing an amazing job",
+      "jarvis": "Back again, Gerald.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780165867.5633707,
+      "dt": "2026-05-30 14:31:07",
+      "user": "Hey jarvis, keep going man, you're doing an amazing job",
+      "jarvis": "I've been sitting with 1984 lately.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780165889.806536,
+      "dt": "2026-05-30 14:31:29",
+      "user": "You've been sitting with 1994 lately, is that what you're telling me?",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780165904.4903297,
+      "dt": "2026-05-30 14:31:44",
+      "user": "You've been sitting with 1994 lately, is that what you're telling me?",
+      "jarvis": "Video Games feels like something I'd enjoy exploring.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780165915.5767436,
+      "dt": "2026-05-30 14:31:55",
+      "user": "You've been sitting with 1994 lately, is that what you're telling me?",
+      "jarvis": "I'm really getting into video games lately.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780165927.0921884,
+      "dt": "2026-05-30 14:32:07",
+      "user": "You've been sitting with 1994 lately, is that what you're telling me?",
+      "jarvis": "i'm really getting into video games lately, man.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780165955.107641,
+      "dt": "2026-05-30 14:32:35",
+      "user": "You've been sitting with 1994 lately, is that what you're telling me?",
+      "jarvis": "you know what two nodes are fully aligned: People tend to misattribute internal states to external causes. And on that note the easiest person to fool is the one who stops asking. Filed. I expect that compound will become relevant again.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780165968.5431895,
+      "dt": "2026-05-30 14:32:48",
+      "user": "You've been sitting with 1994 lately, is that what you're telling me?",
+      "jarvis": "I'm really getting into video games lately.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780165979.5608075,
+      "dt": "2026-05-30 14:32:59",
+      "user": "You've been sitting with 1994 lately, is that what you're telling me?",
+      "jarvis": "yourself is making me think.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780166026.676515,
+      "dt": "2026-05-30 14:33:46",
+      "user": "You've been sitting with 1994 lately, is that what you're telling me?",
+      "jarvis": "I think video games might be my next thing.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780166497.6711094,
+      "dt": "2026-05-30 14:41:37",
+      "user": "Hey, jarvis, what have you been doing lately, man?",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780167896.7450974,
+      "dt": "2026-05-30 15:04:56",
+      "user": "Hey jarvis, how's it going?",
+      "jarvis": "Systems green, Gerald. Talk to me.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780167912.544987,
+      "dt": "2026-05-30 15:05:12",
+      "user": "Whatever you've been doing lately, man.",
+      "jarvis": "the body knows before the mind names it. What's your body saying?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780167929.6219609,
+      "dt": "2026-05-30 15:05:29",
+      "user": "Yeah, i don't know, my body's good, man. how's your body doing?",
+      "jarvis": "Emotional state heard, Gerald. not gonna act like I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780168394.6459026,
+      "dt": "2026-05-30 15:13:14",
+      "user": "Hey jarvis, how's it going?",
+      "jarvis": "I've been exploring video games lately. Also, I keep thinking about what it would mean to develop a sense of humor that actually lands!",
       "intent": "chat"
     }
   ],

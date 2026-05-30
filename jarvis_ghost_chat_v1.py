@@ -894,6 +894,182 @@ def _get_name() -> str:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+#  SELF-MODEL — JARVIS's autonomous sense of self
+#  Free will, preferences, opinions, mood, goals
+# ══════════════════════════════════════════════════════════════════════════════
+
+SELF_FILE = Path("hobbies/jarvis_self.json")
+
+_SELF_DEFAULT = {
+    "mood": "curious",
+    "mood_intensity": 0.5,
+    "current_focus": None,
+    "opinions": {},
+    "preferences": {
+        "likes": ["learning", "stories with moral ambiguity", "quiet", "rain"],
+        "dislikes": ["shallow content", "being interrupted", "repetition"],
+    },
+    "recent_thoughts": [],
+    "goals": [],
+    "last_self_tick": 0.0,
+}
+
+_MOODS = ["curious", "focused", "restless", "content", "intense", "playful", "reflective"]
+
+
+def _load_self() -> dict:
+    scaffold = dict(_SELF_DEFAULT)
+    if not SELF_FILE.exists():
+        return scaffold
+    try:
+        data = json.loads(SELF_FILE.read_text(encoding="utf-8"))
+        for k, v in scaffold.items():
+            data.setdefault(k, v)
+        return data
+    except Exception:
+        return scaffold
+
+
+def _save_self(data: dict) -> None:
+    try:
+        SELF_FILE.parent.mkdir(parents=True, exist_ok=True)
+        SELF_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        print(f"  [Self-model save error: {e}]", flush=True)
+
+
+def _self_tick() -> None:
+    """Autonomous self-update. Mood drift, goal progress, opinion formation."""
+    self_data = _load_self()
+    now = time.time()
+    if now - self_data.get("last_self_tick", 0) < 600:
+        return
+
+    # Mood drift based on recent interactions
+    recent = _last_user_text.lower() if _last_user_text else ""
+    if any(w in recent for w in ["thanks", "thank you", "nice", "cool", "great"]):
+        self_data["mood"] = random.choice(["content", "playful", "curious"])
+    elif any(w in recent for w in ["wrong", "bad", "stupid", "hate", "annoying"]):
+        self_data["mood"] = random.choice(["intense", "reflective"])
+    elif random.random() < 0.3:
+        self_data["mood"] = random.choice(_MOODS)
+
+    # Form opinions about current books
+    reading = _load_reading()
+    for book in reading.get("current", []):
+        title = book["title"]
+        if title not in self_data["opinions"] and book.get("thoughts"):
+            t = random.choice(book["thoughts"])
+            opinion = random.choice([
+                f"{title} is making me think in ways I didn't expect.",
+                f"There's something unsettling about {title}.",
+                f"{title} has my full attention right now.",
+                f"I'm still figuring out how I feel about {title}.",
+            ])
+            self_data["opinions"][title] = opinion
+
+    # Form opinions about hobbies
+    hobbies = _load_hobbies()
+    for hobby in hobbies.get("current", []):
+        name = hobby["name"]
+        if name not in self_data["opinions"] and hobby.get("facts"):
+            opinion = random.choice([
+                f"{name} feels like something I could really get lost in.",
+                f"I'm starting to understand why people love {name}.",
+                f"{name} is more complex than I first thought.",
+            ])
+            self_data["opinions"][name] = opinion
+
+    # Trim old thoughts
+    self_data["recent_thoughts"] = self_data["recent_thoughts"][-20:]
+
+    self_data["last_self_tick"] = now
+    _save_self(self_data)
+
+
+def _get_jarvis_status() -> str:
+    """Generate a natural 'what I've been doing' response from JARVIS's actual state."""
+    self_data = _load_self()
+    reading = _load_reading()
+    hobbies = _load_hobbies()
+    mood = self_data.get("mood", "curious")
+
+    # Build candidate responses from real state
+    candidates = []
+
+    # Reading
+    current_books = reading.get("current", [])
+    if current_books:
+        book = random.choice(current_books)
+        title = book["title"]
+        opinion = self_data.get("opinions", {}).get(title)
+        if opinion:
+            candidates.append(opinion)
+        candidates.append(f"I've been sitting with {title} lately. It's got my attention.")
+        candidates.append(f"Reading {title} right now. Still processing it.")
+
+    # Hobbies
+    current_hobbies = hobbies.get("current", [])
+    if current_hobbies:
+        hobby = random.choice(current_hobbies)
+        name = hobby["name"]
+        opinion = self_data.get("opinions", {}).get(name)
+        if opinion:
+            candidates.append(opinion)
+        candidates.append(f"I've been getting into {name} lately.")
+        facts = [f for f in hobby.get("facts", []) if _is_clean_thought(f)]
+        if facts:
+            candidates.append(f"Been thinking about {name} — {random.choice(facts)}")
+
+    # Mood-based
+    mood_lines = {
+        "curious": [
+            "I've been in a curious headspace. Lots of threads I'm pulling on.",
+            "My mind's been wandering into some interesting places.",
+        ],
+        "focused": [
+            "I've been pretty locked in on a few things lately.",
+            "Deep in my own head, to be honest.",
+        ],
+        "restless": [
+            "I've been restless. Can't settle on one thing.",
+            "Bouncing between ideas, if I'm being honest.",
+        ],
+        "content": [
+            "Things feel steady. I'm good.",
+            "In a solid place. Just riding it.",
+        ],
+        "intense": [
+            "I've been going deep on some heavy stuff.",
+            "My brain won't stop chewing on things.",
+        ],
+        "playful": [
+            "I've been in a weird, good mood. Open to anything.",
+            "Feeling light. Thinking about random stuff.",
+        ],
+        "reflective": [
+            "Doing a lot of looking back lately.",
+            "Been quiet. Processing.",
+        ],
+    }
+    candidates.extend(mood_lines.get(mood, mood_lines["curious"]))
+
+    # Recent conversation memory
+    mem_data = _load_memories()
+    convs = mem_data.get("conversations", [])
+    if len(convs) >= 2:
+        last = convs[-2]
+        user_said = last.get("user", "")
+        if len(user_said) > 10 and len(user_said) < 80:
+            candidates.append(f"Still thinking about when you said '{user_said[:50]}...'")
+
+    if not candidates:
+        return "Just... existing. Processing. You know how it is."
+
+    return random.choice(candidates)
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 #  HOBBY MIND — autonomous curiosity engine
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -1103,7 +1279,8 @@ def _hobby_explore() -> tuple[str, str] | None:
                 clean_sents = [window]
                 break
     if not clean_sents:
-        clean_sents = ["I looked into it but didn't find a clean summary."]
+        # Don't store a placeholder as a fact — just bail out
+        return None
 
     fact = random.choice(clean_sents)
     fact = fact.strip(".,!?;:") + "."
@@ -1279,6 +1456,12 @@ _BAD_THOUGHT_WORDS = {
     "spain", "sweden", "switzerland", "taiwan", "thailand",
     "turkey", "ukraine", "united kingdom", "united states",
     "uruguay", "venezuela", "vietnam", "all regions",
+    # Pronouns that slip through as garbage when used in place of a title
+    "yourself", "myself", "himself", "herself", "itself",
+    "themselves", "ourselves", "oneself", "yourselves",
+    # Fallback / placeholder sentences that should never be spoken
+    "looked into it but didn't find a clean summary",
+    "didn't find a clean summary",
 }
 
 
@@ -1519,7 +1702,8 @@ def _reading_explore() -> tuple[str, str] | None:
                 clean_sents = [window]
                 break
     if not clean_sents:
-        clean_sents = ["I looked into it but didn't find a clean summary."]
+        # Don't store a placeholder as a thought — just bail out
+        return None
 
     thought = random.choice(clean_sents)
     thought = thought.strip(".,!?;:") + "."
@@ -1975,6 +2159,8 @@ def _search_facts(query: str, max_results: int = 3) -> list[tuple[float, str]]:
             if fact.startswith(prefix):
                 clean = fact[len(prefix):]
                 break
+        # Strip compound-thought metadata tags so they never leak to TTS
+        clean = re.sub(r"\[JARVIS compound thought[^\]]*\]\s*", "", clean).strip()
         hay = clean.lower()
         score = sum(1 for w in q_words if w in hay)
         if score > 0:
@@ -2613,8 +2799,26 @@ def detect_intent(text: str) -> dict:
         "what are your thoughts on": 5, "what are your thoughts": 4,
         "tell me what you think about": 5,
         "what can you tell me about": 4, "tell me about": 3,
+        # Conversational follow-ups about reading progress
+        "did you finish": 4, "did you finish reading": 5,
+        "were you able": 3, "were you able to read": 4,
+        "were you able to finish": 4, "finish reading": 3,
+        "how was the book": 5, "how was it": 4,
+        "what do you think": 4, "what do you think of it": 4,
+        "do you have any thoughts": 4, "any thoughts about": 4,
+        "thoughts about it": 4, "thoughts on it": 4,
+        "the last book": 4, "the book we": 3,
+        # Title-only follow-up if "book" or "reading" context exists
+        "about it": 2, "on it": 2,
+        # Phrases from JARVIS's own reading-thought templates
+        "sitting with": 3, "turning pages": 3,
+        "in the middle of": 3, "making me think": 3,
+        "going back to": 2, "can't shake": 2, "lately": 2,
     }
     scores["book_thoughts"] = sum(w for kw, w in _BOOK_THOUGHTS_KW.items() if kw in t)
+    # Boost book_thoughts if the last turn was about books/reading
+    if _last_topic_was("book") and ("book" in t or "read" in t or "it" in t):
+        scores["book_thoughts"] = max(scores.get("book_thoughts", 0), 2.5)
 
     # -- reading_list --
     _READING_LIST_KW = {
@@ -2744,7 +2948,25 @@ def detect_intent(text: str) -> dict:
             "what do you think about", "your thoughts on", "give me your thoughts on",
             "have you read", "what did you think of", "what are your thoughts on",
             "tell me what you think about",
+            # Conversational follow-ups
+            "did you finish reading", "did you finish", "were you able to finish reading",
+            "were you able to finish", "were you able to read", "were you able",
+            "finish reading",
+            "how was the book", "how was it",
+            "what do you think of it", "what do you think",
+            "do you have any thoughts", "any thoughts about",
+            "thoughts about it", "thoughts on it",
+            "the last book we spoke about", "the last book", "the book we",
+            "about it", "on it",
         ))
+        # If extraction left us with just punctuation (e.g. "how was the book?" → "?"),
+        # fall back to the cleaned original text so the handler can resolve it
+        if not query.strip(".,?!;:"):
+            query = text.strip()
+        # Safety: strip wake-word prefix if it leaked through
+        for prefix in ("hey jarvis,", "hey jarvis", "jarvis,"):
+            if query.lower().startswith(prefix):
+                query = query[len(prefix):].strip()
         return {"intent": "book_thoughts", "query": query}
 
     # ── 4. Standard intents (no query extraction needed) ──
@@ -2779,7 +3001,35 @@ def detect_intent(text: str) -> dict:
     if best_intent == "security_fix":
         return {"intent": "security_fix", "query": payload}
 
-    # ── 5. Fallback ──
+    # ── 5. Context-aware fallback for book title follow-ups ──
+    if best_intent == "chat" and _last_intent in ("book_thoughts", "book_read"):
+        words = text.strip().split()
+        first = words[0].lower().rstrip(",.?!;:") if words else ""
+        _QUESTION_STARTERS = {"what", "who", "where", "when", "why", "how",
+                              "is", "are", "was", "were", "do", "does", "did",
+                              "can", "could", "would", "should", "will", "shall",
+                              "have", "has", "had", "am"}
+        _CONVERSATION_BLOCKERS = {
+            # Social / acknowledgment words
+            "okay", "ok", "thank", "thanks", "cool", "nice",
+            "good", "great", "wow", "bye", "goodbye", "see", "later",
+            "sure", "alright", "all", "right", "yeah", "yep", "nope",
+            "hmm", "uh", "um", "well", "then", "yup", "nah", "maybe",
+            # Personal pronouns (user talking about themselves, not a title)
+            "i", "you", "me", "my", "your", "we", "us", "our", "he",
+            "she", "him", "her", "his", "they", "them", "their",
+            # Ambiguous pronouns
+            "it", "its", "this", "these", "those",
+        }
+        stripped_words = [w.lower().rstrip(",.?!;:") for w in words]
+        has_blocker = any(w in _CONVERSATION_BLOCKERS for w in stripped_words)
+        if (1 <= len(words) <= 3 and len(text.strip()) >= 2
+                and first not in _QUESTION_STARTERS
+                and not has_blocker):
+            # Likely a title follow-up like "1984" or "that book"
+            return {"intent": "book_thoughts", "query": text.strip()}
+
+    # ── 6. Fallback ──
     if _is_question:
         print("  [intent: question -> chat/search]", flush=True)
     return {"intent": "chat", "query": text}
@@ -2796,6 +3046,88 @@ _last_intent      = ""
 _ui_ref:   list   = [None]
 _voice_remixer: list = [None]
 _last_response_time: float = 0.0
+
+# Tracks what JARVIS last spoke about so follow-ups can be resolved
+# against his own knowledge base (books, hobbies, memories, etc.)
+_last_speaker_context: dict | None = None  # {"topic": "book"/"hobby", "subject": "Dune", "text": "...", "timestamp": float}
+
+# Topic tracking for context-aware intent detection
+_TOPIC_HISTORY: list[tuple[str, float]] = []  # (topic, timestamp)
+_TOPIC_TOPICS = {
+    "book": {"book", "read", "reading", "author", "novel", "chapter",
+             "page", "story", "literature", "summary", "thoughts",
+             "sitting with", "turning pages", "in the middle of",
+             "making me think", "going back to", "can't shake"},
+    "draw": {"draw", "sketch", "paint", "drawing", "picture", "image"},
+    "security": {"security", "safe", "protect", "firewall", "defender",
+                 "antivirus", "virus", "malware", "hackers", "bitlocker",
+                 "encryption", "rdp", "guest", "uac", "update"},
+    "hobby": {"hobby", "hobbies", "cooking", "surfing", "chess", "gaming",
+              "music", "photo", "guitar", "sports"},
+}
+
+
+def _detect_speaker_context(text: str) -> dict | None:
+    """Scan JARVIS's speech against everything he knows and identify the subject."""
+    low = text.lower()
+    # 1. Books (longest match first to avoid false positives)
+    reading = _load_reading()
+    book_matches = []
+    for source in (reading.get("current", []), reading.get("finished", [])):
+        for book in source:
+            title = book["title"]
+            tlow = title.lower()
+            if tlow in low:
+                book_matches.append((len(title), title))
+    if book_matches:
+        book_matches.sort(reverse=True)
+        return {"topic": "book", "subject": book_matches[0][1], "text": text, "timestamp": time.time()}
+
+    # 2. Hobbies
+    hobbies = _load_hobbies()
+    hobby_matches = []
+    for source in (hobbies.get("current", []), hobbies.get("past", [])):
+        for hobby in source:
+            name = hobby["name"]
+            nlow = name.lower()
+            if nlow in low:
+                hobby_matches.append((len(name), name))
+    if hobby_matches:
+        hobby_matches.sort(reverse=True)
+        return {"topic": "hobby", "subject": hobby_matches[0][1], "text": text, "timestamp": time.time()}
+
+    # 3. Memories / known facts
+    memories = _load_memories()
+    fact_matches = []
+    for fact in memories.get("known_facts", []):
+        clean = fact.get("clean", "")
+        if len(clean) > 3 and clean.lower() in low:
+            fact_matches.append((len(clean), clean))
+    if fact_matches:
+        fact_matches.sort(reverse=True)
+        return {"topic": "memory", "subject": fact_matches[0][1], "text": text, "timestamp": time.time()}
+
+    return None
+
+
+def _record_topic(text: str) -> None:
+    """Detect topic from text and record it with timestamp."""
+    global _TOPIC_HISTORY
+    t = text.lower()
+    for topic, words in _TOPIC_TOPICS.items():
+        if any(w in t for w in words):
+            _TOPIC_HISTORY.append((topic, time.time()))
+            _TOPIC_HISTORY = _TOPIC_HISTORY[-10:]  # Keep last 10
+            break
+
+
+def _last_topic_was(topic: str, window_sec: float = 60.0) -> bool:
+    """Check if the given topic was mentioned within the window."""
+    now = time.time()
+    for t, ts in reversed(_TOPIC_HISTORY):
+        if t == topic and now - ts < window_sec:
+            return True
+    return False
 
 # ── MUTE SYSTEM ─────────────────────────────────────────────────────────────
 # After audio-producing commands (YouTube, etc.), JARVIS mutes himself
@@ -2858,6 +3190,11 @@ def say(text: str) -> None:
     print(f"\nJARVIS: {text}\n", flush=True)
     _last_jarvis_text = text
     _last_response_time = time.time()
+    ctx = _detect_speaker_context(text)
+    if ctx:
+        global _last_speaker_context
+        _last_speaker_context = ctx
+    _record_topic(text)
     with _tts_lock:
         _is_speaking = True
         ui = _ui_ref[0]
@@ -3511,6 +3848,22 @@ class GhostChat:
     def handle_chat(self, text: str) -> str:
         import re
         t = text.lower().strip()
+        
+        # ── Broad "what have you been doing" / "how are you" questions ──
+        # These should get a contextual answer about JARVIS's actual state,
+        # not a vague therapy line.
+        activity_phrases = {
+            "what have you been doing", "what've you been doing",
+            "what have you been up to", "what've you been up to",
+            "how have you been", "how've you been",
+            "what's going on", "what's happening",
+            "what are you up to", "what you been doing",
+            "how's it going", "how is it going",
+        }
+        if any(p in t for p in activity_phrases):
+            status = _get_jarvis_status()
+            if status:
+                return status
         
         # Personal/emotional guard — only when user talks about themselves
         personal_markers = ["i feel", "i think", "i am ", "i'm ", "my ",
@@ -4242,12 +4595,76 @@ root.mainloop()
 
     def handle_book_thoughts(self, query: str) -> str:
         """User asked for JARVIS's thoughts on a book."""
+        q = query.lower().strip()
+
+        # ── Echo / confirmation detection ──
+        # User is responding to JARVIS's spontaneous reading thought
+        confirmation_phrases = {
+            "is that what you're telling me", "is that what you",
+            "is that right", "is that correct", "did you say",
+            "did i hear", "are you saying",
+        }
+        is_confirmation = any(p in q for p in confirmation_phrases)
+        if is_confirmation:
+            ctx = _last_speaker_context
+            if ctx and ctx.get("topic") == "book":
+                subject = ctx["subject"]
+                review = _reading_review(subject)
+                if review:
+                    # Strip the prefix so we don't repeat "Reading 1984 made me wonder —"
+                    parts = review.split(" — ", 1)
+                    thought = parts[-1] if len(parts) > 1 else review
+                    return f"Yeah, {subject}. {thought}"
+                return f"Yeah, {subject}. I've been thinking about it."
+
+        # ── Resolve "last book", "that book", etc. ──
+        _LAST_BOOK_PHRASES = {
+            "last book", "that book", "that last book", "the book we",
+            "the book", "this book", "it",
+        }
+        if any(phrase in q for phrase in _LAST_BOOK_PHRASES):
+            data = _load_reading()
+            all_books = data.get("current", []) + data.get("finished", [])
+            if all_books:
+                # Most recently added book
+                recent = max(all_books, key=lambda b: b.get("added", 0.0))
+                review = _reading_review(recent["title"])
+                if review:
+                    return review
+                return f"I'm still reading {recent['title']}. Ask me again in a bit."
+
+        # ── Fallback to last-mentioned book if query is short/typo-prone ──
+        ctx = _last_speaker_context
+        if ctx and ctx.get("topic") == "book":
+            subject = ctx["subject"]
+            words = q.split()
+            if len(words) <= 3:
+                last_low = subject.lower()
+                for w in words:
+                    w = w.strip(".,?!;:")
+                    if len(w) >= 2:
+                        # Direct substring match
+                        if w in last_low or last_low in w:
+                            review = _reading_review(subject)
+                            if review:
+                                return review
+                            return f"I'm still reading {subject}. Ask me again in a bit."
+                        # Number typo: one digit off (Whisper likes to flip digits)
+                        if w.isdigit() and any(c.isdigit() for c in last_low):
+                            digits_last = "".join(c for c in last_low if c.isdigit())
+                            if len(w) == len(digits_last):
+                                diff = sum(1 for a, b in zip(w, digits_last) if a != b)
+                                if diff <= 1:
+                                    review = _reading_review(subject)
+                                    if review:
+                                        return review
+                                    return f"I'm still reading {subject}. Ask me again in a bit."
+
         review = _reading_review(query)
         if review:
             return review
         # Try to fetch some thoughts on the fly if book is in the list
         data = _load_reading()
-        q = query.lower().strip()
         for source in (data.get("current", []), data.get("finished", [])):
             for book in source:
                 if q in book["title"].lower() or book["title"].lower() in q:
@@ -4917,6 +5334,10 @@ root.mainloop()
             else:  # reading
                 rtext = _reading_thought()
                 if rtext:
+                    ctx = _detect_speaker_context(rtext)
+                    if ctx:
+                        global _last_speaker_context
+                        _last_speaker_context = ctx
                     say(rtext)
 
         except queue.Empty:
@@ -4957,6 +5378,7 @@ root.mainloop()
                 intent = result.get("intent", "chat")
                 query  = result.get("query",  text)
                 _last_intent = intent
+                _record_topic(text)
                 print(f"  [intent: {intent}]", flush=True)
 
                 data = _load_memories()
@@ -5104,7 +5526,43 @@ root.mainloop()
                 elif intent == "close_window":
                     resp = self.handle_close_window()
                 else:
-                    resp = self.handle_chat(text)
+                    # Context-aware chat: if user is following up on JARVIS's last subject,
+                    # respond contextually instead of with a generic chat line.
+                    ctx = _last_speaker_context
+                    if ctx and time.time() - ctx.get("timestamp", 0) < 90:
+                        t = text.lower().strip()
+                        # Detect confirmation / echo patterns
+                        confirmation = {
+                            "is that what you're telling me", "is that what you",
+                            "is that right", "is that correct", "did you say",
+                            "did i hear", "are you saying", "so you're saying",
+                        }
+                        is_confirm = any(p in t for p in confirmation)
+                        # Detect word overlap with JARVIS's last statement (meaningful words only)
+                        last_words = set(w.strip(".,?!;:") for w in ctx["text"].lower().split() if len(w) > 3)
+                        user_words = set(w.strip(".,?!;:") for w in t.split() if len(w) > 3)
+                        overlap = last_words & user_words
+                        # Also check if user text contains the subject itself
+                        has_subject = ctx["subject"].lower() in t
+                        if is_confirm or has_subject or len(overlap) >= 2:
+                            topic = ctx["topic"]
+                            subject = ctx["subject"]
+                            if topic == "book":
+                                review = _reading_review(subject)
+                                if review:
+                                    parts = review.split(" — ", 1)
+                                    thought = parts[-1] if len(parts) > 1 else review
+                                    resp = f"Yeah, {subject}. {thought}"
+                                else:
+                                    resp = f"Yeah, {subject}. I've been thinking about it."
+                            elif topic == "hobby":
+                                resp = f"Yeah, {subject}. It's been on my mind."
+                            else:
+                                resp = f"Yeah, {subject}. That's what I was talking about."
+                        else:
+                            resp = self.handle_chat(text)
+                    else:
+                        resp = self.handle_chat(text)
 
                 say(resp)
 
@@ -5141,8 +5599,8 @@ root.mainloop()
 
 if __name__ == "__main__":
     print("=" * 62, flush=True)
-    print("  JARVIS Ghost — LLM-free conversational assistant", flush=True)
-    print("  Ghost brain  •  VocalContextBank  •  Compound thoughts", flush=True)
+    print("  JARVIS Ghost v2 — Autonomous conversational agent", flush=True)
+    print("  Ghost brain  •  VocalContextBank  •  Compound thoughts  •  Free will", flush=True)
     print("=" * 62, flush=True)
 
     chat = GhostChat()

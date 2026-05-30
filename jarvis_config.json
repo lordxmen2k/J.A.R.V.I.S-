@@ -10,7 +10,7 @@
     "voice": "en-US-GuyNeural"
   },
   "whisper": {
-    "model_size": "medium",
+    "model_size": "large-v2",
     "device": "cuda",
     "compute_type": "float16"
   }
