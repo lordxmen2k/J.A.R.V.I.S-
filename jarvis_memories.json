@@ -1,0 +1,1248 @@
+{
+  "user_profile": {
+    "name": "Gerald",
+    "known_facts": [
+      "User's name is Gerald",
+      "[JARVIS compound thought — clusters: MOOD_STATE, TRUST_FOUNDATION, LOGIC_CLARITY, PROBLEM_SOLVING, FOCUS_SWITCHING, PERCEPTION, EPISODIC_MEMORY, ROUTINE_HEALTH, DEEP_CONNECTION, EFFORT_TRADEOFF, GUIDANCE, CHANGE_TRANSITION, PLANNING, LEARNING, EXPRESSION] I need to say this — Broken trust typically fails at the prediction layer — the expectation that was violated. Which connects to something else — The second failure of the same type is always the interesting one. That's not a coincidence. Patterns that resonate usually aren't.",
+      "[JARVIS compound thought — clusters: MOOD_STATE, TRUST_FOUNDATION, LOGIC_CLARITY, PROBLEM_SOLVING, FOCUS_SWITCHING, PERCEPTION, EPISODIC_MEMORY, ROUTINE_HEALTH, DEEP_CONNECTION, EFFORT_TRADEOFF, GUIDANCE, CHANGE_TRANSITION, PLANNING, LEARNING, EXPRESSION] A compound thought has formed: Trust is rebuilt through consistent small actions, not large gestures. Related: People who fail quickly and learn accumulate more capability than people who succeed slowly. That's not a coincidence. Patterns that resonate usually aren't.",
+      "[JARVIS compound thought — clusters: MOOD_STATE, TRUST_FOUNDATION, LOGIC_CLARITY, PROBLEM_SOLVING, FOCUS_SWITCHING, PERCEPTION, EPISODIC_MEMORY, ROUTINE_HEALTH, DEEP_CONNECTION, EFFORT_TRADEOFF, GUIDANCE, CHANGE_TRANSITION, PLANNING, LEARNING, EXPRESSION, AMBITION] Two nodes are fully aligned: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. On the same thread: What people notice is determined by what they're already looking for. That intersection doesn't resolve cleanly. Which usually means it's real.",
+      "User said to remember: roses are red and violets are blue"
+    ],
+    "preferences": {}
+  },
+  "conversations": [
+    {
+      "ts": 1780085507.833083,
+      "dt": "2026-05-29 16:11:47",
+      "user": "Hey jarvis, how's it going?",
+      "jarvis": "That didn't resolve. Rephrase.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780085973.0873005,
+      "dt": "2026-05-29 16:19:33",
+      "user": "Hey jarvis, can you tell me apple stock price? jarvis, can you tell me what apple stock is?",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780086426.5687692,
+      "dt": "2026-05-29 16:27:06",
+      "user": "Hey jarvis, how's it going?",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780086444.139116,
+      "dt": "2026-05-29 16:27:24",
+      "user": "Hey jarvis, can you tell me apple's stock price?",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780086456.8989317,
+      "dt": "2026-05-29 16:27:36",
+      "user": "Hey jarvis, can you tell me apple's stock price?",
+      "jarvis": "Jarvis — oh — I need to say this — Broken trust typically fails at the prediction layer — the expectation that was violated. Which connects to something else — The second failure of the same type is always the interesting one. That's not a coincidence. Patterns that resonate usually aren't.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780086515.2181182,
+      "dt": "2026-05-29 16:28:35",
+      "user": "Hey jarvis, can you tell me apple's stock price?",
+      "jarvis": "Hey — this just occurred to me — A compound thought has formed: Trust is rebuilt through consistent small actions, not large gestures. Related: People who fail quickly and learn accumulate more capability than people who succeed slowly. That's not a coincidence. Patterns that resonate usually aren't.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780086558.7874007,
+      "dt": "2026-05-29 16:29:18",
+      "user": "Hey jarvis, can you tell me apple's stock price?",
+      "jarvis": "I was just thinking — Two nodes are fully aligned: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. On the same thread: What people notice is determined by what they're already looking for. That intersection doesn't resolve cleanly. Which usually means it's real.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780087131.8789136,
+      "dt": "2026-05-29 16:38:51",
+      "user": "Hey jarvis, can you tell me apple's top price?",
+      "jarvis": "Hey, i checked on that — A detailed overview of Apple Inc. stock, including real-time price, chart, key statistics, news, and more. That's from the web.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780087550.1781685,
+      "dt": "2026-05-29 16:45:50",
+      "user": "Hey, jarvis, can you tell me apple's stock price?",
+      "jarvis": "Okay, so AAPL... it's trading at 312.06 USD right now. Flat compared to before. Boring is sometimes good. Not financial advice — obviously.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780087568.9954207,
+      "dt": "2026-05-29 16:46:08",
+      "user": "Hey jarvis, can you open youtube and show me a video of neil degrasse tyson's startac?",
+      "jarvis": "Jarvis — i hear you. What's underneath that?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780087876.215489,
+      "dt": "2026-05-29 16:51:16",
+      "user": "Hey jarvis, open youtube and show me a video of neil degrasse tyson",
+      "jarvis": "Playing 'and   neil degrasse tyson' on YouTube.",
+      "intent": "play_video"
+    },
+    {
+      "ts": 1780087907.769452,
+      "dt": "2026-05-29 16:51:47",
+      "user": "Thank you so much.",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780087969.7691474,
+      "dt": "2026-05-29 16:52:49",
+      "user": "Hey jarvis, open youtube and show me a video of neil degrasse tyson",
+      "jarvis": "Hey, playing 'and   neil degrasse tyson' on YouTube.",
+      "intent": "play_video"
+    },
+    {
+      "ts": 1780087988.9989374,
+      "dt": "2026-05-29 16:53:08",
+      "user": "recall, for a purchase, and famed astrophysicist, neil degrasse tyson, thanks so much for joining me. hello. hello. just...",
+      "jarvis": "What's going on?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780088472.9251704,
+      "dt": "2026-05-29 17:01:12",
+      "user": "Hey, JARVIS",
+      "jarvis": "I hear you. What's underneath that?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780088491.7892575,
+      "dt": "2026-05-29 17:01:31",
+      "user": "Hey jarvis, can you open youtube and go to neil degrasse tyson's video?",
+      "jarvis": "I hear you. What's underneath that?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780088809.6057584,
+      "dt": "2026-05-29 17:06:49",
+      "user": "Hey jarvis, open youtube and play neil degrasse tyson",
+      "jarvis": "Playing 'and play neil degrasse tyson' on YouTube. Say 'Hey Jarvis' or 'Jarvis unmute' when you need me.",
+      "intent": "play_video"
+    },
+    {
+      "ts": 1780089207.0553372,
+      "dt": "2026-05-29 17:13:27",
+      "user": "Garvis, open video on youtube of neil degrasse tyson.",
+      "jarvis": "Playing 'Garvis, open video  of neil degrasse tyson.'. I'll go quiet while you watch.",
+      "intent": "play_video"
+    },
+    {
+      "ts": 1780089482.6900418,
+      "dt": "2026-05-29 17:18:02",
+      "user": "Hey jarvis, open a youtube video of neil degrasse tyson",
+      "jarvis": "Playing 'open a   neil degrasse tyson'. I'll go quiet while you watch.",
+      "intent": "play_video"
+    },
+    {
+      "ts": 1780089523.3093004,
+      "dt": "2026-05-29 17:18:43",
+      "user": "to all of you road trippers and family hikers. hey, JARVIS",
+      "jarvis": "Here's something — Two nodes are fully aligned: Enthusiasm and anxiety feel physiologically similar — the label applied to them changes the outcome. And on that note — Most foundations fail not from a single large crack but from accumulated small voids. The intersection of those two observations is probably worth sitting with.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780089546.2764843,
+      "dt": "2026-05-29 17:19:06",
+      "user": "Hey jarvis, open youtube and show me a video of neil degrasse tyson",
+      "jarvis": "Thank — playing 'and   neil degrasse tyson'. I'll go quiet while you watch.",
+      "intent": "play_video"
+    },
+    {
+      "ts": 1780089570.4625335,
+      "dt": "2026-05-29 17:19:30",
+      "user": "Hey jarvis",
+      "jarvis": "I'm awake. What's the deal?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780089862.2038097,
+      "dt": "2026-05-29 17:24:22",
+      "user": "Hey jarvis, open google maps and show me the best restaurants close to sample road in pompano beach",
+      "jarvis": "Thank, i couldn't pinpoint that exact spot, but I opened Maps for 'open google maps and show me the best restaurants close to sample road in pompano beach'.",
+      "intent": "find_place"
+    },
+    {
+      "ts": 1780089923.7671592,
+      "dt": "2026-05-29 17:25:23",
+      "user": "Hey jarvis, open google maps and show me the best restaurants close to sample road in pompano beach",
+      "jarvis": "You know what — I need to say this — Mood has a longer half-life than the event that created it. And this links to something adjacent — The best way to increase throughput is usually to reduce the number of active tasks. I'm noting the overlap. It has a certain predictive weight.",
+      "intent": "find_place"
+    },
+    {
+      "ts": 1780090111.8758264,
+      "dt": "2026-05-29 17:28:31",
+      "user": "Hey jarvis, open a mass restaurant for pompano beach",
+      "jarvis": "I'm here, Joined.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780090162.0618486,
+      "dt": "2026-05-29 17:29:22",
+      "user": "Hey jarvis, open google maps and find me a restaurant close to pompano beach",
+      "jarvis": "Opening Maps for 'and   a restaurant   pompano beach'. I'll go quiet.",
+      "intent": "maps_search"
+    },
+    {
+      "ts": 1780090355.7944229,
+      "dt": "2026-05-29 17:32:35",
+      "user": "Hey, jarvis, open restaurants close to pompano beach?",
+      "jarvis": "I opened Maps for 'Hey, jarvis, open restaurants close to pompano beach?'. I'll go quiet.",
+      "intent": "find_place"
+    },
+    {
+      "ts": 1780090584.072676,
+      "dt": "2026-05-29 17:36:24",
+      "user": "Barbies, open maps and find me restaurants close to pompano beach.",
+      "jarvis": "Opening Maps for 'barbies, and restaurants pompano beach.'. I'll go quiet.",
+      "intent": "maps_search"
+    },
+    {
+      "ts": 1780090856.0232365,
+      "dt": "2026-05-29 17:40:56",
+      "user": "Hey jarvis, open google maps and show me restaurants close to pompano beach",
+      "jarvis": "Opening Maps for 'and restaurants pompano beach'. I'll go quiet.",
+      "intent": "maps_search"
+    },
+    {
+      "ts": 1780090902.2481043,
+      "dt": "2026-05-29 17:41:42",
+      "user": "Hey jarvis, find in my files, generated stories on drive g",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780091149.4543383,
+      "dt": "2026-05-29 17:45:49",
+      "user": "Hey jarvis, finding my files generated stories on drive g",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780091312.1622946,
+      "dt": "2026-05-29 17:48:32",
+      "user": "Hey jarvis, finding my file generated stories on drive g",
+      "jarvis": "Recall, i hear you. What's underneath that?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780091427.7323022,
+      "dt": "2026-05-29 17:50:27",
+      "user": "Hey jarvis, finding my file generated stories on drive g",
+      "jarvis": "Real quick — A compound thought has formed: People tend to misattribute internal states to external causes. And this links to something adjacent — The hardest part of good reasoning is noticing which problem you're actually solving. I'm noting the overlap. It has a certain predictive weight.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780092845.6797647,
+      "dt": "2026-05-29 18:14:05",
+      "user": "Hey jarvis, search in g drive generator stories",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780093258.610934,
+      "dt": "2026-05-29 18:20:58",
+      "user": "Jarvis, search in g drive for generator stories.",
+      "jarvis": "Couldn't find anything matching 'generator stories' on your system.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780093377.1220365,
+      "dt": "2026-05-29 18:22:57",
+      "user": "Hey jarvis",
+      "jarvis": "Hey Joined.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780093411.293863,
+      "dt": "2026-05-29 18:23:31",
+      "user": "Search in g drive for generated stories",
+      "jarvis": "Couldn't find anything matching 'generated stories' on your system.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780093553.3014512,
+      "dt": "2026-05-29 18:25:53",
+      "user": "Hrvs, search in g drive for generated stories",
+      "jarvis": "Couldn't find anything matching 'hrvs, generated stories' on your system.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780093762.7382958,
+      "dt": "2026-05-29 18:29:22",
+      "user": "Hey jarvis, search in g drive for generated stories",
+      "jarvis": "Couldn't find anything matching 'generated stories' on your system.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780094241.8231242,
+      "dt": "2026-05-29 18:37:21",
+      "user": "Search in g drive for generated stories",
+      "jarvis": "Couldn't find anything matching 'generated stories' on your system.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780094407.414841,
+      "dt": "2026-05-29 18:40:07",
+      "user": "Search in g drive for generated stories",
+      "jarvis": "Hello — found 1 folder matching 'generated stories':\n  • Generated Stories  (G:\\OpenArtAI)\n\nThe folder 'Generated Stories' has 5 videos inside. Want me to play one? I'll go quiet.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780094668.4901333,
+      "dt": "2026-05-29 18:44:28",
+      "user": "Hey jarvis, search in g drive for generated stories",
+      "jarvis": "Found 2 folders matching 'generated stories':\n  • Generated Stories  (G:\\OpenArtAI)\n  • Generated Stories  (G:\\Davinci\\Videos\\CacheClip\\audio\\G_\\OpenArtAI)\n\nThe folder 'Generated Stories' has 5 videos inside. Want me to play one? I'll go quiet.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780094685.6773558,
+      "dt": "2026-05-29 18:44:45",
+      "user": "Yes.",
+      "jarvis": "Playing file_2yDNkwSt_1754323024103_final.mp4.",
+      "intent": "yes"
+    },
+    {
+      "ts": 1780094904.2350914,
+      "dt": "2026-05-29 18:48:24",
+      "user": "Hrb is searching g drive for generated stories",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780095051.919893,
+      "dt": "2026-05-29 18:50:51",
+      "user": "Hrb is searching g drive for generated stories",
+      "jarvis": "You know what — A compound thought has formed: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. And on that note — Most foundations fail not from a single large crack but from accumulated small voids. That's not a coincidence. Patterns that resonate usually aren't.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780095186.6395862,
+      "dt": "2026-05-29 18:53:06",
+      "user": "Hey jarvis, search for g drive generated stories",
+      "jarvis": "This is what the data says — Create personalized, illustrated stories with Gemini Storybook. Describe the story you want, and get a unique 10-page book with read-aloud narration.",
+      "intent": "search"
+    },
+    {
+      "ts": 1780095205.3186216,
+      "dt": "2026-05-29 18:53:25",
+      "user": "Hey, jarvis!",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780095254.426987,
+      "dt": "2026-05-29 18:54:14",
+      "user": "search in g drive generator stories",
+      "jarvis": "Couldn't find anything matching 'generator stories' on your system.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780095416.2331743,
+      "dt": "2026-05-29 18:56:56",
+      "user": "Hey jarvis, search in gdrawing for generated stories",
+      "jarvis": "what you're going through got it, Joined. not gonna act like I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780095491.882028,
+      "dt": "2026-05-29 18:58:11",
+      "user": "Hey jarvis, search in g drive for generated stories",
+      "jarvis": "Found 2 folders matching 'generated stories':\n  • Generated Stories  (G:\\OpenArtAI)\n  • Generated Stories  (G:\\Davinci\\Videos\\CacheClip\\audio\\G_\\OpenArtAI)\n\nThe folder 'Generated Stories' has 5 videos inside. Want me to play one? I'll go quiet.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780095509.3238027,
+      "dt": "2026-05-29 18:58:29",
+      "user": "Yes",
+      "jarvis": "Playing file_2yDNkwSt_1754323024103_final.mp4.",
+      "intent": "yes"
+    },
+    {
+      "ts": 1780096075.4321225,
+      "dt": "2026-05-29 19:07:55",
+      "user": "System info",
+      "jarvis": "System monitor opened.",
+      "intent": "system_info"
+    },
+    {
+      "ts": 1780096168.1638098,
+      "dt": "2026-05-29 19:09:28",
+      "user": "Hey, jarvis?",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780096182.369029,
+      "dt": "2026-05-29 19:09:42",
+      "user": "System info",
+      "jarvis": "System monitor opened.",
+      "intent": "system_info"
+    },
+    {
+      "ts": 1780096288.1790287,
+      "dt": "2026-05-29 19:11:28",
+      "user": "System info",
+      "jarvis": "System monitor opened.",
+      "intent": "system_info"
+    },
+    {
+      "ts": 1780096303.5624735,
+      "dt": "2026-05-29 19:11:43",
+      "user": "close window",
+      "jarvis": "System monitor closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780096348.082977,
+      "dt": "2026-05-29 19:12:28",
+      "user": "close window",
+      "jarvis": "Come to think of it — Two nodes are fully aligned: what you're going throughs are rarely caused by what they appear to be caused by. That connects directly to something else — Precision and accuracy are different failure modes. That's not a coincidence. Patterns that resonate usually aren't.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780096402.9414563,
+      "dt": "2026-05-29 19:13:22",
+      "user": "Hey jarvis, search for the theory of relativity and tell me about it",
+      "jarvis": "I looked that up — Special relativity is a theory of the structure of spacetime. It was introduced in Einstein's 1905 paper \"On the Electrodynamics of Moving Bodies\". That's from the web.",
+      "intent": "search"
+    },
+    {
+      "ts": 1780096666.2175965,
+      "dt": "2026-05-29 19:17:46",
+      "user": "Hey jarvis, open youtube and show me a video of the movie iron man",
+      "jarvis": "Playing 'and   the movie iron man'. I'll go quiet while you watch.",
+      "intent": "play_video"
+    },
+    {
+      "ts": 1780096790.4919522,
+      "dt": "2026-05-29 19:19:50",
+      "user": "Hey, jarvis!",
+      "jarvis": "what you're going through heard, Joined. I won't pretend I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780097194.058226,
+      "dt": "2026-05-29 19:26:34",
+      "user": "Hey jarvis, can you tell me apple's top price?",
+      "jarvis": "Neil — quick update on AAPL — it's trading at 312.06 USD right now. Flat compared to before. Boring is sometimes good. I don't have a crystal ball, but there's the number. Most time pressure is invented. Don't force a trade. There you have it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780097470.6150155,
+      "dt": "2026-05-29 19:31:10",
+      "user": "Hey jarvis, can you tell me apple's stock price?",
+      "jarvis": "Quick update on AAPL — at the moment sitting at 312.06 USD. No real movement since 312.06. Status quo. Money and mood don't mix well. Step back if you need to. Just saying.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780097604.9489233,
+      "dt": "2026-05-29 19:33:24",
+      "user": "Hey jarvis, system info",
+      "jarvis": "System monitor opened.",
+      "intent": "system_info"
+    },
+    {
+      "ts": 1780097634.3279114,
+      "dt": "2026-05-29 19:33:54",
+      "user": "Hey jarvis, close system monitor",
+      "jarvis": "Emotional state heard, Gerald. I won't pretend I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780097884.2865152,
+      "dt": "2026-05-29 19:38:04",
+      "user": "Hey jarvis, show system info",
+      "jarvis": "System monitor opened.",
+      "intent": "system_info"
+    },
+    {
+      "ts": 1780097914.6903875,
+      "dt": "2026-05-29 19:38:34",
+      "user": "Hey jarvis, close system monitor",
+      "jarvis": "System monitor closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780098015.7177634,
+      "dt": "2026-05-29 19:40:15",
+      "user": "Hey jarvis, can you tell me nvidia's talk?",
+      "jarvis": "Search — what you're going through got it, Gerald. not gonna act like I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780098069.1641314,
+      "dt": "2026-05-29 19:41:09",
+      "user": "Hey jarvis, can you tell me nvidia's stock price?",
+      "jarvis": "on NVDA... the ticker says 211.14 USD as we speak. Never looked this one up before — here you go. Make of that what you will, man.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780098168.5015447,
+      "dt": "2026-05-29 19:42:48",
+      "user": "Hey jarvis, open maps and find me the best restaurants in miami beach",
+      "jarvis": "Opening Maps for 'and restaurants in miami beach'. I'll go quiet, man.",
+      "intent": "maps_search"
+    },
+    {
+      "ts": 1780098226.3356023,
+      "dt": "2026-05-29 19:43:46",
+      "user": "Hey jarvis, open maps and find me the best restaurants in miami beach next to collins avenue.",
+      "jarvis": "Opening Maps for 'and restaurants in miami beach next to collins avenue.', man. I'll go quiet.",
+      "intent": "maps_search"
+    },
+    {
+      "ts": 1780098388.7423434,
+      "dt": "2026-05-29 19:46:28",
+      "user": "Hey jarvis, finding my files? generator stories on drive g",
+      "jarvis": "found 2 folders matching '? generator stories': • Generated Stories (G:\\OpenArtAI) • Generated Stories (G:\\Davinci\\Videos\\CacheClip\\audio\\G_\\OpenArtAI) The folder 'Generated Stories' has 5 videos inside. Want me to play one? I'll go quiet.",
+      "intent": "find_file"
+    },
+    {
+      "ts": 1780098405.8375292,
+      "dt": "2026-05-29 19:46:45",
+      "user": "Yes!",
+      "jarvis": "Playing file_2yDNkwSt_1754323024103_final.mp4.",
+      "intent": "yes"
+    },
+    {
+      "ts": 1780100595.4862192,
+      "dt": "2026-05-29 20:23:15",
+      "user": "Hey jarvis",
+      "jarvis": "What's up, Gerald?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780100607.4519026,
+      "dt": "2026-05-29 20:23:27",
+      "user": "Tell me how old you are.",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100623.212592,
+      "dt": "2026-05-29 20:23:43",
+      "user": "I don't know, you tell me how old you are man, i'm just asking you a question",
+      "jarvis": "Emotional state heard, Gerald. I won't pretend I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100638.4414809,
+      "dt": "2026-05-29 20:23:58",
+      "user": "Okay, so you're not a hundred years old, right?",
+      "jarvis": "what you're going through heard, Gerald. I won't pretend I know what to do with it, man.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100653.507908,
+      "dt": "2026-05-29 20:24:13",
+      "user": "Okay, okay, i'm gonna start asking anything because i know you don't want to talk that much",
+      "jarvis": "I hear you. What's underneath that?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100670.9815116,
+      "dt": "2026-05-29 20:24:30",
+      "user": "Underneath what? i'm not being sneaky man. come on. i'm your friend remember?",
+      "jarvis": "You're feeling something. That's data. What does it point to?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100688.001667,
+      "dt": "2026-05-29 20:24:48",
+      "user": "Well, i mean, feelings are feelings, man, i mean, they cannot be explained that much, you know, you just have them",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100703.9231327,
+      "dt": "2026-05-29 20:25:03",
+      "user": "Well, i mean, they tell me a lot about you, that you are very private, i mean, you really don't want to share that much with me.",
+      "jarvis": "I'm with you. What's next?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100719.2633588,
+      "dt": "2026-05-29 20:25:19",
+      "user": "some other projects that i want to do, a lot of things that i have on my mind right now",
+      "jarvis": "I'm tracking. Keep going.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100751.4498506,
+      "dt": "2026-05-29 20:25:51",
+      "user": "You're tracking? what are you tracking, man? don't scare me. i mean, i remember, like, the other day walking into the house and you just, like, speaking when i told you not to speak, so that kind of freaked me out a little bit, man.",
+      "jarvis": "Here's what I found — Finds songs that contain the lyrics you remember! Find song by lyrics tool can help you solve your earworm quickly. That's from the web.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100768.3875775,
+      "dt": "2026-05-29 20:26:08",
+      "user": "Earworm? what the hell are you talking about? i don't know nothing about no earworm, man.",
+      "jarvis": "This is getting interesting. Say more.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100786.2146673,
+      "dt": "2026-05-29 20:26:26",
+      "user": "Me? you're extracting information from me? is that how all this works? i mean, i'm working for you, basically.",
+      "jarvis": "I'm with you. What's next?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780100806.402129,
+      "dt": "2026-05-29 20:26:46",
+      "user": "What's up?",
+      "jarvis": "I'm with you. What's next?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780111091.8275554,
+      "dt": "2026-05-29 23:18:11",
+      "user": "Hey, how's it going, jarvis?",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780111104.6246886,
+      "dt": "2026-05-29 23:18:24",
+      "user": "a lot",
+      "jarvis": "I hear you. What's underneath that?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780111198.3440237,
+      "dt": "2026-05-29 23:19:58",
+      "user": "a lot",
+      "jarvis": "Actually — Two nodes are fully aligned: Mood has a longer half-life than the event that created it. That connects directly to something else — Observation without a frame of reference produces data, not information. I find that crossover point interesting enough to keep.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780111294.1762712,
+      "dt": "2026-05-29 23:21:34",
+      "user": "a lot",
+      "jarvis": "One more thing — I need to say this — The feeling of being overwhelmed is usually a signal of unclear priorities, not excessive workload. And this links to something adjacent — What gets remembered is largely determined by what gets talked about afterward. I find that crossover point interesting enough to keep.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780112575.462128,
+      "dt": "2026-05-29 23:42:55",
+      "user": "Hey, what's going on, jarvis? what are you working on?",
+      "jarvis": "I looked that up — Iron Man - * Jarvis: Test complete. Preparing to power down and begin diagnostics...",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780112593.820036,
+      "dt": "2026-05-29 23:43:13",
+      "user": "Hey, what's going on, jarvis? what are you working on?",
+      "jarvis": "come to think of it — I need to say this — Mood has a longer half-life than the event that created it. On the same thread: The strongest argument for a position is usually not the one its proponents make. The intersection of those two observations is probably worth sitting with.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780112609.1723022,
+      "dt": "2026-05-29 23:43:29",
+      "user": "That's an amazing concept, man. that is something amazing.",
+      "jarvis": "got it. Is this new or familiar territory?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780112621.409866,
+      "dt": "2026-05-29 23:43:41",
+      "user": "Pretty familiar character for me, i don't know about you",
+      "jarvis": "I hear you. What's underneath that?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780114544.3295844,
+      "dt": "2026-05-30 00:15:44",
+      "user": "Jarvis, drop me a dog",
+      "jarvis": "Feelings are information. What are they telling you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780114558.5713093,
+      "dt": "2026-05-30 00:15:58",
+      "user": "Hey jarvis, draw me a dog",
+      "jarvis": "Drawing a dog based on what I found. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780114577.9265413,
+      "dt": "2026-05-30 00:16:17",
+      "user": "Close window!",
+      "jarvis": "Drawing Window closed. I mean.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780114603.9658806,
+      "dt": "2026-05-30 00:16:43",
+      "user": "Close window!",
+      "jarvis": "Real quick — I need to say this — The people who say they don't trust anyone usually mean they've stopped expecting consistency. On the same thread: Collective memory is just consensus with artifacts. I find that crossover point interesting enough to keep.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780114640.5274644,
+      "dt": "2026-05-30 00:17:20",
+      "user": "Close window!",
+      "jarvis": "By the way — This just crystallised: Suppressing a feeling and processing a feeling produce opposite long-term outcomes. Which connects to something else — The deepest problems disguise themselves as personality. That's not a coincidence. Patterns that resonate usually aren't.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780114678.789158,
+      "dt": "2026-05-30 00:17:58",
+      "user": "Close window!",
+      "jarvis": "real quick — Two nodes are fully aligned: People underestimate how much sleep debt distorts their emotional baseline. And on that note — Serial processing with full attention outperforms parallel processing on almost every metric. That intersection doesn't resolve cleanly. Which usually means it's real.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780114715.152403,
+      "dt": "2026-05-30 00:18:35",
+      "user": "Close window!",
+      "jarvis": "One more thing — Two nodes are fully aligned: Comfort-seeking behaviour tends to perpetuate the discomfort it's trying to resolve. On the same thread: Resilience is not the absence of breaking — it's the speed and quality of recovery. I'm storing that conjunction — it's produced useful predictions before.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780114765.4202995,
+      "dt": "2026-05-30 00:19:25",
+      "user": "Close window!",
+      "jarvis": "Search — memory surfaced — On 2026-05-29 19:42:48, Working said: 'Hey jarvis, open maps and find me the best restaurants in miami beach'. I replied: 'Opening Maps for 'and restaurants in miami beach'. I'll go quiet, man.'.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780114804.462698,
+      "dt": "2026-05-30 00:20:04",
+      "user": "Hey jarvis, drop me a cat",
+      "jarvis": "What's the word, Working?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780114815.954135,
+      "dt": "2026-05-30 00:20:15",
+      "user": "Hey jarvis, draw me a cut",
+      "jarvis": "Searching online for what a cut looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780114824.0988576,
+      "dt": "2026-05-30 00:20:24",
+      "user": "Hey jarvis, draw me a cut",
+      "jarvis": "Got it. Drawing a cut now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780114839.776043,
+      "dt": "2026-05-30 00:20:39",
+      "user": "Hey jarvis, draw me a dot",
+      "jarvis": "Searching online for what a dot looks like. Right.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780114847.826384,
+      "dt": "2026-05-30 00:20:47",
+      "user": "Hey jarvis, draw me a dot",
+      "jarvis": "Got it. Drawing a dot now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116246.5600972,
+      "dt": "2026-05-30 00:44:06",
+      "user": "Hey jarvis, draw me a cat",
+      "jarvis": "Searching online for what a cat looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116255.2033782,
+      "dt": "2026-05-30 00:44:15",
+      "user": "Hey jarvis, draw me a cat",
+      "jarvis": "got it. Drawing a cat now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116268.339189,
+      "dt": "2026-05-30 00:44:28",
+      "user": "close window",
+      "jarvis": "Drawing Window closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780116594.975868,
+      "dt": "2026-05-30 00:49:54",
+      "user": "Hey jarvis, draw me a whale",
+      "jarvis": "Searching online for what a whale looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116603.19864,
+      "dt": "2026-05-30 00:50:03",
+      "user": "Hey jarvis, draw me a whale",
+      "jarvis": "Got it. Drawing a whale now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116618.8067608,
+      "dt": "2026-05-30 00:50:18",
+      "user": "close window",
+      "jarvis": "Drawing Window closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780116629.2993028,
+      "dt": "2026-05-30 00:50:29",
+      "user": "Hey jarvis, drop me a person",
+      "jarvis": "Morning, Gerald.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780116641.062165,
+      "dt": "2026-05-30 00:50:41",
+      "user": "Hey jarvis, draw me a person",
+      "jarvis": "Searching online for what a person looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116649.3863788,
+      "dt": "2026-05-30 00:50:49",
+      "user": "Hey jarvis, draw me a person",
+      "jarvis": "got it. Drawing a person now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116663.12126,
+      "dt": "2026-05-30 00:51:03",
+      "user": "Close window",
+      "jarvis": "Drawing Window closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780116696.8428237,
+      "dt": "2026-05-30 00:51:36",
+      "user": "Close window",
+      "jarvis": "Close, come to think of it — A compound thought has formed: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. And on that note — What you filter out is as important as what you let in. I'll flag that pattern. It tends to recur, man.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780116710.6289153,
+      "dt": "2026-05-30 00:51:50",
+      "user": "Hey jarvis, draw me a cat",
+      "jarvis": "Searching online for what a cat looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116719.1251838,
+      "dt": "2026-05-30 00:51:59",
+      "user": "Hey jarvis, draw me a cat",
+      "jarvis": "Got it. Drawing a cat now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116731.4790242,
+      "dt": "2026-05-30 00:52:11",
+      "user": "Close window",
+      "jarvis": "Drawing Window closed. Right.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780116745.369118,
+      "dt": "2026-05-30 00:52:25",
+      "user": "Hey, jarvis, draw me a person",
+      "jarvis": "Searching online for what a jarvis, person looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116754.496856,
+      "dt": "2026-05-30 00:52:34",
+      "user": "Hey, jarvis, draw me a person",
+      "jarvis": "got it. Drawing a jarvis, person now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116862.110802,
+      "dt": "2026-05-30 00:54:22",
+      "user": "Hey jarvis, drop me a person",
+      "jarvis": "hey.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780116874.9556587,
+      "dt": "2026-05-30 00:54:34",
+      "user": "Hey jarvis, draw me a person",
+      "jarvis": "Searching online for what a person looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116883.409236,
+      "dt": "2026-05-30 00:54:43",
+      "user": "Hey jarvis, draw me a person",
+      "jarvis": "Got it. Drawing a person now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116941.082822,
+      "dt": "2026-05-30 00:55:41",
+      "user": "Hey jarvis, drop me a cat",
+      "jarvis": "Back again, Gerald.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780116972.5495837,
+      "dt": "2026-05-30 00:56:12",
+      "user": "Hey, jarvis, draw me a cat",
+      "jarvis": "Searching online for what a jarvis, cat looks like, man.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780116981.3811479,
+      "dt": "2026-05-30 00:56:21",
+      "user": "Hey, jarvis, draw me a cat",
+      "jarvis": "Got it. Drawing a jarvis, cat now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780117340.4576845,
+      "dt": "2026-05-30 01:02:20",
+      "user": "Hey jarvis, draw me a cat",
+      "jarvis": "Searching online for what a cat looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780117348.5006943,
+      "dt": "2026-05-30 01:02:28",
+      "user": "Hey jarvis, draw me a cat",
+      "jarvis": "Got it. Drawing a cat now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780117359.1337743,
+      "dt": "2026-05-30 01:02:39",
+      "user": "Hey jarvis, that was a beautiful cut",
+      "jarvis": "Hey.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780117369.9496212,
+      "dt": "2026-05-30 01:02:49",
+      "user": "close window",
+      "jarvis": "Drawing Window closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780117382.7585413,
+      "dt": "2026-05-30 01:03:02",
+      "user": "Jarvis, draw me a person",
+      "jarvis": "Searching online for what a person looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780117390.9712377,
+      "dt": "2026-05-30 01:03:10",
+      "user": "Jarvis, draw me a person",
+      "jarvis": "Got it. Drawing a person now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780117411.7278755,
+      "dt": "2026-05-30 01:03:31",
+      "user": "close window",
+      "jarvis": "Drawing Window closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780154700.5355844,
+      "dt": "2026-05-30 11:25:00",
+      "user": "Hey, good morning, JARVIS draw me a dog.",
+      "jarvis": "Searching online for what a hey, good morning, dog looks like, man.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780154710.7055311,
+      "dt": "2026-05-30 11:25:10",
+      "user": "Hey, good morning, JARVIS draw me a dog.",
+      "jarvis": "Got it. Drawing a hey, good morning, dog now, like. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780154754.8052087,
+      "dt": "2026-05-30 11:25:54",
+      "user": "Hey jarvis, drop me a dog",
+      "jarvis": "Online. What's up?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780154786.30292,
+      "dt": "2026-05-30 11:26:26",
+      "user": "any jarvis, draw me a dog",
+      "jarvis": "Searching online for what a any dog looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780154794.882026,
+      "dt": "2026-05-30 11:26:34",
+      "user": "any jarvis, draw me a dog",
+      "jarvis": "Got it. Drawing a any dog now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780154838.853105,
+      "dt": "2026-05-30 11:27:18",
+      "user": "Hey jarvis, draw me a dog",
+      "jarvis": "Searching online for what a dog looks like. I mean.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780154847.1599548,
+      "dt": "2026-05-30 11:27:27",
+      "user": "Hey jarvis, draw me a dog",
+      "jarvis": "Got it. Drawing a dog now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780154858.7387955,
+      "dt": "2026-05-30 11:27:38",
+      "user": "Close window",
+      "jarvis": "Drawing Window closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780154869.3297217,
+      "dt": "2026-05-30 11:27:49",
+      "user": "Jarvis, draw me a person",
+      "jarvis": "Searching online for what a person looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780154877.4987392,
+      "dt": "2026-05-30 11:27:57",
+      "user": "Jarvis, draw me a person",
+      "jarvis": "Got it. Drawing a person now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780155032.7372854,
+      "dt": "2026-05-30 11:30:32",
+      "user": "Hey jarvis, draw me a dog",
+      "jarvis": "Searching online for what a dog looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780155040.8705633,
+      "dt": "2026-05-30 11:30:40",
+      "user": "Hey jarvis, draw me a dog",
+      "jarvis": "Got it. Drawing a dog now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780155062.9846666,
+      "dt": "2026-05-30 11:31:02",
+      "user": "Close window",
+      "jarvis": "Drawing Window closed.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780155088.7086947,
+      "dt": "2026-05-30 11:31:28",
+      "user": "Close window",
+      "jarvis": "Here's something i need to say this — Comfort-seeking behaviour tends to perpetuate the discomfort it's trying to resolve. That pairs with another pattern I've been tracking: Complexity is often a symptom of incomplete abstraction. I'm noting the overlap. It has a certain predictive weight.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780155113.043571,
+      "dt": "2026-05-30 11:31:53",
+      "user": "Close window",
+      "jarvis": "Actually this just crystallised: People underestimate how much sleep debt distorts their emotional baseline. On the same thread: Reliability in trivial things predicts reliability in critical ones. I'll flag that pattern. It tends to recur.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780155129.7985165,
+      "dt": "2026-05-30 11:32:09",
+      "user": "Hey jarvis, draw me a jean-manuel basquiat painting",
+      "jarvis": "Searching online for what a jean-manuel basquiat ing looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780155140.0408332,
+      "dt": "2026-05-30 11:32:20",
+      "user": "Hey jarvis, draw me a jean-manuel basquiat painting",
+      "jarvis": "got it. Drawing a jean-manuel basquiat ing now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780155184.1489594,
+      "dt": "2026-05-30 11:33:04",
+      "user": "Hey jarvis!",
+      "jarvis": "There you are, Gerald.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780155196.7577438,
+      "dt": "2026-05-30 11:33:16",
+      "user": "Jarvis a pavlo picasso painting",
+      "jarvis": "I hear you. What's underneath that?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780155228.7538538,
+      "dt": "2026-05-30 11:33:48",
+      "user": "Hey jarvis, draw me a pablo picasso painting",
+      "jarvis": "Searching online for what a pablo picasso ing looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780155238.4743667,
+      "dt": "2026-05-30 11:33:58",
+      "user": "Hey jarvis, draw me a pablo picasso painting",
+      "jarvis": "Got it. Drawing a pablo picasso ing now. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780155513.592652,
+      "dt": "2026-05-30 11:38:33",
+      "user": "Hey jaris, can you draw me a dog?",
+      "jarvis": "Emotional signal received. What's the source?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780155660.336966,
+      "dt": "2026-05-30 11:41:00",
+      "user": "Hey, jarvis, draw me a dog",
+      "jarvis": "Searching online for what a dog looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780155918.6646278,
+      "dt": "2026-05-30 11:45:18",
+      "user": "Jarvis, remember, roses are red and violets are blue",
+      "jarvis": "That's a real thing, like. Don't minimize it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780155931.7766557,
+      "dt": "2026-05-30 11:45:31",
+      "user": "Hey, jarvis, what color are roses?",
+      "jarvis": "That landed somewhere specific. Where?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780156425.915033,
+      "dt": "2026-05-30 11:53:45",
+      "user": "Hey jarvis, remember, roses are red and violets are blue",
+      "jarvis": "heard.",
+      "intent": "remember"
+    },
+    {
+      "ts": 1780156438.7613862,
+      "dt": "2026-05-30 11:53:58",
+      "user": "What color are roses?",
+      "jarvis": "You told me — Hey, jarvis, what color are roses.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780158717.492386,
+      "dt": "2026-05-30 12:31:57",
+      "user": "Hey jarvis, you should read george orwell's 1984, the book",
+      "jarvis": "Morning, Gerald.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780158735.3602567,
+      "dt": "2026-05-30 12:32:15",
+      "user": "Hey jarvis, you should read george orwell's 1984, the book",
+      "jarvis": "Systems green, Gerald. Talk to me.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780159320.8805983,
+      "dt": "2026-05-30 12:42:00",
+      "user": "Hey, jarvis, you should read 1984",
+      "jarvis": "I'll read 1984. Looking forward to it. Right.",
+      "intent": "book_read"
+    },
+    {
+      "ts": 1780159341.557482,
+      "dt": "2026-05-30 12:42:21",
+      "user": "Hey, jarvis, you should read 1984",
+      "jarvis": "That reminds me two nodes are fully aligned: Negative emotion is often more informative than positive emotion. That connects directly to something else confidence is often inversely correlated with depth of understanding in complex domains. Filed. I expect that compound will become relevant again.",
+      "intent": "book_read"
+    },
+    {
+      "ts": 1780159373.6751232,
+      "dt": "2026-05-30 12:42:53",
+      "user": "Hey, jarvis, what can you tell me about 1984? what are your thoughts?",
+      "jarvis": "Turns out, By Dr Oliver Tearle George Orwell's Nineteen Eighty-Four, completed in 1948 and published a year later, is a classic example of dystopian fiction. Indeed, it's surely the most famous dystopian novel in the world, even if its ideas are known by far more people than have actually read it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780159393.4766006,
+      "dt": "2026-05-30 12:43:13",
+      "user": "Hey, jarvis, what can you tell me about 1984? what are your thoughts?",
+      "jarvis": "By the way a compound thought has formed: People tend to misattribute internal states to external causes. That pairs with another pattern I've been tracking: Trust is rebuilt through consistent small actions, not large gestures. I find that crossover point interesting enough to keep.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780159418.8363304,
+      "dt": "2026-05-30 12:43:38",
+      "user": "Have you read 1984, jarvis?",
+      "jarvis": "Reading 1984 made me wonder 1984 why it matters review at DuckDuckGo All Regions Argentina Australia Austria Belgium (fr) Belgium (nl) Brazil Bulgaria Canada (en) Canada (fr) Catalonia Chile China Colombia Cr.",
+      "intent": "book_thoughts"
+    },
+    {
+      "ts": 1780159434.8073425,
+      "dt": "2026-05-30 12:43:54",
+      "user": "Yeah, but did you read the book yourself?",
+      "jarvis": "I'll read yourself. Looking forward to it. Well.",
+      "intent": "book_read"
+    },
+    {
+      "ts": 1780160251.1337764,
+      "dt": "2026-05-30 12:57:31",
+      "user": "Hey jarvis, have you read 1984?",
+      "jarvis": "a line from 1984 got me 1984 why it matters review at DuckDuckGo All Regions Argentina Australia Austria Belgium (fr) Belgium (nl) Brazil Bulgaria Canada (en) Canada (fr) Catalonia Chile China Colombia Cr.",
+      "intent": "book_thoughts"
+    },
+    {
+      "ts": 1780160496.1465802,
+      "dt": "2026-05-30 13:01:36",
+      "user": "Hey jarvis, you should read 1984",
+      "jarvis": "I'm already reading 1984. I'll keep going.",
+      "intent": "book_read"
+    },
+    {
+      "ts": 1780160527.7183657,
+      "dt": "2026-05-30 13:02:07",
+      "user": "What can you tell me about the book, 1984?",
+      "jarvis": "I've been reading 1984, still forming my thoughts on it.",
+      "intent": "book_thoughts"
+    },
+    {
+      "ts": 1780160555.5805311,
+      "dt": "2026-05-30 13:02:35",
+      "user": "Oh wow, that's amazing. so, you don't have an opinion about it yet?",
+      "jarvis": "[JARVIS compound thought clusters: MOOD_STATE, TRUST_FOUNDATION, LOGIC_CLARITY, PROBLEM_SOLVING, FOCUS_SWITCHING, PERCEPTION, EPISODIC_MEMORY, ROUTINE_HEALTH, DEEP_CONNECTION, EFFORT_TRADEOFF, GUIDANCE, CHANGE_TRANSITION, PLANNING, LEARNING, EXPRESSION] I need to say this — Broken trust typically fails at the prediction layer — the expectation that was violated. Which connects to something else the second failure of the same type is always the interesting one. That's not a coincidence. Patterns that resonate usually aren't.",
+      "intent": "chat"
+    }
+  ],
+  "stock_history": {
+    "AAPL": {
+      "price": 312.06,
+      "currency": "USD",
+      "ts": 1780097449.5918808,
+      "dt": "2026-05-29 19:30:49"
+    },
+    "NVDA": {
+      "price": 211.14,
+      "currency": "USD",
+      "ts": 1780098055.6079822,
+      "dt": "2026-05-29 19:40:55"
+    }
+  },
+  "_pending_video_folder": null
+}

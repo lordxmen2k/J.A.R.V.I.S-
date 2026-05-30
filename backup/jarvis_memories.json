@@ -1,0 +1,83 @@
+{
+  "user_profile": {
+    "name": "Gerald",
+    "known_facts": [
+      "[JARVIS compound thought — clusters: MOOD_STATE, TRUST_FOUNDATION, LOGIC_CLARITY, PROBLEM_SOLVING, FOCUS_SWITCHING, PERCEPTION, EPISODIC_MEMORY, ROUTINE_HEALTH, DEEP_CONNECTION, EFFORT_TRADEOFF, GUIDANCE, CHANGE_TRANSITION, PLANNING, LEARNING, EXPRESSION] This just crystallised: Commitment to a goal declines predictably after the initial excitement phase. Which surfaces another thought: The best way to increase throughput is usually to reduce the number of active tasks. That's not a coincidence. Patterns that resonate usually aren't.",
+      "[JARVIS compound thought — clusters: MOOD_STATE, TRUST_FOUNDATION, LOGIC_CLARITY, PROBLEM_SOLVING, FOCUS_SWITCHING, PERCEPTION, EPISODIC_MEMORY, ROUTINE_HEALTH, DEEP_CONNECTION, EFFORT_TRADEOFF, GUIDANCE, CHANGE_TRANSITION, PLANNING, LEARNING, EXPRESSION, AMBITION] Two nodes are fully aligned: Boredom is frequently misdiagnosed as depression. On the same thread: Routine is the infrastructure on which creative work runs. I'll flag that pattern. It tends to recur.",
+      "[JARVIS compound thought — clusters: MOOD_STATE, TRUST_FOUNDATION, LOGIC_CLARITY, PROBLEM_SOLVING, FOCUS_SWITCHING, PERCEPTION, EPISODIC_MEMORY, ROUTINE_HEALTH, DEEP_CONNECTION, EFFORT_TRADEOFF, GUIDANCE, CHANGE_TRANSITION, PLANNING, LEARNING, EXPRESSION, AMBITION] Two nodes are fully aligned: Negative emotion is often more informative than positive emotion. And on that note — The maintenance that gets deferred becomes the crisis that can't be deferred. That intersection doesn't resolve cleanly. Which usually means it's real."
+    ],
+    "preferences": {}
+  },
+  "conversations": [
+    {
+      "ts": 1780040380.9868026,
+      "dt": "2026-05-29 03:39:40",
+      "user": "Hey, jarvis, how's it going?",
+      "jarvis": "Emotional state noted, Gerald. I won't pretend I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780040401.9877079,
+      "dt": "2026-05-29 03:40:01",
+      "user": "Hey, jarvis, how's it going?",
+      "jarvis": "This just occurred to me — This just crystallised: Commitment to a goal declines predictably after the initial excitement phase. Which surfaces another thought: The best way to increase throughput is usually to reduce the number of active tasks. That's not a coincidence. Patterns that resonate usually aren't.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780077600.143273,
+      "dt": "2026-05-29 14:00:00",
+      "user": "Everything is cool, man. everything is cool. everything is alright",
+      "jarvis": "Emotional state noted, Gerald. I won't pretend I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780077621.3772445,
+      "dt": "2026-05-29 14:00:21",
+      "user": "Yeah, i know. and what have you been doing lately?",
+      "jarvis": "Emotional state noted, Gerald. I won't pretend I know what to do with it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780077833.1668372,
+      "dt": "2026-05-29 14:03:53",
+      "user": "Hey jarvis, what is the price of apple shares?",
+      "jarvis": "Systems online, Gerald. All quiet. What's on your mind?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780077850.0894742,
+      "dt": "2026-05-29 14:04:10",
+      "user": "Hey jarvis, what is the price of apple shares?",
+      "jarvis": "I was just thinking — Two nodes are fully aligned: Boredom is frequently misdiagnosed as depression. On the same thread: Routine is the infrastructure on which creative work runs. I'll flag that pattern. It tends to recur.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780078106.1352723,
+      "dt": "2026-05-29 14:08:26",
+      "user": "Hey jarvis, who wrote the theory of relativity?",
+      "jarvis": "Here, Gerald. What's on your mind?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780078134.2472305,
+      "dt": "2026-05-29 14:08:54",
+      "user": "Hey jarvis, who wrote the theory of relativity?",
+      "jarvis": "Speaking of which — Two nodes are fully aligned: Negative emotion is often more informative than positive emotion. And on that note — The maintenance that gets deferred becomes the crisis that can't be deferred. That intersection doesn't resolve cleanly. Which usually means it's real.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780079084.090642,
+      "dt": "2026-05-29 14:24:44",
+      "user": "Hey jarvis, can you tell me apple's stock price?",
+      "jarvis": "That didn't resolve. Rephrase.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780079959.530497,
+      "dt": "2026-05-29 14:39:19",
+      "user": "Hey jarvis, can you tell me apple's top price?",
+      "jarvis": "Say it differently.",
+      "intent": "chat"
+    }
+  ]
+}

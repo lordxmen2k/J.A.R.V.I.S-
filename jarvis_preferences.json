@@ -1,0 +1,54 @@
+{
+  "preferred_response_length": "brief",
+  "preferred_tone": "sarcastic",
+  "engagement_threshold": 2.0,
+  "frequent_clusters": {},
+  "decisions": [
+    {
+      "timestamp": 1780156422.708372,
+      "topic": "roses are red and violets are blue",
+      "decision": "user stated fact",
+      "outcome": null,
+      "cluster": null,
+      "parameters": {}
+    }
+  ],
+  "vocabulary": {
+    "stressed": "MOOD_STATE",
+    "anxious": "MOOD_STATE",
+    "overwhelmed": "FOCUS_SWITCHING",
+    "not working": "PROBLEM_SOLVING",
+    "broken": "PROBLEM_SOLVING",
+    "can't trust": "TRUST_FOUNDATION",
+    "disconnected": "DEEP_CONNECTION",
+    "lonely": "DEEP_CONNECTION",
+    "rushing": "EFFORT_TRADEOFF",
+    "need advice": "GUIDANCE",
+    "big change": "CHANGE_TRANSITION",
+    "goal": "AMBITION",
+    "remember": "EPISODIC_MEMORY",
+    "confused": "LOGIC_CLARITY",
+    "hard to say": "EXPRESSION"
+  },
+  "cluster_weights": {
+    "MOOD_STATE": 1.0,
+    "TRUST_FOUNDATION": 1.0,
+    "LOGIC_CLARITY": 1.0,
+    "PROBLEM_SOLVING": 1.0,
+    "FOCUS_SWITCHING": 1.0,
+    "PERCEPTION": 1.0,
+    "EPISODIC_MEMORY": 1.0,
+    "ROUTINE_HEALTH": 1.0,
+    "DEEP_CONNECTION": 1.0,
+    "EFFORT_TRADEOFF": 1.0,
+    "GUIDANCE": 1.0,
+    "CHANGE_TRANSITION": 1.0,
+    "PLANNING": 1.0,
+    "LEARNING": 1.0,
+    "EXPRESSION": 1.0,
+    "AMBITION": 1.0
+  },
+  "total_interactions": 1,
+  "first_seen": 1780156403.3029473,
+  "last_updated": 1780156422.708372
+}

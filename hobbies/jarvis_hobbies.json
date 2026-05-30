@@ -1,0 +1,16 @@
+{
+  "current": [
+    {
+      "name": "video games",
+      "interest": 0.6146170991848617,
+      "started": 1780159373.6781278,
+      "last_explored": 1780160255.5571322,
+      "facts": [
+        "I looked into it but didn't find a clean summary."
+      ]
+    }
+  ],
+  "past": [],
+  "exploration_cooldown": 1780160255.5571322,
+  "last_drift": 1780158751.0303361
+}

@@ -1,0 +1,17 @@
+{
+  "audio": {
+    "sample_rate": 16000,
+    "device_index": 1,
+    "energy_threshold": 500,
+    "listen_timeout": 15.0,
+    "silence_cutoff": 2.5
+  },
+  "tts": {
+    "voice": "en-US-GuyNeural"
+  },
+  "whisper": {
+    "model_size": "medium",
+    "device": "cuda",
+    "compute_type": "float16"
+  }
+}
