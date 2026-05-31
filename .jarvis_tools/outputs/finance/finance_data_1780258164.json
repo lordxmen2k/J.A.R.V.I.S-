@@ -1,0 +1,57 @@
+{
+  "mode": "portfolio",
+  "portfolio": {
+    "budget": 5000.0,
+    "num_positions": 2,
+    "horizon_years": 10,
+    "risk_pref": "moderate",
+    "per_position": 2500.0,
+    "allocations": [
+      {
+        "symbol": "VOO",
+        "type": "ETF",
+        "focus": "S&P 500",
+        "price": 695.49,
+        "allocation": 2500.0,
+        "shares": 3.5946,
+        "note": "Core U.S. large-cap holding",
+        "data": {
+          "source": "web",
+          "symbol": "VOO",
+          "price": 695.49,
+          "change": 0.06,
+          "change_pct": 0.01,
+          "prev_close": 695.43,
+          "volume": 0,
+          "52_week_high": 697.0,
+          "52_week_low": 537.8,
+          "currency": "USD",
+          "company": "Vanguard S&P 500 ETF"
+        }
+      },
+      {
+        "symbol": "VTI",
+        "type": "ETF",
+        "focus": "Total U.S. Market",
+        "price": 372.54,
+        "allocation": 2500.0,
+        "shares": 6.7107,
+        "note": "Broader than VOO \u2014 includes small/mid caps",
+        "data": {
+          "source": "web",
+          "symbol": "VTI",
+          "price": 372.54,
+          "change": 0.02,
+          "change_pct": 0.01,
+          "prev_close": 372.52,
+          "volume": 0,
+          "52_week_high": 373.13,
+          "52_week_low": 287.58,
+          "currency": "USD",
+          "company": "Vanguard Total Stock Market ETF"
+        }
+      }
+    ]
+  },
+  "chart_path": null
+}

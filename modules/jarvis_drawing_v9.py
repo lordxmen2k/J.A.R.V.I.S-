@@ -147,16 +147,32 @@ def draw_v9(subject: str, description: str, style: str, output_path: str) -> str
 #  SUBPROCESS SCRIPT GENERATOR
 # ── ═══════════════════════════════════════════════════════════════════════
 
-def generate_draw_script(subject: str, output_path: str, style: str, description: str) -> str:
+def generate_draw_script(subject: str, output_path: str, style: str, description: str, kill_file: str = "") -> str:
     """
     Generate a complete self-contained Python script string that:
       1. Loads Stable Diffusion
       2. Generates the image
       3. Saves it
       4. Opens a tkinter window to display it
+      5. Polls kill_file every 200ms — closes gracefully when parent signals
     This script is meant to be launched via subprocess.Popen([sys.executable, "-c", script]).
     """
     prompt, negative = _build_prompt(subject, description, style)
+
+    kill_check = f'''
+    # Graceful close via kill-file polling
+    kill_path = r"{kill_file}"
+    def _check_kill():
+        if os.path.exists(kill_path):
+            try:
+                os.remove(kill_path)
+            except Exception:
+                pass
+            root.destroy()
+            return
+        root.after(200, _check_kill)
+    root.after(200, _check_kill)
+''' if kill_file else ""
 
     script = f'''
 import os, sys, warnings
@@ -191,6 +207,12 @@ try:
     image.save(output_path)
     print(f"  [SD] Image saved to {{output_path}}", flush=True)
 
+    # Resize to fit window (account for title bar, borders, padding)
+    MAX_W, MAX_H = 500, 500
+    if image.width > MAX_W or image.height > MAX_H:
+        image = image.copy()
+        image.thumbnail((MAX_W, MAX_H), Image.LANCZOS)
+
     # Show in tkinter
     root = tk.Tk()
     root.title("JARVIS drew: {subject.replace(chr(39), chr(92)+chr(39))}")
@@ -200,6 +222,7 @@ try:
     label = tk.Label(root, image=photo, bg="#1a1a2e")
     label.pack(expand=True, fill="both", padx=10, pady=10)
     root.protocol("WM_DELETE_WINDOW", lambda: (root.destroy(), sys.exit(0)))
+{kill_check}
     root.mainloop()
 
 except Exception as e:

@@ -548,8 +548,11 @@ _FEMALE_RE = re.compile(r"\b(female|woman|women|girl|girls|lady|ladies)\b", re.I
 _MALE_RE = re.compile(r"\b(male|man|men|boy|boys|guy|guys|dude)\b", re.IGNORECASE)
 
 
-def extract_duration(query: str) -> float:
-    """Extract duration in seconds from natural language."""
+def extract_duration(query: str) -> tuple[float, bool]:
+    """
+    Extract duration in seconds from natural language.
+    Returns (duration_seconds, was_explicitly_specified).
+    """
     q = query.lower()
     total = 0.0
     found = False
@@ -579,8 +582,8 @@ def extract_duration(query: str) -> float:
                 break
 
     if found:
-        return min(total, 120.0)
-    return DEFAULT_DURATION
+        return min(total, 120.0), True
+    return DEFAULT_DURATION, False
 
 
 def extract_artist_or_genre(query: str) -> tuple[Optional[str], Optional[str]]:
@@ -1598,7 +1601,7 @@ def compose_v8(query: str, output_path: Path, seed: Optional[int] = None,
     Fully self-contained. No external music module imports.
     Returns metadata dict.
     """
-    duration = extract_duration(query)
+    duration, was_explicit = extract_duration(query)
     artist, genre = extract_artist_or_genre(query)
     vocal_request = extract_vocal_request(query)
 
@@ -1616,7 +1619,8 @@ def compose_v8(query: str, output_path: Path, seed: Optional[int] = None,
     lyrics = None
     lyrics_text_lines: list[str] = []
     if vocal_request.get("requested") or vocal_request.get("lyrics"):
-        num_verses = max(1, min(int(duration / 15), 3))
+        # Generate enough lyrics for a full song
+        num_verses = max(1, min(int(DEFAULT_DURATION / 15), 3))
         lyrics = generate_lyrics(params, artist, genre, num_verses=num_verses)
         for v in lyrics.verses:
             lyrics_text_lines.extend(v)
@@ -1625,8 +1629,25 @@ def compose_v8(query: str, output_path: Path, seed: Optional[int] = None,
         if lyrics and lyrics.bridge:
             lyrics_text_lines.extend(lyrics.bridge)
 
-    # Build narration progressively
+    # ── Dynamic duration & lyric looping ──
     bpm = params.get("bpm", 100)
+    bar_duration_sec = 4.0 * (60.0 / bpm)
+
+    if vocal_request.get("requested") and lyrics_text_lines:
+        if not was_explicit:
+            # No duration specified — stretch instrumental to fit all lyrics
+            needed = len(lyrics_text_lines) * bar_duration_sec + bar_duration_sec * 2
+            duration = min(max(needed, DEFAULT_DURATION), 120.0)
+            print(f"  [Dynamic duration] {len(lyrics_text_lines)} lines @ {bpm} BPM = {duration:.1f}s", flush=True)
+        else:
+            # Duration specified — loop lyrics from top to fill time, no dead space
+            bars_needed = max(1, int(duration / bar_duration_sec))
+            original = list(lyrics_text_lines)
+            if bars_needed > len(original):
+                lyrics_text_lines = [original[i % len(original)] for i in range(bars_needed)]
+                print(f"  [Lyric loop] {len(original)} -> {len(lyrics_text_lines)} lines for {duration:.1f}s", flush=True)
+
+    # Build narration progressively
     key = params.get("key", "C")
     scale = params.get("scale", "major")
     desc = params.get("description", "something original")

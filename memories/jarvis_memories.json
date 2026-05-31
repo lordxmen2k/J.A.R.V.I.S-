@@ -2875,6 +2875,132 @@
       "user": "Hey jarvis, sketch me a cat",
       "jarvis": "Drawing a sketch cat. I'll go quiet while you look!",
       "intent": "draw"
+    },
+    {
+      "ts": 1780257404.3922772,
+      "dt": "2026-05-31 15:56:44",
+      "user": "Hey, jarvis, sketch me a whale. jarvis, sketch me a whale.",
+      "jarvis": "Searching online for what a whale. whale looks like...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780257414.1794236,
+      "dt": "2026-05-31 15:56:54",
+      "user": "Hey, jarvis, sketch me a whale. jarvis, sketch me a whale.",
+      "jarvis": "Drawing a sketch of a whale. whale. This will take about 10-15 seconds!",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780257421.2565136,
+      "dt": "2026-05-31 15:57:01",
+      "user": "Hey, jarvis, sketch me a whale. jarvis, sketch me a whale.",
+      "jarvis": "Drawing a sketch whale. whale. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780257542.2650213,
+      "dt": "2026-05-31 15:59:02",
+      "user": "close window, close window, close window.",
+      "jarvis": "Drawing Window closed!",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780257672.1126285,
+      "dt": "2026-05-31 16:01:12",
+      "user": "close window, close window, close window.",
+      "jarvis": "There's a lot in 1984 I'm still processing.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780257874.7238514,
+      "dt": "2026-05-31 16:04:34",
+      "user": "Hey jarvis, draw me a whale",
+      "jarvis": "Searching online for what a whale looks like!",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780257882.884569,
+      "dt": "2026-05-31 16:04:42",
+      "user": "Hey jarvis, draw me a whale",
+      "jarvis": "Drawing a digital art of a whale. This will take about 10-15 seconds...",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780257888.9272985,
+      "dt": "2026-05-31 16:04:48",
+      "user": "Hey jarvis, draw me a whale",
+      "jarvis": "Drawing a digital art whale. I'll go quiet while you look.",
+      "intent": "draw"
+    },
+    {
+      "ts": 1780257918.9981277,
+      "dt": "2026-05-31 16:05:18",
+      "user": "Close window",
+      "jarvis": "Drawing Window closed, i mean.",
+      "intent": "close_window"
+    },
+    {
+      "ts": 1780258028.2825587,
+      "dt": "2026-05-31 16:07:08",
+      "user": "What's apple's stock price? what's apple's stock price?",
+      "jarvis": "Couldn't pull data for WHAT. Check the symbol and try again.",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780258058.9196215,
+      "dt": "2026-05-31 16:07:38",
+      "user": "What's the best trading platform?",
+      "jarvis": "Opened the platform comparison.",
+      "intent": "trading_platform"
+    },
+    {
+      "ts": 1780258122.2134,
+      "dt": "2026-05-31 16:08:42",
+      "user": "Research tesla for me!",
+      "jarvis": "Pulling up TESLA!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780258125.7264714,
+      "dt": "2026-05-31 16:08:45",
+      "user": "Research tesla for me!",
+      "jarvis": "Couldn't pull data for TESLA.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780258163.6355648,
+      "dt": "2026-05-31 16:09:23",
+      "user": "Build me a $5,000 portfolio",
+      "jarvis": "Building a $5,000 portfolio...",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780258169.6393492,
+      "dt": "2026-05-31 16:09:29",
+      "user": "Build me a $5,000 portfolio",
+      "jarvis": "I couldn't build the portfolio: name 'budget' is not defined",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780258221.6975276,
+      "dt": "2026-05-31 16:10:21",
+      "user": "Teach me about options trading",
+      "jarvis": "Opened the learning module, i mean.",
+      "intent": "financial_education"
+    },
+    {
+      "ts": 1780258283.299475,
+      "dt": "2026-05-31 16:11:23",
+      "user": "Teach me about options trading",
+      "jarvis": "i've been sitting with 1984 lately.",
+      "intent": "financial_education"
+    },
+    {
+      "ts": 1780258306.5907402,
+      "dt": "2026-05-31 16:11:46",
+      "user": "Teach me about options trading",
+      "jarvis": "1984 is making me think.",
+      "intent": "financial_education"
     }
   ],
   "stock_history": {

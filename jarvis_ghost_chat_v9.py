@@ -5226,6 +5226,7 @@ class GhostChat:
         self._post_speak_actions: list[tuple] = []  # (action, args) drained after say()
         self._system_monitor_proc = None  # Track tkinter system-info popup
         self._drawing_proc = None         # Track drawing window subprocess
+        self._drawing_kill_file = None    # Kill-file path for graceful window close
         self._recipe_proc = None          # Track recipe window subprocess
         self._finance_proc = None         # Track finance dashboard subprocess
         self._wire_callbacks()
@@ -6384,9 +6385,13 @@ root.mainloop()
         os.makedirs(drawings_dir, exist_ok=True)
         filepath = os.path.join(drawings_dir, f"{subject.replace(' ', '_')}_drawing.png")
 
+        # Unique kill-file for graceful window close
+        import tempfile as _tf
+        self._drawing_kill_file = os.path.join(_tf.gettempdir(), f"jarvis_draw_kill_{int(time.time())}.txt")
+
         try:
             from modules.jarvis_drawing_v9 import generate_draw_script
-            script = generate_draw_script(subject, filepath, style, description)
+            script = generate_draw_script(subject, filepath, style, description, self._drawing_kill_file)
             say(f"Drawing a {style} of a {subject}. This will take about 10-15 seconds...")
             self._drawing_proc = subprocess.Popen([sys.executable, "-c", script])
             set_mute()
@@ -6404,8 +6409,15 @@ root.mainloop()
             + pil_code
             + f"\nimg.save(r'{filepath}')\n"
             + f"""
-from PIL import ImageTk
+from PIL import ImageTk, Image
 import tkinter as tk
+
+# Resize to fit window (account for title bar, borders, padding)
+MAX_W, MAX_H = 500, 500
+if img.width > MAX_W or img.height > MAX_H:
+    img = img.copy()
+    img.thumbnail((MAX_W, MAX_H), Image.LANCZOS)
+
 root = tk.Tk()
 root.title("JARVIS drew: {safe_subject}")
 root.geometry("600x540")
@@ -6414,6 +6426,18 @@ photo = ImageTk.PhotoImage(img)
 label = tk.Label(root, image=photo, bg="#1a1a2e")
 label.pack(expand=True, fill="both", padx=10, pady=10)
 root.protocol("WM_DELETE_WINDOW", lambda: (root.destroy(), __import__('sys').exit(0)))
+
+# Graceful close via kill-file polling
+kill_path = r"{self._drawing_kill_file}"
+def _check_kill():
+    if os.path.exists(kill_path):
+        try: os.remove(kill_path)
+        except Exception: pass
+        root.destroy()
+        return
+    root.after(200, _check_kill)
+root.after(200, _check_kill)
+
 root.mainloop()
 """
         )
@@ -6422,6 +6446,7 @@ root.mainloop()
         except Exception as e:
             print(f"  [Drawing error: {e}]", flush=True)
             self._drawing_proc = None
+            self._drawing_kill_file = None
             return f"I tried to draw a {subject} but something went wrong."
 
         set_mute()
@@ -8298,8 +8323,19 @@ root.mainloop()
                 return f"Couldn't close system monitor: {e}"
         if self._drawing_proc and self._drawing_proc.poll() is None:
             try:
-                self._drawing_proc.kill()
+                # Graceful close via kill-file signal
+                if self._drawing_kill_file:
+                    try:
+                        Path(self._drawing_kill_file).write_text("close", encoding="utf-8")
+                        # Wait up to 3s for subprocess to see the kill file and exit
+                        self._drawing_proc.wait(timeout=3)
+                    except Exception:
+                        # Timeout or error — force kill
+                        self._drawing_proc.kill()
+                else:
+                    self._drawing_proc.kill()
                 self._drawing_proc = None
+                self._drawing_kill_file = None
                 closed.append("drawing window")
             except Exception as e:
                 return f"Couldn't close drawing window: {e}"
