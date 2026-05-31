@@ -1,0 +1,46 @@
+{
+  "mode": "stock",
+  "stock": {
+    "source": "yfinance",
+    "symbol": "AAPL",
+    "price": 312.06,
+    "change": -0.45,
+    "change_pct": -0.14,
+    "prev_close": 312.51,
+    "volume": 69982800,
+    "avg_volume_20d": 49062120,
+    "volume_spike": false,
+    "52_week_high": 315.0,
+    "52_week_low": 194.3,
+    "sma_20": 297.46,
+    "sma_50": 275.11,
+    "sma_200": 262.79,
+    "rsi_14": 84.28,
+    "market_cap": 4583336181760,
+    "pe_ratio": 37.733974,
+    "dividend_yield": 0.35,
+    "beta": 1.065,
+    "eps": 8.27,
+    "sector": "Technology",
+    "industry": "Consumer Electronics",
+    "company": "Apple Inc.",
+    "currency": "USD",
+    "analysis": "down 0.1% today \u2014 relatively flat. Price is above all key moving averages (20/50/200) \u2014 classic uptrend structure. RSI is 84.3 \u2014 overbought territory. Could see a pullback."
+  },
+  "news": [
+    "Get the latest Apple Inc. ( AAPL ) stock news and headlines to help you in your trading and investing decisions.",
+    "What&#x27;s going on at Apple (NASDAQ:AAPL)? Read today&#x27;s AAPL news from trusted media outlets at MarketBeat.",
+    "Get the latest news and real-time alerts from Apple Inc. ( AAPL ) stock at Seeking Alpha.",
+    "Apple ( AAPL ) is a Great Momentum Stock : Should You Buy? by Zacks Equity Research Published on May 29,2026 Does Apple ( AAPL ) have what it takes to be a top stock pick for momentum investors?",
+    "Track AAPL Stock with real-time price updates, overview, analysis, insider insights, and Smart Score ratings. Get Apple Inc news , earnings, and stock analysis \u2014 all in one place at TipRanks."
+  ],
+  "charts": {
+    "1D": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_1D.png",
+    "1W": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_1W.png",
+    "1M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_1M.png",
+    "3M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_3M.png",
+    "6M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_6M.png",
+    "1Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_1Y.png",
+    "5Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_5Y.png"
+  }
+}

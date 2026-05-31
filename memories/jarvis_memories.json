@@ -3,7 +3,8 @@
     "name": "Gerald",
     "known_facts": [
       "User's name is Gerald",
-      "User said to remember: roses are red and violets are blue"
+      "User said to remember: roses are red and violets are blue",
+      "User said to remember: Remember?"
     ],
     "preferences": {},
     "jarvis_thoughts": [
@@ -3113,6 +3114,125 @@
       "user": "Build me a $5,000 portfolio",
       "jarvis": "Opened your $5,000 portfolio builder.",
       "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780265329.7340174,
+      "dt": "2026-05-31 18:08:49",
+      "user": "Hey jarvis, research tesla for me.",
+      "jarvis": "Pulling up TSLA...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780265335.0875392,
+      "dt": "2026-05-31 18:08:55",
+      "user": "Hey jarvis, research tesla for me.",
+      "jarvis": "Opened the research dashboard for TSLA.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780265400.695912,
+      "dt": "2026-05-31 18:10:00",
+      "user": "Eric jarvis, build me a $5,000 portfolio.",
+      "jarvis": "Building a $5,000 portfolio...",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780265406.6559474,
+      "dt": "2026-05-31 18:10:06",
+      "user": "Eric jarvis, build me a $5,000 portfolio.",
+      "jarvis": "Opened your $5,000 portfolio builder.",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780266170.4687643,
+      "dt": "2026-05-31 18:22:50",
+      "user": "Hey jarvis, what's the market doing today?",
+      "jarvis": "Checking the market...",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780266177.3428123,
+      "dt": "2026-05-31 18:22:57",
+      "user": "Hey jarvis, what's the market doing today?",
+      "jarvis": "Opened the market overview dashboard.",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780266263.5233867,
+      "dt": "2026-05-31 18:24:23",
+      "user": "Hey jarvis, what's the market doing today?",
+      "jarvis": "Here's something — This just crystallised: Comfort-seeking behaviour tends to perpetuate the discomfort it's trying to resolve. That pairs with another pattern I've been tracking: Trust networks decay when maintenance stops. I'll flag that pattern. It tends to recur.",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780266712.910413,
+      "dt": "2026-05-31 18:31:52",
+      "user": "Hey jarvis, what's the market doing today?",
+      "jarvis": "There's a lot in 1984 I'm still processing.",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780268525.3128924,
+      "dt": "2026-05-31 19:02:05",
+      "user": "Hey jarvis, build me a $5,000 portfolio.",
+      "jarvis": "Building a $5,000 portfolio, well.",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780268534.7540164,
+      "dt": "2026-05-31 19:02:14",
+      "user": "Hey jarvis, build me a $5,000 portfolio.",
+      "jarvis": "Opened your $5,000 portfolio builder. You know!",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780268558.1201544,
+      "dt": "2026-05-31 19:02:38",
+      "user": "Remember?",
+      "jarvis": "I'll remember that!",
+      "intent": "remember"
+    },
+    {
+      "ts": 1780268594.466845,
+      "dt": "2026-05-31 19:03:14",
+      "user": "Hey jarvis, research tesla",
+      "jarvis": "Pulling up TSLA...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780268600.3018825,
+      "dt": "2026-05-31 19:03:20",
+      "user": "Hey jarvis, research tesla",
+      "jarvis": "Opened the research dashboard for TSLA!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780268672.1627946,
+      "dt": "2026-05-31 19:04:32",
+      "user": "Hey jarvis, research tesla",
+      "jarvis": "I'm in the middle of 1984. It's got my attention.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780270316.915675,
+      "dt": "2026-05-31 19:31:56",
+      "user": "Hey, jarvis, research apple for me.",
+      "jarvis": "Pulling up AAPL...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780270321.8216524,
+      "dt": "2026-05-31 19:32:01",
+      "user": "Hey, jarvis, research apple for me.",
+      "jarvis": "Generating charts...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780270332.0674417,
+      "dt": "2026-05-31 19:32:12",
+      "user": "Hey, jarvis, research apple for me.",
+      "jarvis": "Opened the research dashboard for AAPL.",
+      "intent": "stock_research"
     }
   ],
   "stock_history": {

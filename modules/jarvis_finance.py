@@ -20,67 +20,78 @@ from typing import Optional
 
 
 def _try_yfinance(symbol: str) -> dict | None:
-    """Fetch stock data via yfinance library if available."""
+    """Fetch stock data via yfinance library if available.
+    Resilient: history and info are fetched separately so a failure
+    in one does not wipe out the other."""
+    import yfinance as yf
+    sym = symbol.upper()
+    ticker = yf.Ticker(sym)
+
+    # ── Step 1: historical price data (most reliable) ──
     try:
-        import yfinance as yf
-        ticker = yf.Ticker(symbol.upper())
-        info = ticker.info
         hist = ticker.history(period="1y")
         if hist.empty:
             return None
+    except Exception:
+        return None
 
-        latest = hist.iloc[-1]
-        prev = hist.iloc[-2] if len(hist) > 1 else latest
-        price = float(latest["Close"])
-        prev_close = float(prev["Close"])
-        change = price - prev_close
-        change_pct = (change / prev_close) * 100 if prev_close else 0.0
+    latest = hist.iloc[-1]
+    prev = hist.iloc[-2] if len(hist) > 1 else latest
+    price = float(latest["Close"])
+    prev_close = float(prev["Close"])
+    change = price - prev_close
+    change_pct = (change / prev_close) * 100 if prev_close else 0.0
 
-        # Moving averages
-        sma_20 = float(hist["Close"].rolling(20).mean().iloc[-1]) if len(hist) >= 20 else None
-        sma_50 = float(hist["Close"].rolling(50).mean().iloc[-1]) if len(hist) >= 50 else None
-        sma_200 = float(hist["Close"].rolling(200).mean().iloc[-1]) if len(hist) >= 200 else None
+    sma_20 = float(hist["Close"].rolling(20).mean().iloc[-1]) if len(hist) >= 20 else None
+    sma_50 = float(hist["Close"].rolling(50).mean().iloc[-1]) if len(hist) >= 50 else None
+    sma_200 = float(hist["Close"].rolling(200).mean().iloc[-1]) if len(hist) >= 200 else None
 
-        # Volume spike detection
-        avg_vol = float(hist["Volume"].rolling(20).mean().iloc[-1])
-        vol = float(latest["Volume"])
-        vol_spike = (vol / avg_vol) > 1.5 if avg_vol else False
+    avg_vol = float(hist["Volume"].rolling(20).mean().iloc[-1])
+    vol = float(latest["Volume"])
+    vol_spike = (vol / avg_vol) > 1.5 if avg_vol else False
 
-        # 52-week range
-        high_52 = float(hist["High"].max())
-        low_52 = float(hist["Low"].min())
+    high_52 = float(hist["High"].max())
+    low_52 = float(hist["Low"].min())
+    rsi = _compute_rsi(hist["Close"])
 
-        # RSI (14-period)
-        rsi = _compute_rsi(hist["Close"])
+    result = {
+        "source": "yfinance",
+        "symbol": sym,
+        "price": round(price, 2),
+        "change": round(change, 2),
+        "change_pct": round(change_pct, 2),
+        "prev_close": round(prev_close, 2),
+        "volume": int(vol),
+        "avg_volume_20d": int(avg_vol) if avg_vol else None,
+        "volume_spike": vol_spike,
+        "52_week_high": round(high_52, 2),
+        "52_week_low": round(low_52, 2),
+        "sma_20": round(sma_20, 2) if sma_20 else None,
+        "sma_50": round(sma_50, 2) if sma_50 else None,
+        "sma_200": round(sma_200, 2) if sma_200 else None,
+        "rsi_14": round(rsi, 2) if rsi else None,
+    }
 
-        return {
-            "source": "yfinance",
-            "symbol": symbol.upper(),
-            "price": round(price, 2),
-            "change": round(change, 2),
-            "change_pct": round(change_pct, 2),
-            "prev_close": round(prev_close, 2),
-            "volume": int(vol),
-            "avg_volume_20d": int(avg_vol) if avg_vol else None,
-            "volume_spike": vol_spike,
+    # ── Step 2: fundamental data from info (can fail independently) ──
+    try:
+        info = ticker.info
+        result.update({
             "market_cap": info.get("marketCap"),
             "pe_ratio": info.get("trailingPE") or info.get("forwardPE"),
-            "dividend_yield": info.get("dividendYield"),
-            "52_week_high": round(high_52, 2),
-            "52_week_low": round(low_52, 2),
-            "sma_20": round(sma_20, 2) if sma_20 else None,
-            "sma_50": round(sma_50, 2) if sma_50 else None,
-            "sma_200": round(sma_200, 2) if sma_200 else None,
-            "rsi_14": round(rsi, 2) if rsi else None,
+            "dividend_yield": info.get("dividendYield") or (info.get("trailingAnnualDividendYield") * 100 if info.get("trailingAnnualDividendYield") else None),
             "beta": info.get("beta"),
             "eps": info.get("trailingEps"),
             "sector": info.get("sector"),
             "industry": info.get("industry"),
             "company": info.get("longName") or info.get("shortName"),
             "currency": info.get("currency", "USD"),
-        }
+        })
     except Exception:
-        return None
+        # Info failed but we still have price/volume/technicals
+        result["company"] = sym
+        result["currency"] = "USD"
+
+    return result
 
 
 def _compute_rsi(series, period: int = 14) -> float | None:
@@ -102,9 +113,13 @@ def _compute_rsi(series, period: int = 14) -> float | None:
 def _web_fallback(symbol: str) -> dict | None:
     """Fallback: scrape Yahoo Finance via requests."""
     import requests
+    sym = symbol.upper()
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    # ── 1. Latest quote from chart meta (always works) ──
     try:
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol.upper()}"
-        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
+        r = requests.get(url, headers=headers, timeout=10)
         if r.status_code != 200:
             return None
         data = r.json()
@@ -112,32 +127,99 @@ def _web_fallback(symbol: str) -> dict | None:
         if not result:
             return None
         meta = result[0].get("meta", {})
-        timestamps = result[0].get("timestamp", [])
-        closes = result[0].get("indicators", {}).get("quote", [{}])[0].get("close", [])
-        volumes = result[0].get("indicators", {}).get("quote", [{}])[0].get("volume", [])
-        if not closes or len(closes) < 2:
-            return None
-
-        price = closes[-1]
-        prev = closes[-2]
-        change = price - prev if price and prev else 0
-        change_pct = (change / prev) * 100 if prev else 0
-
-        return {
-            "source": "web",
-            "symbol": symbol.upper(),
-            "price": round(price, 2) if price else None,
-            "change": round(change, 2),
-            "change_pct": round(change_pct, 2),
-            "prev_close": round(prev, 2) if prev else None,
-            "volume": int(volumes[-1]) if volumes else None,
-            "52_week_high": meta.get("fiftyTwoWeekHigh"),
-            "52_week_low": meta.get("fiftyTwoWeekLow"),
-            "currency": meta.get("currency", "USD"),
-            "company": meta.get("shortName") or meta.get("longName") or symbol.upper(),
-        }
     except Exception:
         return None
+
+    price = meta.get("regularMarketPrice")
+    prev_close = meta.get("chartPreviousClose")
+    if price is None:
+        return None
+
+    change = price - prev_close if prev_close else 0
+    change_pct = (change / prev_close) * 100 if prev_close else 0
+
+    out = {
+        "source": "web",
+        "symbol": sym,
+        "price": round(price, 2),
+        "change": round(change, 2),
+        "change_pct": round(change_pct, 2),
+        "prev_close": round(prev_close, 2) if prev_close else None,
+        "volume": int(meta["regularMarketVolume"]) if meta.get("regularMarketVolume") else None,
+        "52_week_high": meta.get("fiftyTwoWeekHigh"),
+        "52_week_low": meta.get("fiftyTwoWeekLow"),
+        "currency": meta.get("currency", "USD"),
+        "company": meta.get("longName") or meta.get("shortName") or sym,
+    }
+
+    # ── 2. Daily history for SMAs + RSI ──
+    try:
+        hist_url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1y"
+        r2 = requests.get(hist_url, headers=headers, timeout=15)
+        if r2.status_code == 200:
+            hdata = r2.json()
+            hresult = hdata.get("chart", {}).get("result", [])
+            if hresult:
+                hcloses = hresult[0].get("indicators", {}).get("quote", [{}])[0].get("close", [])
+                hvolumes = hresult[0].get("indicators", {}).get("quote", [{}])[0].get("volume", [])
+                # Filter out None values
+                hcloses = [c for c in hcloses if c is not None]
+                if len(hcloses) >= 20:
+                    out["sma_20"] = round(sum(hcloses[-20:]) / 20, 2)
+                if len(hcloses) >= 50:
+                    out["sma_50"] = round(sum(hcloses[-50:]) / 50, 2)
+                if len(hcloses) >= 200:
+                    out["sma_200"] = round(sum(hcloses[-200:]) / 200, 2)
+                # RSI 14
+                if len(hcloses) >= 15:
+                    deltas = [hcloses[i] - hcloses[i-1] for i in range(1, len(hcloses))]
+                    gains = [d if d > 0 else 0 for d in deltas[-14:]]
+                    losses = [-d if d < 0 else 0 for d in deltas[-14:]]
+                    avg_gain = sum(gains) / 14
+                    avg_loss = sum(losses) / 14
+                    if avg_loss == 0:
+                        out["rsi_14"] = 100.0
+                    else:
+                        rs = avg_gain / avg_loss
+                        out["rsi_14"] = round(100.0 - (100.0 / (1.0 + rs)), 2)
+                # Volume spike
+                if len(hvolumes) >= 20:
+                    valid_vol = [v for v in hvolumes[-20:] if v is not None]
+                    if valid_vol:
+                        avg_vol = sum(valid_vol) / len(valid_vol)
+                        latest_vol = hvolumes[-1]
+                        out["avg_volume_20d"] = int(avg_vol)
+                        out["volume_spike"] = (latest_vol / avg_vol) > 1.5 if avg_vol and latest_vol else False
+    except Exception:
+        pass
+
+    # ── 3. Quote summary (PE, EPS, beta, market cap) ──
+    # Yahoo v7/v10 APIs now require auth; attempt anyway, silently fail.
+    try:
+        qurl = (
+            f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{sym}"
+            f"?modules=summaryDetail,defaultKeyStatistics,price"
+        )
+        rq = requests.get(qurl, headers=headers, timeout=10)
+        if rq.status_code == 200:
+            qdata = rq.json()
+            qresult = qdata.get("quoteSummary", {}).get("result", [])
+            if qresult:
+                detail = qresult[0].get("summaryDetail", {})
+                stats = qresult[0].get("defaultKeyStatistics", {})
+                price_info = qresult[0].get("price", {})
+                extra = {
+                    "market_cap": price_info.get("marketCap") or stats.get("marketCap"),
+                    "pe_ratio": detail.get("trailingPE") or detail.get("forwardPE"),
+                    "eps": detail.get("trailingEPS") or stats.get("trailingEps"),
+                    "beta": detail.get("beta") or stats.get("beta"),
+                    "dividend_yield": detail.get("dividendYield"),
+                }
+                out.update({k: v for k, v in extra.items() if v is not None})
+    except Exception:
+        pass
+
+    return out
 
 
 def fetch_stock_data(symbol: str) -> dict | None:
@@ -783,7 +865,19 @@ def format_portfolio_report(portfolio: dict) -> str:
 # ═══════════════════════════════════════════════════════════════════════
 
 
-def fetch_chart_data(symbol: str, period: str = "1y") -> dict | None:
+# Period → (yfinance_period, interval, label)
+_CHART_PERIOD_CONFIG = {
+    "1D": ("1d", "15m", "1 Day"),
+    "1W": ("5d", "1h", "1 Week"),
+    "1M": ("1mo", "1d", "1 Month"),
+    "3M": ("3mo", "1d", "3 Months"),
+    "6M": ("6mo", "1d", "6 Months"),
+    "1Y": ("1y", "1d", "1 Year"),
+    "5Y": ("5y", "1wk", "5 Years"),
+}
+
+
+def fetch_chart_data(symbol: str, period: str = "1y", interval: str | None = None) -> dict | None:
     """
     Fetch historical OHLCV data for charting.
     Returns dict with dates, opens, highs, lows, closes, volumes.
@@ -791,22 +885,30 @@ def fetch_chart_data(symbol: str, period: str = "1y") -> dict | None:
     try:
         import yfinance as yf
         ticker = yf.Ticker(symbol.upper())
-        hist = ticker.history(period=period)
+        if interval:
+            hist = ticker.history(period=period, interval=interval)
+        else:
+            hist = ticker.history(period=period)
         if hist.empty:
             return None
+        # Format dates based on interval
+        if interval in ("15m", "1h", "30m", "5m"):
+            date_fmt = "%Y-%m-%d %H:%M"
+        else:
+            date_fmt = "%Y-%m-%d"
         return {
             "symbol": symbol.upper(),
             "period": period,
-            "dates": [d.strftime("%Y-%m-%d") for d in hist.index],
+            "dates": [d.strftime(date_fmt) for d in hist.index],
             "open": hist["Open"].tolist(),
             "high": hist["High"].tolist(),
             "low": hist["Low"].tolist(),
             "close": hist["Close"].tolist(),
             "volume": hist["Volume"].tolist(),
-            "sma_20": hist["Close"].rolling(20).mean().tolist(),
-            "sma_50": hist["Close"].rolling(50).mean().tolist(),
-            "sma_200": hist["Close"].rolling(200).mean().tolist(),
-            "rsi_14": _compute_rsi_series(hist["Close"]),
+            "sma_20": hist["Close"].rolling(20).mean().tolist() if len(hist) >= 20 else [],
+            "sma_50": hist["Close"].rolling(50).mean().tolist() if len(hist) >= 50 else [],
+            "sma_200": hist["Close"].rolling(200).mean().tolist() if len(hist) >= 200 else [],
+            "rsi_14": _compute_rsi_series(hist["Close"]) if len(hist) >= 15 else [],
         }
     except Exception:
         return None
@@ -827,7 +929,7 @@ def _compute_rsi_series(series, period: int = 14) -> list:
         return []
 
 
-def generate_chart_image(symbol: str, period: str, output_path: Path) -> bool:
+def generate_chart_image(symbol: str, period: str, output_path: Path, interval: str | None = None) -> bool:
     """Generate a matplotlib chart image and save to disk."""
     try:
         import matplotlib
@@ -836,17 +938,21 @@ def generate_chart_image(symbol: str, period: str, output_path: Path) -> bool:
         import matplotlib.dates as mdates
         from datetime import datetime
 
-        data = fetch_chart_data(symbol, period)
+        data = fetch_chart_data(symbol, period, interval)
         if not data:
             return False
 
-        dates = [datetime.strptime(d, "%Y-%m-%d") for d in data["dates"]]
+        dates = [datetime.strptime(d, "%Y-%m-%d %H:%M" if " " in d else "%Y-%m-%d") for d in data["dates"]]
         closes = data["close"]
         volumes = data["volume"]
         sma_20 = data.get("sma_20", [])
         sma_50 = data.get("sma_50", [])
         sma_200 = data.get("sma_200", [])
         rsi = data.get("rsi_14", [])
+
+        # Determine layout based on data length
+        has_sma = sma_20 and any(s is not None for s in sma_20)
+        has_rsi = rsi and any(r is not None for r in rsi)
 
         fig, axes = plt.subplots(3, 1, figsize=(12, 8), gridspec_kw={"height_ratios": [3, 1, 1]})
         fig.patch.set_facecolor("#1a1a2e")
@@ -855,12 +961,13 @@ def generate_chart_image(symbol: str, period: str, output_path: Path) -> bool:
         ax1 = axes[0]
         ax1.set_facecolor("#16213e")
         ax1.plot(dates, closes, color="#e0e0e0", linewidth=1.2, label="Price")
-        if sma_20 and any(s is not None for s in sma_20):
-            ax1.plot(dates, sma_20, color="#f1c40f", linewidth=0.8, label="SMA 20")
-        if sma_50 and any(s is not None for s in sma_50):
-            ax1.plot(dates, sma_50, color="#00d4aa", linewidth=0.8, label="SMA 50")
-        if sma_200 and any(s is not None for s in sma_200):
-            ax1.plot(dates, sma_200, color="#e84393", linewidth=0.8, label="SMA 200")
+        if has_sma:
+            if sma_20 and any(s is not None for s in sma_20):
+                ax1.plot(dates, sma_20, color="#f1c40f", linewidth=0.8, label="SMA 20")
+            if sma_50 and any(s is not None for s in sma_50):
+                ax1.plot(dates, sma_50, color="#00d4aa", linewidth=0.8, label="SMA 50")
+            if sma_200 and any(s is not None for s in sma_200):
+                ax1.plot(dates, sma_200, color="#e84393", linewidth=0.8, label="SMA 200")
         ax1.set_title(f"{symbol.upper()} — {period}", color="#e0e0e0", fontsize=14)
         ax1.legend(loc="upper left", facecolor="#1a1a2e", edgecolor="#444", labelcolor="#e0e0e0")
         ax1.tick_params(colors="#888")
@@ -883,13 +990,16 @@ def generate_chart_image(symbol: str, period: str, output_path: Path) -> bool:
         # RSI
         ax3 = axes[2]
         ax3.set_facecolor("#16213e")
-        if rsi and any(r is not None for r in rsi):
+        if has_rsi:
             ax3.plot(dates, rsi, color="#9b59b6", linewidth=1)
             ax3.axhline(70, color="#ff4757", linestyle="--", linewidth=0.7, label="Overbought (70)")
             ax3.axhline(30, color="#00d4aa", linestyle="--", linewidth=0.7, label="Oversold (30)")
             ax3.set_ylim(0, 100)
             ax3.set_ylabel("RSI", color="#888")
             ax3.legend(loc="upper left", facecolor="#1a1a2e", edgecolor="#444", labelcolor="#e0e0e0")
+        else:
+            ax3.text(0.5, 0.5, "RSI not available for short timeframes", ha="center", va="center",
+                     color="#888", fontsize=11, transform=ax3.transAxes)
         ax3.tick_params(colors="#888")
         ax3.grid(color="#333", linestyle="--", linewidth=0.5)
         for spine in ax3.spines.values():

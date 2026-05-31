@@ -8238,8 +8238,8 @@ root.mainloop()
         """Full stock research dashboard with chart and analysis."""
         try:
             from modules.jarvis_finance import (
-                fetch_stock_data, fetch_chart_data, generate_chart_image,
-                fetch_news_headlines, analyze_trend, format_stock_report,
+                fetch_stock_data, generate_chart_image,
+                fetch_news_headlines, analyze_trend, _CHART_PERIOD_CONFIG,
             )
             from modules.jarvis_finance_ui import build_stock_dashboard
             import time
@@ -8259,9 +8259,13 @@ root.mainloop()
             # Generate analysis text
             data["analysis"] = analyze_trend(data)
 
-            # Generate chart image
-            chart_path = TOOL_OUTPUTS_DIR / "finance" / f"{ticker}_chart.png"
-            chart_ok = generate_chart_image(ticker, "1y", chart_path)
+            # Generate charts for all time periods
+            charts: dict[str, str] = {}
+            say("Generating charts...")
+            for label, (period, interval, title) in _CHART_PERIOD_CONFIG.items():
+                chart_path = TOOL_OUTPUTS_DIR / "finance" / f"{ticker}_chart_{label}.png"
+                if generate_chart_image(ticker, period, chart_path, interval):
+                    charts[label] = str(chart_path)
 
             # Fetch news
             news = fetch_news_headlines(ticker, max_results=5)
@@ -8269,7 +8273,7 @@ root.mainloop()
             # Build and launch dashboard
             script_path = build_stock_dashboard(
                 data,
-                chart_path if chart_ok else None,
+                charts,
                 news,
                 TOOL_OUTPUTS_DIR / "finance",
                 TOOL_SCRIPTS_DIR,

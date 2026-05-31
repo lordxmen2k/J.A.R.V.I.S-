@@ -2,11 +2,21 @@
   "preferred_response_length": "brief",
   "preferred_tone": "sarcastic",
   "engagement_threshold": 2.0,
-  "frequent_clusters": {},
+  "frequent_clusters": {
+    "EPISODIC_MEMORY": 1
+  },
   "decisions": [
     {
       "timestamp": 1780156422.708372,
       "topic": "roses are red and violets are blue",
+      "decision": "user stated fact",
+      "outcome": null,
+      "cluster": null,
+      "parameters": {}
+    },
+    {
+      "timestamp": 1780268554.308188,
+      "topic": "Remember?",
       "decision": "user stated fact",
       "outcome": null,
       "cluster": null,
@@ -37,7 +47,7 @@
     "PROBLEM_SOLVING": 1.0,
     "FOCUS_SWITCHING": 1.0,
     "PERCEPTION": 1.0,
-    "EPISODIC_MEMORY": 1.0,
+    "EPISODIC_MEMORY": 1.1,
     "ROUTINE_HEALTH": 1.0,
     "DEEP_CONNECTION": 1.0,
     "EFFORT_TRADEOFF": 1.0,
@@ -48,8 +58,7 @@
     "EXPRESSION": 1.0,
     "AMBITION": 1.0
   },
-  "total_interactions": 1,
+  "total_interactions": 2,
   "first_seen": 1780156403.3029473,
-  "last_updated": 1780156422.708372,
-  "default_location": "Pompano Beach, Florida"
+  "last_updated": 1780268554.308188
 }

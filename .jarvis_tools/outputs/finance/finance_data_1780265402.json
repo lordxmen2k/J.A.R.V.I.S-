@@ -1,0 +1,69 @@
+{
+  "mode": "portfolio",
+  "portfolio": {
+    "budget": 5000.0,
+    "num_positions": 2,
+    "horizon_years": 10,
+    "risk_pref": "moderate",
+    "per_position": 2500.0,
+    "allocations": [
+      {
+        "symbol": "VOO",
+        "type": "ETF",
+        "focus": "S&P 500",
+        "price": 695.49,
+        "allocation": 2500.0,
+        "shares": 3.5946,
+        "note": "Core U.S. large-cap holding",
+        "data": {
+          "source": "web",
+          "symbol": "VOO",
+          "price": 695.49,
+          "change": 1.58,
+          "change_pct": 0.23,
+          "prev_close": 693.91,
+          "volume": 5037147,
+          "52_week_high": 697.0,
+          "52_week_low": 537.8,
+          "currency": "USD",
+          "company": "Vanguard S&P 500 ETF",
+          "sma_20": 679.69,
+          "sma_50": 647.05,
+          "sma_200": 626.41,
+          "rsi_14": 69.16,
+          "avg_volume_20d": 5998400,
+          "volume_spike": false
+        }
+      },
+      {
+        "symbol": "VTI",
+        "type": "ETF",
+        "focus": "Total U.S. Market",
+        "price": 372.54,
+        "allocation": 2500.0,
+        "shares": 6.7107,
+        "note": "Broader than VOO \u2014 includes small/mid caps",
+        "data": {
+          "source": "web",
+          "symbol": "VTI",
+          "price": 372.54,
+          "change": 0.88,
+          "change_pct": 0.24,
+          "prev_close": 371.66,
+          "volume": 3026927,
+          "52_week_high": 373.13,
+          "52_week_low": 287.58,
+          "currency": "USD",
+          "company": "Vanguard Total Stock Market Index Fund ETF Shares",
+          "sma_20": 363.7,
+          "sma_50": 346.82,
+          "sma_200": 335.72,
+          "rsi_14": 68.43,
+          "avg_volume_20d": 3206060,
+          "volume_spike": false
+        }
+      }
+    ]
+  },
+  "chart_path": null
+}
