@@ -656,7 +656,7 @@ class CompoundThoughtEngine:
     def save_to_memory(self, thought: str, clusters: list[str]) -> None:
         """
         Save a compound thought as a permanent JARVIS-generated memory.
-        Tags with the clusters that produced it.
+        Stored separately from user facts so it doesn't pollute recall.
         """
         if thought in self._saved:
             return
@@ -666,13 +666,14 @@ class CompoundThoughtEngine:
             profile = data.setdefault(
                 "user_profile", {"name": "Gerald", "known_facts": [], "preferences": {}}
             )
-            facts   = profile.setdefault("known_facts", [])
+            # Store compound thoughts in their own bucket, not known_facts
+            thoughts = profile.setdefault("jarvis_thoughts", [])
             entry   = (
                 f"[JARVIS compound thought — clusters: {', '.join(clusters)}] {thought}"
             )
-            if entry not in facts:
-                facts.append(entry)
-                profile["known_facts"] = facts[-300:]
+            if entry not in thoughts:
+                thoughts.append(entry)
+                profile["jarvis_thoughts"] = thoughts[-300:]
                 _save_memories(data)
                 print(f"  [Ghost saved compound thought to memory]", flush=True)
         except Exception as e:
@@ -685,12 +686,17 @@ class CompoundThoughtEngine:
         """
         try:
             data  = _load_memories()
-            facts = data.get("user_profile", {}).get("known_facts", [])
-            compound_facts = [f for f in facts if f.startswith("[JARVIS compound thought")]
-            if not compound_facts:
+            profile = data.get("user_profile", {})
+            # Read from jarvis_thoughts (new) or fall back to known_facts (legacy)
+            thoughts = profile.get("jarvis_thoughts", [])
+            if not thoughts:
+                # Legacy fallback: scan known_facts for old-format entries
+                facts = profile.get("known_facts", [])
+                thoughts = [f for f in facts if f.startswith("[JARVIS compound thought")]
+            if not thoughts:
                 return
             # Only the last 2 compound thoughts
-            recent = compound_facts[-2:]
+            recent = thoughts[-2:]
             seen_clusters: set[str] = set()
             for fact in recent:
                 m = re.search(r"clusters: ([^\]]+)\]", fact)
@@ -3458,19 +3464,36 @@ def detect_intent(text: str) -> dict:
 
     # -- find_place (needs both place + location context) --
     _PLACE_KW = {
-        "restaurant": 2, "sushi": 2, "pizza": 2, "burger": 2, "food": 2,
+        "restaurant": 2, "cafe": 2, "bar": 2, "bakery": 2,
         "gas station": 2, "hospital": 2, "doctor": 2, "dentist": 2,
         "store": 2, "shop": 2, "mall": 2, "park": 2, "hotel": 2,
-        "bank": 2, "atm": 2, "pharmacy": 2, "coffee": 2, "cafe": 2,
-        "bar": 2, "gym": 2, "library": 2, "school": 2, "church": 2,
-        "mechanic": 2, "supermarket": 2, "bakery": 2,
+        "bank": 2, "atm": 2, "pharmacy": 2, "gym": 2,
+        "library": 2, "school": 2, "church": 2, "mechanic": 2,
+        "supermarket": 2, "theater": 2, "cinema": 2, "market": 2,
+        # Cuisines are valid place searches when combined with location context
+        "ethiopian": 2, "italian": 2, "mexican": 2, "japanese": 2,
+        "indian": 2, "chinese": 2, "thai": 2, "french": 2, "korean": 2,
+        "greek": 2, "spanish": 2, "vietnamese": 2, "cuban": 2,
+        "lebanese": 2, "turkish": 2, "brazilian": 2, "moroccan": 2,
+        "german": 2, "british": 2, "russian": 2, "peruvian": 2,
+        "caribbean": 2, "american": 2, "seafood": 2, "steakhouse": 2,
+        # Specialty stores
+        "video game": 2, "game store": 2, "bookstore": 2, "book shop": 2,
     }
     _LOC_CTX = {
         "closest": 2, "nearest": 2, "near me": 2, "nearby": 2, "around here": 2,
-        "in ": 1, "on ": 1, "to ": 1, "by ": 1, "next to": 2, "across from": 2,
+        "next to": 2, "across from": 2,
+        # Use regex with word boundaries to avoid matching inside words
+        # e.g., "in" inside "ethiopian", "to" inside "potato"
     }
+    import re as _re_loc
     place_s = sum(w for kw, w in _PLACE_KW.items() if kw in t)
-    loc_s   = sum(w for kw, w in _LOC_CTX.items() if kw in t)
+    loc_s = sum(w for kw, w in _LOC_CTX.items() if kw in t)
+    # Additional regex-based location context with word boundaries
+    if _re_loc.search(r"\bin\b", t): loc_s += 1
+    if _re_loc.search(r"\bon\b", t): loc_s += 1
+    if _re_loc.search(r"\bto\b", t): loc_s += 1
+    if _re_loc.search(r"\bby\b", t): loc_s += 1
     scores["find_place"] = place_s + loc_s if place_s >= 2 and loc_s >= 1 else 0.0
 
     # -- search --
@@ -4336,42 +4359,55 @@ def _normalize_dish_name(dish: str) -> str:
     return dish
 
 
+# Common words that should NEVER be treated as dish names
+_NON_DISH_WORDS = {
+    "twist", "it", "that", "this", "the", "a", "an", "you", "your", "man", "bro",
+    "video", "games", "video games", "movie", "movies", "music", "song", "songs",
+    "thing", "things", "stuff", "something", "anything", "everything", "nothing",
+    "one", "two", "some", "all", "lot", "lots", "bit", "kind", "sort", "type",
+    "way", "time", "day", "night", "today", "tonight", "tomorrow", "now", "then",
+    "here", "there", "where", "when", "why", "how", "what", "who", "which",
+    "good", "great", "amazing", "crazy", "cool", "nice", "bad", "best", "better",
+    "food", "dish", "meal", "cuisine", "recipe", "ingredient", "flavor", "taste",
+    "kitchen", "cook", "cooking", "chef", "restaurant", "eat", "eating",
+}
+
 def _extract_dish_from_chat(text: str) -> str | None:
     """
-    Scan arbitrary conversation text for known dish names.
-    Used to populate _last_dish when user mentions food in general chat.
+    Scan conversation text for known dish names.
+    Only triggers on explicit dish-mention patterns AND requires a known DB match.
     """
     import re
     t = text.lower()
-    # Check for explicit "my favorite dish is X" or "I love X" patterns
-    for pattern in (
-        r"(?:my favorite dish is|my favourite dish is|i love|i like|i enjoy|"
-        r"i'm craving|i am craving|i want to eat|let's make|let us make)\s+"
+
+    # Explicit dish-mention patterns only
+    patterns = (
+        r"(?:my favorite dish is|my favourite dish is|my favorite food is|my favourite food is)\s+"
         r"([a-z0-9'\s\-]{2,40}?)(?:\s+(?:and|with|for|because|but|so|tonight|today|tomorrow|now|please)\b|\.|,|!|\?|$)",
-    ):
+        r"(?:i love|i like|i enjoy|i'm craving|i am craving)\s+(?:eating\s+|making\s+)?"
+        r"([a-z0-9'\s\-]{2,40}?)(?:\s+(?:and|with|for|because|but|so|tonight|today|tomorrow|now|please)\b|\.|,|!|\?|$)",
+        r"(?:let's make|let us make|i want to make|i'm going to make)\s+"
+        r"([a-z0-9'\s\-]{2,40}?)(?:\s+(?:and|with|for|because|but|so|tonight|today|tomorrow|now|please)\b|\.|,|!|\?|$)",
+    )
+    for pattern in patterns:
         m = re.search(pattern, t)
         if m:
             dish = m.group(1).strip().rstrip(".?!")
+            # Strip leading possessives/articles
+            dish = re.sub(r"^(?:my|your|a|an|the|some|this|that)\s+", "", dish)
             dish = _normalize_dish_name(dish)
+            if dish in _NON_DISH_WORDS:
+                continue
             matched = _match_dish(dish)
             if matched:
-                return matched[0]  # return canonical name
-            # Even if not in DB, return if it looks like a dish name (2-4 words)
+                return matched[0]  # canonical name from DB
+            # Only accept multi-word candidates that look like real dish names
             words = dish.split()
-            if 1 <= len(words) <= 4 and len(dish) > 2:
+            if len(words) >= 2 and len(dish) > 4 and dish not in _NON_DISH_WORDS:
                 return dish
 
-    # Fallback: scan for any known dish name from the database
-    db = _load_recipe_db()
-    best = None
-    best_len = 0
-    for cuisine, dishes in db.items():
-        for known in dishes:
-            if known in t:
-                if len(known) > best_len:
-                    best_len = len(known)
-                    best = known
-    return best
+    # NO broad substring fallback — too many false positives ("che" in "kitchen", etc.)
+    return None
 
 
 def _match_dish(dish: str) -> tuple[str, str] | None:
@@ -5404,7 +5440,7 @@ class GhostChat:
         return f"Opening image search for '{clean_q}'. I'll go quiet."
 
     def handle_maps_search(self, query: str) -> str:
-        """Open Google Maps with the search query."""
+        """Open Google Maps with the search query. Appends default location if no location found."""
         import re
         self._warm_brain_from_query(query)
         self.manifold.activate("PERCEPTION", intensity=0.5)
@@ -5433,6 +5469,18 @@ class GhostChat:
         if not clean_q or len(clean_q) < 3:
             clean_q = query.replace("google maps", "").replace("open maps", "").strip()
             clean_q = re.sub(r"\s+", " ", clean_q).strip()
+        # Append default location if no location context in the query
+        has_loc = bool(re.search(
+            r"\b(in|on|near|by|around|close to|next to|across from)\b.*\b[a-z]{2,}\b",
+            clean_q,
+        )) or bool(re.search(
+            r"\b(pompano|miami|fort lauderdale|boca raton|deerfield|hollywood|west palm|delray|boynton|lake worth|coral springs|parkland|lightning|florida|fl)\b",
+            clean_q,
+        ))
+        prefs = _load_preferences()
+        default_loc = prefs.get("default_location", "Pompano Beach, Florida")
+        if not has_loc and default_loc:
+            clean_q = f"{clean_q} in {default_loc}"
         search_url = f"https://www.google.com/maps/search/{clean_q.replace(' ', '+')}"
         webbrowser.open(search_url)
         self._command_mute()
@@ -5984,6 +6032,7 @@ print("Melody saved to:", r"{output_wav}")
 
         # 4. Play the result
         try:
+            import wave
             with wave.open(str(output_wav), 'rb') as wf:
                 frames = wf.readframes(wf.getnframes())
                 audio_data = np.frombuffer(frames, dtype=np.int16)
@@ -6116,33 +6165,39 @@ print("Melody saved to:", r"{output_wav}")
                 ingredients = []
                 steps = []
                 # Look for common ingredient patterns
-                ing_pattern = re.compile(
-                    r"([\w\s]+(?:chicken|beef|pork|lamb|fish|shrimp|tofu|egg|onion|garlic|ginger|tomato|"
-                    r"potato|rice|pasta|noodle|flour|sugar|salt|pepper|oil|butter|cream|cheese|"
-                    r"yogurt|milk|water|stock|broth|wine|vinegar|lemon|lime|honey|sauce|spice|"
-                    r"herb|cilantro|parsley|basil|thyme|rosemary|cumin|coriander|turmeric|"
-                    r"paprika|cinnamon|clove|cardamom|nutmeg|bay leaf|chili|pepper|berbere|"
-                    r"injera|niter kibbeh|teff|lentil|split pea|chickpea|bean|carrot|celery|"
-                    r"bell pepper|mushroom|spinach|kale|cabbage|eggplant|zucchini|cucumber|"
-                    r"avocado|corn|pea|green bean|asparagus|broccoli|cauliflower|lettuce|"
-                    r"scallion|shallot|leek|chive|dill|mint|oregano|sage|tarragon|"
-                    r"coconut|peanut|almond|walnut|sesame|poppy|pumpkin|sunflower|"
-                    r"raisin|date|fig|apricot|prune|cranberry|blueberry|strawberry|"
-                    r"apple|banana|orange|grape|melon|pineapple|mango|peach|pear|"
-                    r"plum|cherry|berry|nut|seed|grain|wheat|barley|oats|quinoa|"
-                    r"bulgur|couscous|polenta|semolina|cornmeal|bread|crouton|"
-                    r"bacon|ham|sausage|salami|prosciutto|anchovy|tuna|salmon|cod|"
-                    r"scallop|clam|mussel|oyster|crab|lobster|squid|octopus)))",
-                    re.IGNORECASE
+                # Simple ingredient detector: lines containing common food words
+                _FOOD_WORDS = (
+                    "chicken", "beef", "pork", "lamb", "fish", "shrimp", "tofu", "egg",
+                    "onion", "garlic", "ginger", "tomato", "potato", "rice", "pasta", "noodle",
+                    "flour", "sugar", "salt", "pepper", "oil", "butter", "cream", "cheese",
+                    "yogurt", "milk", "water", "stock", "broth", "wine", "vinegar", "lemon",
+                    "lime", "honey", "sauce", "spice", "herb", "cilantro", "parsley", "basil",
+                    "thyme", "rosemary", "cumin", "coriander", "turmeric", "paprika", "cinnamon",
+                    "clove", "cardamom", "nutmeg", "bay leaf", "chili", "berbere", "injera",
+                    "niter kibbeh", "teff", "lentil", "split pea", "chickpea", "bean", "carrot",
+                    "celery", "bell pepper", "mushroom", "spinach", "kale", "cabbage", "eggplant",
+                    "zucchini", "cucumber", "avocado", "corn", "pea", "green bean", "asparagus",
+                    "broccoli", "cauliflower", "lettuce", "scallion", "shallot", "leek", "chive",
+                    "dill", "mint", "oregano", "sage", "tarragon", "coconut", "peanut", "almond",
+                    "walnut", "sesame", "poppy", "pumpkin", "sunflower", "raisin", "date", "fig",
+                    "apricot", "prune", "cranberry", "blueberry", "strawberry", "apple", "banana",
+                    "orange", "grape", "melon", "pineapple", "mango", "peach", "pear", "plum",
+                    "cherry", "berry", "nut", "seed", "grain", "wheat", "barley", "oats", "quinoa",
+                    "bulgur", "couscous", "polenta", "semolina", "cornmeal", "bread", "crouton",
+                    "bacon", "ham", "sausage", "salami", "prosciutto", "anchovy", "tuna", "salmon",
+                    "cod", "scallop", "clam", "mussel", "oyster", "crab", "lobster", "squid", "octopus",
                 )
+                food_set = set(_FOOD_WORDS)
                 for line in lines:
                     line = line.strip()
                     if not line:
                         continue
                     # Ingredient-like lines (short, contain food words)
-                    m = ing_pattern.search(line)
-                    if m and 10 < len(line) < 120 and not line.lower().startswith(("it ", "the ", "this ", "that ", "a ", "an ")):
-                        ing = m.group(1).strip()
+                    words = re.findall(r"\b[a-z]+\b", line.lower())
+                    has_food = any(w in food_set for w in words)
+                    if has_food and 10 < len(line) < 120 and not line.lower().startswith(("it ", "the ", "this ", "that ", "a ", "an ", "it is ", "this is ", "that is ")):
+                        # Extract the food-related portion
+                        ing = line.strip()
                         if ing and ing.lower() not in {i.lower() for i in ingredients}:
                             ingredients.append(ing)
                     # Step-like lines (action verbs, longer)
