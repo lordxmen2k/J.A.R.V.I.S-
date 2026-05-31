@@ -53,6 +53,7 @@ import edge_tts
 from faster_whisper import WhisperModel
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent / "modules"))
 from ghost_manifold_quantum import (
     GhostManifold, SEMANTIC_CLUSTERS, NodeState, ManifoldState
 )
@@ -80,7 +81,7 @@ _DEFAULT_CFG = {
                 "silence_cutoff": 2.5},
     "tts":     {"voice": "en-US-GuyNeural"},
     "whisper": {"model_size": "small", "device": "cpu", "compute_type": "int8"},
-    "paths":   {"tmp_audio": "_jarvis_ghost_speech.mp3"},
+    "paths":   {"tmp_audio": "speech/_jarvis_ghost_speech.mp3"},
 }
 
 def _load_cfg() -> dict:
@@ -104,7 +105,7 @@ ENERGY_THRESHOLD = CFG["audio"]["energy_threshold"]
 LISTEN_TIMEOUT   = CFG["audio"]["listen_timeout"]
 SILENCE_CUTOFF   = CFG["audio"]["silence_cutoff"]
 TTS_VOICE        = CFG["tts"]["voice"]
-TMP_AUDIO        = str(_SCRIPT_DIR / CFG["paths"].get("tmp_audio", "_jarvis_ghost_speech.mp3"))
+TMP_AUDIO        = str(_SCRIPT_DIR / CFG["paths"].get("tmp_audio", "speech/_jarvis_ghost_speech.mp3"))
 WHISPER_SIZE     = CFG["whisper"]["model_size"]
 WHISPER_DEVICE   = CFG["whisper"]["device"]
 WHISPER_COMPUTE  = CFG["whisper"]["compute_type"]
@@ -3438,6 +3439,11 @@ def detect_intent(text: str) -> dict:
     scores["find_file"] = sum(w for kw, w in _FILE_KW.items() if kw in tp)
     if _re.search(r"\b(search|find|look|locate)\w*(?:\s+\w+){0,2}\s+[a-z]\s+drive\b", tp):
         scores["find_file"] += 5
+    # Loose match: "find my ... file" / "search my ... file"
+    if "find my" in tp and "file" in tp:
+        scores["find_file"] += 4
+    if "search my" in tp and "file" in tp:
+        scores["find_file"] += 4
 
     # -- maps_search --
     _MAPS_KW = {
@@ -3446,6 +3452,7 @@ def detect_intent(text: str) -> dict:
         "look on maps": 4, "open a map": 4, "show me a map": 4,
         "find on the map": 4, "map for": 3, "map of": 3,
         "maps for": 3, "maps of": 3, "open map": 3, "look on map": 3,
+        "show me on a map": 4, "show on a map": 3,
     }
     scores["maps_search"] = sum(w for kw, w in _MAPS_KW.items() if kw in t)
 
@@ -3470,6 +3477,10 @@ def detect_intent(text: str) -> dict:
     _SEARCH_KW = {
         "search for": 4, "search online for": 5, "look up": 4, "google": 3,
         "stock price of": 5, "share price of": 5, "stock of": 4, "price of": 3,
+        # Factual questions that should route to search
+        "what's the weather": 4, "what is the weather": 4, "weather like": 3,
+        "what time is it": 4, "what's the time": 4, "what is the time": 4,
+        "convert": 3, "who wrote": 4, "capital of": 4, "what did you find": 2,
     }
     scores["search"] = sum(w for kw, w in _SEARCH_KW.items() if kw in t)
 
@@ -3499,6 +3510,7 @@ def detect_intent(text: str) -> dict:
         "what do you know about me": 5, "what do you know about": 4,
         "show memories": 4, "check your memory": 4,
         "what have i told you": 5, "what did i tell you": 5,
+        "what did i say about": 5,
     }
     scores["recall"] = sum(w for kw, w in _RECALL_KW.items() if kw in tp)
 
@@ -3620,6 +3632,7 @@ def detect_intent(text: str) -> dict:
         "tell me about your hobbies": 5, "what have you been learning": 4,
         "what are you interested in": 4, "what do you enjoy": 4,
         "your hobbies": 4, "have you tried": 3, "have you ever tried": 3,
+        "new hobbies": 4, "any hobbies": 3, "any new hobbies": 5,
     }
     scores["hobby_list"] = sum(w for kw, w in _HOBBY_LIST_KW.items() if kw in t)
 
@@ -3670,6 +3683,14 @@ def detect_intent(text: str) -> dict:
         "going back to": 2, "can't shake": 2, "lately": 2,
     }
     scores["book_thoughts"] = sum(w for kw, w in _BOOK_THOUGHTS_KW.items() if kw in t)
+    # Demote "what do you think about" if the topic is clearly not a book
+    if "what do you think about" in t:
+        reading = _load_reading()
+        known_titles = {b["title"].lower() for src in (reading.get("current", []), reading.get("finished", [])) for b in src}
+        query = t.split("what do you think about", 1)[-1].strip().rstrip("?")
+        book_indicators = {"book", "read", "reading", "author", "novel", "chapter", "page", "story", "literature"}
+        if query not in known_titles and not any(bi in query for bi in book_indicators):
+            scores["book_thoughts"] = 0
     # Boost book_thoughts if the last turn was about books/reading
     if _last_topic_was("book") and ("book" in t or "read" in t or "it" in t):
         scores["book_thoughts"] = max(scores.get("book_thoughts", 0), 2.5)
@@ -3681,6 +3702,7 @@ def detect_intent(text: str) -> dict:
         "what do you like to read": 4, "what kind of books do you like": 4,
         "tell me about your reading": 4, "your reading list": 4,
         "what have you been reading": 4, "books you're into": 3,
+        "new books": 4, "any books": 3, "any new books": 5,
     }
     scores["reading_list"] = sum(w for kw, w in _READING_LIST_KW.items() if kw in t)
 
@@ -3701,7 +3723,9 @@ def detect_intent(text: str) -> dict:
     # -- security_fix (direct fix request) --
     _SEC_FIX_KW = {
         "enable firewall": 5, "turn on firewall": 5, "disable firewall": 5,
+        "enable my firewall": 5, "turn on my firewall": 5, "disable my firewall": 5,
         "enable defender": 5, "turn on defender": 5, "disable defender": 5,
+        "enable my defender": 5, "turn on my defender": 5, "disable my defender": 5,
         "enable windows defender": 5, "turn on windows defender": 5,
         "enable bitlocker": 5, "turn on bitlocker": 5,
         "disable guest": 5, "turn off guest": 5, "disable guest account": 5,
@@ -3836,7 +3860,7 @@ def detect_intent(text: str) -> dict:
         return {"intent": "unmute", "query": ""}
     if best_intent == "close_window":
         return {"intent": "close_window", "query": ""}
-    if best_intent in ("maps_search", "show_image", "play_video", "system_info"):
+    if best_intent in ("maps_search", "show_image", "play_video", "system_info", "find_place"):
         return {"intent": best_intent, "query": payload}
     if best_intent == "remember":
         # Strip remember prefixes from payload
@@ -3884,6 +3908,22 @@ def detect_intent(text: str) -> dict:
                 and not has_blocker):
             # Likely a title follow-up like "1984" or "that book"
             return {"intent": "book_thoughts", "query": text.strip()}
+
+    # "Tell me more about it" / "Go on" style follow-ups (also trigger on recent book topic)
+    if best_intent == "chat" and (_last_intent in ("book_thoughts", "book_read") or _last_topic_was("book")):
+        if any(p in t for p in ("tell me more", "go on", "keep going", "more about")):
+            return {"intent": "book_thoughts", "query": text.strip()}
+
+    # ── 5b. Context-aware fallback for draw follow-ups ──
+    if best_intent == "chat" and _last_intent == "draw":
+        # "What about a car?", "Make it detailed", etc.
+        if any(p in t for p in ("what about", "how about", "can you", "could you", "make it")):
+            return {"intent": "draw", "query": text.strip()}
+
+    # ── 5c. Context-aware fallback for security follow-ups ──
+    if best_intent == "chat" and _last_intent in ("security_advice", "security_fix"):
+        if any(p in t for p in ("what else", "should i fix", "anything else", "what about", "how about")):
+            return {"intent": "security_advice", "query": text.strip()}
 
     # ── 6. Fallback ──
     if _is_question:

@@ -53,6 +53,7 @@ import edge_tts
 from faster_whisper import WhisperModel
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent / "modules"))
 from ghost_manifold_quantum import (
     GhostManifold, SEMANTIC_CLUSTERS, NodeState, ManifoldState
 )
@@ -80,7 +81,7 @@ _DEFAULT_CFG = {
                 "silence_cutoff": 2.5},
     "tts":     {"voice": "en-US-GuyNeural"},
     "whisper": {"model_size": "small", "device": "cpu", "compute_type": "int8"},
-    "paths":   {"tmp_audio": "_jarvis_ghost_speech.mp3"},
+    "paths":   {"tmp_audio": "speech/_jarvis_ghost_speech.mp3"},
 }
 
 def _load_cfg() -> dict:
@@ -104,7 +105,7 @@ ENERGY_THRESHOLD = CFG["audio"]["energy_threshold"]
 LISTEN_TIMEOUT   = CFG["audio"]["listen_timeout"]
 SILENCE_CUTOFF   = CFG["audio"]["silence_cutoff"]
 TTS_VOICE        = CFG["tts"]["voice"]
-TMP_AUDIO        = str(_SCRIPT_DIR / CFG["paths"].get("tmp_audio", "_jarvis_ghost_speech.mp3"))
+TMP_AUDIO        = str(_SCRIPT_DIR / CFG["paths"].get("tmp_audio", "speech/_jarvis_ghost_speech.mp3"))
 WHISPER_SIZE     = CFG["whisper"]["model_size"]
 WHISPER_DEVICE   = CFG["whisper"]["device"]
 WHISPER_COMPUTE  = CFG["whisper"]["compute_type"]

@@ -430,7 +430,7 @@ CONFIG_FILE.write_text(json.dumps({}), encoding="utf-8")
 #  3. IMPORT JARVIS (with paths redirected)
 # ══════════════════════════════════════════════════════════════════════════════
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import jarvis_ghost_chat_v2 as jg
 

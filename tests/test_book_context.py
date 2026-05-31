@@ -1,6 +1,8 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
 import jarvis_ghost_chat_v1 as jg
 import json, tempfile
-from pathlib import Path
 
 print("=== Test 1: detect_intent catches reading-thought echoes ===")
 for text in [

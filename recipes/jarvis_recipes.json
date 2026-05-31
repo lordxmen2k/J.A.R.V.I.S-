@@ -1,0 +1,111 @@
+{
+  "cuisines": {
+    "ethiopian": [
+      "doro wat", "kitfo", "injera", "tibs", "shiro", "gomen",
+      "misir wat", "kik alicha", "tej", "ful medames", "berbere"
+    ],
+    "italian": [
+      "pasta carbonara", "lasagna", "risotto", "tiramisu", "osso buco",
+      "margherita pizza", "spaghetti bolognese", "fettuccine alfredo",
+      "gnocchi", "bruschetta", "minestrone", "panna cotta",
+      "cacio e pepe", "amatriciana", "saltimbocca"
+    ],
+    "japanese": [
+      "sushi", "ramen", "tempura", "teriyaki", "miso soup",
+      "okonomiyaki", "takoyaki", "udon", "soba", "katsu",
+      "onigiri", "gyoza", "matcha", "wagyu", "sukiyaki"
+    ],
+    "mexican": [
+      "tacos", "burrito", "enchiladas", "guacamole", "quesadilla",
+      "chile relleno", "tamale", "pozole", "mole", "fajitas",
+      "churros", "elote", "ceviche", "tostada", "carnitas"
+    ],
+    "indian": [
+      "butter chicken", "tikka masala", "biryani", "naan", "samosa",
+      "palak paneer", "dal", "rogan josh", "tandoori", "dosai",
+      "vindaloo", "korma", "chana masala", "aloo gobi", "gulab jamun"
+    ],
+    "chinese": [
+      "kung pao chicken", "dim sum", "mapo tofu", "peking duck",
+      "chow mein", "fried rice", "hot pot", "dumplings", "spring rolls",
+      "char siu", " wonton soup", "general tso", "mongolian beef",
+      "lo mein", "egg foo young"
+    ],
+    "thai": [
+      "pad thai", "tom yum", "green curry", "massaman curry",
+      "som tam", "mango sticky rice", "satay", "larb",
+      "panang curry", "pad see ew", "khao soi", "tom kha gai"
+    ],
+    "french": [
+      "coq au vin", "bouillabaisse", "ratatouille", "crepe",
+      "quiche", "beef bourguignon", "croissant", "souffle",
+      "cassoulet", "duck confit", "onion soup", "tarte tatin",
+      "escargot", "moules frites", "cassoulet"
+    ],
+    "korean": [
+      "kimchi", "bibimbap", "bulgogi", "tteokbokki", "samgyeopsal",
+      "jjigae", "kimbap", "galbi", "sundubu", "japchae",
+      "haemul pajeon", "bossam", "naengmyeon", "doenjang"
+    ],
+    "greek": [
+      "moussaka", "souvlaki", "tzatziki", "gyro", "spanakopita",
+      "dolmades", "baklava", "avgolemono", "pastitsio",
+      "greek salad", "saganaki", "loukoumades"
+    ],
+    "spanish": [
+      "paella", "gazpacho", "tortilla espanola", "tapas",
+      "churros", "jamon iberico", "fabada", "pulpo a la gallega",
+      "croquetas", "patatas bravas", "sangria"
+    ],
+    "vietnamese": [
+      "pho", "banh mi", "spring rolls", "bun cha", "com tam",
+      "ca kho to", "goi cuon", "bo kho", "che", "cha gio"
+    ],
+    "moroccan": [
+      "tagine", "couscous", "harira", "pastilla", "bastilla",
+      "zaalouk", "briwat", "msemen", "rfissa", "chebakia"
+    ],
+    "lebanese": [
+      "hummus", "falafel", "tabbouleh", "shawarma", "kibbeh",
+      "baba ganoush", "manakish", "fatteh", "knafeh", "moussaka"
+    ],
+    "turkish": [
+      "kebab", "baklava", "dolma", "pide", "lahmacun",
+      "manti", "menemen", "simit", "kumpir", "borek",
+      " Turkish delight", "iskender"
+    ],
+    "brazilian": [
+      "feijoada", "pao de queijo", "moqueca", "brigadeiro",
+      "acai", "coxinha", "churrasco", "farofa", "vatapa"
+    ],
+    "american": [
+      "burger", "mac and cheese", "fried chicken", "meatloaf",
+      "clam chowder", "buffalo wings", "bbq ribs", "apple pie",
+      "pancakes", "lobster roll", "cheesesteak", "gumbo"
+    ],
+    "german": [
+      "schnitzel", "bratwurst", "sauerkraut", "pretzel", "spaetzle",
+      "rouladen", "kasespatzle", "eintopf", "strudel", "kartoffelsalat"
+    ],
+    "british": [
+      "fish and chips", "shepherd's pie", "bangers and mash",
+      "full english", "roast dinner", "yorkshire pudding",
+      "toad in the hole", "steak and kidney pie", "eton mess",
+      "bread and butter pudding", "ploughman's lunch"
+    ],
+    "russian": [
+      "borscht", "beef stroganoff", "pelmeni", "blini", "pirozhki",
+      "olivier salad", "solyanka", "kvass", "medovik", "golubtsi"
+    ],
+    "peruvian": [
+      "ceviche", "lomo saltado", "aji de gallina", "anticuchos",
+      "causa", "papa a la huancaina", "tiradito", "rocoto relleno",
+      "pollo a la brasa", "tacu tacu"
+    ],
+    "caribbean": [
+      "jerk chicken", "rice and peas", "oxtail", "ackee and saltfish",
+      "roti", "doubles", "callaloo", "plantain", "pepperpot",
+      "curry goat", "escovitch fish", " rundown"
+    ]
+  }
+}
