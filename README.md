@@ -402,18 +402,18 @@ Context persists across follow-ups:
 
 ### 🆚 v1 vs v2
 
-| | v1 | v2 | v5 |
-|---|---|---|---|
-| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` |
-| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 |
-| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 |
-| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 |
-| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 |
-| Privacy | None | Encrypted private thoughts | Same as v2 |
-| Follow-ups | Often miss context | Track last 20 turns | Same as v2 |
-| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** |
-| Music composer | Basic random melody | Basic random melody | **Genre-aware, artist-researched, multi-track, vocals, narrated flow** |
-| Self-repair | None | None | **Auto-fixes missing imports and directories, diagnoses errors** |
+| | v1 | v2 | v5 | v6 |
+|---|---|---|---|---|---|
+| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` | `jarvis_ghost_chat_v6.py` |
+| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 | Same as v2 |
+| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 | Same as v2 |
+| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 | Same as v2 |
+| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 | Same as v2 |
+| Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 |
+| Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 |
+| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 |
+| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS — JARVIS's actual voice pitch-shifted and resynthesized** |
+| Self-repair | None | None | **Auto-fixes missing imports and directories, diagnoses errors** | Same as v5 |
 
 All files are preserved. Run whichever version you prefer.
 
@@ -436,6 +436,47 @@ JARVIS can fix his own code when things break:
 | Any other error | Generates a detailed diagnosis report with hints |
 
 Backups go to `.jarvis_tools/backups/`. Repair logs go to `.jarvis_tools/repairs/`.
+
+---
+
+## 🆕 JARVIS Ghost v6 — PyWORLD Vocal Engine
+
+**`jarvis_ghost_chat_v6.py`** is the evolution of v5 with a completely rebuilt vocal system. JARVIS no longer synthesizes vowels from sine waves — he **sings through his own voice** using pitch-shifting and formant manipulation.
+
+### 🎙️ How V6 Vocals Work
+
+Instead of phoneme-based drone synthesis (V5), V6 uses a **two-pass pipeline**:
+
+1. **Instrumental track** — Synthesized from scratch (numpy): melody, bass, chords, drums
+2. **Vocal track** — Built from JARVIS's actual speech:
+   - **Edge TTS** generates natural speech for each lyric phrase
+   - **pyworld** analyzes the speech: pitch contour, spectral envelope, aperiodicity
+   - **Pitch mapping** shifts the detected pitch to match each melody note
+   - **Formant shifting** transforms vocal character (male → female via frequency axis scaling)
+   - **Resynthesis** rebuilds the audio with new pitch + formants
+   - **Chorus layers** add detuned harmony copies for depth
+
+**The result:** JARVIS's own recognizable voice, pitch-shifted to sing melodies, with authentic male/female/chorus character. It sounds like a vocoder — synthetic but clearly vocal, clearly JARVIS.
+
+### Voice Types
+
+| Type | How it's made |
+|---|---|
+| **Male lead** | JARVIS's default TTS voice, pitch-matched to melody, formants slightly darkened |
+| **Female lead** | Aria TTS voice (female), pitch-matched, formants brightened |
+| **Chorus** | Female voice layered behind with +3% pitch detune and reduced volume |
+
+### What You Can Ask
+
+| What you say | What happens |
+|---|---|
+| "Write me a reggae song with female vocals" | Female TTS → pyworld pitch-shift to melody → plays |
+| "Male lead with female chorus" | Two-pass: male lead + female harmony layer, both pitch-shifted |
+| "Do whatever you want — sing something" | JARVIS picks genre, writes lyrics, generates his own vocal performance |
+
+**V6 falls back to V5 phoneme synthesis** if pyworld or Edge TTS are unavailable.
+
+**Data lives in:** `modules/jarvis_music_v6.py` (imports shared theory from `modules/jarvis_music.py`)
 
 ---
 
@@ -462,9 +503,10 @@ A 1280×720 PyOpenGL visualization with:
 | `jarvis_memory_rings.py` | Three-ring memory system (knowledge, preferences, live state) |
 | `jarvis_voice_mirror.py` | Speech DNA harvester and response remixer |
 | `jarvis_ui_holographic.py` | OpenGL holographic visualization |
-| `modules/jarvis_finance.py` | **(v5)** Stock data, technicals, portfolio builder, market overview, news |
-| `modules/jarvis_finance_ui.py` | **(v5)** Dashboard generators — charts, tables, dark-themed tkinter windows |
-| `modules/jarvis_music.py` | **(v5)** Music composition engine — research, synthesis, vocals, narration |
+| `modules/jarvis_finance.py` | **(v5+)** Stock data, technicals, portfolio builder, market overview, news |
+| `modules/jarvis_finance_ui.py` | **(v5+)** Dashboard generators — charts, tables, dark-themed tkinter windows |
+| `modules/jarvis_music.py` | **(v5)** Music composition engine — lyrics, instrumental, phoneme vocal synthesis |
+| `modules/jarvis_music_v6.py` | **(v6)** PyWORLD + Edge TTS vocal pipeline — pitch/formant resynthesis |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
 | `jarvis_preferences.json` | Ring 2 learned preferences and cluster weights |
 | `jarvis_config.json` | Audio, TTS, and Whisper configuration |
@@ -500,6 +542,9 @@ pip install cryptography
 
 # Financial advisor (v5)
 pip install yfinance matplotlib pandas
+
+# Music composer V6 — vocal resynthesis
+pip install pyworld soundfile
 
 # FFmpeg must be on PATH (for audio playback)
 # Download from https://ffmpeg.org/download.html
@@ -537,7 +582,7 @@ JARVIS will:
 5. Open the holographic UI (if dependencies are installed)
 6. Say hello and start listening
 
-**Ask him for music.** He researches artists, explains his process, and plays original compositions synthesized from pure code.
+**Ask him for music.** In v6, JARVIS sings through his own voice — pitch-shifted and resynthesized via pyworld. Ask for male lead, female vocals, or a chorus layer.
 
 **Talk to him.** He wakes on voice activity. No wake word needed during active conversation, though you can always say "Hey JARVIS" to get his attention.
 
