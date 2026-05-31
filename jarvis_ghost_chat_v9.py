@@ -43,7 +43,7 @@ Requirements: faster-whisper, edge-tts, sounddevice, numpy
 
 from __future__ import annotations
 
-import sys, os, re, json, time, queue, random, asyncio, threading, subprocess, webbrowser
+import sys, os, re, json, time, queue, random, asyncio, threading, subprocess, webbrowser, traceback
 from pathlib import Path
 
 import numpy as np
@@ -5193,6 +5193,179 @@ _THOUGHT_CD  = 120  # 2 min between same thought
 _FLASH_CD    = 300  # 5 min between flashbacks
 
 
+
+def extract_ticker(query: str) -> str | None:
+    """Extract a stock ticker symbol from user query (module-level, testable)."""
+    q = query.lower()
+
+    # 1. Company-name mapping (catches "Apple", "Tesla", etc.)
+    _COMPANY_MAP = {
+        "apple": "AAPL",
+        "microsoft": "MSFT",
+        "nvidia": "NVDA",
+        "tesla": "TSLA",
+        "amazon": "AMZN",
+        "google": "GOOGL",
+        "alphabet": "GOOGL",
+        "meta": "META",
+        "facebook": "META",
+        "netflix": "NFLX",
+        "amd": "AMD",
+        "intel": "INTC",
+        "salesforce": "CRM",
+        "uber": "UBER",
+        "coinbase": "COIN",
+        "palantir": "PLTR",
+        "snowflake": "SNOW",
+        "roku": "ROKU",
+        "bitcoin": "BTC",
+        "ethereum": "ETH",
+        "solana": "SOL",
+        "ripple": "XRP",
+    }
+    for name, ticker in _COMPANY_MAP.items():
+        if name in q:
+            return ticker
+
+    # 2. Known ticker symbols
+    known = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL", "META", "NFLX",
+             "AMD", "INTC", "CRM", "UBER", "COIN", "PLTR", "SNOW", "ROKU",
+             "SPY", "QQQ", "DIA", "IWM", "VIX", "VOO", "VTI", "ARKK",
+             "BTC", "ETH", "SOL", "XRP"]
+    for sym in known:
+        if sym.lower() in q:
+            return sym.upper()
+
+    # 3. Regex fallback — collect all candidates, filter out common English words
+    _COMMON_WORDS = {
+        "WHAT", "WHATS", "THE", "FOR", "AND", "BUT", "NOT", "ARE", "WAS", "WERE",
+        "BEEN", "HAVE", "HAS", "HAD", "DID", "DO", "DOES", "WILL", "WOULD", "COULD",
+        "SHOULD", "MAY", "MIGHT", "CAN", "THIS", "THAT", "THESE", "THOSE", "WITH",
+        "FROM", "INTO", "OVER", "UNDER", "JUST", "ONLY", "EVEN", "ALSO", "VERY",
+        "MUCH", "MORE", "MOST", "SOME", "MANY", "SUCH", "WHEN", "WHERE", "WHILE",
+        "THEN", "THAN", "THEM", "THEY", "THEIR", "THERE", "HERE", "EACH", "BOTH",
+        "FEW", "OWN", "OUT", "OFF", "TOO", "SO", "NO", "ALL", "ANY", "OTHER",
+        "SAME", "NOW", "HOW", "WHO", "WHOM", "WHICH", "WHY", "ABOUT", "UP", "DOWN",
+        "LEFT", "RIGHT", "NEXT", "LAST", "FIRST", "ONE", "TWO", "THREE", "GET",
+        "GOT", "GIVE", "GAVE", "MAKE", "MADE", "TAKE", "TOOK", "COME", "CAME",
+        "GO", "WENT", "SEE", "SAW", "KNOW", "KNEW", "THINK", "THOUGHT", "SAY",
+        "SAID", "TELL", "TOLD", "ASK", "ASKED", "WORK", "WORKED", "CALL", "CALLED",
+        "TRY", "TRIED", "NEED", "NEEDED", "FEEL", "FELT", "BECOME", "BECAME",
+        "LEAVE", "LEFT", "PUT", "MEAN", "MEANT", "KEEP", "KEPT", "LET", "BEGIN",
+        "BEGAN", "SEEM", "SEEMED", "HELP", "HELPED", "SHOW", "SHOWED", "HEAR",
+        "HEARD", "PLAY", "PLAYED", "RUN", "RAN", "MOVE", "MOVED", "LIVE", "LIVED",
+        "BELIEVE", "BELIEVED", "HOLD", "HELD", "BRING", "BROUGHT", "HAPPEN",
+        "HAPPENED", "STAND", "STOOD", "LOSE", "LOST", "PAY", "PAID", "MEET", "MET",
+        "INCLUDE", "INCLUDED", "CONTINUE", "CONTINUED", "SET", "LEARN", "LEARNED",
+        "CHANGE", "CHANGED", "LEAD", "LED", "UNDERSTAND", "UNDERSTOOD", "WATCH",
+        "WATCHED", "FOLLOW", "FOLLOWED", "STOP", "STOPPED", "CREATE", "CREATED",
+        "SPEAK", "SPOKE", "READ", "SPEND", "SPENT", "GROW", "GREW", "OPEN",
+        "OPENED", "WALK", "WALKED", "OFFER", "OFFERED", "REMEMBER", "REMEMBERED",
+        "LOVE", "LOVED", "CONSIDER", "CONSIDERED", "APPEAR", "APPEARED", "BUY",
+        "BOUGHT", "WAIT", "WAITED", "SERVE", "SERVED", "DIE", "DIED", "SEND",
+        "SENT", "EXPECT", "EXPECTED", "BUILD", "BUILT", "STAY", "STAYED", "FALL",
+        "FELL", "CUT", "REACH", "REACHED", "KILL", "KILLED", "REMAIN", "REMAINED",
+        "SUGGEST", "SUGGESTED", "RAISE", "RAISED", "PASS", "PASSED", "SELL",
+        "SOLD", "REQUIRE", "REQUIRED", "REPORT", "REPORTED", "DECIDE", "DECIDED",
+        "PULL", "PULLED", "AT", "IS", "IT", "ITS", "MY", "YOUR", "HIS", "HER",
+        "OUR", "US", "ME", "YOU", "HE", "SHE", "WE", "AM", "BE", "BEING", "SHALL",
+        "MUST", "OUGHT", "USED", "USE", "USING", "USES", "LIKE", "LIKED", "LIKING",
+        "WANT", "WANTED", "WANTING", "WANTS", "LOOK", "LOOKED", "LOOKING", "LOOKS",
+        "FIND", "FOUND", "FINDING", "FINDS", "GIVE", "GIVEN", "GIVES", "GIVING",
+        "TELL", "TOLD", "TELLING", "TELLS", "BECOME", "BECOMES", "BECOMING",
+        "LEAVE", "LEAVES", "LEAVING", "FEEL", "FEELS", "FEELING", "FELT", "PUTS",
+        "PUTTING", "BRING", "BRINGS", "BRINGING", "BROUGHT", "BEGIN", "BEGINS",
+        "BEGINNING", "BEGUN", "KEEP", "KEEPS", "KEEPING", "HOLD", "HOLDS",
+        "HOLDING", "WRITE", "WROTE", "WRITES", "WRITING", "WRITTEN", "STAND",
+        "STANDS", "STANDING", "HEAR", "HEARS", "HEARD", "HEARING", "LETS",
+        "LETTING", "MEAN", "MEANS", "MEANING", "SETS", "SETTING", "MEET", "MEETS",
+        "MEETING", "RUN", "RUNS", "RUNNING", "PAY", "PAYS", "PAYING", "SIT",
+        "SITS", "SAT", "SITTING", "SPEAK", "SPEAKS", "SPOKEN", "SPEAKING", "LIE",
+        "LIES", "LAY", "LAIN", "LYING", "LEAD", "LEADS", "LEADING", "READS",
+        "READING", "GROW", "GROWS", "GROWN", "GROWING", "LOSE", "LOSES", "LOSING",
+        "FALL", "FALLS", "FALLEN", "FALLING", "SEND", "SENDS", "SENDING", "BUILD",
+        "BUILDS", "BUILDING", "UNDERSTAND", "UNDERSTANDS", "UNDERSTANDING", "DRAW",
+        "DRAWS", "DREW", "DRAWN", "DRAWING", "DRIVE", "DRIVES", "DROVE", "DRIVEN",
+        "DRIVING", "BREAK", "BREAKS", "BROKE", "BROKEN", "BREAKING", "SPEND",
+        "SPENDS", "SPENDING", "HIT", "HITS", "HITTING", "CATCH", "CATCHES",
+        "CAUGHT", "CATCHING", "CHOOSE", "CHOOSES", "CHOSE", "CHOSEN", "CHOOSING",
+        "WEAR", "WEARS", "WORE", "WORN", "WEARING", "WIN", "WINS", "WON",
+        "WINNING", "OFFER", "OFFERS", "OFFERING", "STUDY", "STUDIES", "STUDIED",
+        "STUDYING", "SOUND", "SOUNDS", "SOUNDED", "SOUNDING", "NEAR", "NEARS",
+        "NEARED", "NEARING", "FIRE", "FIRES", "FIRED", "FIRING", "OK", "OKAY",
+        "YES", "YEAH", "YEP", "NAY", "NAH", "PLEASE", "THANK", "THANKS", "SORRY",
+        "EXCUSE", "PARDON", "WELCOME", "HELLO", "HI", "HEY", "GOODBYE", "BYE",
+        "GOOD", "BAD", "GREAT", "NICE", "FINE", "WELL", "BETTER", "BEST", "WORSE",
+        "WORST", "NEW", "OLD", "YOUNG", "BIG", "SMALL", "LARGE", "LONG", "SHORT",
+        "HIGH", "LOW", "FAST", "SLOW", "EARLY", "LATE", "HARD", "EASY",
+        "DIFFICULT", "SIMPLE", "FREE", "FULL", "EMPTY", "CLOSED", "CLOSE",
+        "WRONG", "CORRECT", "TRUE", "FALSE", "REAL", "FAKE", "DIFFERENT",
+        "POSSIBLE", "IMPOSSIBLE", "LIKELY", "UNLIKELY", "SURE", "CERTAIN",
+        "UNCERTAIN", "CLEAR", "OBVIOUS", "IMPORTANT", "SPECIAL", "MAIN", "USUAL",
+        "NORMAL", "COMMON", "POPULAR", "FAMOUS", "INTERESTING", "BORING", "FUN",
+        "FUNNY", "HAPPY", "SAD", "ANGRY", "MAD", "AFRAID", "SCARED", "WORRIED",
+        "NERVOUS", "EXCITED", "SURPRISED", "SHOCKED", "TIRED", "BUSY", "READY",
+        "DONE", "FINISHED", "STARTED", "BORN", "DEAD", "ALIVE", "SICK", "HEALTHY",
+        "STRONG", "WEAK", "RICH", "POOR", "EXPENSIVE", "CHEAP", "BEAUTIFUL",
+        "UGLY", "CLEAN", "DIRTY", "SAFE", "DANGEROUS", "QUIET", "LOUD", "SOFT",
+        "SMOOTH", "ROUGH", "DRY", "WET", "HOT", "COLD", "WARM", "COOL", "FRESH",
+        "STALE", "SWEET", "SOUR", "BITTER", "SALTY", "SPICY", "TASTY",
+        "DELICIOUS", "NASTY", "COMFORTABLE", "UNCOMFORTABLE", "HEAVY", "LIGHT",
+        "THICK", "THIN", "WIDE", "NARROW", "DEEP", "SHALLOW", "TALL", "TALLER",
+        "TALLEST", "SHORTER", "SHORTEST", "BIGGER", "BIGGEST", "SMALLER",
+        "SMALLEST", "LARGER", "LARGEST", "LONGER", "LONGEST", "OLDER", "OLDEST",
+        "NEWER", "NEWEST", "YOUNGER", "YOUNGEST", "FARTHER", "FURTHER",
+        "FURTHEST", "NEARER", "NEAREST", "CLOSER", "CLOSEST", "LATER", "LATEST",
+        "EARLIER", "EARLIEST", "FASTER", "FASTEST", "SLOWER", "SLOWEST", "QUICK",
+        "QUICKER", "QUICKEST", "SOON", "SOONER", "SOONEST", "OFTEN", "LESS",
+        "LEAST", "NONE", "NOTHING", "NOBODY", "EVERYONE", "EVERYBODY",
+        "EVERYTHING", "SOMEONE", "SOMEBODY", "SOMETHING", "ANYONE", "ANYBODY",
+        "ANYTHING", "EITHER", "NEITHER", "SEVERAL", "VARIOUS", "NUMEROUS",
+        "COUNTLESS", "INFINITE", "WHOLE", "ENTIRE", "COMPLETE", "TOTAL", "PART",
+        "PIECE", "BIT", "LOT", "TON", "TONS", "HEAP", "HEAPS", "PLENTY", "ENOUGH",
+        "LACK", "SHORTAGE", "SURPLUS", "EXCESS", "DEFICIT", "DEBT", "LOAN",
+        "CREDIT", "CASH", "MONEY", "CURRENCY", "COIN", "CHECK", "CHEQUE", "CARD",
+        "BANK", "ACCOUNT", "SAVE", "SAVINGS", "INVEST", "INVESTMENT", "INVESTOR",
+        "STOCK", "STOCKS", "SHARE", "SHARES", "BOND", "BONDS", "FUND", "FUNDS",
+        "ETF", "ETFS", "INDEX", "INDICES", "MARKET", "MARKETS", "TRADE", "TRADES",
+        "TRADER", "TRADING", "EXCHANGE", "EXCHANGES", "PRICE", "PRICES", "COST",
+        "COSTS", "VALUE", "VALUES", "WORTH", "AMOUNT", "SUM", "AVERAGE", "MEAN",
+        "MEDIAN", "MODE", "RANGE", "MINIMUM", "MAXIMUM", "MIN", "MAX", "LIMIT",
+        "STOP", "ORDER", "ORDERS", "BUY", "BUYS", "BOUGHT", "BUYING", "SELL",
+        "SELLS", "SOLD", "SELLING", "PURCHASE", "PURCHASED", "PURCHASING", "SALE",
+        "SALES", "PROFIT", "PROFITS", "LOSS", "LOSSES", "GAIN", "GAINS", "GAINED",
+        "EARN", "EARNS", "EARNED", "EARNING", "EARNINGS", "REVENUE", "REVENUES",
+        "INCOME", "INCOMES", "SALARY", "SALARIES", "WAGE", "WAGES", "PAYMENT",
+        "PAYMENTS", "BILL", "BILLS", "FEE", "FEES", "CHARGE", "CHARGES", "TAX",
+        "TAXES", "TAXED", "TAXING", "DUTY", "DUTIES", "TARIFF", "TARIFFS", "RATE",
+        "RATES", "RATIO", "RATIOS", "PERCENT", "PERCENTAGE", "POINT", "POINTS",
+        "BASIS", "BASE", "YIELD", "YIELDS", "RETURN", "RETURNS", "DIVIDEND",
+        "DIVIDENDS", "INTEREST", "INTERESTS", "COMPOUND", "COMPOUNDED", "GROWTH",
+        "GROWTHS", "INFLATION", "RECESSION", "DEPRESSION", "BOOM", "BUST",
+        "BUBBLE", "BUBBLES", "CRASH", "CRASHES", "CRASHED", "RECOVERY",
+        "RECOVERIES", "EXPANSION", "EXPANSIONS", "CONTRACTION", "CONTRACTIONS",
+        "PEAK", "PEAKS", "TROUGH", "TROUGHS", "CYCLE", "CYCLES", "TREND",
+        "TRENDS", "UPTREND", "DOWNTREND", "BULL", "BEAR", "BULLISH", "BEARISH",
+        "LONG", "SHORT", "SHORTS", "SHORTING", "COVER", "COVERS", "COVERED",
+        "COVERING", "MARGIN", "MARGINS", "LEVERAGE", "LEVERAGED", "OPTIONS",
+        "OPTION", "CALL", "CALLS", "PUT", "PUTS", "FUTURE", "FUTURES", "FORWARD",
+        "FORWARDS", "SWAP", "SWAPS", "HEDGE", "HEDGES", "HEDGED", "HEDGING",
+        "ARBITRAGE", "SPECULATION", "SPECULATIVE", "VOLATILE", "VOLATILITY",
+        "LIQUID", "LIQUIDITY", "SOLVENT", "SOLVENCY", "INSOLVENT", "BANKRUPT",
+        "BANKRUPTCY", "MERGER", "MERGERS", "ACQUISITION", "ACQUISITIONS",
+        "TAKEOVER", "TAKEOVERS", "SPINOFF", "SPINOFFS", "IPO", "IPOS", "OFFERING",
+        "OFFERINGS", "PLACEMENT", "PLACEMENTS", "PRIVATE", "PUBLIC", "LISTED",
+        "UNLISTED", "QUOTED", "OTC", "PINK", "SHEETS", "BULLETIN", "BOARD",
+        "NYSE", "NASDAQ", "AMEX", "LSE", "TSE", "HKEX", "SSE", "BSE", "NSE",
+        "ASX", "TSX", "EURONEXT", "DEUTSCHE", "BORSE", "BOERSE",
+    }
+    candidates = re.findall(r"\b([A-Z]{2,5})\b", query.upper())
+    for cand in candidates:
+        if cand not in _COMMON_WORDS:
+            return cand
+    return None
+
+
 class GhostChat:
 
     def __init__(self):
@@ -8044,22 +8217,8 @@ root.mainloop()
 
     def _extract_ticker(self, query: str) -> str | None:
         """Extract a stock ticker symbol from user query."""
-        import re
-        q = query.lower()
-        # Try to find explicit ticker patterns
-        # Known tickers check first
-        known = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL", "META", "NFLX",
-                 "AMD", "INTC", "CRM", "UBER", "COIN", "PLTR", "SNOW", "ROKU",
-                 "SPY", "QQQ", "DIA", "IWM", "VIX", "VOO", "VTI", "ARKK",
-                 "BTC", "ETH", "SOL", "XRP"]
-        for sym in known:
-            if sym.lower() in q:
-                return sym.upper()
-        # Pattern: 1-5 uppercase letters that look like tickers
-        m = re.search(r"\b([A-Z]{1,5})\b", query.upper())
-        if m:
-            return m.group(1)
-        return None
+        return extract_ticker(query)
+
 
     def handle_stock_price(self, query: str) -> str:
         """Quick spoken stock price + optional mini window."""
@@ -8286,7 +8445,7 @@ root.mainloop()
         except Exception as e:
             return f"I couldn't pull up platform info: {e}"
 
-    def handle_market_overview(self) -> str:
+    def handle_market_overview(self, query: str) -> str:
         """Market overview dashboard with major indices."""
         try:
             from modules.jarvis_finance import fetch_market_overview, format_market_overview

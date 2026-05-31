@@ -1,0 +1,25 @@
+{
+  "mode": "stock",
+  "stock": {
+    "source": "web",
+    "symbol": "TSLA",
+    "price": 435.79,
+    "change": 0.23,
+    "change_pct": 0.05,
+    "prev_close": 435.56,
+    "volume": 0,
+    "52_week_high": 498.83,
+    "52_week_low": 273.21,
+    "currency": "USD",
+    "company": "Tesla, Inc.",
+    "analysis": "up 0.1% today \u2014 relatively flat."
+  },
+  "news": [
+    "Get the latest Tesla, Inc. ( TSLA ) stock news and headlines to help you in your trading and investing decisions.",
+    "What&#x27;s going on at Tesla (NASDAQ:TSLA)? Read today&#x27;s TSLA news from trusted media outlets at MarketBeat.",
+    "Tesla ( TSLA ) Stock ; Extends Winning Streak as Europe Sales Rebound and FSD Risks Persist - CoinCentral 15 hours ago electrive.com",
+    "TSLA stock today: Tesla shares jumped over 8% as CEO Elon Musk announces AI5 chip progress and highlights ambitious growth plans including Robotaxi services and Full Self-Driving technology. Learn about Tesla&#x27;s future and stock price predictions.",
+    "See the latest on Tesla. From breaking news to in-depth reporting, Bloomberg tracks the full story in real time."
+  ],
+  "chart_path": null
+}

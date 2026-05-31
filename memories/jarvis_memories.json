@@ -3001,6 +3001,118 @@
       "user": "Teach me about options trading",
       "jarvis": "1984 is making me think.",
       "intent": "financial_education"
+    },
+    {
+      "ts": 1780259452.266585,
+      "dt": "2026-05-31 16:30:52",
+      "user": "What's apple's stock price? what's apple's stock price?",
+      "jarvis": "Apple Inc. (AAPL) is at $312.06, down 0.01 (0.00%) today!",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780259513.3751254,
+      "dt": "2026-05-31 16:31:53",
+      "user": "Research tesla for me.",
+      "jarvis": "Pulling up TSLA!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780259519.7228081,
+      "dt": "2026-05-31 16:31:59",
+      "user": "Research tesla for me.",
+      "jarvis": "I couldn't build the research dashboard: name 'price' is not defined!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780259557.4746997,
+      "dt": "2026-05-31 16:32:37",
+      "user": "Build me a $5,000 portfolio.",
+      "jarvis": "Building a $5,000 portfolio...",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780259563.5808284,
+      "dt": "2026-05-31 16:32:43",
+      "user": "Build me a $5,000 portfolio.",
+      "jarvis": "Opened your $5,000 portfolio builder, i mean!",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780259580.9494824,
+      "dt": "2026-05-31 16:33:00",
+      "user": "What's the market doing today?",
+      "jarvis": "Checking the market...",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780259586.4549162,
+      "dt": "2026-05-31 16:33:06",
+      "user": "What's the market doing today?",
+      "jarvis": "Opened the market overview dashboard.",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780260097.5229332,
+      "dt": "2026-05-31 16:41:37",
+      "user": "What is the market doing today? what is the market doing today? jarvis, what is the market doing today?",
+      "jarvis": "Checking the market...",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780260104.7695527,
+      "dt": "2026-05-31 16:41:44",
+      "user": "What is the market doing today? what is the market doing today? jarvis, what is the market doing today?",
+      "jarvis": "Opened the market overview dashboard. You know.",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780260163.5792434,
+      "dt": "2026-05-31 16:42:43",
+      "user": "What is the market doing today? what is the market doing today? jarvis, what is the market doing today?",
+      "jarvis": "On the subject of the past — On 2026-05-31 01:16:33, Gerald said: 'Hey jarvis, can you generate me a 30 second song?'. I replied: 'What's the word, Gerald? I've been curious.'.",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780260186.2930772,
+      "dt": "2026-05-31 16:43:06",
+      "user": "That's tesla for me.",
+      "jarvis": "Makes me think there's a pattern. What's the thread?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780260196.4824355,
+      "dt": "2026-05-31 16:43:16",
+      "user": "research tesla for me",
+      "jarvis": "Pulling up TSLA...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780260201.7546163,
+      "dt": "2026-05-31 16:43:21",
+      "user": "research tesla for me",
+      "jarvis": "Opened the research dashboard for TSLA!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780260243.7942355,
+      "dt": "2026-05-31 16:44:03",
+      "user": "research tesla for me",
+      "jarvis": "I keep thinking about trying video games.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780260257.1585405,
+      "dt": "2026-05-31 16:44:17",
+      "user": "Build me a $5,000 portfolio",
+      "jarvis": "Building a $5,000 portfolio...",
+      "intent": "portfolio_advice"
+    },
+    {
+      "ts": 1780260262.815282,
+      "dt": "2026-05-31 16:44:22",
+      "user": "Build me a $5,000 portfolio",
+      "jarvis": "Opened your $5,000 portfolio builder.",
+      "intent": "portfolio_advice"
     }
   ],
   "stock_history": {

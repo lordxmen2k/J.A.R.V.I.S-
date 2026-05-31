@@ -101,7 +101,7 @@ bar = tk.Frame(overview, bg=PANEL, bd=1, relief="solid")
 bar.pack(fill="x", padx=10, pady=(10, 5))
 for col, (label, value, val_color) in enumerate([
     ("Ticker", stock.get("symbol", "—"), FG),
-    ("Price", f"${price:,.2f}" if isinstance(price, (int, float)) else price, FG),
+    ("Price", f"${{price:,.2f}}" if isinstance(price, (int, float)) else price, FG),
     ("Change", f"{{sign}}{{change:,.2f}} ({{chg_pct:+.2f}}%)", color),
     ("Volume", f"{{stock.get('volume', 0):,}}", FG),
     ("Market Cap", (
@@ -137,7 +137,7 @@ for i, (label, value) in enumerate(stats):
     stats_frame.grid_columnconfigure(col, weight=1)
 
 # Analysis text
-analysis = tk.scrolledtext.ScrolledText(overview, wrap=tk.WORD, bg=PANEL, fg=FG, font=("Consolas", 11), padx=15, pady=15, height=8)
+analysis = scrolledtext.ScrolledText(overview, wrap=tk.WORD, bg=PANEL, fg=FG, font=("Consolas", 11), padx=15, pady=15, height=8)
 analysis.pack(fill="both", expand=True, padx=10, pady=5)
 analysis_text = stock.get("analysis", "No analysis available.")
 analysis.insert(tk.END, analysis_text)
@@ -146,7 +146,7 @@ analysis.config(state=tk.DISABLED)
 # News panel
 news_frame = tk.LabelFrame(overview, text="Recent Headlines", bg=BG, fg=FG, font=("Segoe UI", 10, "bold"), bd=1, relief="solid")
 news_frame.pack(fill="x", padx=10, pady=(5, 10))
-news_txt = tk.scrolledtext.ScrolledText(news_frame, wrap=tk.WORD, bg=PANEL, fg=FG, font=("Segoe UI", 10), padx=10, pady=10, height=6)
+news_txt = scrolledtext.ScrolledText(news_frame, wrap=tk.WORD, bg=PANEL, fg=FG, font=("Segoe UI", 10), padx=10, pady=10, height=6)
 news_txt.pack(fill="both", expand=True, padx=5, pady=5)
 for h in news:
     news_txt.insert(tk.END, f"• {{h}}\\n\\n")
@@ -193,7 +193,7 @@ def build_portfolio_dashboard(
     script_path = scripts_dir / f"finance_portfolio_{int(time.time())}.py"
 
     script = f'''import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, scrolledtext
 from PIL import Image, ImageTk
 import json
 
@@ -287,7 +287,7 @@ else:
 notes_tab = tk.Frame(notebook, bg=BG)
 notebook.add(notes_tab, text="Notes")
 
-txt = tk.scrolledtext.ScrolledText(notes_tab, wrap=tk.WORD, bg=PANEL, fg=FG, font=("Consolas", 11), padx=15, pady=15)
+txt = scrolledtext.ScrolledText(notes_tab, wrap=tk.WORD, bg=PANEL, fg=FG, font=("Consolas", 11), padx=15, pady=15)
 txt.pack(fill="both", expand=True, padx=10, pady=10)
 notes_text = """JARVIS Portfolio Notes
 {'='*50}
@@ -298,7 +298,7 @@ notes_text = """JARVIS Portfolio Notes
 • This is a starting point for your own research, not a guarantee of returns.
 
 Estimated 10-Year Growth (7% CAGR baseline):
-  ${budget:,.0f} today → ~${budget * (1.07 ** 10):,.0f} in 10 years (nominal, not inflation-adjusted)
+  ${{budget:,.0f}} today → ~${{budget * (1.07 ** 10):,.0f}} in 10 years (nominal, not inflation-adjusted)
 
 Past performance does not guarantee future results.
 """.format(budget=portfolio["budget"])
@@ -405,6 +405,8 @@ indices_frame = tk.Frame(root, bg=BG)
 indices_frame.pack(fill="x", padx=10, pady=5)
 
 for sym, info in market.items():
+    if not isinstance(info, dict):
+        continue
     card = tk.Frame(indices_frame, bg=PANEL, bd=1, relief="solid", padx=15, pady=10)
     card.pack(fill="x", pady=3)
     chg = info.get("change_pct", 0)
