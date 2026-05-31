@@ -294,7 +294,7 @@ _GENRE_RE = re.compile(
 )
 
 _VOCAL_RE = re.compile(
-    r"\b(vocal|vocals|singer|sing|singing|chorus|background\s+vocal|harmony|harmonies|lead\s+vocal|scat|lyrics|words)\b",
+    r"\b(vocal|vocals|singer|sing|singing|chorus|background\s+vocal|harmony|harmonies|lead\s+vocal|scat|lyrics|words|artist|performer)\b",
     re.IGNORECASE,
 )
 
@@ -354,16 +354,20 @@ def extract_artist_or_genre(query: str) -> tuple[Optional[str], Optional[str]]:
 
 def extract_vocal_request(query: str) -> dict:
     """Check if user requested vocals, and what type."""
-    has_vocals = bool(_VOCAL_RE.search(query))
-    has_female = bool(_FEMALE_RE.search(query))
-    has_male = bool(_MALE_RE.search(query))
+    q = query.lower()
+    has_vocals = bool(_VOCAL_RE.search(q))
+    # "Song" implies vocals unless explicitly "instrumental"
+    if "song" in q and "instrumental" not in q and "no vocal" not in q:
+        has_vocals = True
+    has_female = bool(_FEMALE_RE.search(q))
+    has_male = bool(_MALE_RE.search(q))
     return {
         "requested": has_vocals,
         "female": has_female,
         "male": has_male,
-        "lead": "lead" in query.lower() or "singer" in query.lower() or "vocalist" in query.lower(),
-        "chorus": "chorus" in query.lower() or "background" in query.lower() or "harmony" in query.lower(),
-        "lyrics": "lyrics" in query.lower() or "words" in query.lower() or "sing" in query.lower(),
+        "lead": "lead" in q or "singer" in q or "vocalist" in q or "artist" in q,
+        "chorus": "chorus" in q or "background" in q or "harmony" in q,
+        "lyrics": "lyrics" in q or "words" in q or "sing" in q,
     }
 
 

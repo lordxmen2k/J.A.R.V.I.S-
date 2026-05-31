@@ -402,18 +402,18 @@ Context persists across follow-ups:
 
 ### 🆚 v1 vs v2
 
-| | v1 | v2 | v5 | v6 |
-|---|---|---|---|---|---|
-| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` | `jarvis_ghost_chat_v6.py` |
-| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 | Same as v2 |
-| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 | Same as v2 |
-| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 | Same as v2 |
-| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 | Same as v2 |
-| Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 |
-| Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 |
-| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 |
-| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS — JARVIS's actual voice pitch-shifted and resynthesized** |
-| Self-repair | None | None | **Auto-fixes missing imports and directories, diagnoses errors** | Same as v5 |
+| | v1 | v2 | v5 | v6 | v7 |
+|---|---|---|---|---|---|---|
+| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` | `jarvis_ghost_chat_v6.py` | `jarvis_ghost_chat_v7.py` |
+| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 | Same as v2 | Same as v2 |
+| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 | Same as v2 | Same as v2 |
+| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 | Same as v2 | Same as v2 |
+| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 | Same as v2 | Same as v2 |
+| Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 | Same as v2 |
+| Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 | Same as v2 |
+| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 | Same as v5 |
+| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS pitch-shift** | **Bark neural vocals + numpy instrumentals — genuinely human-sounding singing** |
+| Self-repair | None | None | **Auto-fixes missing imports and directories, diagnoses errors** | Same as v5 | Same as v5 |
 
 All files are preserved. Run whichever version you prefer.
 
@@ -439,44 +439,45 @@ Backups go to `.jarvis_tools/backups/`. Repair logs go to `.jarvis_tools/repairs
 
 ---
 
-## 🆕 JARVIS Ghost v6 — PyWORLD Vocal Engine
+## 🆕 JARVIS Ghost v7 — Bark Neural Vocal Engine
 
-**`jarvis_ghost_chat_v6.py`** is the evolution of v5 with a completely rebuilt vocal system. JARVIS no longer synthesizes vowels from sine waves — he **sings through his own voice** using pitch-shifting and formant manipulation.
+**`jarvis_ghost_chat_v7.py`** is the evolution. JARVIS now sings with **genuinely human-sounding vocals** powered by Suno Bark — a neural audio model trained on real human singing and speech.
 
-### 🎙️ How V6 Vocals Work
+### 🎙️ How V7 Works
 
-Instead of phoneme-based drone synthesis (V5), V6 uses a **two-pass pipeline**:
+V7 is a **hybrid pipeline**: proven numpy instrumentals + state-of-the-art neural vocals.
 
-1. **Instrumental track** — Synthesized from scratch (numpy): melody, bass, chords, drums
-2. **Vocal track** — Built from JARVIS's actual speech:
-   - **Edge TTS** generates natural speech for each lyric phrase
-   - **pyworld** analyzes the speech: pitch contour, spectral envelope, aperiodicity
-   - **Pitch mapping** shifts the detected pitch to match each melody note
-   - **Formant shifting** transforms vocal character (male → female via frequency axis scaling)
-   - **Resynthesis** rebuilds the audio with new pitch + formants
-   - **Chorus layers** add detuned harmony copies for depth
+1. **Instrumental track** — Synthesized from scratch with numpy (V5 engine): melody, bass, chords, drums. Fast, CPU-based, genre-authentic.
+2. **Lyrics** — JARVIS writes original verses and choruses with genre-appropriate rhyme schemes.
+3. **Vocal track** — **Suno Bark** generates singing:
+   - Lyric lines wrapped in `♪` musical notation
+   - 10 voice presets: male (speakers 0-5) and female (speakers 6-9)
+   - Neural model trained on real human voices → sounds genuinely human
+   - Long lyrics split into chunks, concatenated
+4. **Mix** — pydub overlays vocals on the instrumental with ducking (music dips when vocals are present)
 
-**The result:** JARVIS's own recognizable voice, pitch-shifted to sing melodies, with authentic male/female/chorus character. It sounds like a vocoder — synthetic but clearly vocal, clearly JARVIS.
+**The result:** A complete song with a synthesized backing track and **neural vocals that sound like a real person singing**. Not a vocoder. Not a robot. A voice.
 
 ### Voice Types
 
-| Type | How it's made |
-|---|---|
-| **Male lead** | JARVIS's default TTS voice, pitch-matched to melody, formants slightly darkened |
-| **Female lead** | Aria TTS voice (female), pitch-matched, formants brightened |
-| **Chorus** | Female voice layered behind with +3% pitch detune and reduced volume |
+| Type | Bark Preset | Character |
+|---|---|---|
+| **Male lead** | `v2/en_speaker_0-5` | Natural male voice, various timbres |
+| **Female lead** | `v2/en_speaker_6-9` | Natural female voice, various timbres |
 
 ### What You Can Ask
 
 | What you say | What happens |
 |---|---|
-| "Write me a reggae song with female vocals" | Female TTS → pyworld pitch-shift to melody → plays |
-| "Male lead with female chorus" | Two-pass: male lead + female harmony layer, both pitch-shifted |
-| "Do whatever you want — sing something" | JARVIS picks genre, writes lyrics, generates his own vocal performance |
+| "Write me a reggae song with female vocals" | Blues instrumental + Bark female voice singing original lyrics |
+| "Male lead with female chorus" | Male Bark voice on verses, female Bark voice layered as harmony |
+| "Do whatever you want — sing something" | JARVIS picks genre, writes lyrics, sings with Bark |
 
-**V6 falls back to V5 phoneme synthesis** if pyworld or Edge TTS are unavailable.
+**V7 falls back to V6 → V5** if Bark is unavailable. The song always plays.
 
-**Data lives in:** `modules/jarvis_music_v6.py` (imports shared theory from `modules/jarvis_music.py`)
+**GPU memory:** Bark uses ~4GB VRAM. Models load lazily on first use (~2GB download). After vocal generation, GPU memory is freed automatically.
+
+**Data lives in:** `modules/jarvis_music_v7.py` (imports shared theory from `modules/jarvis_music.py`)
 
 ---
 
@@ -505,8 +506,9 @@ A 1280×720 PyOpenGL visualization with:
 | `jarvis_ui_holographic.py` | OpenGL holographic visualization |
 | `modules/jarvis_finance.py` | **(v5+)** Stock data, technicals, portfolio builder, market overview, news |
 | `modules/jarvis_finance_ui.py` | **(v5+)** Dashboard generators — charts, tables, dark-themed tkinter windows |
-| `modules/jarvis_music.py` | **(v5)** Music composition engine — lyrics, instrumental, phoneme vocal synthesis |
-| `modules/jarvis_music_v6.py` | **(v6)** PyWORLD + Edge TTS vocal pipeline — pitch/formant resynthesis |
+| `modules/jarvis_music.py` | **(v5+)** Music composition engine — lyrics, instrumental, phoneme synthesis |
+| `modules/jarvis_music_v6.py` | **(v6)** PyWORLD + Edge TTS vocal pipeline |
+| `modules/jarvis_music_v7.py` | **(v7)** Bark neural vocals + numpy instrumentals + pydub mixing |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
 | `jarvis_preferences.json` | Ring 2 learned preferences and cluster weights |
 | `jarvis_config.json` | Audio, TTS, and Whisper configuration |
@@ -543,8 +545,8 @@ pip install cryptography
 # Financial advisor (v5)
 pip install yfinance matplotlib pandas
 
-# Music composer V6 — vocal resynthesis
-pip install pyworld soundfile
+# Music composer V7 — Bark neural vocals
+pip install git+https://github.com/suno-ai/bark.git pydub
 
 # FFmpeg must be on PATH (for audio playback)
 # Download from https://ffmpeg.org/download.html
@@ -582,7 +584,7 @@ JARVIS will:
 5. Open the holographic UI (if dependencies are installed)
 6. Say hello and start listening
 
-**Ask him for music.** In v6, JARVIS sings through his own voice — pitch-shifted and resynthesized via pyworld. Ask for male lead, female vocals, or a chorus layer.
+**Ask him for music.** In v7, JARVIS sings with genuinely human-sounding neural vocals via Suno Bark. Ask for male lead, female vocals, or let him choose his own style.
 
 **Talk to him.** He wakes on voice activity. No wake word needed during active conversation, though you can always say "Hey JARVIS" to get his attention.
 
