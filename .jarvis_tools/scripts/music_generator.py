@@ -23,7 +23,7 @@ def sine_wave(freq, duration, amplitude=0.3):
 def rest(duration):
     return np.zeros(int(SAMPLE_RATE * duration))
 
-random.seed(1780201224)
+random.seed(1780204665)
 melody = []
 lengths = [0.25, 0.5, 0.5, 0.5, 1.0]
 
@@ -41,9 +41,9 @@ if peak > 0:
 audio = np.int16(audio * 32767)
 
 os.makedirs(r"G:\Python Projects\J.A.R.V.I.S\.jarvis_tools\outputs\melodies", exist_ok=True)
-with wave.open(r"G:\Python Projects\J.A.R.V.I.S\.jarvis_tools\outputs\melodies\melody_1780201224.wav", 'w') as wf:
+with wave.open(r"G:\Python Projects\J.A.R.V.I.S\.jarvis_tools\outputs\melodies\melody_1780204665.wav", 'w') as wf:
     wf.setnchannels(1)
     wf.setsampwidth(2)
     wf.setframerate(SAMPLE_RATE)
     wf.writeframes(audio.tobytes())
-print("Melody saved to:", r"G:\Python Projects\J.A.R.V.I.S\.jarvis_tools\outputs\melodies\melody_1780201224.wav")
+print("Melody saved to:", r"G:\Python Projects\J.A.R.V.I.S\.jarvis_tools\outputs\melodies\melody_1780204665.wav")

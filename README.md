@@ -260,6 +260,68 @@ JARVIS can audit your Windows system security and fix issues interactively.
 
 **Data:** Pending fixes stored in `jarvis_memories.json` so they survive restarts.
 
+### 📈 Financial Advisor *(v5)*
+JARVIS is now your hands-on financial analyst. No API keys. No subscriptions. Real data, real charts, real advice.
+
+**What you can ask:**
+
+| What you say | What happens |
+|---|---|
+| "What's Apple's stock price?" | Speaks current price with comparison and mood |
+| "Research Tesla for me" | Opens dashboard: Overview · Chart · Technicals · News |
+| "Build me a $5000 portfolio" | Opens dashboard: Allocation table + 10-year projection |
+| "Teach me about options trading" | Opens scrollable education window |
+| "What's the market doing today?" | Opens SPY · QQQ · DIA · VIX overview dashboard |
+| "What's the best trading platform?" | Speaks comparison of brokers with fee breakdown |
+
+**Dashboard features:**
+- **Stock Research** — Price, SMAs, RSI, MACD, Bollinger Bands, volume, 52-week range, recent news headlines
+- **Portfolio Builder** — Diversified allocation across sectors, risk-adjusted, with compound-growth projection chart
+- **Market Overview** — Major indices, trend direction, volatility (VIX), spoken summary
+- **Education** — Options, futures, dividends, technical analysis, day trading, explained in plain language
+- **Dark themed** — `#1a1a2e` background, `#00d4aa` for gains, `#ff4757` for losses
+
+**Data sources:** yfinance (primary) → Yahoo Finance web API → quote page scraping → DuckDuckGo news. All free, no keys.
+
+**Data lives in:** `modules/jarvis_finance.py`, `modules/jarvis_finance_ui.py`
+
+---
+
+### 🎵 Music Composer *(v5)*
+JARVIS composes original music from pure code. No samples. No DAW. Just signal mathematics. He researches the artist or genre, narrates his entire creative process, and plays the result.
+
+**What you can ask:**
+
+| What you say | What happens |
+|---|---|
+| "Write me a reggae song in the style of Bob Marley" | Researches Marley's sound, narrates each step, plays the composition |
+| "Generate me a 30 second jazz melody" | Parses duration, builds a jazz-scale melody with walking bass, plays it |
+| "Create me a classical piece like Mozart" | A minor, allegro, Alberti bass, strings — all synthesized from waveforms |
+| "Make me a song with female vocals" | Adds formant-synthesized lead vocal, explains the vocal design |
+| "Do whatever you want — sing something" | JARVIS picks his own genre from his taste profile and composes freely |
+
+**How it works:**
+1. **Parses your request** — extracts duration, artist, genre, vocal preferences
+2. **Researches the style** — web search + social media (X, Instagram) for artist characteristics
+3. **Falls back to memory** — built-in database of 15+ genres with BPM, key, scale, instruments, rhythm
+4. **Narrates the process** — speaks every step like a real composer: *"Building the guitar layers now... That signature offbeat chop — got it."*
+5. **Synthesizes from scratch** — sine, square, sawtooth, triangle, noise, formant vocals, ADSR envelopes, percussion, chord pads
+6. **Plays it back** — through your speakers immediately
+
+**Music theory engine:**
+- 8 scale types: major, minor, blues, pentatonic, harmonic minor, dorian, mixolydian
+- Genre-authentic chord progressions: ii-V-I (jazz), i-IV-i-V (reggae), I-V-vi-IV (pop), circle of fifths (classical)
+- Multi-track mixing: melody, bass, chord pad, drums, vocals
+- Instrument timbres synthesized per genre: warm organ for reggae, saw brass for funk, floating pads for ambient
+
+**Vocal synthesis:**
+- Formant-based vowel tones (ah, ee, oo, oh, eh) with vibrato
+- Male/female voicing via formant frequency shifting
+- Scat vocals for jazz
+- No words — phoneme-like melodic singing that follows the composition
+
+**Data lives in:** `modules/jarvis_music.py`
+
 ---
 
 ## 🆕 JARVIS Ghost v2 — Autonomous Agent
@@ -334,17 +396,40 @@ Context persists across follow-ups:
 
 ### 🆚 v1 vs v2
 
-| | v1 | v2 |
-|---|---|---|
-| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` |
-| Memory | Stores facts | Stores facts + evaluates relevance |
-| Autonomous thoughts | Fire randomly | Respect conversation state, no drifting while talking |
-| Chat responses | Philosophical banks | Contextual, social, natural |
-| Self-awareness | None | Mood, personality, opinions, goals, dreams |
-| Privacy | None | Encrypted private thoughts, free will to share or not |
-| Follow-ups | Often miss context | Track last 20 turns, resolve "that book", "it", etc. |
+| | v1 | v2 | v5 |
+|---|---|---|---|
+| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` |
+| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 |
+| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 |
+| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 |
+| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 |
+| Privacy | None | Encrypted private thoughts | Same as v2 |
+| Follow-ups | Often miss context | Track last 20 turns | Same as v2 |
+| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** |
+| Music composer | Basic random melody | Basic random melody | **Genre-aware, artist-researched, multi-track, vocals, narrated flow** |
+| Self-repair | None | None | **Auto-fixes missing imports and directories, diagnoses errors** |
 
-Both files are preserved. Run whichever version you prefer.
+All files are preserved. Run whichever version you prefer.
+
+---
+
+## 🆕 JARVIS Ghost v5 — Financial Advisor + Self-Repair
+
+**`jarvis_ghost_chat_v5.py`** adds two major systems on top of v2's autonomous agent:
+
+### 📈 Financial Intelligence
+Everything in the Financial Advisor section above — stock research dashboards with technical indicators, portfolio building with projections, market overview, trading education, and platform comparisons. Complex queries open dark-themed tkinter dashboards. Simple queries (single stock price) are spoken naturally.
+
+### 🔧 Self-Repair System
+JARVIS can fix his own code when things break:
+
+| Error type | What he does |
+|---|---|
+| `NameError` (missing import) | Auto-adds the import, backs up the file, retries |
+| `FileNotFoundError` (missing directory) | Auto-creates the directory, retries |
+| Any other error | Generates a detailed diagnosis report with hints |
+
+Backups go to `.jarvis_tools/backups/`. Repair logs go to `.jarvis_tools/repairs/`.
 
 ---
 
@@ -366,17 +451,23 @@ A 1280×720 PyOpenGL visualization with:
 |---|---|
 | `jarvis_ghost_chat_v1.py` | Original — stable, well-tested |
 | `jarvis_ghost_chat_v2.py` | **Autonomous agent** — free will, self-model, private thoughts, contextual chat |
+| `jarvis_ghost_chat_v5.py` | **Financial advisor + self-repair** — everything in v2 plus dashboards and auto-fixes |
 | `ghost_manifold_quantum.py` | The brain — 16-node quantum oscillator with resonance detection |
 | `jarvis_memory_rings.py` | Three-ring memory system (knowledge, preferences, live state) |
 | `jarvis_voice_mirror.py` | Speech DNA harvester and response remixer |
 | `jarvis_ui_holographic.py` | OpenGL holographic visualization |
+| `modules/jarvis_finance.py` | **(v5)** Stock data, technicals, portfolio builder, market overview, news |
+| `modules/jarvis_finance_ui.py` | **(v5)** Dashboard generators — charts, tables, dark-themed tkinter windows |
+| `modules/jarvis_music.py` | **(v5)** Music composition engine — research, synthesis, vocals, narration |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
 | `jarvis_preferences.json` | Ring 2 learned preferences and cluster weights |
 | `jarvis_config.json` | Audio, TTS, and Whisper configuration |
 | `hobbies/jarvis_hobbies.json` | JARVIS's autonomous hobbies and discoveries |
 | `hobbies/jarvis_reading.json` | JARVIS's reading list, thoughts, and genre taste |
-| `hobbies/jarvis_self.json` | **(v2)** JARVIS's mood, personality, opinions, goals, dreams, private thoughts |
+| `hobbies/jarvis_self.json` | **(v2+)** JARVIS's mood, personality, opinions, goals, dreams, private thoughts |
 | `drawings/` | Saved drawings from the draw command |
+| `.jarvis_tools/backups/` | **(v5)** Auto-created code backups from self-repair |
+| `.jarvis_tools/repairs/` | **(v5)** Timestamped diagnosis reports |
 
 ---
 
@@ -401,6 +492,9 @@ pip install Pillow
 # Private thought encryption (v2)
 pip install cryptography
 
+# Financial advisor (v5)
+pip install yfinance matplotlib pandas
+
 # FFmpeg must be on PATH (for audio playback)
 # Download from https://ffmpeg.org/download.html
 ```
@@ -419,7 +513,10 @@ Also required: **ffplay** (comes with FFmpeg) on your system PATH.
 # Clone or navigate to the project folder
 cd J.A.R.V.I.S
 
-# Run JARVIS v2 (autonomous agent)
+# Run JARVIS v5 (financial advisor + self-repair)
+python jarvis_ghost_chat_v5.py
+
+# Or run JARVIS v2 (autonomous agent)
 python jarvis_ghost_chat_v2.py
 
 # Or run JARVIS v1 (original stable version)
@@ -433,6 +530,8 @@ JARVIS will:
 4. Load his self-model, hobbies, and reading list
 5. Open the holographic UI (if dependencies are installed)
 6. Say hello and start listening
+
+**Ask him for music.** He researches artists, explains his process, and plays original compositions synthesized from pure code.
 
 **Talk to him.** He wakes on voice activity. No wake word needed during active conversation, though you can always say "Hey JARVIS" to get his attention.
 
@@ -497,6 +596,38 @@ Create `jarvis_config.json` in the project folder:
 >
 > **You:** "Okay, thank you."  
 > **JARVIS:** "No problem."
+
+### v5 — Financial Advisor
+
+> **You:** "Hey JARVIS, what's Apple's stock price?"  
+> **JARVIS:** "AAPL is sitting at 198 bucks right now. That's up a couple from the 194 I saw before. Could keep climbing, could stall — the market's been moody lately."
+>
+> **You:** "Research Tesla for me"  
+> **JARVIS:** "Pulling up Tesla's full picture..." *(dark dashboard opens with Overview, Chart, Technicals, and News tabs)*
+>
+> **You:** "Build me a $5000 portfolio"  
+> **JARVIS:** "Putting something together for you..." *(portfolio dashboard opens with sector allocation table and 10-year growth projection)*
+>
+> **You:** "Teach me about options"  
+> **JARVIS:** "Options 101 coming up..." *(scrollable education window opens with examples and key terms)*
+>
+> **You:** "What's the market doing today?"  
+> **JARVIS:** "Let's see what the tape says..." *(market overview dashboard opens with SPY, QQQ, DIA, and VIX)*
+
+### v5 — Music Composer
+
+> **You:** "Write me a reggae song in the style of Bob Marley, 30 seconds"  
+> **JARVIS:** "Alright, I'm going to compose a reggae piece in the style of Bob Marley. Let me look him up first."  
+> **JARVIS:** "So Marley works in A minor, around 75 BPM. Roots reggae with conscious lyrics feel, one-drop drums. I'm taking notes."  
+> **JARVIS:** "Building the guitar, bass, organ layers now. Starting with the foundation."  
+> **JARVIS:** "That signature offbeat chop on the guitar — got it."  
+> **JARVIS:** "Mixing everything together now. Balancing the levels."  
+> **JARVIS:** "Done. 30 seconds of reggae sound. Here's what I came up with."  
+> *(music plays)*
+>
+> **You:** "Do whatever you want — sing something"  
+> **JARVIS:** "I'm feeling a funk vibe. Let me pull up the characteristics."  
+> *(JARVIS chooses his own genre, composes, and plays it)*
 
 ### Autonomous Drifting (Only in Silence)
 

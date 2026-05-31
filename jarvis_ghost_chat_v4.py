@@ -3971,6 +3971,11 @@ def detect_intent(text: str) -> dict:
         "secure": -4, "security": -4, "safe": -4, "protect": -4,
         "firewall": -3, "defender": -3, "antivirus": -3, "virus": -3,
         "hackers": -3, "malware": -3, "bitlocker": -3, "encryption": -3,
+        # Music commands are NOT greetings
+        "song": -5, "melody": -5, "tune": -5, "beat": -5,
+        "compose": -5, "generate": -4, "music": -4, "write me": -4,
+        "style of": -4, "in the style": -4, "like mozart": -4,
+        "like beethoven": -4, "like marley": -4, "seconds": -3, "minutes": -3,
         # Social check-ins are NOT greetings — they're conversation openers
         "how's it going": -10, "how is it going": -10,
         "how are you": -10, "how've you been": -10,
@@ -4137,10 +4142,30 @@ def detect_intent(text: str) -> dict:
 
     # -- create_music --
     _CREATE_MUSIC_KW = {
-        "write me a melody": 5, "compose a song": 5, "generate music": 5,
-        "make a melody": 5, "create a song": 5, "write a song": 5,
-        "play a melody": 4, "make music": 4, "compose music": 5,
-        "melody": 3, "song": 3, "tune": 3, "beat": 3,
+        # High-weight phrases
+        "write me a": 5, "write me": 5,
+        "compose a": 5, "compose me": 5,
+        "generate a": 5, "generate me": 5,
+        "create a": 5, "create me": 5,
+        "make a": 5, "make me": 5,
+        "play a": 4, "play me": 4,
+        "write a song": 5, "write a melody": 5, "write a tune": 5,
+        "compose a song": 5, "compose a melody": 5,
+        "generate music": 5, "generate a song": 5, "generate a melody": 5,
+        "make music": 4, "make a song": 5, "make a melody": 5,
+        "create music": 4, "create a song": 5, "create a melody": 5,
+        # Core nouns (lower weight — need context)
+        "song": 3, "melody": 3, "tune": 3, "beat": 3, "composition": 4,
+        # Style/genre keywords boost
+        "style of": 3, "in the style": 3, "like": 2, "similar to": 3,
+        "inspired by": 3, "type of": 2, "genre": 2,
+        "mozart": 3, "beethoven": 3, "bach": 3, "chopin": 3,
+        "marley": 3, "bob marley": 4, "reggae": 3,
+        "jazz": 3, "blues": 3, "rock": 3, "classical": 3,
+        "electronic": 3, "ambient": 3, "hip hop": 3, "rap": 3,
+        # Duration keywords
+        "second": 2, "seconds": 2, "minute": 2, "minutes": 2,
+        "sec": 2, "min": 2,
     }
     scores["create_music"] = sum(w for kw, w in _CREATE_MUSIC_KW.items() if kw in t)
 
