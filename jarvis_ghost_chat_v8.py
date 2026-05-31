@@ -8702,11 +8702,11 @@ root.mainloop()
 
 if __name__ == "__main__":
     print("=" * 62, flush=True)
-    print("  JARVIS Ghost v7 — Autonomous conversational agent + Bark vocals", flush=True)
+    print("  JARVIS Ghost v8 — Autonomous conversational agent + Edge TTS vocals", flush=True)
     print("  Ghost brain  •  VocalContextBank  •  Compound thoughts  •  Free will", flush=True)
     print("  SelfRepair  •  Auto-fix  •  Self-diagnosis", flush=True)
     print("  Financial Advisor  •  Stock Research  •  Portfolio Builder", flush=True)
-    print("  Music Composer V7  •  Bark Neural Vocals  •  Numpy Instrumentals", flush=True)
+    print("  Music Composer V8  •  Edge TTS Vocals  •  Numpy Instrumentals", flush=True)
     print("=" * 62, flush=True)
 
     chat = GhostChat()

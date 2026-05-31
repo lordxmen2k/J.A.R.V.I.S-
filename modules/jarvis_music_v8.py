@@ -42,7 +42,7 @@ except Exception:
 # ══════════════════════════════════════════════════════════════════════════════
 
 SAMPLE_RATE = 44100
-DEFAULT_DURATION = 10.0
+DEFAULT_DURATION = 60.0
 
 JARVIS_MUSIC_PREFERENCES = {
     "favorite_genres": ["ambient", "electronic", "classical", "jazz"],
@@ -516,6 +516,14 @@ _RHYME_PAIRS = {
 #  QUERY PARSING
 # ── ═════════════════════════════════════════════════════════════════════════
 
+_WORD_TO_NUM = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20,
+    "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+    "half": 0.5, "quarter": 0.25,
+}
+
 _DURATION_RE = re.compile(
     r"(\d+(?:\.\d+)?)\s*(seconds?|secs?|s)\b|\b(\d+(?:\.\d+)?)\s*(minutes?|mins?|m)\b",
     re.IGNORECASE,
@@ -542,8 +550,11 @@ _MALE_RE = re.compile(r"\b(male|man|men|boy|boys|guy|guys|dude)\b", re.IGNORECAS
 
 def extract_duration(query: str) -> float:
     """Extract duration in seconds from natural language."""
+    q = query.lower()
     total = 0.0
     found = False
+
+    # Numeric patterns: "30 seconds", "2 minutes"
     for m in _DURATION_RE.finditer(query):
         g = m.groups()
         if g[0] and g[1]:
@@ -552,6 +563,21 @@ def extract_duration(query: str) -> float:
         elif g[2] and g[3]:
             total += float(g[2]) * 60.0
             found = True
+
+    # Written-out numbers: "one minute", "half a minute", "twenty seconds"
+    if not found:
+        for word, num in _WORD_TO_NUM.items():
+            # "one minute", "two minutes", "half a minute", "a half minute"
+            if re.search(rf"\b{word}(\s+a)?\s+(minute|min|minutes)\b", q):
+                total = num * 60.0
+                found = True
+                break
+            # "one second", "ten seconds"
+            if re.search(rf"\b{word}\s+(second|sec|seconds)\b", q):
+                total = num
+                found = True
+                break
+
     if found:
         return min(total, 120.0)
     return DEFAULT_DURATION
