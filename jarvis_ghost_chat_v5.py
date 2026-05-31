@@ -6448,6 +6448,19 @@ root.mainloop()
                 say(line)
                 time.sleep(0.8)  # brief pause between steps
 
+            # If there are lyrics, speak the title and preview, then print full lyrics
+            lyrics = result.get("lyrics")
+            lyrics_text = result.get("lyrics_text")
+            if lyrics and lyrics_text:
+                title = lyrics.title
+                say(f"The song is called '{title}'. Here's what I'm singing.")
+                time.sleep(0.3)
+                # Print full lyrics to console
+                print(f"\n  ═══ '{title}' ═══", flush=True)
+                for line in lyrics_text.split("\n"):
+                    print(f"    | {line}", flush=True)
+                print(f"  ═══{'=' * (len(title) + 4)}═══\n", flush=True)
+
             # Play the result
             try:
                 import wave
@@ -6481,19 +6494,23 @@ root.mainloop()
                     parts.append("chorus")
                 vox_str = f" with {' + '.join(parts)}"
 
+            title_str = ""
+            if lyrics and lyrics.title:
+                title_str = f" '{lyrics.title}'"
+
             if let_jarvis_choose:
                 return (
-                    f"That's my {genre} piece{vox_str}. {dur_str} long. "
+                    f"That's my {genre} piece{title_str}{vox_str}. {dur_str} long. "
                     f"Saved it to {output_wav.name}."
                 )
             elif artist:
                 return (
-                    f"There's your {genre} composition in the style of {artist}{vox_str}. "
+                    f"There's your {genre} composition{title_str} in the style of {artist}{vox_str}. "
                     f"{dur_str}. Saved to {output_wav.name}."
                 )
             else:
                 return (
-                    f"There's your {dur_str} {genre} composition{vox_str}. "
+                    f"There's your {dur_str} {genre} composition{title_str}{vox_str}. "
                     f"Saved to {output_wav.name}."
                 )
 

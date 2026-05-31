@@ -294,19 +294,22 @@ JARVIS composes original music from pure code. No samples. No DAW. Just signal m
 
 | What you say | What happens |
 |---|---|
-| "Write me a reggae song in the style of Bob Marley" | Researches Marley's sound, narrates each step, plays the composition |
+| "Write me a reggae song in the style of Bob Marley" | Researches Marley's sound, writes original lyrics, narrates each step, sings and plays it |
 | "Generate me a 30 second jazz melody" | Parses duration, builds a jazz-scale melody with walking bass, plays it |
 | "Create me a classical piece like Mozart" | A minor, allegro, Alberti bass, strings — all synthesized from waveforms |
-| "Make me a song with female vocals" | Adds formant-synthesized lead vocal, explains the vocal design |
-| "Do whatever you want — sing something" | JARVIS picks his own genre from his taste profile and composes freely |
+| "Make me a song with female vocals" | Generates lyrics, synthesizes each word phoneme-by-phoneme at melody pitch |
+| "Write me a hip hop track with male lead and female chorus" | Multi-voice: male lead vocal + female harmony layer, both singing original lyrics |
+| "Do whatever you want — sing something" | JARVIS picks his own genre from his taste profile, writes lyrics, composes freely |
 
 **How it works:**
-1. **Parses your request** — extracts duration, artist, genre, vocal preferences
+1. **Parses your request** — extracts duration, artist, genre, vocal preferences (male/female/lead/chorus)
 2. **Researches the style** — web search + social media (X, Instagram) for artist characteristics
-3. **Falls back to memory** — built-in database of 15+ genres with BPM, key, scale, instruments, rhythm
-4. **Narrates the process** — speaks every step like a real composer: *"Building the guitar layers now... That signature offbeat chop — got it."*
-5. **Synthesizes from scratch** — sine, square, sawtooth, triangle, noise, formant vocals, ADSR envelopes, percussion, chord pads
-6. **Plays it back** — through your speakers immediately
+3. **Falls back to memory** — built-in database of 15+ genres with BPM, key, scale, instruments, rhythm, lyric themes
+4. **Writes original lyrics** — JARVIS generates verses and choruses with genre-appropriate rhyme schemes from his own word pools
+5. **Narrates the process** — speaks every step: *"I'm writing lyrics for this one. I'm calling it 'Rise Together'. Building the guitar layers now..."*
+6. **Synthesizes the instrumental** — sine, square, sawtooth, triangle, noise, percussion, chord pads per genre
+7. **Synthesizes the vocals** — each word broken into phonemes, vowels become pitched formant tones, consonants become clicks/noise. Male/female/chorus voices with distinct pitch ranges and formant profiles
+8. **Prints lyrics + plays** — full lyrics displayed in console, then the complete track plays through your speakers
 
 **Music theory engine:**
 - 8 scale types: major, minor, blues, pentatonic, harmonic minor, dorian, mixolydian
@@ -315,10 +318,13 @@ JARVIS composes original music from pure code. No samples. No DAW. Just signal m
 - Instrument timbres synthesized per genre: warm organ for reggae, saw brass for funk, floating pads for ambient
 
 **Vocal synthesis:**
-- Formant-based vowel tones (ah, ee, oo, oh, eh) with vibrato
-- Male/female voicing via formant frequency shifting
-- Scat vocals for jazz
-- No words — phoneme-like melodic singing that follows the composition
+- **Phoneme-based singing** — each lyric word is split into phonemes (vowels + consonants) and synthesized individually
+- **Vowels** — sustained formant tones at melody pitch with vibrato (ah/ee/oo/oh/eh profiles)
+- **Consonants** — plosives (clicks), sibilants (noise bursts), nasals (buzz), liquids (pitched tones)
+- **Male voice** — lower pitch, darker formants (0.75x pitch, 0.85x formant shift)
+- **Female voice** — higher pitch, brighter formants (1.5x pitch, 1.2x formant shift)
+- **Chorus layer** — detuned voices (+/-2%) for harmonic depth
+- **Lyrics engine** — generates original verses/choruses with AABB/ABAB/AABA/AAA rhyme schemes
 
 **Data lives in:** `modules/jarvis_music.py`
 
