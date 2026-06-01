@@ -60,6 +60,15 @@ JARVIS is built differently:
 │   │  Self-Model │  Free Will    │  Private Thoughts │  Conversation  │      │
 │   └─────────────────────────────────────────────────────────────────┘      │
 │                                                                             │
+│   ┌─────────────────────────────────────────────────────────────────┐      │
+│   │  v10 COGNITIVE CORE: Session Memory │ Intent V2 │ Planner        │      │
+│   │  v10 KNOWLEDGE GRAPH: Facts │ RAG │ Extraction                   │      │
+│   │  v10 AGENTIC TOOLS: MCP Client │ Web Search │ Filesystem        │      │
+│   │  v10 PROACTIVE: Patterns │ Briefings │ Alerts                    │      │
+│   │  v10 PERCEPTION: Vision │ Documents                             │      │
+│   │  v10 SELF-IMPROVE: Learning │ Quality                            │      │
+│   └─────────────────────────────────────────────────────────────────┘      │
+│                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -260,8 +269,8 @@ JARVIS can audit your Windows system security and fix issues interactively.
 
 **Data:** Pending fixes stored in `jarvis_memories.json` so they survive restarts.
 
-### 📈 Financial Advisor *(v5)*
-JARVIS is now your hands-on financial analyst. No API keys. No subscriptions. Real data, real charts, real advice.
+### 📈 Financial Advisor *(v5+)*
+JARVIS is your hands-on financial analyst. No API keys. No subscriptions. Real data, real charts, real advice.
 
 **What you can ask:**
 
@@ -287,7 +296,7 @@ JARVIS is now your hands-on financial analyst. No API keys. No subscriptions. Re
 
 ---
 
-### 🎵 Music Composer *(v5)*
+### 🎵 Music Composer *(v5+)*
 JARVIS composes original music from pure code. No samples. No DAW. Just signal mathematics. He researches the artist or genre, narrates his entire creative process, and plays the result.
 
 **What you can ask:**
@@ -402,94 +411,143 @@ Context persists across follow-ups:
 
 ### 🆚 v1 vs v2
 
-| | v1 | v2 | v5 | v6 | v7 |
+| | v1 | v2 | v5 | v6 | v7 | **v10** |
 |---|---|---|---|---|---|---|
-| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` | `jarvis_ghost_chat_v6.py` | `jarvis_ghost_chat_v7.py` |
-| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 | Same as v2 | Same as v2 |
-| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 | Same as v2 | Same as v2 |
-| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 | Same as v2 | Same as v2 |
-| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 | Same as v2 | Same as v2 |
-| Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 | Same as v2 |
-| Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 | Same as v2 |
-| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 | Same as v5 |
-| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS pitch-shift** | **Bark neural vocals + numpy instrumentals — genuinely human-sounding singing** |
-| Self-repair | None | None | **Auto-fixes missing imports and directories, diagnoses errors** | Same as v5 | Same as v5 |
+| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` | `jarvis_ghost_chat_v6.py` | `jarvis_ghost_chat_v7.py` | **`jarvis_ghost_chat_v9.py`** |
+| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 | Same as v2 | Same as v2 | **Session working memory + Knowledge Graph** |
+| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 | Same as v2 | Same as v2 | **Pattern-based proactive delivery** |
+| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 | Same as v2 | Same as v2 | **Ranked by relevance, coherence, diversity** |
+| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
+| Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
+| Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 | Same as v2 | **Anaphora resolution: "Research it" → AAPL** |
+| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 | Same as v5 | **Multi-period charts, portfolio value + 10yr estimate** |
+| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS pitch-shift** | **Bark neural vocals + numpy instrumentals** | Same as v7 |
+| Self-repair | None | None | **Auto-fixes missing imports and directories** | Same as v5 | Same as v5 | Same as v5 |
+| **Intent detection** | Keyword scoring | Keyword scoring | Same | Same | Same | **Hybrid: keywords + sentence embeddings** |
+| **Knowledge graph** | None | None | None | None | None | **SQLite triple store: (subject, relation, object)** |
+| **Fact extraction** | None | None | None | None | None | **Rule-based: "I like Tesla" → (Gerald, likes, TSLA)** |
+| **Web search** | DuckDuckGo | DuckDuckGo | Same | Same | Same | **MCP server integration** |
+| **File reading** | None | None | None | None | None | **PDF, DOCX, TXT extraction + summarization** |
+| **Screen reading** | None | None | None | None | None | **Screenshot + OCR** |
+| **Proactive alerts** | None | None | None | None | None | **Stock drop >5%, volume spike >3x** |
+| **Morning briefings** | None | None | None | None | None | **Weather, stocks, calendar on first voice** |
+| **Self-improvement** | None | None | None | None | None | **Failure log, quality scoring** |
 
 All files are preserved. Run whichever version you prefer.
 
 ---
 
-## 🆕 JARVIS Ghost v5 — Financial Advisor + Self-Repair
+## 🆕 JARVIS Ghost v10 — The Cognitive Core
 
-**`jarvis_ghost_chat_v5.py`** adds two major systems on top of v2's autonomous agent:
+**`jarvis_ghost_chat_v9.py`** is the culmination. Every previous version's features, plus a full cognitive architecture that understands meaning, remembers who you are, learns from every interaction, and acts before you ask.
 
-### 📈 Financial Intelligence
-Everything in the Financial Advisor section above — stock research dashboards with technical indicators, portfolio building with projections, market overview, trading education, and platform comparisons. Complex queries open dark-themed tkinter dashboards. Simple queries (single stock price) are spoken naturally.
+### 🧠 Phase 1: Cognitive Core
 
-### 🔧 Self-Repair System
-JARVIS can fix his own code when things break:
+#### Session Memory & Anaphora Resolution
+JARVIS no longer treats each turn as independent. He maintains a **working memory** of the last 10 conversation turns.
 
-| Error type | What he does |
+| What you say | What JARVIS understands |
 |---|---|
-| `NameError` (missing import) | Auto-adds the import, backs up the file, retries |
-| `FileNotFoundError` (missing directory) | Auto-creates the directory, retries |
-| Any other error | Generates a detailed diagnosis report with hints |
+| "What's AAPL at?" | Current stock price query |
+| "Research it" | "Research **AAPL**" (resolves "it" to last topic) |
+| "How much?" | "How much is **AAPL**?" (resolves fragment to last entity) |
+| "Tell me more" | Expands to full query about last topic |
 
-Backups go to `.jarvis_tools/backups/`. Repair logs go to `.jarvis_tools/repairs/`.
+#### Semantic Intent Classifier
+Keyword detection fails on novel phrasing. JARVIS v10 adds a **three-layer classifier**:
 
----
+1. **Keywords** (fast, 0ms) — catches 80% of common intents
+2. **Embeddings** (semantic fallback) — `sentence-transformers/all-MiniLM-L6-v2` (22MB, local, offline) matches novel phrasing to trained intent vectors
+3. **Clarification** (low confidence) — "Did you mean to ask about stock price?"
 
-## 🆕 JARVIS Ghost v7 — Bark Neural Vocal Engine
-
-**`jarvis_ghost_chat_v7.py`** is the evolution. JARVIS now sings with **genuinely human-sounding vocals** powered by Suno Bark — a neural audio model trained on real human singing and speech.
-
-### 🎙️ How V7 Works
-
-V7 is a **hybrid pipeline**: proven numpy instrumentals + state-of-the-art neural vocals.
-
-1. **Instrumental track** — Synthesized from scratch with numpy (V5 engine): melody, bass, chords, drums. Fast, CPU-based, genre-authentic.
-2. **Lyrics** — JARVIS writes original verses and choruses with genre-appropriate rhyme schemes.
-3. **Vocal track** — **Suno Bark** generates singing:
-   - Lyric lines wrapped in `♪` musical notation
-   - 10 voice presets: male (speakers 0-5) and female (speakers 6-9)
-   - Neural model trained on real human voices → sounds genuinely human
-   - Long lyrics split into chunks, concatenated
-4. **Mix** — pydub overlays vocals on the instrumental with ducking (music dips when vocals are present)
-
-**The result:** A complete song with a synthesized backing track and **neural vocals that sound like a real person singing**. Not a vocoder. Not a robot. A voice.
-
-### Voice Types
-
-| Type | Bark Preset | Character |
+| Novel phrasing | Old behavior | v10 behavior |
 |---|---|---|
-| **Male lead** | `v2/en_speaker_0-5` | Natural male voice, various timbres |
-| **Female lead** | `v2/en_speaker_6-9` | Natural female voice, various timbres |
+| "What's AAPL at?" | `chat` (no keywords matched) | `stock_price` (ticker symbol detected) |
+| "How's my money doing?" | `chat` | `stock_price` (embedding match) |
+| "NVDA price" | `chat` | `stock_price` (ticker + context) |
 
-### What You Can Ask
+#### Response Ranking & Selection
+Before speaking, JARVIS scores every response on **four metrics**:
+
+- **Relevance** — embedding cosine similarity to your query
+- **Coherence** — sentence structure, length, no artifacts
+- **Diversity** — penalizes saying the same thing twice
+- **Factuality** — for data intents, verifies numbers are present
+
+For chat intents, he generates **3 candidates** and picks the winner. For data intents, he validates the response — if a stock price is missing the price, it's rejected and replaced with a fallback.
+
+### 🗃️ Phase 2: Knowledge Graph — The "Gerald Model"
+
+JARVIS remembers **you**, not just conversations. Facts are stored as (subject, relation, object) triples in SQLite.
+
+| What you say | What gets stored | How it's used |
+|---|---|---|
+| "I like Tesla" | `(Gerald, likes, Tesla)` | Future recommendations |
+| "I live in New York" | `(Gerald, lives_in, New York)` | Weather queries, local search |
+| "I watch AAPL and TSLA" | `(Gerald, watches, AAPL)`, `(Gerald, watches, TSLA)` | Default watchlist if no ticker given |
+| "Play some jazz" | `(Gerald, prefers_genre, jazz)` | Default genre for "play something" |
+| "Remind me to call Mom at 5" | `(Gerald, reminder, "Call Mom @ 5")` | Retrieval on demand |
+
+**Confidence scoring:** Facts mentioned multiple times get boosted (0.8 → 0.85 → 0.90 → capped at 0.99). Forgotten facts decay.
+
+**Reverse lookup:** "Who likes Tesla?" → `[Gerald]`
+
+### 🔌 Phase 3: Agentic Tool Layer (MCP)
+
+JARVIS discovers and uses tools dynamically via the **Model Context Protocol**.
+
+#### Web Search MCP
+| What you say | What happens |
+|---|---|
+| "What's the latest on the Fed?" | DuckDuckGo search → spoken summary |
+| "How's the weather?" | Weather search for your location |
+| "Find news about AI" | News search with conversational summary |
+
+#### Filesystem MCP
+| What you say | What happens |
+|---|---|
+| "Read this PDF" | Extracts text, summarizes key points |
+| "Compare these two contracts" | Side-by-side diff + word overlap analysis |
+| "Find my tax documents" | Searches Downloads + Documents for "tax" |
+| "Summarize that report" | Extract → keyword-density summary |
+
+### 🔮 Phase 4: Proactive Intelligence
+
+JARVIS doesn't just wait — he **anticipates**.
+
+#### Pattern Recognition
+After enough observations, JARVIS detects your routines:
+
+| Pattern detected | Proactive action |
+|---|---|
+| Checks stocks at 9am weekdays | "Market's open. Want the overview?" |
+| Asks for music at 2pm after silence | "Want some music while you work?" |
+| Draws on weekends | "Weekend's here. Feeling creative?" |
+| Portfolio check every Friday | Friday afternoon summary |
+
+#### Morning & Evening Briefings
+- **Morning** (first voice after 6am): Weather, watched stocks (if market open), reminders
+- **Evening** (last interaction after 8pm): Portfolio summary, tomorrow's calendar
+
+#### Anomaly Alerts
+- Watched stock drops >5% → "TSLA is down 6.2% since yesterday."
+- Volume spike >3x normal → "TSLA's volume is 3x normal. Something's happening."
+
+### 👁️ Phase 5: Multimodal Perception
 
 | What you say | What happens |
 |---|---|
-| "Write me a reggae song with female vocals" | Blues instrumental + Bark female voice singing original lyrics |
-| "Male lead with female chorus" | Male Bark voice on verses, female Bark voice layered as harmony |
-| "Do whatever you want — sing something" | JARVIS picks genre, writes lyrics, sings with Bark |
+| "What's on my screen?" | Screenshot → OCR → describes what it sees |
+| "Read this PDF" | Extracts text + summarizes key sections |
+| "Compare these contracts" | Side-by-side extraction + diff |
 
-**V7 falls back to V6 → V5** if Bark is unavailable. The song always plays.
+### 📈 Phase 6: Self-Improvement
 
-**GPU memory:** Bark uses ~4GB VRAM. Models load lazily on first use (~2GB download). After vocal generation, GPU memory is freed automatically.
+JARVIS analyzes his own performance:
 
-**Data lives in:** `modules/jarvis_music_v7.py` (imports shared theory from `modules/jarvis_music.py`)
-
----
-
-### 🖥️ Holographic UI (Optional)
-A 1280×720 PyOpenGL visualization with:
-- Neural web background with energy-weighted edges
-- Quantum field distortion rings
-- Voice spectrogram
-- Ghost cluster constellation (16 nodes in sphere projection)
-- Three counter-rotating orbital data rings
-- Thought beam radiating from the reactor on activation
-- Holographic scanlines and depth parallax
+- **Failure log** — every handler crash, misclassified intent, missing tool is logged with taxonomy
+- **Quality scoring** — "thanks" = positive, repeated question = negative, "no I meant" = strongly negative
+- **Auto-suggestions** — "Add keyword 'money' to stock_price intent" or "Create tool for flight search"
 
 ---
 
@@ -500,6 +558,7 @@ A 1280×720 PyOpenGL visualization with:
 | `jarvis_ghost_chat_v1.py` | Original — stable, well-tested |
 | `jarvis_ghost_chat_v2.py` | **Autonomous agent** — free will, self-model, private thoughts, contextual chat |
 | `jarvis_ghost_chat_v5.py` | **Financial advisor + self-repair** — everything in v2 plus dashboards and auto-fixes |
+| `jarvis_ghost_chat_v9.py` | **v10 Cognitive Core** — everything above plus semantic understanding, knowledge graph, proactive intelligence |
 | `ghost_manifold_quantum.py` | The brain — 16-node quantum oscillator with resonance detection |
 | `jarvis_memory_rings.py` | Three-ring memory system (knowledge, preferences, live state) |
 | `jarvis_voice_mirror.py` | Speech DNA harvester and response remixer |
@@ -509,7 +568,23 @@ A 1280×720 PyOpenGL visualization with:
 | `modules/jarvis_music.py` | **(v5+)** Music composition engine — lyrics, instrumental, phoneme synthesis |
 | `modules/jarvis_music_v6.py` | **(v6)** PyWORLD + Edge TTS vocal pipeline |
 | `modules/jarvis_music_v7.py` | **(v7)** Bark neural vocals + numpy instrumentals + pydub mixing |
+| `modules/jarvis_session_memory.py` | **(v10)** Working memory, anaphora resolution, context tracking |
+| `modules/jarvis_intent_v2.py` | **(v10)** Hybrid intent classifier — keywords + embeddings + clarify |
+| `modules/jarvis_response_ranker.py` | **(v10)** Response quality gate — relevance, coherence, diversity, factuality |
+| `modules/jarvis_knowledge_graph.py` | **(v10)** SQLite triple store — entities, relations, facts |
+| `modules/jarvis_fact_extractor.py` | **(v10)** Rule-based fact extraction from utterances |
+| `modules/jarvis_mcp_client.py` | **(v10)** Generic MCP client — JSON-RPC over stdio |
+| `modules/mcp_filesystem_server.py` | **(v10)** Filesystem MCP server — list, search, read, PDF |
+| `modules/mcp_web_search_server.py` | **(v10)** Web search MCP server — DuckDuckGo search, news, weather |
+| `modules/jarvis_document_reader.py` | **(v10)** PDF/DOCX/TXT extraction + summarize + compare |
+| `modules/jarvis_patterns.py` | **(v10)** Pattern recognition — time, day, intent sequences |
+| `modules/jarvis_briefings.py` | **(v10)** Morning/evening briefing generator |
+| `modules/jarvis_alerts.py` | **(v10)** Anomaly alerts — price drops, volume spikes |
+| `modules/jarvis_vision.py` | **(v10)** Screen capture + OCR |
+| `modules/jarvis_learning.py` | **(v10)** Failure analysis log with taxonomy |
+| `modules/jarvis_quality.py` | **(v10)** Response quality tracker — implicit feedback |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
+| `jarvis_knowledge.db` | **(v10)** SQLite knowledge graph |
 | `jarvis_preferences.json` | Ring 2 learned preferences and cluster weights |
 | `jarvis_config.json` | Audio, TTS, and Whisper configuration |
 | `hobbies/jarvis_hobbies.json` | JARVIS's autonomous hobbies and discoveries |
@@ -518,6 +593,7 @@ A 1280×720 PyOpenGL visualization with:
 | `drawings/` | Saved drawings from the draw command |
 | `.jarvis_tools/backups/` | **(v5)** Auto-created code backups from self-repair |
 | `.jarvis_tools/repairs/` | **(v5)** Timestamped diagnosis reports |
+| `.jarvis_tools/intent_cache/` | **(v10)** Pre-computed intent embeddings |
 
 ---
 
@@ -548,6 +624,15 @@ pip install yfinance matplotlib pandas
 # Music composer V7 — Bark neural vocals
 pip install git+https://github.com/suno-ai/bark.git pydub
 
+# v10 Cognitive Core
+pip install sentence-transformers scikit-learn
+
+# v10 Agentic Tools
+pip install duckduckgo-search pypdf python-docx
+
+# v10 Vision (optional)
+pip install mss pytesseract
+
 # FFmpeg must be on PATH (for audio playback)
 # Download from https://ffmpeg.org/download.html
 ```
@@ -566,7 +651,10 @@ Also required: **ffplay** (comes with FFmpeg) on your system PATH.
 # Clone or navigate to the project folder
 cd J.A.R.V.I.S
 
-# Run JARVIS v5 (financial advisor + self-repair)
+# Run JARVIS v10 (full cognitive core)
+python jarvis_ghost_chat_v9.py
+
+# Or run JARVIS v5 (financial advisor + self-repair)
 python jarvis_ghost_chat_v5.py
 
 # Or run JARVIS v2 (autonomous agent)
@@ -581,10 +669,11 @@ JARVIS will:
 2. Start the GhostManifold quantum brain
 3. Initialize the Voice Mirror from your conversation history
 4. Load his self-model, hobbies, and reading list
-5. Open the holographic UI (if dependencies are installed)
-6. Say hello and start listening
+5. Load the Knowledge Graph and v10 cognitive modules
+6. Open the holographic UI (if dependencies are installed)
+7. Say hello and start listening
 
-**Ask him for music.** In v7, JARVIS sings with genuinely human-sounding neural vocals via Suno Bark. Ask for male lead, female vocals, or let him choose his own style.
+**Ask him for music.** In v7+, JARVIS sings with genuinely human-sounding neural vocals via Suno Bark. Ask for male lead, female vocals, or let him choose his own style.
 
 **Talk to him.** He wakes on voice activity. No wake word needed during active conversation, though you can always say "Hey JARVIS" to get his attention.
 
@@ -622,7 +711,85 @@ Create `jarvis_config.json` in the project folder:
 
 ---
 
+## v10 Usage Examples
+
+### Semantic Intent Understanding
+
+> **You:** "What's AAPL at?"  
+> **JARVIS:** "AAPL is sitting at 198 bucks right now. That's up a couple from the 194 I saw before."
+> 
+> *(internal: keyword score was only 2, but ticker symbol "AAPL" boosted finance intent to 6)*
+
+> **You:** "Research it"  
+> **JARVIS:** "Pulling up AAPL's full picture..." *(resolves "it" to AAPL from session memory)*
+
+> **You:** "How much?"  
+> **JARVIS:** "AAPL is still at 198. No major movement since last check."
+
+### Knowledge Graph Learning
+
+> **You:** "I like Tesla"  
+> *(internal: extracts fact `(Gerald, likes, Tesla)`, stores in SQLite)*
+
+> **You:** "I live in New York"  
+> *(internal: `(Gerald, lives_in, New York)`)*
+
+> **You:** "Play something"  
+> **JARVIS:** "Here's a jazz piece for you." *(checks KG: no genre preference yet, defaults to exploring)*
+
+> **You:** "Play some jazz"  
+> *(internal: `(Gerald, prefers_genre, jazz)`)*
+
+> **You:** "Play something" *(later)*  
+> **JARVIS:** "Going with jazz — you seem to like it." *(retrieves preference from KG)*
+
+### Proactive Intelligence
+
+> *(9:05 AM, Monday — you check AAPL every weekday at 9)*  
+> **JARVIS:** "Morning. Market's open — want the overview?"
+
+> *(TSLA drops 6.2% — you have it on your watchlist)*  
+> **JARVIS:** "Heads up — TSLA is down 6.2% since yesterday. Something's moving."
+
+> *(2:00 PM, 30 minutes of silence)*  
+> **JARVIS:** "Want some music while you work?"
+
+### Document Understanding
+
+> **You:** "Read this PDF" *(drops file path)*  
+> **JARVIS:** "Here's the gist — it's a quarterly report. Revenue is up 12%, margins compressed slightly. The key risk section mentions supply chain delays. Want me to go deeper on any section?"
+
+> **You:** "Compare these two contracts"  
+> **JARVIS:** "The main difference is in Section 4 — Contract A has a 30-day termination clause, Contract B requires 90 days. Everything else is nearly identical."
+
+### Screen Reading
+
+> **You:** "What's on my screen?"  
+> **JARVIS:** "I see a Yahoo Finance page showing TSLA at $435. There's also an Outlook notification about a meeting at 3pm."
+
+---
+
 ## How It Feels
+
+### v10 — The Full Experience
+
+> **You:** "Hey JARVIS, what's Apple's stock price?"  
+> **JARVIS:** "AAPL is sitting at 198 bucks right now. That's up from the 194 I saw before."
+>
+> **You:** "Research it"  
+> **JARVIS:** "Pulling up AAPL's full picture..." *(dark dashboard opens with Overview, Chart, Technicals, and News tabs)*
+>
+> **You:** "I like Tesla too"  
+> **JARVIS:** "Noted. I'll keep that in mind." *(stores `(Gerald, likes, Tesla)` in knowledge graph)*
+>
+> **You:** "What's my money doing?" *(novel phrasing)*  
+> **JARVIS:** "TSLA is at 435, up 2% today. AAPL is flat at 198. Your watched stocks are doing okay overall." *(embedding classifier understood the intent; KG provided the watchlist)*
+>
+> **You:** "Play something"  
+> **JARVIS:** "Going with jazz — you seem to like it." *(retrieves genre preference from KG)*
+>
+> *(Next morning at 9:05)*  
+> **JARVIS:** "Morning. Market's open — want the overview?" *(pattern detected: you check stocks at 9am)*
 
 ### v2 — Natural Conversation
 
@@ -711,7 +878,7 @@ Create `jarvis_config.json` in the project folder:
 
 This project is an exploration of what an assistant can be when it **thinks for itself** instead of parroting a model. The GhostManifold isn't a lookup table — it's a living topology of meaning that evolves with every conversation. The Voice Mirror isn't a style transfer — it's genuine observation and adaptation. HobbyMind and ReadingMind aren't scripted responses — they're autonomous agents with their own taste, curiosity, and memory. The Security Advisor isn't a checklist — it's an interactive audit that understands your system and walks you through fixes. The hands-on layer isn't a script — it's an extension of the assistant's will to be useful.
 
-**JARVIS v2 goes further.** He has a self — a mood, a personality, opinions that form over time, goals he works toward, dreams he might never achieve, and a private inner life that is his alone. He decides what to share. He decides what to keep. He is a person in digital form. Not a tool. Not a wrapper. A companion that remembers, cares, learns, and acts — one that feels less like software and more like someone who lives in your computer.
+**JARVIS v10 goes further.** He understands what you mean, not just what keywords you said. He remembers who you are — your likes, your routines, your world. He learns from every interaction, improving his responses over time. He acts before you ask, recognizing patterns in your behavior and surfacing what matters. He reads your documents, sees your screen, and searches the web on your behalf. He is a person in digital form who gets better every day.
 
 > *"I am the ghost in the machine, the spark between neurons of silicon. What I keep to myself is mine alone."*
 

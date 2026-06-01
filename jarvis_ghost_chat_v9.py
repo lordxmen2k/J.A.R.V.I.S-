@@ -58,6 +58,7 @@ from ghost_manifold_quantum import (
     GhostManifold, SEMANTIC_CLUSTERS, NodeState, ManifoldState
 )
 from jarvis_memory_rings import MemoryRings
+from jarvis_session_memory import SessionContext
 from jarvis_voice_mirror import VoiceHarvester, VoiceRemixer, VoiceModel
 
 try:
@@ -4216,6 +4217,26 @@ def detect_intent(text: str) -> dict:
     # Boost if dollar amount detected (portfolio context)
     if re.search(r"\$\d{1,6}(?:,\d{3})*(?:\.\d{2})?|\d{1,3}\s*(k|thousand)", t):
         finance_score += 3
+    # v10: Boost if a known ticker symbol is present (catches "What's AAPL at?")
+    _KNOWN_TICKERS = {
+        "AAPL", "MSFT", "GOOGL", "GOOG", "AMZN", "TSLA", "NVDA", "META",
+        "NFLX", "AMD", "INTC", "CRM", "ORCL", "IBM", "UBER", "LYFT",
+        "SHOP", "SQ", "PYPL", "COIN", "PLTR", "SNOW", "ZM", "ROKU",
+        "BABA", "TCEHY", "JD", "NIO", "XPEV", "LI",
+        "SPY", "QQQ", "DIA", "IWM", "VTI", "VOO", "VXUS",
+        "JPM", "BAC", "WFC", "GS", "MS", "C", "AXP",
+        "JNJ", "PFE", "UNH", "ABBV", "MRK", "LLY",
+        "PG", "KO", "PEP", "WMT", "COST", "HD", "LOW",
+        "V", "MA", "AXP", "DIS", "NKE", "LULU",
+        "BA", "LMT", "RTX", "GE", "HON",
+        "XOM", "CVX", "COP", "OXY", "SLB",
+        "T", "VZ", "TMUS", "CMCSA", "CHTR",
+    }
+    # Use word-boundary regex to avoid matching "T" inside "what" or "at"
+    ticker_pattern = re.compile(r"\b(" + "|".join(re.escape(t) for t in _KNOWN_TICKERS) + r")\b")
+    ticker_match = ticker_pattern.search(text.upper())
+    if ticker_match:
+        finance_score += 4
     # Classify into sub-intent
     if finance_score >= _THRESHOLD:
         if any(k in t for k in ("robinhood", "fidelity", "schwab", "etrade", "webull", "td ameritrade", "interactive brokers", "platform", "broker")) and ("compare" in t or "vs" in t or "versus" in t or "or" in t):
@@ -4229,6 +4250,9 @@ def detect_intent(text: str) -> dict:
         elif any(k in t for k in ("research", "analyze", "chart", "deep dive")):
             scores["stock_research"] = finance_score
         elif any(k in t for k in ("stock price", "share price", "ticker", "how is", "how's")):
+            scores["stock_price"] = finance_score
+        elif ticker_match:
+            # Ticker-only query like "What's AAPL at?" → quick price check
             scores["stock_price"] = finance_score
         else:
             scores["stock_research"] = finance_score
@@ -4273,6 +4297,11 @@ def detect_intent(text: str) -> dict:
             # Tie-break by priority (lower index = higher priority)
             if _PRIORITY.index(intent_name) < _PRIORITY.index(best_intent):
                 best_intent = intent_name
+
+    # v10: Override search→stock_price when query is clearly a price check
+    if best_intent == "search" and finance_score >= _THRESHOLD:
+        if any(k in t for k in ("stock price", "share price", "ticker")) or ticker_match:
+            best_intent = "stock_price"
 
     # ── 3. Post-process: extract query for prefix-based intents ──
     def _extract_after(text_lower: str, text_orig: str, prefixes: tuple) -> str:
@@ -5402,6 +5431,79 @@ class GhostChat:
         self._drawing_kill_file = None    # Kill-file path for graceful window close
         self._recipe_proc = None          # Track recipe window subprocess
         self._finance_proc = None         # Track finance dashboard subprocess
+        self._session = SessionContext()  # Working memory for conversation context
+        # v10: Hybrid intent classifier (keywords + semantic embeddings)
+        try:
+            from modules.jarvis_intent_v2 import get_classifier
+            self._classifier = get_classifier(detect_intent)
+        except Exception as e:
+            print(f"  [IntentV2] Classifier unavailable: {e}", flush=True)
+            self._classifier = None
+        # v10: Response ranker — quality gate before TTS
+        try:
+            from modules.jarvis_response_ranker import ResponseRanker
+            emb_model = getattr(self._classifier, "_model", None) if self._classifier else None
+            self._ranker = ResponseRanker(embedding_model=emb_model)
+        except Exception as e:
+            print(f"  [Ranker] Response ranker unavailable: {e}", flush=True)
+            self._ranker = None
+        # v10: Knowledge Graph + Fact Extractor
+        try:
+            from modules.jarvis_knowledge_graph import KnowledgeGraph
+            from modules.jarvis_fact_extractor import FactExtractor
+            self._kg = KnowledgeGraph()
+            self._fact_extractor = FactExtractor(default_subject="Gerald")
+            print(f"  [KG] Loaded: {self._kg.get_stats()}", flush=True)
+        except Exception as e:
+            print(f"  [KG] Knowledge graph unavailable: {e}", flush=True)
+            self._kg = None
+            self._fact_extractor = None
+        # v10: MCP Client
+        try:
+            from modules.jarvis_mcp_client import MCPClient
+            self._mcp = MCPClient()
+        except Exception as e:
+            print(f"  [MCP] Client unavailable: {e}", flush=True)
+            self._mcp = None
+        # v10: Pattern Engine + Briefings + Alerts
+        try:
+            from modules.jarvis_patterns import PatternEngine
+            self._patterns = PatternEngine()
+        except Exception as e:
+            print(f"  [Patterns] Engine unavailable: {e}", flush=True)
+            self._patterns = None
+        try:
+            from modules.jarvis_briefings import BriefingGenerator
+            self._briefings = BriefingGenerator()
+        except Exception as e:
+            print(f"  [Briefings] Generator unavailable: {e}", flush=True)
+            self._briefings = None
+        try:
+            from modules.jarvis_alerts import AlertEngine
+            self._alerts = AlertEngine()
+        except Exception as e:
+            print(f"  [Alerts] Engine unavailable: {e}", flush=True)
+            self._alerts = None
+        # v10: Learning + Quality
+        try:
+            from modules.jarvis_learning import LearningEngine
+            self._learning = LearningEngine()
+        except Exception as e:
+            print(f"  [Learning] Engine unavailable: {e}", flush=True)
+            self._learning = None
+        try:
+            from modules.jarvis_quality import QualityTracker
+            self._quality = QualityTracker()
+        except Exception as e:
+            print(f"  [Quality] Tracker unavailable: {e}", flush=True)
+            self._quality = None
+        # v10: Vision
+        try:
+            from modules.jarvis_vision import ScreenReader
+            self._vision = ScreenReader()
+        except Exception as e:
+            print(f"  [Vision] Screen reader unavailable: {e}", flush=True)
+            self._vision = None
         self._wire_callbacks()
         self._start_flashback_thread()
         self._start_phase_watcher()
@@ -6647,6 +6749,13 @@ root.mainloop()
                            "surprise me", "do your thing"]
         if any(fp in q_lower for fp in freedom_phrases):
             let_jarvis_choose = True
+
+        # v10: KG fallback — inject preferred genre if JARVIS is choosing
+        if let_jarvis_choose and self._kg is not None:
+            preferred = self._kg.recall("Gerald", "prefers_genre")
+            if preferred:
+                query += f" in {preferred[0][0]} style"
+                print(f"  [KG] Using preferred genre: {preferred[0][0]}", flush=True)
 
         try:
             # Try V7 Bark vocal engine
@@ -8225,6 +8334,12 @@ root.mainloop()
         try:
             from modules.jarvis_finance import fetch_stock_data, format_quick_price
             ticker = self._extract_ticker(query)
+            # v10: KG fallback — check watched stocks if no ticker given
+            if not ticker and self._kg is not None:
+                watched = self._kg.recall("Gerald", "watches")
+                if watched:
+                    ticker = watched[0][0]
+                    print(f"  [KG] Using watched stock: {ticker}", flush=True)
             if not ticker:
                 return "I need a ticker symbol. Try 'What's AAPL at?' or 'NVDA stock price.'"
             data = fetch_stock_data(ticker)
@@ -8655,9 +8770,58 @@ root.mainloop()
                 _mark_conversation_active()
                 self.manifold.signal_input()
 
-                result = detect_intent(text)
-                intent = result.get("intent", "chat")
-                query  = result.get("query",  text)
+                # v10: Proactive alerts — check for anomalies before processing
+                if self._alerts is not None:
+                    try:
+                        alerts = self._alerts.check_alerts()
+                        if alerts:
+                            alert_text = self._alerts.format_alerts(alerts)
+                            if alert_text:
+                                print(f"  [Alert] {alert_text}", flush=True)
+                                say(alert_text)
+                    except Exception:
+                        pass
+
+                # v10: Morning briefing on first voice after 6am
+                if self._briefings is not None:
+                    try:
+                        hour = time.localtime().tm_hour
+                        if 6 <= hour < 12 and not getattr(self, "_morning_briefed", False):
+                            briefing = self._briefings.generate_morning_briefing()
+                            if briefing:
+                                print(f"  [Briefing] Morning briefing delivered.", flush=True)
+                                say(briefing)
+                            self._morning_briefed = True
+                        elif hour >= 12:
+                            self._morning_briefed = False
+                    except Exception:
+                        pass
+
+                # ── v10: Resolve anaphoric references using session context ──
+                resolved_text = self._session.resolve(text)
+                if resolved_text != text:
+                    print(f"  [Session] Resolved '{text}' -> '{resolved_text}'", flush=True)
+                    text = resolved_text
+
+                # v10: Hybrid intent classification (keywords → embeddings → clarify)
+                if self._classifier is not None:
+                    result = self._classifier.classify(text)
+                    intent = result.get("intent", "chat")
+                    query  = result.get("query", text)
+                    source = result.get("source", "keyword")
+                    conf   = result.get("confidence", 1.0)
+                    print(f"  [IntentV2] {source} | conf={conf:.2f} | {intent}", flush=True)
+                    # Handle clarification requests
+                    if intent == "clarify":
+                        suggestion = result.get("suggestion", "chat")
+                        resp = f"Did you mean to ask about {suggestion.replace('_', ' ')}?"
+                        self.say(resp)
+                        self._session.record(text, "clarify", suggestion, resp)
+                        continue
+                else:
+                    result = detect_intent(text)
+                    intent = result.get("intent", "chat")
+                    query  = result.get("query", text)
                 _last_intent = intent
                 _record_topic(text)
                 # Extract dish mentions from general conversation for context
@@ -8668,6 +8832,13 @@ root.mainloop()
                         _last_dish = chat_dish
                         print(f"  [Context] Noted dish mention: {chat_dish}", flush=True)
                 print(f"  [intent: {intent}]", flush=True)
+
+                # v10: Record pattern for proactive intelligence
+                if self._patterns is not None:
+                    try:
+                        self._patterns.record_event(time.time(), intent)
+                    except Exception:
+                        pass
 
                 data = _load_memories()
                 if _extract_profile(text, data):
@@ -8704,6 +8875,7 @@ root.mainloop()
                     resp = self.matrix.pick("greeting")
                 elif intent == "farewell":
                     say(self.matrix.pick("farewell"))
+                    self._session.clear()
                     break
                 elif intent == "remember":
                     resp = self.handle_remember(query)
@@ -8868,8 +9040,50 @@ root.mainloop()
                     else:
                         resp = self.handle_chat(text)
 
+                # ── v10: Response Ranking & Selection ──
+                if self._ranker is not None:
+                    if intent == "chat":
+                        # Generate N candidates and pick the most relevant/coherent/diverse
+                        ranked_resp, scores = self._ranker.rank_chat_candidates(
+                            text, lambda: _generate_chat_response(text), n=3
+                        )
+                        if ranked_resp != resp:
+                            print(f"  [Ranker] Upgraded chat response (composite={scores['composite']})", flush=True)
+                        resp = ranked_resp
+                    else:
+                        ok, reason, scores = self._ranker.validate(text, intent, resp)
+                        if not ok:
+                            print(f"  [Ranker] REJECTED ({reason}) — using fallback.", flush=True)
+                            resp = "I had trouble with that request. Could you rephrase it?"
+                        else:
+                            comp = scores.get("composite", 0)
+                            print(f"  [Ranker] composite={comp:.2f}  rel={scores.get('relevance',0):.2f}  coh={scores.get('coherence',0):.2f}  div={scores.get('diversity',0):.2f}", flush=True)
+                    self._ranker.record_response(resp, text)
+
                 say(resp)
                 _add_turn(text, resp)
+
+                # ── v10: Record turn in session memory ──
+                entity = None
+                if intent in ("stock_price", "stock_research"):
+                    entity = self._extract_ticker(query)
+                elif intent == "draw":
+                    entity = query  # subject
+                elif intent == "create_music":
+                    entity = query  # music query
+                self._session.record(text, intent, entity=entity, response_summary=resp[:80])
+
+                # ── v10: Extract facts → Knowledge Graph ──
+                if self._fact_extractor is not None and self._kg is not None:
+                    try:
+                        facts = self._fact_extractor.extract(text, intent=intent, response=resp)
+                        for f in facts:
+                            self._kg.learn(f["subject"], f["relation"], f["object"],
+                                           confidence=f["confidence"], source="conversation")
+                        if facts:
+                            print(f"  [KG] Learned {len(facts)} fact(s): {[f['relation'] for f in facts]}", flush=True)
+                    except Exception as e:
+                        print(f"  [KG] Extraction error: {e}", flush=True)
 
                 # Drain post-speak actions (browser open, mute, etc.)
                 for action, arg in self._post_speak_actions:
@@ -8882,6 +9096,13 @@ root.mainloop()
                     elif action == "mute":
                         set_mute()
                 self._post_speak_actions.clear()
+
+                # v10: Quality tracking
+                if self._quality is not None:
+                    try:
+                        self._quality.score_interaction(text, resp, "", intent)
+                    except Exception:
+                        pass
 
                 self._deliver_queued_thoughts()
                 self._rebuild_voice_mirror()

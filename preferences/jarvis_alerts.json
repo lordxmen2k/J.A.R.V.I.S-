@@ -1,0 +1,12 @@
+{
+  "watchlist": [
+    "SPY",
+    "AAPL"
+  ],
+  "thresholds": {
+    "AAPL": {
+      "price_drop_pct": 3.0
+    }
+  },
+  "history": []
+}

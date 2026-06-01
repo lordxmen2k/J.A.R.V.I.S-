@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Hi",
+    "response": "Hello",
+    "follow_up": "I said hi",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780286651.3765578
+  },
+  {
+    "query": "Hey jarvis, that's good to hear. research tesla stock for me.",
+    "response": "Opened the research dashboard for TSLA.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780291687.383289
+  }
+]

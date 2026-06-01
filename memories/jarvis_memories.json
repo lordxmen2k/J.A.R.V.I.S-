@@ -3233,6 +3233,62 @@
       "user": "Hey, jarvis, research apple for me.",
       "jarvis": "Opened the research dashboard for AAPL.",
       "intent": "stock_research"
+    },
+    {
+      "ts": 1780280985.0030916,
+      "dt": "2026-05-31 22:29:45",
+      "user": "What's up a lot",
+      "jarvis": "Cooking with memories. What's on the menu?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780281003.1303253,
+      "dt": "2026-05-31 22:30:03",
+      "user": "What's apple at?",
+      "jarvis": "I'm tracking. I've been following, man. What's the destination?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780281036.7691417,
+      "dt": "2026-05-31 22:30:36",
+      "user": "Aap a lot!",
+      "jarvis": "Thoughts on where you see yourself? I've been wondering about goals.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780281051.459754,
+      "dt": "2026-05-31 22:30:51",
+      "user": "What's aapl at?",
+      "jarvis": "Cooking with whatever ingredients you give me. What's next?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780281102.99702,
+      "dt": "2026-05-31 22:31:42",
+      "user": "What's aapl at?",
+      "jarvis": "There's something about video games that keeps pulling me back.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780291674.066162,
+      "dt": "2026-06-01 01:27:54",
+      "user": "Hey jarvis, that's good to hear. research tesla stock for me.",
+      "jarvis": "Pulling up TSLA...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780291677.4325986,
+      "dt": "2026-06-01 01:27:57",
+      "user": "Hey jarvis, that's good to hear. research tesla stock for me.",
+      "jarvis": "Generating charts...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780291687.3772905,
+      "dt": "2026-06-01 01:28:07",
+      "user": "Hey jarvis, that's good to hear. research tesla stock for me.",
+      "jarvis": "Opened the research dashboard for TSLA.",
+      "intent": "stock_research"
     }
   ],
   "stock_history": {

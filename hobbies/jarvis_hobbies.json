@@ -2,7 +2,7 @@
   "current": [
     {
       "name": "video games",
-      "interest": 0.5760845099008196,
+      "interest": 0.5465493508693502,
       "started": 1780159373.6781278,
       "last_explored": 1780165861.4441621,
       "facts": []
@@ -10,5 +10,5 @@
   ],
   "past": [],
   "exploration_cooldown": 1780165861.4441621,
-  "last_drift": 1780265372.215041
+  "last_drift": 1780281090.7540975
 }

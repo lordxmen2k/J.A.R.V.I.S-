@@ -1,0 +1,46 @@
+{
+  "mode": "stock",
+  "stock": {
+    "source": "yfinance",
+    "symbol": "TSLA",
+    "price": 435.79,
+    "change": -6.31,
+    "change_pct": -1.43,
+    "prev_close": 442.1,
+    "volume": 45059400,
+    "avg_volume_20d": 52575110,
+    "volume_spike": false,
+    "52_week_high": 498.83,
+    "52_week_low": 273.21,
+    "sma_20": 421.39,
+    "sma_50": 391.8,
+    "sma_200": 412.13,
+    "rsi_14": 52.96,
+    "market_cap": 1636706942976,
+    "pe_ratio": 399.80734,
+    "dividend_yield": null,
+    "beta": 1.793,
+    "eps": 1.09,
+    "sector": "Consumer Cyclical",
+    "industry": "Auto Manufacturers",
+    "company": "Tesla, Inc.",
+    "currency": "USD",
+    "analysis": "down 1.4% today \u2014 relatively flat. Price is above the 200-day moving average \u2014 long-term trend is still up. RSI is 53.0 \u2014 neutral zone. P/E ratio of 399.8 is on the high side \u2014 priced for strong growth."
+  },
+  "news": [
+    "Get the latest Tesla, Inc. ( TSLA ) stock news and headlines to help you in your trading and investing decisions.",
+    "What&#x27;s going on at Tesla (NASDAQ:TSLA)? Read today&#x27;s TSLA news from trusted media outlets at MarketBeat.",
+    "TSLA | Complete Tesla Inc. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview.",
+    "Read full articles, watch videos, browse thousands of titles and more on the &quot;Tesla&quot; topic with Google News .",
+    "TSLA stock today: Tesla shares jumped over 8% as CEO Elon Musk announces AI5 chip progress and highlights ambitious growth plans including Robotaxi services and Full Self-Driving technology. Learn about Tesla&#x27;s future and stock price predictions."
+  ],
+  "charts": {
+    "1D": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_1D.png",
+    "1W": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_1W.png",
+    "1M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_1M.png",
+    "3M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_3M.png",
+    "6M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_6M.png",
+    "1Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_1Y.png",
+    "5Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_5Y.png"
+  }
+}

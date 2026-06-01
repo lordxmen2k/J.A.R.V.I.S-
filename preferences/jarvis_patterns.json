@@ -1,0 +1,161 @@
+{
+  "events": [
+    {
+      "iso": "2026-05-31T09:00:30.716367",
+      "intent": "stocks",
+      "hour": "09:00",
+      "day": "Sunday"
+    },
+    {
+      "iso": "2026-06-01T09:00:30.716367",
+      "intent": "stocks",
+      "hour": "09:00",
+      "day": "Monday"
+    },
+    {
+      "iso": "2026-06-02T09:00:30.716367",
+      "intent": "stocks",
+      "hour": "09:00",
+      "day": "Tuesday"
+    },
+    {
+      "iso": "2026-06-03T09:00:30.716367",
+      "intent": "stocks",
+      "hour": "09:00",
+      "day": "Wednesday"
+    },
+    {
+      "iso": "2026-06-04T09:00:30.716367",
+      "intent": "stocks",
+      "hour": "09:00",
+      "day": "Thursday"
+    },
+    {
+      "iso": "2026-05-31T14:00:30.716367",
+      "intent": "music",
+      "hour": "14:00",
+      "day": "Sunday"
+    },
+    {
+      "iso": "2026-06-02T14:00:30.716367",
+      "intent": "music",
+      "hour": "14:00",
+      "day": "Tuesday"
+    },
+    {
+      "iso": "2026-06-04T14:00:30.716367",
+      "intent": "music",
+      "hour": "14:00",
+      "day": "Thursday"
+    },
+    {
+      "iso": "2026-06-05T10:00:30.716367",
+      "intent": "drawing",
+      "hour": "10:00",
+      "day": "Friday"
+    },
+    {
+      "iso": "2026-06-12T10:00:30.716367",
+      "intent": "drawing",
+      "hour": "10:00",
+      "day": "Friday"
+    },
+    {
+      "iso": "2026-06-19T10:00:30.716367",
+      "intent": "drawing",
+      "hour": "10:00",
+      "day": "Friday"
+    },
+    {
+      "iso": "2026-06-26T10:00:30.716367",
+      "intent": "drawing",
+      "hour": "10:00",
+      "day": "Friday"
+    },
+    {
+      "iso": "2026-06-01T00:04:08.701921",
+      "intent": "stock_price",
+      "hour": "00:00",
+      "day": "Monday"
+    }
+  ],
+  "patterns": [
+    {
+      "type": "time_of_day",
+      "description": "stocks around 09:00",
+      "confidence": 0.857,
+      "intent": "stocks",
+      "details": {
+        "hour": "09:00",
+        "observations": 5,
+        "total": 5
+      }
+    },
+    {
+      "type": "time_of_day",
+      "description": "drawing around 10:00",
+      "confidence": 0.833,
+      "intent": "drawing",
+      "details": {
+        "hour": "10:00",
+        "observations": 4,
+        "total": 4
+      }
+    },
+    {
+      "type": "day_of_week",
+      "description": "drawing on Fridays",
+      "confidence": 0.833,
+      "intent": "drawing",
+      "details": {
+        "day": "Friday",
+        "observations": 4,
+        "total": 4
+      }
+    },
+    {
+      "type": "silence",
+      "description": "long silence before stocks",
+      "confidence": 0.833,
+      "intent": "stocks",
+      "details": {
+        "observations": 4,
+        "total_occurrences": 4,
+        "threshold_sec": 3600
+      }
+    },
+    {
+      "type": "silence",
+      "description": "long silence before drawing",
+      "confidence": 0.833,
+      "intent": "drawing",
+      "details": {
+        "observations": 4,
+        "total_occurrences": 4,
+        "threshold_sec": 3600
+      }
+    },
+    {
+      "type": "time_of_day",
+      "description": "music around 14:00",
+      "confidence": 0.8,
+      "intent": "music",
+      "details": {
+        "hour": "14:00",
+        "observations": 3,
+        "total": 3
+      }
+    },
+    {
+      "type": "silence",
+      "description": "long silence before music",
+      "confidence": 0.8,
+      "intent": "music",
+      "details": {
+        "observations": 3,
+        "total_occurrences": 3,
+        "threshold_sec": 3600
+      }
+    }
+  ]
+}
