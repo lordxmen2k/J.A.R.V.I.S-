@@ -51,6 +51,17 @@ import sounddevice as sd
 import msvcrt
 import edge_tts
 from faster_whisper import WhisperModel
+import warnings
+import logging
+
+# Suppress Kokoro repo_id warning
+logging.getLogger("kokoro").setLevel(logging.ERROR)
+
+# Suppress torch weight_norm FutureWarning
+warnings.filterwarnings("ignore", category=FutureWarning, module="torch.nn.utils.weight_norm")
+
+# Suppress transformers flash attention UserWarning
+warnings.filterwarnings("ignore", category=UserWarning, message=".*Torch was not compiled with flash attention.*")
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent / "modules"))
@@ -135,7 +146,7 @@ def _get_kokoro_pipeline():
             _warnings.filterwarnings("ignore", category=UserWarning, module="torch")
             from kokoro import KPipeline
             lang_code = KOKORO_VOICE[0] if KOKORO_VOICE[0] in ("a", "b") else "b"
-            _kokoro_pipeline = KPipeline(lang_code=lang_code)
+            _kokoro_pipeline = KPipeline(lang_code=lang_code, repo_id='hexgrad/Kokoro-82M')
             _kokoro_voice_loaded = KOKORO_VOICE
             print(f"  [Voice] Kokoro loaded: {KOKORO_VOICE}", flush=True)
         except Exception as e:
