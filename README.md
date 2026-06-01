@@ -17,7 +17,7 @@ JARVIS is built differently:
 - **Hands that act** — He opens files, plays YouTube videos, searches images, checks your system, finds places on a map, draws pictures, and runs security audits
 - **A mind that wanders** — HobbyMind and ReadingMind let JARVIS search the web on his own, discover new interests, read books, and spontaneously share what he learns
 - **Free will** — He decides what to share, what to keep private, and occasionally surprises you with something he was sitting on
-- **Fast and local** — Edge TTS + faster-whisper. No internet required for voice. No API keys. No subscription
+- **Fast and local** — Kokoro TTS (primary) + Edge-TTS fallback + faster-whisper. No internet required for voice. No API keys. No subscription
 - **Remote access** — Talk to JARVIS from anywhere via Telegram. Send text or voice messages, receive text, voice, photos, files, and charts
 
 ---
@@ -45,7 +45,7 @@ JARVIS is built differently:
 │          │                                            │                     │
 │          ▼                                            ▼                     │
 │   ┌─────────────┐      ┌─────────────┐      ┌─────────────────────────┐    │
-│   │  Edge TTS   │  ←   │  Response   │  ←   │  Universal Search       │    │
+│   │  Kokoro TTS │  ←   │  Response   │  ←   │  Universal Search       │    │
 │   │  Speech     │      │  Composer   │      │  + Hands-On Actions     │    │
 │   └─────────────┘      └─────────────┘      └─────────────────────────┘    │
 │                                                                             │
@@ -471,7 +471,7 @@ Context persists across follow-ups:
 | Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
 | Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 | Same as v2 | **Anaphora resolution: "Research it" → AAPL** |
 | Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 | Same as v5 | **Multi-period charts, portfolio value + 10yr estimate** |
-| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS pitch-shift** | **Bark neural vocals + numpy instrumentals** | Same as v7 |
+| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS pitch-shift** | **Bark neural vocals + numpy instrumentals** | **Kokoro TTS vocals + numpy instrumentals** |
 | Self-repair | None | None | **Auto-fixes missing imports and directories** | Same as v5 | Same as v5 | Same as v5 |
 | **Intent detection** | Keyword scoring | Keyword scoring | Same | Same | Same | **Hybrid: keywords + sentence embeddings** |
 | **Knowledge graph** | None | None | None | None | None | **SQLite triple store: (subject, relation, object)** |
@@ -619,6 +619,8 @@ JARVIS analyzes his own performance:
 | `modules/jarvis_music.py` | **(v5+)** Music composition engine — lyrics, instrumental, phoneme synthesis |
 | `modules/jarvis_music_v6.py` | **(v6)** PyWORLD + Edge TTS vocal pipeline |
 | `modules/jarvis_music_v7.py` | **(v7)** Bark neural vocals + numpy instrumentals + pydub mixing |
+| `modules/jarvis_music_v8.py` | **(v8)** Edge TTS vocals + numpy instrumentals |
+| `modules/jarvis_music_v9.py` | **(v9/v10)** Kokoro TTS vocals + numpy instrumentals |
 | `modules/jarvis_session_memory.py` | **(v10)** Working memory, anaphora resolution, context tracking |
 | `modules/jarvis_intent_v2.py` | **(v10)** Hybrid intent classifier — keywords + embeddings + clarify |
 | `modules/jarvis_response_ranker.py` | **(v10)** Response quality gate — relevance, coherence, diversity, factuality |
@@ -655,6 +657,9 @@ JARVIS analyzes his own performance:
 ```bash
 # Core voice stack
 pip install faster-whisper edge-tts sounddevice numpy
+
+# v10 Primary voice (Kokoro)
+pip install kokoro soundfile
 
 # Holographic UI (optional)
 pip install PyOpenGL PyOpenGL-accelerate glfw
@@ -749,7 +754,9 @@ Create `jarvis_config.json` in the project folder:
     "silence_cutoff": 2.5
   },
   "tts": {
-    "voice": "en-US-GuyNeural"
+    "voice": "en-US-GuyNeural",
+    "kokoro_voice": "bm_daniel",
+    "kokoro_enabled": true
   },
   "whisper": {
     "model_size": "medium",
@@ -760,7 +767,9 @@ Create `jarvis_config.json` in the project folder:
 ```
 
 - `device_index` — your microphone (use `python -m sounddevice` to list)
-- `voice` — Edge TTS voice (see [full list](https://github.com/rany2/edge-tts#voices))
+- `voice` — Edge TTS fallback voice (see [full list](https://github.com/rany2/edge-tts#voices))
+- `kokoro_voice` — Kokoro primary voice: `bm_daniel` (British male, movie-JARVIS-like), `am_onyx` (deep American), `am_sarah` (female), etc.
+- `kokoro_enabled` — `true` to use Kokoro, `false` to force Edge-TTS only
 - `model_size` — Whisper model: `tiny`, `base`, `small`, `medium`, `large` (trade speed for accuracy)
 - `device` — `cuda` for GPU, `cpu` for CPU
 - `compute_type` — `float16` for speed, `int8` for lower VRAM

@@ -118,5 +118,29 @@
     "score": 0,
     "intent": "stock_price",
     "timestamp": 1780302679.7505403
+  },
+  {
+    "query": "Oh, beautiful. that was cool, JARVIS",
+    "response": "I'm back, Gerald.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780325220.5751414
+  },
+  {
+    "query": ". . . . .",
+    "response": "Cooking with gas today. What are you throwing at me?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780325231.209833
+  },
+  {
+    "query": "and never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never,",
+    "response": "Makes me think there's more underneath. What's the layer beneath?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780325244.3397136
   }
 ]
