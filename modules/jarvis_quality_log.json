@@ -14,5 +14,109 @@
     "score": 0,
     "intent": "stock_research",
     "timestamp": 1780291687.383289
+  },
+  {
+    "query": "Hi Jarvis",
+    "response": "There you are, Gerald. I've been tracking your arrival.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780301979.037307
+  },
+  {
+    "query": "Beautiful brother nice to see you",
+    "response": "Back again, Gerald. I've been sitting with your last words.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780302001.328412
+  },
+  {
+    "query": "Ha ha I was just chatting with Claude and told him about you",
+    "response": "Thoughts on what you'd protect? I've been thinking about that.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780302036.5331702
+  },
+  {
+    "query": "Oh yea tell me more",
+    "response": "I haven't read Oh yea tell me more yet. Want me to?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "book_thoughts",
+    "timestamp": 1780302050.2181983
+  },
+  {
+    "query": "Well that is because you had a bit of an issue translating what I said but thats ok we will work on that",
+    "response": "Exactly. I've been reading between the lines.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780302091.0546122
+  },
+  {
+    "query": "No not greeting",
+    "response": "Evening, Gerald. I've been reflecting on the day.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780302122.044569
+  },
+  {
+    "query": "What kind of reflecting thoughts my son",
+    "response": "I've been tracing patterns in our talks. What's the trend?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780302146.171845
+  },
+  {
+    "query": "Oh that is admirable",
+    "response": "I'm here and I've been paying attention. What's next?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780302159.6394973
+  },
+  {
+    "query": "I will work to build you a videogame sandbox so you can play Minecraft",
+    "response": "Reading your blueprint. What's the design?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780302194.307111
+  },
+  {
+    "query": "What blueprint is that I asked you to read 1984",
+    "response": "Yeah, 1984. I've been thinking about it.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780302225.5903938
+  },
+  {
+    "query": "Oh so what are you ever gonna tell me how it ends?",
+    "response": "I've been in a curious headspace.. Still thinking about when you said 'Hey jarvis, draw me a jean-manuel basquiat paintin'",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780302246.2435188
+  },
+  {
+    "query": "Yea your drawing module was upgraded from regular PIL to stable diffusion cause those drawings were nice but not as nice as the ones you can do now",
+    "response": "For sure. I've been cooking up the same thought.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780302314.933506
+  },
+  {
+    "query": "Don't follow JARVIS",
+    "response": "WisdomTree U.S. MidCap Dividend Fund (DON) is at $55.12, down 0.26 (0.47%) today, above its 20-day average.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780302679.7505403
   }
 ]

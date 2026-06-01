@@ -18,6 +18,7 @@ JARVIS is built differently:
 - **A mind that wanders** — HobbyMind and ReadingMind let JARVIS search the web on his own, discover new interests, read books, and spontaneously share what he learns
 - **Free will** — He decides what to share, what to keep private, and occasionally surprises you with something he was sitting on
 - **Fast and local** — Edge TTS + faster-whisper. No internet required for voice. No API keys. No subscription
+- **Remote access** — Talk to JARVIS from anywhere via Telegram. Send text or voice messages, receive text, voice, photos, files, and charts
 
 ---
 
@@ -67,6 +68,7 @@ JARVIS is built differently:
 │   │  v10 PROACTIVE: Patterns │ Briefings │ Alerts                    │      │
 │   │  v10 PERCEPTION: Vision │ Documents                             │      │
 │   │  v10 SELF-IMPROVE: Learning │ Quality                            │      │
+│   │  v10 REMOTE: Telegram Bot │ Text │ Voice │ Files                │      │
 │   └─────────────────────────────────────────────────────────────────┘      │
 │                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -339,6 +341,54 @@ JARVIS composes original music from pure code. No samples. No DAW. Just signal m
 
 ---
 
+### 📱 Telegram Remote Access *(v10+)*
+
+JARVIS is always with you — even when you're away from your computer. Through Telegram, you can send text or voice messages and JARVIS will respond with the full power of his cognitive core. He can send back text, voice messages, drawings, music files, charts, documents, and anything else he generates.
+
+**What you can do:**
+
+| What you send | What JARVIS does |
+|---|---|
+| Text message: "What's AAPL at?" | Replies with current price text |
+| Text message: "Research Tesla" | Sends back the chart image |
+| Text message: "Draw me a cat" | Sends the drawing as a photo |
+| Text message: "Create music" | Sends the `.wav` file as audio |
+| Voice message: "What's the weather?" | Transcribes your voice, replies with voice + text |
+| Command: `/audiomode on` | All future replies include a voice message |
+| Command: `/audiomode off` | Returns to text-only replies |
+| Command: `/audiomode` | Shows whether audio mode is on or off |
+
+**How it works:**
+1. **Text messages** → routed through the same intent → handler → ranker pipeline as voice
+2. **Voice messages** → downloaded as OGG, transcribed with Whisper, then processed as text
+3. **Audio mode** → when on (or when you send a voice message), JARVIS generates a TTS reply and converts it to OGG/OPUS for Telegram
+4. **Files** → anything JARVIS generates (drawings, charts, music, PDFs) is auto-detected by type and sent via the appropriate Telegram method (`send_photo`, `send_audio`, `send_document`, `send_voice`)
+5. **Mirror mode** → optional: JARVIS also speaks locally through your speakers when you interact via Telegram
+
+**Setup:**
+1. Create a Telegram bot via [@BotFather](https://t.me/BotFather) and get your bot token
+2. Get your chat ID (message [@userinfobot](https://t.me/userinfobot))
+3. Create `.jarvis_tools/telegram_config.json`:
+
+```json
+{
+  "bot_token": "YOUR_BOT_TOKEN_HERE",
+  "chat_id": 123456789,
+  "mirror_mode": true,
+  "enabled": true
+}
+```
+
+4. Run JARVIS — the bridge starts automatically in a background thread
+
+**Security note:** Only messages from your configured `chat_id` are processed. Unauthorized users receive "Unauthorized."
+
+**Files:**
+- `modules/jarvis_telegram.py` — Telegram bridge (polling, handlers, send methods)
+- `.jarvis_tools/telegram_config.json` — credentials and settings
+
+---
+
 ## 🆕 JARVIS Ghost v2 — Autonomous Agent
 
 **`jarvis_ghost_chat_v2.py`** is the new evolution. Same heart, but with free will, self-awareness, and an inner life. Use this for the full experience.
@@ -432,6 +482,7 @@ Context persists across follow-ups:
 | **Proactive alerts** | None | None | None | None | None | **Stock drop >5%, volume spike >3x** |
 | **Morning briefings** | None | None | None | None | None | **Weather, stocks, calendar on first voice** |
 | **Self-improvement** | None | None | None | None | None | **Failure log, quality scoring** |
+| **Telegram remote** | None | None | None | None | None | **Text + voice messages, file sharing, /audiomode** |
 
 All files are preserved. Run whichever version you prefer.
 
@@ -583,6 +634,8 @@ JARVIS analyzes his own performance:
 | `modules/jarvis_vision.py` | **(v10)** Screen capture + OCR |
 | `modules/jarvis_learning.py` | **(v10)** Failure analysis log with taxonomy |
 | `modules/jarvis_quality.py` | **(v10)** Response quality tracker — implicit feedback |
+| `modules/jarvis_telegram.py` | **(v10)** Telegram Bot API bridge — text, voice, files |
+| `.jarvis_tools/telegram_config.json` | **(v10)** Bot token, chat ID, mirror mode settings |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
 | `jarvis_knowledge.db` | **(v10)** SQLite knowledge graph |
 | `jarvis_preferences.json` | Ring 2 learned preferences and cluster weights |
@@ -633,7 +686,10 @@ pip install duckduckgo-search pypdf python-docx
 # v10 Vision (optional)
 pip install mss pytesseract
 
-# FFmpeg must be on PATH (for audio playback)
+# v10 Telegram Remote
+pip install python-telegram-bot
+
+# FFmpeg must be on PATH (for audio playback and Telegram voice conversion)
 # Download from https://ffmpeg.org/download.html
 ```
 
@@ -711,6 +767,26 @@ Create `jarvis_config.json` in the project folder:
 
 ---
 
+## Telegram Configuration
+
+Create `.jarvis_tools/telegram_config.json`:
+
+```json
+{
+  "bot_token": "123456789:ABCdefGHIjklMNOpqrSTUvwxyz",
+  "chat_id": 123456789,
+  "mirror_mode": true,
+  "enabled": true
+}
+```
+
+- `bot_token` — from [@BotFather](https://t.me/BotFather)
+- `chat_id` — your Telegram numeric ID (from [@userinfobot](https://t.me/userinfobot))
+- `mirror_mode` — when `true`, JARVIS also speaks locally through speakers
+- `enabled` — set to `false` to disable the bridge without deleting the config
+
+---
+
 ## v10 Usage Examples
 
 ### Semantic Intent Understanding
@@ -766,6 +842,23 @@ Create `jarvis_config.json` in the project folder:
 
 > **You:** "What's on my screen?"  
 > **JARVIS:** "I see a Yahoo Finance page showing TSLA at $435. There's also an Outlook notification about a meeting at 3pm."
+
+### Telegram Remote Access
+
+> **You (on Telegram):** "What's AAPL at?"  
+> **JARVIS (Telegram):** "AAPL is sitting at 198 bucks right now. That's up a couple from the 194 I saw before."
+>
+> **You (on Telegram, voice message):** "Research it"  
+> **JARVIS (Telegram):** *[voice message]* "Pulling up AAPL's full picture..." *[+ chart image sent]*
+>
+> **You (on Telegram):** "/audiomode on"  
+> **JARVIS (Telegram):** "Audio mode enabled. I'll reply with voice messages."
+>
+> **You (on Telegram):** "Draw me a cat"  
+> **JARVIS (Telegram):** *[voice message]* "Here's your cat." *[+ drawing photo sent]*
+>
+> *(Meanwhile, at home — if mirror_mode is on)*  
+> **JARVIS (speakers):** "Here's your cat."
 
 ---
 

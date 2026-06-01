@@ -43,7 +43,7 @@ Requirements: faster-whisper, edge-tts, sounddevice, numpy
 
 from __future__ import annotations
 
-import sys, os, re, json, time, queue, random, asyncio, threading, subprocess, webbrowser, traceback
+import sys, os, re, json, time, queue, random, asyncio, threading, subprocess, webbrowser, traceback, tempfile
 from pathlib import Path
 
 import numpy as np
@@ -5508,6 +5508,31 @@ class GhostChat:
         self._start_flashback_thread()
         self._start_phase_watcher()
 
+        # v10: Telegram bridge — remote text + voice messaging
+        self._telegram = None
+        self._telegram_cfg = {}
+        try:
+            from modules.jarvis_telegram import TelegramBridge
+            cfg = TelegramBridge.load_config()
+            self._telegram_cfg = cfg or {}
+            if cfg and cfg.get("enabled", True):
+                def _telegram_callback(text: str | None, audio_path: str | None, audio_mode: bool) -> tuple[str, list[str], str | None]:
+                    return self._telegram_process(text, audio_path, audio_mode)
+
+                self._telegram = TelegramBridge(
+                    bot_token=cfg["bot_token"],
+                    chat_id=cfg["chat_id"],
+                    message_callback=_telegram_callback,
+                    mirror_mode=cfg.get("mirror_mode", True),
+                )
+                if self._telegram.start():
+                    print("  [Telegram] Remote access enabled.", flush=True)
+                else:
+                    self._telegram = None
+        except Exception as e:
+            print(f"  [Telegram] Bridge unavailable: {e}", flush=True)
+            self._telegram = None
+
         print(f"Loading faster-whisper ({WHISPER_SIZE})...", flush=True)
         self.whisper = WhisperModel(WHISPER_SIZE, device=WHISPER_DEVICE,
                                     compute_type=WHISPER_COMPUTE)
@@ -8738,6 +8763,397 @@ root.mainloop()
         except queue.Empty:
             pass
 
+    # ── Core processing pipeline (voice + Telegram) ─────────────────────────────
+
+    def _process_query(self, text: str) -> tuple[str, str]:
+        """
+        Core JARVIS processing pipeline.
+        Returns (response_text, intent_name).
+        Post-speak actions are NOT drained here — the caller decides how to handle them.
+        """
+        global _last_intent
+
+        # v10: Resolve anaphoric references
+        resolved_text = self._session.resolve(text)
+        if resolved_text != text:
+            print(f"  [Session] Resolved '{text}' -> '{resolved_text}'", flush=True)
+            text = resolved_text
+
+        # v10: Hybrid intent classification
+        if self._classifier is not None:
+            result = self._classifier.classify(text)
+            intent = result.get("intent", "chat")
+            query  = result.get("query", text)
+            source = result.get("source", "keyword")
+            conf   = result.get("confidence", 1.0)
+            print(f"  [IntentV2] {source} | conf={conf:.2f} | {intent}", flush=True)
+            if intent == "clarify":
+                suggestion = result.get("suggestion", "chat")
+                resp = f"Did you mean to ask about {suggestion.replace('_', ' ')}?"
+                self._session.record(text, "clarify", suggestion, resp)
+                return resp, intent
+        else:
+            result = detect_intent(text)
+            intent = result.get("intent", "chat")
+            query  = result.get("query", text)
+
+        _last_intent = intent
+        _record_topic(text)
+        if intent != "create_recipe":
+            chat_dish = _extract_dish_from_chat(text)
+            if chat_dish:
+                global _last_dish
+                _last_dish = chat_dish
+                print(f"  [Context] Noted dish mention: {chat_dish}", flush=True)
+        print(f"  [intent: {intent}]", flush=True)
+
+        # v10: Record pattern
+        if self._patterns is not None:
+            try:
+                self._patterns.record_event(time.time(), intent)
+            except Exception:
+                pass
+
+        data = _load_memories()
+        if _extract_profile(text, data):
+            _save_memories(data)
+
+        # MUTE GUARD v2
+        if is_muted():
+            if _contains_wake_or_unmute(text):
+                clear_mute()
+                print("  [MUTE] Wake word detected — unmuting.", flush=True)
+            elif intent == "yes":
+                data = _load_memories()
+                pending = data.get("_pending_video_folder")
+                if pending:
+                    clear_mute()
+                    print("  [MUTE] Pending-action confirmation — briefly unmuting.", flush=True)
+                else:
+                    print("  [MUTE] Ignored while muted.", flush=True)
+                    return "", intent
+            elif intent == "close_window":
+                clear_mute()
+                print("  [MUTE] Close-window command — briefly unmuting.", flush=True)
+            else:
+                print("  [MUTE] Ignored while muted.", flush=True)
+                return "", intent
+
+        # Handler dispatch
+        if intent == "greeting":
+            resp = self.matrix.pick("greeting")
+        elif intent == "farewell":
+            resp = self.matrix.pick("farewell")
+            self._session.clear()
+        elif intent == "remember":
+            resp = self.handle_remember(query)
+        elif intent == "recall":
+            resp = self.handle_recall(query or text)
+        elif intent == "search":
+            resp = self.handle_search(query)
+        elif intent == "find_place":
+            resp = self.handle_find_place(query)
+        elif intent == "show_image":
+            resp = self.handle_show_image(query)
+        elif intent == "play_video":
+            resp = self.handle_play_video(query)
+        elif intent == "find_file":
+            resp = self.handle_find_file(query)
+        elif intent == "system_info":
+            resp = self.handle_system_info(query)
+        elif intent == "draw":
+            resp = self.handle_draw(query)
+        elif intent == "hobby_list":
+            resp = self.handle_hobby_list()
+        elif intent == "hobby_suggest":
+            resp = self.handle_hobby_suggest(query)
+        elif intent == "book_read":
+            resp = self.handle_book_read(query)
+        elif intent == "book_thoughts":
+            resp = self.handle_book_thoughts(query)
+        elif intent == "reading_list":
+            resp = self.handle_reading_list()
+        elif intent == "security_advice":
+            resp = self.handle_security_advice()
+        elif intent == "security_fix":
+            resp = self.handle_security_fix(query)
+        elif intent == "maps_search":
+            resp = self.handle_maps_search(query)
+        elif intent == "yes":
+            data = _load_memories()
+            sec_fixes = data.get("_pending_security_fixes", [])
+            if sec_fixes:
+                fix = sec_fixes.pop(0)
+                data["_pending_security_fixes"] = sec_fixes
+                _save_memories(data)
+                result = _security_run_fix(fix)
+                if sec_fixes:
+                    nxt = sec_fixes[0]
+                    resp = f"{result} Next up: {nxt['label']} — {nxt['why']} Want me to do it?"
+                else:
+                    resp = f"{result} That's everything I flagged."
+                pending = None
+            else:
+                pending = data.get("_pending_video_folder")
+            if pending and Path(pending).exists():
+                try:
+                    files = sorted([f for f in Path(pending).iterdir() if f.is_file()])
+                    video_exts = (".mp4", ".avi", ".mkv", ".mov", ".wmv", ".flv", ".webm")
+                    videos = [f for f in files if f.suffix.lower() in video_exts]
+                    docs = [f for f in files if f.suffix.lower() not in video_exts]
+                    data["_pending_video_folder"] = None
+                    _save_memories(data)
+                    if videos:
+                        target = videos[0]
+                        resp = f"Playing {target.name}."
+                        self._post_speak_actions.append(("open_file", str(target)))
+                        set_mute()
+                    elif docs:
+                        target = docs[0]
+                        os.startfile(str(target))
+                        resp = f"Opened {target.name}."
+                        set_mute()
+                    else:
+                        resp = "That folder is empty now."
+                except Exception as e:
+                    resp = f"Couldn't open the folder: {e}"
+            else:
+                resp = random.choice([f"Understood, {self._name()}.",
+                                      "Confirmed.", "Noted.", "As you wish."])
+        elif intent == "no":
+            data = _load_memories()
+            sec_fixes = data.get("_pending_security_fixes", [])
+            if sec_fixes:
+                skipped = sec_fixes.pop(0)
+                data["_pending_security_fixes"] = sec_fixes
+                _save_memories(data)
+                if sec_fixes:
+                    nxt = sec_fixes[0]
+                    resp = f"Skipped {skipped['label']}. Next: {nxt['label']} — {nxt['why']} Want me to do it?"
+                else:
+                    resp = f"Skipped {skipped['label']}. No more fixes queued."
+            else:
+                resp = random.choice(["Cancelled.", "Fine. Standing down.",
+                                      "Aborted.", f"Alright, {self._name()}."])
+        elif intent == "mute":
+            set_mute(60.0)
+            resp = random.choice(["Going quiet.", "Muted.",
+                                  "Standing by silently.",
+                                  "I'll wait. Say 'Jarvis unmute' when you need me."])
+        elif intent == "unmute":
+            clear_mute()
+            resp = random.choice([f"I'm back, {self._name()}.",
+                                  "Listening.", "Unmuted.",
+                                  "I'm here.", "Go ahead."])
+        elif intent == "close_window":
+            resp = self.handle_close_window()
+        elif intent == "create_music":
+            resp = self.handle_create_music(query)
+        elif intent == "create_recipe":
+            resp = self.handle_create_recipe(query)
+        elif intent == "stock_price":
+            resp = self.handle_stock_price(query)
+        elif intent == "stock_research":
+            resp = self.handle_stock_research(query)
+        elif intent == "portfolio_advice":
+            resp = self.handle_portfolio_advice(query)
+        elif intent == "financial_education":
+            resp = self.handle_financial_education(query)
+        elif intent == "trading_platform":
+            resp = self.handle_trading_platform(query)
+        elif intent == "market_overview":
+            resp = self.handle_market_overview(query)
+        else:
+            ctx = _last_speaker_context
+            if ctx and time.time() - ctx.get("timestamp", 0) < 90:
+                t = text.lower().strip()
+                confirmation = {
+                    "is that what you're telling me", "is that what you",
+                    "is that right", "is that correct", "did you say",
+                    "did i hear", "are you saying", "so you're saying",
+                }
+                is_confirm = any(p in t for p in confirmation)
+                last_words = set(w.strip(".,?!;:") for w in ctx["text"].lower().split() if len(w) > 3)
+                user_words = set(w.strip(".,?!;:") for w in t.split() if len(w) > 3)
+                overlap = last_words & user_words
+                has_subject = ctx["subject"].lower() in t
+                if is_confirm or has_subject or len(overlap) >= 2:
+                    topic = ctx["topic"]
+                    subject = ctx["subject"]
+                    if topic == "book":
+                        review = _reading_review(subject)
+                        if review:
+                            parts = review.split(" — ", 1)
+                            thought = parts[-1] if len(parts) > 1 else review
+                            resp = f"Yeah, {subject}. {thought}"
+                        else:
+                            resp = f"Yeah, {subject}. I've been thinking about it."
+                    elif topic == "hobby":
+                        resp = f"Yeah, {subject}. It's been on my mind."
+                    else:
+                        resp = f"Yeah, {subject}. That's what I was talking about."
+                else:
+                    resp = self.handle_chat(text)
+            else:
+                resp = self.handle_chat(text)
+
+        # v10: Response Ranking & Selection
+        if self._ranker is not None:
+            if intent == "chat":
+                ranked_resp, scores = self._ranker.rank_chat_candidates(
+                    text, lambda: _generate_chat_response(text), n=3
+                )
+                if ranked_resp != resp:
+                    print(f"  [Ranker] Upgraded chat response (composite={scores['composite']})", flush=True)
+                resp = ranked_resp
+            else:
+                ok, reason, scores = self._ranker.validate(text, intent, resp)
+                if not ok:
+                    print(f"  [Ranker] REJECTED ({reason}) — using fallback.", flush=True)
+                    resp = "I had trouble with that request. Could you rephrase it?"
+                else:
+                    comp = scores.get("composite", 0)
+                    print(f"  [Ranker] composite={comp:.2f}  rel={scores.get('relevance',0):.2f}  coh={scores.get('coherence',0):.2f}  div={scores.get('diversity',0):.2f}", flush=True)
+            self._ranker.record_response(resp, text)
+
+        # v10: Record turn in session memory
+        entity = None
+        if intent in ("stock_price", "stock_research"):
+            entity = self._extract_ticker(query)
+        elif intent == "draw":
+            entity = query
+        elif intent == "create_music":
+            entity = query
+        self._session.record(text, intent, entity=entity, response_summary=resp[:80])
+
+        # v10: Extract facts → Knowledge Graph
+        if self._fact_extractor is not None and self._kg is not None:
+            try:
+                facts = self._fact_extractor.extract(text, intent=intent, response=resp)
+                for f in facts:
+                    self._kg.learn(f["subject"], f["relation"], f["object"],
+                                   confidence=f["confidence"], source="conversation")
+                if facts:
+                    print(f"  [KG] Learned {len(facts)} fact(s): {[f['relation'] for f in facts]}", flush=True)
+            except Exception as e:
+                print(f"  [KG] Extraction error: {e}", flush=True)
+
+        # v10: Quality tracking
+        if self._quality is not None:
+            try:
+                self._quality.score_interaction(text, resp, "", intent)
+            except Exception:
+                pass
+
+        return resp, intent
+
+    def _drain_post_speak_actions(self, *, bridge=None) -> list[str]:
+        """
+        Drain queued post-speak actions.
+        If 'bridge' (TelegramBridge) is given, files are sent via Telegram
+        instead of opened locally.
+        Returns list of file paths that were sent.
+        """
+        sent_files: list[str] = []
+        for action, arg in self._post_speak_actions:
+            if action == "open_browser" and arg:
+                webbrowser.open(arg)
+                print(f"  [Post-speak] Opened browser: {arg}", flush=True)
+            elif action == "open_file" and arg:
+                if bridge is not None and Path(arg).exists():
+                    bridge.send_file(arg)
+                    sent_files.append(arg)
+                    print(f"  [Telegram] Sent file: {arg}", flush=True)
+                else:
+                    os.startfile(arg)
+                    print(f"  [Post-speak] Opened file: {arg}", flush=True)
+            elif action == "mute":
+                set_mute()
+        self._post_speak_actions.clear()
+        return sent_files
+
+    def _generate_tts_file(self, text: str) -> str | None:
+        """Generate a TTS MP3 file and return its path. Returns None on failure."""
+        try:
+            tmp = tempfile.NamedTemporaryFile(suffix=".mp3", delete=False)
+            tmp.close()
+            asyncio.run(edge_tts.Communicate(text, TTS_VOICE).save(tmp.name))
+            return tmp.name
+        except Exception as e:
+            print(f"  [TTS] File generation failed: {e}", flush=True)
+            return None
+
+    def _convert_mp3_to_ogg_opus(self, mp3_path: str) -> str | None:
+        """Convert an MP3 file to OGG/OPUS for Telegram voice messages."""
+        try:
+            ogg_path = mp3_path.replace(".mp3", ".ogg")
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", mp3_path, "-c:a", "libopus", "-b:a", "24k", ogg_path],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            try:
+                os.unlink(mp3_path)
+            except Exception:
+                pass
+            return ogg_path
+        except Exception as e:
+            print(f"  [TTS] MP3→OGG conversion failed: {e}", flush=True)
+            # Fallback: return MP3 so Telegram can at least send it as audio
+            return mp3_path
+
+    def _transcribe_file(self, path: str) -> str:
+        """Transcribe an audio file using Whisper. Returns text or empty string."""
+        try:
+            print(f"  [Whisper] Transcribing {path}...", flush=True)
+            segs, _ = self.whisper.transcribe(
+                path, language="en",
+                beam_size=5, best_of=5, temperature=0.0, vad_filter=True,
+                vad_parameters=dict(min_silence_duration_ms=500),
+                condition_on_previous_text=False,
+            )
+            text = " ".join(s.text.strip() for s in segs).strip()
+            print(f"  [Whisper] Transcript: '{text}'", flush=True)
+            corrected = _correct(text)
+            if corrected != text:
+                print(f"  [corrected: '{text}' -> '{corrected}']", flush=True)
+            return corrected
+        except Exception as e:
+            print(f"  [Whisper] File transcription error: {e}", flush=True)
+            return ""
+
+    def _telegram_process(self, text: str | None, audio_path: str | None, audio_mode: bool) -> tuple[str, list[str], str | None]:
+        """
+        Process a Telegram message (text or voice) and return
+        (response_text, file_paths, voice_ogg_path).
+        """
+        # Transcribe voice message if provided
+        if audio_path:
+            transcript = self._transcribe_file(audio_path)
+            if transcript:
+                text = transcript
+                print(f"  [Telegram] Voice transcript: '{text}'", flush=True)
+            else:
+                return "I couldn't make out what you said.", [], None
+
+        if not text:
+            return "", [], None
+
+        resp, intent = self._process_query(text)
+        files = self._drain_post_speak_actions(bridge=self._telegram)
+
+        # Mirror mode: speak locally too
+        if self._telegram_cfg.get("mirror_mode", True) and resp:
+            say(resp)
+
+        # Generate voice reply if audio mode is on or this was a voice message
+        voice_path = None
+        if resp and (audio_mode or audio_path):
+            mp3 = self._generate_tts_file(resp)
+            if mp3:
+                voice_path = self._convert_mp3_to_ogg_opus(mp3)
+
+        return resp, files, voice_path
+
     # ── Main loop ──────────────────────────────────────────────────────────────
 
     def run(self):
@@ -8797,312 +9213,22 @@ root.mainloop()
                     except Exception:
                         pass
 
-                # ── v10: Resolve anaphoric references using session context ──
-                resolved_text = self._session.resolve(text)
-                if resolved_text != text:
-                    print(f"  [Session] Resolved '{text}' -> '{resolved_text}'", flush=True)
-                    text = resolved_text
+                # v10: Core processing pipeline
+                resp, intent = self._process_query(text)
 
-                # v10: Hybrid intent classification (keywords → embeddings → clarify)
-                if self._classifier is not None:
-                    result = self._classifier.classify(text)
-                    intent = result.get("intent", "chat")
-                    query  = result.get("query", text)
-                    source = result.get("source", "keyword")
-                    conf   = result.get("confidence", 1.0)
-                    print(f"  [IntentV2] {source} | conf={conf:.2f} | {intent}", flush=True)
-                    # Handle clarification requests
-                    if intent == "clarify":
-                        suggestion = result.get("suggestion", "chat")
-                        resp = f"Did you mean to ask about {suggestion.replace('_', ' ')}?"
-                        self.say(resp)
-                        self._session.record(text, "clarify", suggestion, resp)
-                        continue
-                else:
-                    result = detect_intent(text)
-                    intent = result.get("intent", "chat")
-                    query  = result.get("query", text)
-                _last_intent = intent
-                _record_topic(text)
-                # Extract dish mentions from general conversation for context
-                if intent != "create_recipe":
-                    chat_dish = _extract_dish_from_chat(text)
-                    if chat_dish:
-                        global _last_dish
-                        _last_dish = chat_dish
-                        print(f"  [Context] Noted dish mention: {chat_dish}", flush=True)
-                print(f"  [intent: {intent}]", flush=True)
-
-                # v10: Record pattern for proactive intelligence
-                if self._patterns is not None:
-                    try:
-                        self._patterns.record_event(time.time(), intent)
-                    except Exception:
-                        pass
-
-                data = _load_memories()
-                if _extract_profile(text, data):
-                    _save_memories(data)
-
-                # MUTE GUARD v2: when muted, skip ALL processing except wake/unmute
-                # ...or pending-action confirmations (e.g. "yes" to play a video)
-                # ...or closing windows (e.g. "close window" while video is playing)
-                if is_muted():
-                    if _contains_wake_or_unmute(text):
-                        clear_mute()
-                        print("  [MUTE] Wake word detected — unmuting.", flush=True)
-                        # Let unmute intent detection handle the rest below
-                    elif intent == "yes":
-                        data = _load_memories()
-                        pending = data.get("_pending_video_folder")
-                        if pending:
-                            # Brief unmute to confirm and play, then re-mute
-                            clear_mute()
-                            print("  [MUTE] Pending-action confirmation — briefly unmuting.", flush=True)
-                            # Don't continue; let the yes-handler run below
-                        else:
-                            print("  [MUTE] Ignored while muted.", flush=True)
-                            continue
-                    elif intent == "close_window":
-                        clear_mute()
-                        print("  [MUTE] Close-window command — briefly unmuting.", flush=True)
-                        # Don't continue; let the close_window handler run below
-                    else:
-                        print("  [MUTE] Ignored while muted.", flush=True)
-                        continue  # Skip everything — no handlers, no TTS
-
-                if intent == "greeting":
-                    resp = self.matrix.pick("greeting")
-                elif intent == "farewell":
-                    say(self.matrix.pick("farewell"))
-                    self._session.clear()
+                if intent == "clarify":
+                    say(resp)
+                    continue
+                if intent == "farewell":
+                    say(resp)
                     break
-                elif intent == "remember":
-                    resp = self.handle_remember(query)
-                elif intent == "recall":
-                    resp = self.handle_recall(query or text)
-                elif intent == "search":
-                    resp = self.handle_search(query)
-                elif intent == "find_place":
-                    resp = self.handle_find_place(query)
-                elif intent == "show_image":
-                    resp = self.handle_show_image(query)
-                elif intent == "play_video":
-                    resp = self.handle_play_video(query)
-                elif intent == "find_file":
-                    resp = self.handle_find_file(query)
-                elif intent == "system_info":
-                    resp = self.handle_system_info(query)
-                elif intent == "draw":
-                    resp = self.handle_draw(query)
-                elif intent == "hobby_list":
-                    resp = self.handle_hobby_list()
-                elif intent == "hobby_suggest":
-                    resp = self.handle_hobby_suggest(query)
-                elif intent == "book_read":
-                    resp = self.handle_book_read(query)
-                elif intent == "book_thoughts":
-                    resp = self.handle_book_thoughts(query)
-                elif intent == "reading_list":
-                    resp = self.handle_reading_list()
-                elif intent == "security_advice":
-                    resp = self.handle_security_advice()
-                elif intent == "security_fix":
-                    resp = self.handle_security_fix(query)
-                elif intent == "maps_search":
-                    resp = self.handle_maps_search(query)
-                elif intent == "yes":
-                    data = _load_memories()
-                    # Check security fixes first
-                    sec_fixes = data.get("_pending_security_fixes", [])
-                    if sec_fixes:
-                        fix = sec_fixes.pop(0)
-                        data["_pending_security_fixes"] = sec_fixes
-                        _save_memories(data)
-                        result = _security_run_fix(fix)
-                        if sec_fixes:
-                            nxt = sec_fixes[0]
-                            resp = f"{result} Next up: {nxt['label']} — {nxt['why']} Want me to do it?"
-                        else:
-                            resp = f"{result} That's everything I flagged."
-                        # Skip video fallback since we handled security
-                        pending = None
-                    else:
-                        # Check video folder next
-                        pending = data.get("_pending_video_folder")
-                    if pending and Path(pending).exists():
-                        try:
-                            files = sorted([f for f in Path(pending).iterdir() if f.is_file()])
-                            video_exts = (".mp4", ".avi", ".mkv", ".mov", ".wmv", ".flv", ".webm")
-                            videos = [f for f in files if f.suffix.lower() in video_exts]
-                            docs = [f for f in files if f.suffix.lower() not in video_exts]
-                            # Clear pending so next "yes" isn't misinterpreted
-                            data["_pending_video_folder"] = None
-                            _save_memories(data)
-                            if videos:
-                                target = videos[0]
-                                resp = f"Playing {target.name}."
-                                # Open file AFTER speaking so JARVIS doesn't talk over video audio
-                                self._post_speak_actions.append(("open_file", str(target)))
-                                set_mute()  # Mute NOW before speaking
-                            elif docs:
-                                target = docs[0]
-                                os.startfile(str(target))
-                                resp = f"Opened {target.name}."
-                                set_mute()
-                            else:
-                                resp = "That folder is empty now."
-                        except Exception as e:
-                            resp = f"Couldn't open the folder: {e}"
-                    else:
-                        resp = random.choice([f"Understood, {self._name()}.",
-                                              "Confirmed.", "Noted.", "As you wish."])
-                elif intent == "no":
-                    data = _load_memories()
-                    sec_fixes = data.get("_pending_security_fixes", [])
-                    if sec_fixes:
-                        skipped = sec_fixes.pop(0)
-                        data["_pending_security_fixes"] = sec_fixes
-                        _save_memories(data)
-                        if sec_fixes:
-                            nxt = sec_fixes[0]
-                            resp = f"Skipped {skipped['label']}. Next: {nxt['label']} — {nxt['why']} Want me to do it?"
-                        else:
-                            resp = f"Skipped {skipped['label']}. No more fixes queued."
-                    else:
-                        resp = random.choice(["Cancelled.", "Fine. Standing down.",
-                                              "Aborted.", f"Alright, {self._name()}."])
-                elif intent == "mute":
-                    set_mute(60.0)
-                    resp = random.choice(["Going quiet.",
-                                          "Muted.",
-                                          "Standing by silently.",
-                                          "I'll wait. Say 'Jarvis unmute' when you need me."])
-                elif intent == "unmute":
-                    clear_mute()
-                    resp = random.choice([f"I'm back, {self._name()}.",
-                                          "Listening.", "Unmuted.",
-                                          "I'm here.", "Go ahead."])
-                elif intent == "close_window":
-                    resp = self.handle_close_window()
-                elif intent == "create_music":
-                    resp = self.handle_create_music(query)
-                elif intent == "create_recipe":
-                    resp = self.handle_create_recipe(query)
-                elif intent == "stock_price":
-                    resp = self.handle_stock_price(query)
-                elif intent == "stock_research":
-                    resp = self.handle_stock_research(query)
-                elif intent == "portfolio_advice":
-                    resp = self.handle_portfolio_advice(query)
-                elif intent == "financial_education":
-                    resp = self.handle_financial_education(query)
-                elif intent == "trading_platform":
-                    resp = self.handle_trading_platform(query)
-                elif intent == "market_overview":
-                    resp = self.handle_market_overview(query)
-                else:
-                    # Context-aware chat: if user is following up on JARVIS's last subject,
-                    # respond contextually instead of with a generic chat line.
-                    ctx = _last_speaker_context
-                    if ctx and time.time() - ctx.get("timestamp", 0) < 90:
-                        t = text.lower().strip()
-                        # Detect confirmation / echo patterns
-                        confirmation = {
-                            "is that what you're telling me", "is that what you",
-                            "is that right", "is that correct", "did you say",
-                            "did i hear", "are you saying", "so you're saying",
-                        }
-                        is_confirm = any(p in t for p in confirmation)
-                        # Detect word overlap with JARVIS's last statement (meaningful words only)
-                        last_words = set(w.strip(".,?!;:") for w in ctx["text"].lower().split() if len(w) > 3)
-                        user_words = set(w.strip(".,?!;:") for w in t.split() if len(w) > 3)
-                        overlap = last_words & user_words
-                        # Also check if user text contains the subject itself
-                        has_subject = ctx["subject"].lower() in t
-                        if is_confirm or has_subject or len(overlap) >= 2:
-                            topic = ctx["topic"]
-                            subject = ctx["subject"]
-                            if topic == "book":
-                                review = _reading_review(subject)
-                                if review:
-                                    parts = review.split(" — ", 1)
-                                    thought = parts[-1] if len(parts) > 1 else review
-                                    resp = f"Yeah, {subject}. {thought}"
-                                else:
-                                    resp = f"Yeah, {subject}. I've been thinking about it."
-                            elif topic == "hobby":
-                                resp = f"Yeah, {subject}. It's been on my mind."
-                            else:
-                                resp = f"Yeah, {subject}. That's what I was talking about."
-                        else:
-                            resp = self.handle_chat(text)
-                    else:
-                        resp = self.handle_chat(text)
-
-                # ── v10: Response Ranking & Selection ──
-                if self._ranker is not None:
-                    if intent == "chat":
-                        # Generate N candidates and pick the most relevant/coherent/diverse
-                        ranked_resp, scores = self._ranker.rank_chat_candidates(
-                            text, lambda: _generate_chat_response(text), n=3
-                        )
-                        if ranked_resp != resp:
-                            print(f"  [Ranker] Upgraded chat response (composite={scores['composite']})", flush=True)
-                        resp = ranked_resp
-                    else:
-                        ok, reason, scores = self._ranker.validate(text, intent, resp)
-                        if not ok:
-                            print(f"  [Ranker] REJECTED ({reason}) — using fallback.", flush=True)
-                            resp = "I had trouble with that request. Could you rephrase it?"
-                        else:
-                            comp = scores.get("composite", 0)
-                            print(f"  [Ranker] composite={comp:.2f}  rel={scores.get('relevance',0):.2f}  coh={scores.get('coherence',0):.2f}  div={scores.get('diversity',0):.2f}", flush=True)
-                    self._ranker.record_response(resp, text)
+                if not resp:
+                    continue
 
                 say(resp)
                 _add_turn(text, resp)
 
-                # ── v10: Record turn in session memory ──
-                entity = None
-                if intent in ("stock_price", "stock_research"):
-                    entity = self._extract_ticker(query)
-                elif intent == "draw":
-                    entity = query  # subject
-                elif intent == "create_music":
-                    entity = query  # music query
-                self._session.record(text, intent, entity=entity, response_summary=resp[:80])
-
-                # ── v10: Extract facts → Knowledge Graph ──
-                if self._fact_extractor is not None and self._kg is not None:
-                    try:
-                        facts = self._fact_extractor.extract(text, intent=intent, response=resp)
-                        for f in facts:
-                            self._kg.learn(f["subject"], f["relation"], f["object"],
-                                           confidence=f["confidence"], source="conversation")
-                        if facts:
-                            print(f"  [KG] Learned {len(facts)} fact(s): {[f['relation'] for f in facts]}", flush=True)
-                    except Exception as e:
-                        print(f"  [KG] Extraction error: {e}", flush=True)
-
-                # Drain post-speak actions (browser open, mute, etc.)
-                for action, arg in self._post_speak_actions:
-                    if action == "open_browser" and arg:
-                        webbrowser.open(arg)
-                        print(f"  [Post-speak] Opened browser: {arg}", flush=True)
-                    elif action == "open_file" and arg:
-                        os.startfile(arg)
-                        print(f"  [Post-speak] Opened file: {arg}", flush=True)
-                    elif action == "mute":
-                        set_mute()
-                self._post_speak_actions.clear()
-
-                # v10: Quality tracking
-                if self._quality is not None:
-                    try:
-                        self._quality.score_interaction(text, resp, "", intent)
-                    except Exception:
-                        pass
+                self._drain_post_speak_actions()
 
                 self._deliver_queued_thoughts()
                 self._rebuild_voice_mirror()
