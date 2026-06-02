@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>JARVIS — Racing</title>
+<style>
+body{background:#1a3300;margin:0;padding:0;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;font-family:'Courier New',monospace}
+#game-container{position:relative;width:900px;height:700px;border:4px solid #444;background:#2d5016;box-shadow:0 0 30px rgba(0,0,0,0.5)}
+canvas{display:block}
+#hud{position:absolute;top:8px;left:8px;color:#fff;font-size:15px;text-shadow:2px 2px 0 #000;z-index:10}
+#hud span{background:rgba(0,0,0,0.6);padding:4px 10px;margin-right:8px;border-radius:4px;border:1px solid #666}
+#pos{background:#c00!important;font-weight:bold}
+#speed{background:#06c!important}
+#lap{background:#860!important}
+#best{background:#080!important}
+#msg{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:#ff0;font-size:20px;font-weight:bold;text-shadow:2px 2px 0 #000;background:rgba(0,0,0,0.7);padding:6px 20px;border-radius:8px;display:none}
+</style></head><body>
+<div id="game-container">
+  <div id="hud">
+    <span id="pos">P1</span>
+    <span id="lap">Lap 1/3</span>
+    <span id="speed">0 km/h</span>
+    <span id="best">Best: --</span>
+  </div>
+  <div id="msg"></div>
+  <canvas id="game" width="900" height="700"></canvas>
+</div>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const W=900,H=700;
+let state=null,lastState=null,t=0;
+
+function lerp(a,b,t){return a+(b-a)*t;}
+
+function drawTrack(track,width){
+  if(!track||track.length<2)return;
+  // Grass texture
+  ctx.fillStyle='#2d5016'; ctx.fillRect(0,0,W,H);
+  // Dirt margin
+  ctx.strokeStyle='#1a3009'; ctx.lineWidth=width+40; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(track[0][0],track[0][1]);
+  for(let i=1;i<track.length;i++)ctx.lineTo(track[i][0],track[i][1]);
+  ctx.closePath(); ctx.stroke();
+  // Asphalt
+  ctx.strokeStyle='#444'; ctx.lineWidth=width+20; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(track[0][0],track[0][1]);
+  for(let i=1;i<track.length;i++)ctx.lineTo(track[i][0],track[i][1]);
+  ctx.closePath(); ctx.stroke();
+  // Road surface
+  ctx.strokeStyle='#555'; ctx.lineWidth=width; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(track[0][0],track[0][1]);
+  for(let i=1;i<track.length;i++)ctx.lineTo(track[i][0],track[i][1]);
+  ctx.closePath(); ctx.stroke();
+  // Center dashed line
+  ctx.strokeStyle='#cc0'; ctx.lineWidth=3; ctx.setLineDash([15,15]);
+  ctx.stroke(); ctx.setLineDash([]);
+  // Start/finish line
+  const sx=track[0][0],sy=track[0][1],ex=track[1][0],ey=track[1][1];
+  const ang=Math.atan2(ey-sy,ex-sx);
+  const px=-Math.sin(ang),py=Math.cos(ang);
+  for(let i=-4;i<=4;i++){
+    ctx.fillStyle=(i%2===0)?'#fff':'#000';
+    const cx=sx+px*i*(width/8),cy=sy+py*i*(width/8);
+    ctx.fillRect(cx-4,cy-4,8,8);
+  }
+}
+
+function drawCrowd(track,width){
+  if(!track)return;
+  // Spectators as colored dots around track
+  const colors=['#f44','#44f','#ff4','#f4f','#4ff','#fff'];
+  for(let i=0;i<track.length;i++){
+    const x=track[i][0],y=track[i][1];
+    const nx=track[(i+1)%track.length][0],ny=track[(i+1)%track.length][1];
+    const ang=Math.atan2(ny-y,nx-x);
+    const px=-Math.sin(ang),py=Math.cos(ang);
+    // Crowd on outside
+    for(let j=0;j<6;j++){
+      const dist=width/2+25+Math.random()*40;
+      const cx=x+px*dist+(Math.random()-0.5)*15;
+      const cy=y+py*dist+(Math.random()-0.5)*15;
+      ctx.fillStyle=colors[(i+j)%colors.length];
+      ctx.beginPath(); ctx.arc(cx,cy,3+Math.random()*3,0,Math.PI*2); ctx.fill();
+    }
+    // Crowd on inside
+    for(let j=0;j<3;j++){
+      const dist=-(width/2+20+Math.random()*25);
+      const cx=x+px*dist+(Math.random()-0.5)*10;
+      const cy=y+py*dist+(Math.random()-0.5)*10;
+      ctx.fillStyle=colors[(i+j+3)%colors.length];
+      ctx.beginPath(); ctx.arc(cx,cy,2+Math.random()*2,0,Math.PI*2); ctx.fill();
+    }
+  }
+}
+
+function drawCar(car,color,name,isPlayer){
+  const x=car.x,y=car.y,angle=car.angle;
+  const size=isPlayer?16:13;
+  ctx.save(); ctx.translate(x,y); ctx.rotate(angle);
+  // Shadow
+  ctx.fillStyle='rgba(0,0,0,0.4)';
+  ctx.fillRect(-size/2+3,-size/2+3,size,size);
+  // Body
+  ctx.fillStyle=color;
+  ctx.fillRect(-size/2,-size/2,size,size);
+  // Roof
+  ctx.fillStyle='#222';
+  ctx.fillRect(-size/3,-size/3,size/1.5,size/1.5);
+  // Windshield
+  ctx.fillStyle='#48c';
+  ctx.fillRect(-size/3,-size/2+2,size/1.5,size/3);
+  // Spoiler
+  ctx.fillStyle=color;
+  ctx.fillRect(-size/2-2,size/2-3,size+4,4);
+  // Headlights
+  ctx.fillStyle='#ff8'; ctx.fillRect(-size/2+2,-size/2-2,4,3);
+  ctx.fillRect(size/2-6,-size/2-2,4,3);
+  ctx.restore();
+  // Label
+  if(isPlayer){
+    ctx.fillStyle='#0f0'; ctx.font='bold 11px monospace'; ctx.textAlign='center';
+    ctx.fillText(name,x,y-size-8);
+    ctx.strokeStyle='#0f0'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,y-size-4); ctx.lineTo(x,y-size); ctx.stroke();
+  }else{
+    ctx.fillStyle='#fff'; ctx.font='10px monospace'; ctx.textAlign='center';
+    ctx.fillText(name,x,y-size-6);
+  }
+}
+
+function drawParticles(){
+  // Dust particles behind fast cars
+  if(!state||!state.player)return;
+  const speed=state.player.speed||0;
+  if(speed<30)return;
+  const p=state.player;
+  for(let i=0;i<3;i++){
+    const dx=(Math.random()-0.5)*20,dy=(Math.random()-0.5)*20;
+    ctx.fillStyle='rgba(180,160,100,'+(0.3+Math.random()*0.3)+')';
+    ctx.beginPath();
+    ctx.arc(p.x+dx-Math.cos(p.angle)*25,p.y+dy-Math.sin(p.angle)*25,2+Math.random()*4,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function draw(){
+  t+=0.05;
+  fetch('racing.json').then(r=>r.json()).then(s=>{
+    lastState=s; state=s;
+    // Clear
+    ctx.clearRect(0,0,W,H);
+    // Track
+    if(s.track){
+      drawTrack(s.track,s.trackWidth||120);
+      drawCrowd(s.track,s.trackWidth||120);
+    }
+    // Skid marks (trail behind cars)
+    if(s.opponents){
+      s.opponents.forEach(o=>{
+        ctx.fillStyle='rgba(0,0,0,0.15)';
+        ctx.beginPath(); ctx.arc(o.x-Math.cos(o.angle)*8,o.y-Math.sin(o.angle)*8,3,0,Math.PI*2); ctx.fill();
+      });
+    }
+    if(s.player){
+      ctx.fillStyle='rgba(0,0,0,0.2)';
+      ctx.beginPath(); ctx.arc(s.player.x-Math.cos(s.player.angle)*10,s.player.y-Math.sin(s.player.angle)*10,4,0,Math.PI*2); ctx.fill();
+    }
+    // Cars
+    if(s.opponents){
+      s.opponents.forEach(o=>drawCar(o,o.color,o.name,false));
+    }
+    if(s.player){
+      drawCar(s.player,'#0f0','JARVIS',true);
+    }
+    // Particles
+    drawParticles();
+    // HUD
+    document.getElementById('pos').textContent='P'+s.position;
+    document.getElementById('lap').textContent='Lap '+Math.min(s.lap,3)+'/3';
+    document.getElementById('speed').textContent=(s.player?s.player.speed:0)+' km/h';
+    document.getElementById('best').textContent=s.bestLap>0?'Best: '+s.bestLap+'s':'Best: --';
+    // Flash message for events
+    const msgEl=document.getElementById('msg');
+    const flashActions=['overtake','lap_record','finish'];
+    if(flashActions.includes(s.lastAction) && !s.raceResult){
+      const texts={overtake:'OVERTAKE!',lap_record:'FASTEST LAP!',finish:'FINISHED!'};
+      msgEl.textContent=texts[s.lastAction]||'';
+      msgEl.style.display='block';
+      setTimeout(()=>{msgEl.style.display='none';},2000);
+    }
+    // Race result screen
+    if(s.raceResult){
+      const r=s.raceResult;
+      ctx.fillStyle='rgba(0,0,0,0.75)'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#e94560'; ctx.font='bold 36px monospace'; ctx.textAlign='center';
+      ctx.fillText('RACE '+r.raceNum+' COMPLETE',W/2,H/2-80);
+      ctx.fillStyle='#ff0'; ctx.font='bold 48px monospace';
+      ctx.fillText(r.position+r.suffix+' PLACE',W/2,H/2-20);
+      if(r.bestLap>0){
+        ctx.fillStyle='#0ff'; ctx.font='24px monospace';
+        ctx.fillText('Best Lap: '+r.bestLap+'s',W/2,H/2+25);
+      }
+      ctx.fillStyle='#fff'; ctx.font='18px monospace';
+      ctx.fillText('Next race starting...',W/2,H/2+70);
+      // Checkered flag pattern at top
+      for(let i=0;i<20;i++){
+        ctx.fillStyle=(i%2===0)?'#fff':'#000';
+        ctx.fillRect(i*(W/20),0,W/20,30);
+      }
+    }
+  }).catch(()=>{if(lastState)state=lastState;});
+  requestAnimationFrame(draw);
+}
+draw();
+</script></body></html>

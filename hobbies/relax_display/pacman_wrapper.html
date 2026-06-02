@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>JARVIS — Pac-Man</title>
+<style>
+body { margin: 0; padding: 0; background: #000; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+iframe { border: none; width: 100%; height: 100%; }
+#overlay { position: absolute; bottom: 10px; right: 10px; color: #ff0; font-family: monospace; font-size: 12px; background: rgba(0,0,0,0.7); padding: 8px; border-radius: 4px; pointer-events: none; }
+</style>
+</head>
+<body>
+<iframe id="game" src="../games/pacman/index.htm"></iframe>
+<div id="overlay">JARVIS is playing</div>
+<script>
+const iframe = document.getElementById('game');
+let win = null;
+let started = false;
+let lastScore = 0;
+let lastLives = 3;
+
+iframe.onload = () => {
+  win = iframe.contentWindow;
+  // Auto-start: try clicking the canvas overlay after a short delay
+  setTimeout(() => {
+    try {
+      if (win.game && !win.game.started) {
+        win.game.pauseResume();
+      }
+    } catch(e) {
+      // Fallback: simulate click on canvas container
+      try {
+        const canvas = win.document.getElementById('canvas-container');
+        if (canvas) canvas.click();
+      } catch(e2) {}
+    }
+  }, 1500);
+};
+
+// Simple greedy AI: prefer directions that move toward dots
+function greedyDir() {
+  if (!win || !win.pacman || !win.game || !win.game.started || win.game.gameOver) {
+    return null;
+  }
+  try {
+    const p = win.pacman;
+    const map = win.game.map;
+    if (!map || !map.posY) return null;
+
+    // Get current grid position (approximate)
+    const radius = p.radius || 15;
+    const gridX = Math.round((p.posX + radius) / (radius * 2));
+    const gridY = Math.round((p.posY + radius) / (radius * 2));
+
+    const dirs = [win.up, win.down, win.left, win.right];
+    const dxs = [0, 0, -1, 1];
+    const dys = [-1, 1, 0, 0];
+
+    let bestDir = null;
+    let bestScore = -9999;
+
+    for (let i = 0; i < 4; i++) {
+      const nx = gridX + dxs[i];
+      const ny = gridY + dys[i];
+      let score = Math.random() * 5;
+
+      // Check if there's a dot at this position
+      let hasDot = false;
+      if (map.posY[ny - 1]) {
+        const row = map.posY[ny - 1];
+        for (const col of row.posX) {
+          if (col.col === nx && (col.type === 'pill' || col.type === 'powerpill')) {
+            hasDot = true;
+            break;
+          }
+        }
+      }
+      if (hasDot) score += 20;
+
+      // Avoid reversing direction (pacman can't immediately reverse in this game)
+      // Just add small random preference
+      if (score > bestScore) {
+        bestScore = score;
+        bestDir = dirs[i];
+      }
+    }
+    return bestDir;
+  } catch(e) { return null; }
+}
+
+function sendDir() {
+  if (!win || !win.pacman) return;
+  try {
+    const dir = greedyDir();
+    if (dir) win.pacman.directionWatcher.set(dir);
+
+    // Report state
+    const score = (win.game && win.game.score) ? win.game.score.score : 0;
+    const lives = win.pacman ? win.pacman.lives : 3;
+    const level = win.game ? win.game.level : 1;
+    const started = win.game ? win.game.started : false;
+    const gameOver = win.game ? win.game.gameOver : false;
+
+    let action = 'wander';
+    if (gameOver) action = 'game_over';
+    else if (score > lastScore + 40) action = 'eat_power';
+    else if (score > lastScore + 5) action = 'eat_dot';
+    else if (lives < lastLives) action = 'die';
+
+    lastScore = score;
+    lastLives = lives;
+
+    const state = {
+      score: score,
+      lives: lives,
+      level: level,
+      started: started,
+      gameOver: gameOver,
+      action: action,
+      timestamp: Date.now()
+    };
+    fetch('./pacman.json', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(state)
+    }).catch(()=>{});
+  } catch(e) {}
+}
+
+setInterval(sendDir, 180);
+</script>
+</body>
+</html>

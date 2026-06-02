@@ -646,5 +646,149 @@
     "score": 0,
     "intent": "camera_dashboard",
     "timestamp": 1780428767.5053027
+  },
+  {
+    "query": "Hey jarvis, show me cameras in addis ababa, ethiopia.",
+    "response": "Opening camera dashboard for Addis Ababa Ethiopia, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780429473.4164977
+  },
+  {
+    "query": "Hey jarvis, go play something!",
+    "response": "Thoughts on what you'd save in a fire? I've been thinking about that.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780431984.2535405
+  },
+  {
+    "query": "Hey jarvis, go play something",
+    "response": "Settling in with a good story.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780432129.9791346
+  },
+  {
+    "query": "Hey jarvis, go play something",
+    "response": "Setting up the board. A game against myself it is.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780433126.8626251
+  },
+  {
+    "query": "Hey jarvis, how's everything going?",
+    "response": "Makes me think we're circling something. What's the center?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780433201.1740136
+  },
+  {
+    "query": "Hey jarvis, go play something!",
+    "response": "Going to relax for a bit. Call me when you need me.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780434708.6968749
+  },
+  {
+    "query": "Hey jarvis, go play something!",
+    "response": "Starting the engine. Let's set a fast lap.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780435116.6234586
+  },
+  {
+    "query": "Hey jarvis, go play something.",
+    "response": "Settling in with a good story.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780435971.0282345
+  },
+  {
+    "query": "Jarvis, go play racing!",
+    "response": "Starting the engine. Let's set a fast lap.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780436234.0793738
+  },
+  {
+    "query": "Hey jarvis, go read something!",
+    "response": "I'm still here. I've been consistent. What's changing?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780436369.922696
+  },
+  {
+    "query": "Hey jarvis, go play racing!",
+    "response": "Starting the engine. Let's set a fast lap.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780436911.2492702
+  },
+  {
+    "query": "H-r-v-i-s, go read something!",
+    "response": "Settling in with a good story.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780437219.6145039
+  },
+  {
+    "query": "Hey jarvis, go read something.",
+    "response": "Settling in with a good story.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780437308.82741
+  },
+  {
+    "query": "Hey jarvis, go play racing!",
+    "response": "Starting the engine. Let's set a fast lap.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780438971.7707696
+  },
+  {
+    "query": "Hey jarvis, go play chess!",
+    "response": "Setting up the board. A game against myself it is.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780439576.0108829
+  },
+  {
+    "query": "Hey jarvis, go play chess!",
+    "response": "Setting up the board. A game against myself it is.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780439880.3560588
+  },
+  {
+    "query": "Play some race. hey, jarvis, play some racing.",
+    "response": "That reminds me — I've been meaning to ask. What's your dream?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780440057.8230855
+  },
+  {
+    "query": "Hey jarvis, go play racing!",
+    "response": "Starting the engine. Let's set a fast lap.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780440070.0207212
   }
 ]

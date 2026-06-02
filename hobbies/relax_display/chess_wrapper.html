@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>JARVIS — Chess</title>
+<style>
+body { background: #1a1a2e; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding: 20px; }
+h1 { color: #e94560; margin-bottom: 10px; }
+#status { color: #a0d8ef; margin: 10px; min-height: 24px; font-size: 16px; }
+#board { display: grid; grid-template-columns: repeat(8, 56px); border: 3px solid #555; width: 448px; margin: 15px auto; }
+.cell { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 44px; user-select: none; }
+.light { background: #eeeed2; color: #333; }
+.dark { background: #769656; color: #333; }
+#history { color: #888; font-size: 13px; margin-top: 10px; max-width: 500px; margin-left: auto; margin-right: auto; text-align: left; }
+</style>
+</head>
+<body>
+<h1>♟ JARVIS is playing Chess ♟</h1>
+<div id="status">Starting a new game...</div>
+<div id="board"></div>
+<div id="history"></div>
+<script type="module">
+import { Chess } from '../games/chessjs/chess.esm.js';
+
+const chess = new Chess();
+const boardEl = document.getElementById('board');
+const statusEl = document.getElementById('status');
+const historyEl = document.getElementById('history');
+
+const PIECES = {
+  'r':'♜','n':'♞','b':'♝','q':'♛','k':'♚','p':'♟',
+  'R':'♖','N':'♘','B':'♗','Q':'♕','K':'♔','P':'♙'
+};
+
+function render() {
+  const fen = chess.fen();
+  const rows = fen.split(' ')[0].split('/');
+  let html = '';
+  for (let r = 0; r < 8; r++) {
+    let c = 0;
+    for (const ch of rows[r]) {
+      if (ch >= '1' && ch <= '8') {
+        for (let i = 0; i < parseInt(ch); i++) {
+          const cls = (r + c) % 2 === 0 ? 'light' : 'dark';
+          html += `<div class="cell ${cls}"></div>`;
+          c++;
+        }
+      } else {
+        const cls = (r + c) % 2 === 0 ? 'light' : 'dark';
+        html += `<div class="cell ${cls}">${PIECES[ch] || ''}</div>`;
+        c++;
+      }
+    }
+  }
+  boardEl.innerHTML = html;
+}
+
+function getResult() {
+  if (chess.isCheckmate()) return chess.turn() === 'w' ? '0-1' : '1-0';
+  if (chess.isDraw() || chess.isStalemate() || chess.isInsufficientMaterial()) return '1/2-1/2';
+  return '*';
+}
+
+async function postState(move, thought, gameOver) {
+  const state = {
+    move: move,
+    thought: thought,
+    fen: chess.fen(),
+    history: chess.history().slice(-8).join('  '),
+    gameOver: gameOver,
+    result: gameOver ? getResult() : '*',
+    timestamp: Date.now()
+  };
+  try {
+    await fetch('./chess.json', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(state)
+    });
+  } catch(e) {}
+}
+
+async function play() {
+  render();
+  await postState('', 'Starting a new game...', false);
+
+  const thoughts = [
+    "Controlling the center.", "Developing the knight.", "Bringing out the bishop.",
+    "Castling to safety.", "Pinning the piece.", "Planning a fork.",
+    "Pushing the pawn majority.", "Rook to an open file.",
+    "Setting up a discovered attack.", "Checking the king.",
+    "Undermining the pawn chain.", "Preparing a queenside push.",
+    "Exchanging pieces to simplify.", "Improving king safety.",
+    "Creating passed pawns.", "Activating the queen.",
+  ];
+
+  while (!chess.isGameOver()) {
+    const moves = chess.moves();
+    if (moves.length === 0) break;
+
+    // Simple evaluation: prefer captures, checks, promotions
+    let bestMove = moves[0];
+    let bestScore = 0;
+    for (const m of moves) {
+      let score = Math.random() * 10;
+      if (m.includes('x')) score += 15;
+      if (m.includes('+')) score += 10;
+      if (m.includes('#')) score += 50;
+      if (m.toLowerCase().includes('=q')) score += 20;
+      if (score > bestScore) { bestScore = score; bestMove = m; }
+    }
+
+    chess.move(bestMove);
+    const thought = thoughts[Math.floor(Math.random() * thoughts.length)];
+    render();
+
+    const movesHist = chess.history();
+    const pairs = [];
+    for (let i = 0; i < movesHist.length; i += 2) {
+      const w = movesHist[i];
+      const b = movesHist[i + 1] || '';
+      pairs.push(`${Math.floor(i/2)+1}. ${w} ${b}`);
+    }
+    historyEl.textContent = pairs.slice(-6).join('  ');
+    statusEl.textContent = `${bestMove} — ${thought}`;
+
+    await postState(bestMove, thought, false);
+    await new Promise(r => setTimeout(r, 2500 + Math.random() * 3500));
+  }
+
+  const result = getResult();
+  statusEl.textContent = `Game over: ${result}`;
+  await postState('', `Game over: ${result}`, true);
+
+  // Start a new game after a pause
+  await new Promise(r => setTimeout(r, 8000));
+  chess.reset();
+  play();
+}
+
+play();
+</script>
+</body>
+</html>

@@ -145,26 +145,56 @@ He doesn't just talk — he acts:
 
 ### 🎥 Live Camera Dashboard *(v10+)*
 
-JARVIS finds and displays live YouTube cameras from anywhere in the world:
+JARVIS finds and displays live YouTube cameras from anywhere in the world using **geocoding, proximity search, and adaptive layouts**:
 
 | Command | What happens |
 |---|---|
-| "Show me Florida cameras" | Searches YouTube, opens 2×2 dashboard with live feeds |
-| "Show Florida camera locations" | Opens picker listing all cities in Florida |
-| "Show me Orlando" | Closes picker, opens Orlando cameras |
-| "Show me Tokyo cameras" | Finds up to 4 live Tokyo streams |
-| "Show me Europe cameras" | Auto-expands to London, Paris, Berlin, etc. |
+| "Show me Florida cameras" | Searches YouTube, opens dashboard with live feeds |
+| "Show me Miami cameras" | Geocodes Miami → finds Miami streams |
+| "Show me Rome, Italy cameras" | City query → Rome cams, falls back to Italian cities |
+| "Show me Ethiopia cameras" | Country query → neighbors (Kenya, Somalia) → Africa |
+| "Show me Biscayne Boulevard cameras" | Street query → Miami → Florida → neighbors |
+| "Exit camera mode" | Closes the dashboard window |
 
-**How it works:**
-- YouTube Live only — no unreliable third-party camera directories
-- Up to 4 cameras in a fixed 2×2 grid (640×480 per tile)
-- Parallel URL resolution so the window opens instantly
+**Proximity-aware cascade:**
+Every query is geocoded via Nominatim (free, no API key). The search cascade adapts to your query type:
+
+```
+City query  (Rome, Miami, Paris):
+  Exact → City → State/Province → Country → SAME-COUNTRY cities → World
+
+State query (Florida, North Carolina):
+  Exact → Neighboring states → Country → World
+
+Country query (Ethiopia, Italy, France):
+  Exact → Neighboring countries → Continent → World
+```
+
+**Smart filtering:**
+- First-level search accepts titles matching the city **or** its parent country
+- 60+ location aliases with synonyms (e.g. "New York" → "NYC", "UK" → "United Kingdom")
+- Disqualification list prevents Rome cameras from appearing for Ethiopia
+- Same-country major cities fallback (Pisa → Rome, Venice, Milan, Naples...)
+
+**Adaptive layout:**
+| Live cameras | Layout | Size |
+|-------------|--------|------|
+| 1 | Fullscreen single view | 1280×960 |
+| 2 | Side-by-side | 640×960 each |
+| 3 | 2 top + 1 bottom wide | mixed |
+| 4 | 2×2 grid | 640×480 each |
+
+**Auto re-layout for dead cameras:**
+After 8 seconds, if 3 of 4 cameras are offline, the dashboard rebuilds for the live ones only — so 1 live camera goes fullscreen instead of staying in a tiny tile.
+
+**Technical details:**
+- YouTube Live via yt-dlp + Node.js JS runtime (for HLS extraction)
+- No browser cookies (avoids Chrome lock conflicts); optional `config/youtube_cookies.txt`
+- Rate-limit detection with 60-minute cooldown; falls back to hardcoded cameras
+- Hardcoded fallback DB with lat/lng: Florida, Germany, US, Japan, Europe, Africa, World
+- Streams sorted by distance from query point (closest first)
 - 10-second grace period for HLS streams to buffer
-- Dead streams auto-retry next candidate in the list
-- Click the red X on any tile to close it
-- Press ESC to close the entire window
-
-**Location picker:** Saying "camera locations" opens a city list. Saying a city name from that list switches to the camera dashboard. Say a country or state name and JARVIS expands it to the major cities automatically.
+- Press ESC or say "Exit camera mode" to close
 
 ### 🎨 Drawing Engine
 JARVIS draws based on web search results, not templates:
@@ -731,7 +761,7 @@ JARVIS analyzes his own performance:
 | `modules/jarvis_music_v7.py` | **(v7)** Bark neural vocals + numpy instrumentals + pydub mixing |
 | `modules/jarvis_music_v8.py` | **(v8)** Edge TTS vocals + numpy instrumentals |
 | `modules/jarvis_music_v9.py` | **(v9/v10)** Kokoro TTS vocals + numpy instrumentals |
-| `modules/jarvis_camera_dashboard.py` | **(v10)** YouTube Live camera dashboard — location picker + 2×2 grid |
+| `modules/jarvis_camera_dashboard.py` | **(v10)** YouTube Live camera dashboard — geocoding, proximity cascade, adaptive 1/2/3/4 layouts |
 | `modules/jarvis_session_memory.py` | **(v10)** Working memory, anaphora resolution, context tracking |
 | `modules/jarvis_intent_v2.py` | **(v10)** Hybrid intent classifier — keywords + embeddings + clarify |
 | `modules/jarvis_response_ranker.py` | **(v10)** Response quality gate — relevance, coherence, diversity, factuality |
@@ -752,7 +782,7 @@ JARVIS analyzes his own performance:
 | `modules/jarvis_quality.py` | **(v10)** Response quality tracker — implicit feedback |
 | `modules/jarvis_scheduler.py` | **(v10)** Proactive scheduler — cron jobs, daemon thread, delivery queue |
 | `modules/jarvis_proactive_cards.py` | **(v10)** Card generators — market, weather, news, activity |
-| `modules/jarvis_camera_dashboard.py` | **(v10)** Multi-camera tkinter dashboard |
+| `modules/jarvis_camera_dashboard.py` | **(v10)** Proximity-aware camera dashboard — geocoding, distance sorting, auto re-layout |
 | `modules/jarvis_telegram.py` | **(v10)** Telegram Bot API bridge — text, voice, files |
 | `.jarvis_tools/telegram_config.json` | **(v10)** Bot token, chat ID, mirror mode settings |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
@@ -967,16 +997,20 @@ Create `.jarvis_tools/telegram_config.json`:
 
 ### Live Camera Dashboard
 
-> **You:** "Show Florida camera locations"  
-> **JARVIS:** "Showing camera locations for Florida, sir." *(picker window opens)*
+> **You:** "Show me Miami cameras"  
+> **JARVIS:** "Opening camera dashboard for Miami, sir." *(dashboard opens with Miami streams)*
 >
-> *(window shows: Miami, Tampa, Orlando, Key West, Fort Lauderdale, Pompano Beach...)*
+> **You:** "Show me Rome, Italy cameras"  
+> **JARVIS:** "I couldn't find any cameras in Rome, but I found some in Italy, sir." *(Italian city streams)*
 >
-> **You:** "Show me Orlando"  
-> **JARVIS:** "Opening camera dashboard for Orlando." *(picker closes, 2×2 live dashboard opens)*
+> **You:** "Show me Ethiopia cameras"  
+> **JARVIS:** "I couldn't find any cameras in Ethiopia, but I found some in Kenya, sir." *(African wildlife streams)*
 >
-> **You:** "Show me Japan cameras"  
-> **JARVIS:** "Opening camera dashboard for Tokyo." *(streams from Tokyo, Osaka, Kyoto, Yokohama)*
+> **You:** "Show me Biscayne Boulevard cameras"  
+> **JARVIS:** "I couldn't find any cameras on Biscayne Boulevard, but I found some in Florida, sir." *(Miami area streams)*
+>
+> **You:** "Exit camera mode"  
+> **JARVIS:** "Closing camera dashboard, sir."
 
 ### Document Understanding
 

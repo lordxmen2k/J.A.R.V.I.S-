@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>JARVIS — Relax Mode (Chess)</title>
+<style>
+body { background: #0f0f23; color: #e0e0e0; font-family: 'Segoe UI', sans-serif;
+       text-align: center; margin: 0; padding: 20px; }
+h1 { color: #e94560; margin-bottom: 10px; }
+#thought { font-style: italic; color: #a0a0a0; margin: 10px; min-height: 24px; }
+#board { margin: 15px auto; display: block; }
+#history { color: #888; font-size: 13px; margin-top: 10px; max-width: 420px;
+           margin-left: auto; margin-right: auto; text-align: left; }
+#footer { margin-top: 20px; color: #555; font-size: 12px; }
+</style>
+<script>
+function refreshBoard() {
+    var img = document.getElementById('board');
+    if (img) img.src = 'board.svg?t=' + Date.now();
+    fetch('chess_state.json?t=' + Date.now())
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('thought').textContent = data.thought || '';
+            document.getElementById('history').textContent = data.history || '';
+        })
+        .catch(() => {});
+}
+setInterval(refreshBoard, 1500);
+refreshBoard();
+</script>
+</head>
+<body>
+<h1>♟ JARVIS is playing Chess ♟</h1>
+<div id="thought">Starting a new game...</div>
+<img id="board" src="board.svg" width="400" height="400">
+<div id="history"></div>
+<div id="footer">Say "Hey JARVIS" or "Wake up" to bring me back</div>
+</body>
+</html>

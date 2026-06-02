@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>JARVIS — Racing</title>
+<style>
+body { margin: 0; padding: 0; background: #000; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+iframe { border: none; width: 100%; height: 100%; }
+#hud { position: absolute; top: 8px; left: 8px; color: #0f0; font-family: 'Courier New', monospace; font-size: 14px; background: rgba(0,0,0,0.7); padding: 8px 12px; border-radius: 4px; pointer-events: none; z-index: 100; }
+#hud span { display: block; margin: 2px 0; }
+#msg { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #ff0; font-family: 'Courier New', monospace; font-size: 18px; font-weight: bold; text-shadow: 2px 2px 0 #000; background: rgba(0,0,0,0.7); padding: 6px 20px; border-radius: 8px; display: none; pointer-events: none; }
+</style>
+</head>
+<body>
+<iframe id="game" src="../games/racing/v4.final.html"></iframe>
+<div id="hud">
+  <span id="speed">Speed: 0 mph</span>
+  <span id="lap">Lap: --</span>
+  <span id="fast">Best: --</span>
+</div>
+<div id="msg"></div>
+<script>
+const iframe = document.getElementById('game');
+let win = null;
+let lastLap = -1;
+let lastSpeed = 0;
+let maxSpeedSeen = 0;
+let msgTimer = null;
+
+iframe.onload = () => {
+  win = iframe.contentWindow;
+  try {
+    const doc = iframe.contentDocument;
+    const style = doc.createElement('style');
+    style.textContent = '#controls, #instructions { display: none !important; }';
+    doc.head.appendChild(style);
+  } catch(e) {}
+};
+
+function showMsg(text) {
+  const el = document.getElementById('msg');
+  el.textContent = text;
+  el.style.display = 'block';
+  if (msgTimer) clearTimeout(msgTimer);
+  msgTimer = setTimeout(() => { el.style.display = 'none'; }, 2500);
+}
+
+function aiDrive() {
+  if (!win) return;
+  try {
+    win.keyFaster = true;
+    win.keySlower = false;
+    const px = win.playerX || 0;
+    if (px > 0.4) { win.keyLeft = true; win.keyRight = false; }
+    else if (px < -0.4) { win.keyRight = true; win.keyLeft = false; }
+    else { win.keyLeft = false; win.keyRight = false; }
+
+    const position = win.position || 0;
+    const trackLength = win.trackLength || 1;
+    const lap = Math.floor(position / trackLength);
+    const speed = Math.round((win.speed || 0) / 100);
+    const fast = win.fastLapTime || 0;
+    const currentLap = win.currentLapTime || 0;
+
+    if (speed > maxSpeedSeen) maxSpeedSeen = speed;
+
+    document.getElementById('speed').textContent = 'Speed: ' + speed + ' mph';
+    document.getElementById('lap').textContent = 'Lap: ' + (lap + 1);
+    document.getElementById('fast').textContent = 'Best: ' + (fast > 0 ? fast.toFixed(1) + 's' : '--');
+
+    let action = 'cruise';
+    if (lap > lastLap) {
+      action = lap === 0 ? 'start' : (fast > 0 && win.lastLapTime <= fast) ? 'lap_record' : 'lap_complete';
+      showMsg(lap === 0 ? 'GO!' : (action === 'lap_record' ? 'FASTEST LAP!' : 'LAP ' + (lap + 1)));
+      lastLap = lap;
+    } else if (speed > lastSpeed + 30) {
+      action = 'accelerate';
+    }
+    lastSpeed = speed;
+
+    const state = {
+      speed: speed,
+      playerX: px,
+      lap: lap + 1,
+      currentLapTime: currentLap,
+      lastLapTime: win.lastLapTime || 0,
+      fastLapTime: fast,
+      maxSpeedSeen: maxSpeedSeen,
+      action: action,
+      timestamp: Date.now()
+    };
+    fetch('./racing.json', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(state)
+    }).catch(()=>{});
+  } catch(e) {}
+}
+
+setInterval(aiDrive, 150);
+</script>
+</body>
+</html>
