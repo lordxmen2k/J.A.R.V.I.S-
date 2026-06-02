@@ -6,10 +6,17 @@
       "started": 1780159312.3630528,
       "last_read": 1780159312.3700576,
       "thoughts": []
+    },
+    {
+      "title": "Past Year 19 Quantum Mechanics Books Recommended",
+      "author": "Leadin",
+      "started": 1780423287.5327134,
+      "last_read": 0.0,
+      "thoughts": []
     }
   ],
   "finished": [],
-  "exploration_cooldown": 0.0,
+  "exploration_cooldown": 1780423286.5075786,
   "taste": {
     "science fiction": 0.56,
     "philosophy": 0.5,
@@ -35,7 +42,7 @@
     "game theory": 0.54,
     "cryptography": 0.52,
     "robotics": 0.5,
-    "quantum mechanics": 0.5,
+    "quantum mechanics": 0.58,
     "cybernetics": 0.5,
     "cognitive science": 0.54
   },

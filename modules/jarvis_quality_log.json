@@ -494,5 +494,157 @@
     "score": 0,
     "intent": "camera_dashboard",
     "timestamp": 1780422424.484232
+  },
+  {
+    "query": "Hey jarvis, show me cameras in ethiopia.",
+    "response": "Found no cameras in Ethiopia, showing you cameras from World instead, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780423146.2734902
+  },
+  {
+    "query": "Hey, jarvis, show me cameras from africa.",
+    "response": "Found no cameras in From Africa, showing you cameras from World instead, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780423176.3073158
+  },
+  {
+    "query": "Hey jarvis, show me cameras in africa",
+    "response": "Found no cameras in Africa, showing you cameras from World instead, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780423201.7016895
+  },
+  {
+    "query": "Hey jarvis, show me cameras in the united states.",
+    "response": "Opening camera dashboard for United States, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780423234.7335248
+  },
+  {
+    "query": "Hey jarvis, show me cameras in biscayne boulevard, florida.",
+    "response": "Found no cameras in Biscayne Boulevard Florida, showing you cameras from World instead, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780424125.1077788
+  },
+  {
+    "query": "Hey, jarvis, show the cameras in miami.",
+    "response": "Opening camera dashboard for Miami, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780425569.9546523
+  },
+  {
+    "query": "Hey jarvis, show me cameras in florida.",
+    "response": "Opening camera dashboard for Florida, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780425600.8155565
+  },
+  {
+    "query": "Hey, jarvis, show me cameras in north carolina.",
+    "response": "I couldn't find any cameras in North Carolina, but I found some in United States, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780425637.0623186
+  },
+  {
+    "query": "Hey jarvis, find the cameras in rome, italy.",
+    "response": "I couldn't find any cameras in Find Rome Italy, but I found some elsewhere in the world, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780425696.4160879
+  },
+  {
+    "query": "Hey jarvis, show me cameras in miami",
+    "response": "Opening camera dashboard for Miami, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780426410.7742832
+  },
+  {
+    "query": "Hey jarvis, show me cameras in georgia",
+    "response": "I found one camera in Georgia, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780426457.4830601
+  },
+  {
+    "query": "Hey jarvis, find cameras in rome, italy.",
+    "response": "I couldn't find any cameras in Rome Italy, but I found some nearby in Greece, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780426501.1860383
+  },
+  {
+    "query": "Hey jarvis, show me cameras in nigeria",
+    "response": "I couldn't find any cameras in Nigeria, but I found some in Africa, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780426548.9572158
+  },
+  {
+    "query": "Hey jarvis, show me cameras in rome, italy.",
+    "response": "I couldn't find any cameras in Rome Italy, but I found some in Italy, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780427576.6617577
+  },
+  {
+    "query": "Hey jarvis, show me cameras in rome, italy.",
+    "response": "I couldn't find any cameras in Rome Italy, but I found some in Italy, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780427628.1767342
+  },
+  {
+    "query": "Hey, jarvis, show me cameras in paris, france.",
+    "response": "I couldn't find any cameras in Paris France, but I found some elsewhere in the world, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780427675.6850345
+  },
+  {
+    "query": "Hey jarvis, show me cameras in paris, france.",
+    "response": "Opening camera dashboard for Paris France, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780428493.6587992
+  },
+  {
+    "query": "Hey jarvis, show me cameras in paris, france.",
+    "response": "Opening camera dashboard for Paris France, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780428540.149259
+  },
+  {
+    "query": "Hey jarvis, show me cameras in miami beach, florida.",
+    "response": "Opening camera dashboard for Miami Beach Florida, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780428767.5053027
   }
 ]

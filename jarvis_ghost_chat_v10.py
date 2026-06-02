@@ -8998,8 +8998,10 @@ root.mainloop()
             # Build response based on search results
             search_loc = info.get("search_location", location)
             count = info.get("count", 0)
+            total_found = info.get("total_found", count)
             fallback_from = info.get("fallback_from")
             throttled = info.get("throttled", False)
+            tried = info.get("tried", [])
 
             if throttled:
                 if count == 0:
@@ -9009,16 +9011,49 @@ root.mainloop()
                 return f"Opening fallback cameras for {search_loc.title()}. YouTube search is temporarily rate-limited; try again in about an hour, sir."
 
             if count == 0:
-                tried = info.get("tried", [])
                 if len(tried) > 1:
                     locs = ", ".join(t.title() for t in tried)
                     return f"I couldn't find any cameras in {locs}, sir."
                 return f"I couldn't find any cameras for {search_loc.title()}, sir."
 
-            if fallback_from:
-                return f"Found no cameras in {fallback_from.title()}, showing you cameras from {search_loc.title()} instead, sir."
+            # ── Natural speech based on camera count and fallback level ──
+            if not fallback_from:
+                # Exact match
+                if count == 1:
+                    return f"I found one camera in {search_loc.title()}, sir."
+                return f"Opening camera dashboard for {search_loc.title()}, sir."
 
-            return f"Opening camera dashboard for {search_loc.title()}, sir."
+            # Fallback — vary speech by proximity level
+            original = fallback_from.title()
+            source = search_loc.title()
+            src_lower = source.lower()
+
+            # Determine how far we fell back
+            if src_lower == "world":
+                level = "world"
+            elif src_lower in {"africa", "europe", "asia", "south america", "north america", "oceania", "central america", "middle east"}:
+                level = "continent"
+            elif src_lower in {"florida", "california", "texas", "new york", "hawaii", "georgia", "alabama", "north carolina", "south carolina", "tennessee", "illinois", "nevada", "colorado", "massachusetts", "new jersey", "michigan", "washington", "arizona", "oregon", "pennsylvania", "virginia", "missouri", "indiana", "maryland", "wisconsin", "minnesota", "louisiana", "kentucky", "oklahoma", "connecticut", "utah", "iowa", "arkansas", "mississippi", "kansas", "new mexico", "nebraska", "west virginia", "idaho", "new hampshire", "maine", "montana", "rhode island", "delaware", "south dakota", "north dakota", "alaska", "vermont", "wyoming", "dc"}:
+                level = "state"
+            elif src_lower in {"united states", "united kingdom", "germany", "france", "italy", "spain", "japan", "china", "india", "brazil", "mexico", "canada", "australia", "south africa", "ethiopia", "kenya", "nigeria", "ghana", "tanzania", "uganda", "morocco", "egypt", "somalia", "djibouti", "eritrea", "sudan", "south sudan"}:
+                level = "country"
+            else:
+                level = "city"
+
+            if count == 1:
+                if level == "world":
+                    return f"I couldn't find any cameras in {original}, but I found one elsewhere in the world, sir."
+                if level == "continent":
+                    return f"I couldn't find any cameras in {original}, but I found one in {source}, sir."
+                if level in {"state", "country"}:
+                    return f"I couldn't find any cameras in {original}, but I found one in {source}, sir."
+                return f"I couldn't find any cameras in {original}, but I found one nearby in {source}, sir."
+
+            if level == "world":
+                return f"I couldn't find any cameras in {original}, but I found some elsewhere in the world, sir."
+            if level in {"continent", "state", "country"}:
+                return f"I couldn't find any cameras in {original}, but I found some in {source}, sir."
+            return f"I couldn't find any cameras in {original}, but I found some nearby in {source}, sir."
         except Exception as e:
             return f"I couldn't open the camera dashboard: {e}"
 

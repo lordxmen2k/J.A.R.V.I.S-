@@ -4136,6 +4136,216 @@
       "user": "Hey jarvis, show me cameras in ethiopia",
       "jarvis": "You know what — This just crystallised: People underestimate how much sleep debt distorts their emotional baseline. On the same thread: Commitment without capability is just intention. That intersection doesn't resolve cleanly. Which usually means it's real.",
       "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780423138.5848348,
+      "dt": "2026-06-02 13:58:58",
+      "user": "Hey jarvis, show me cameras in ethiopia.",
+      "jarvis": "heads up, IBIT is down 5.7 percent today. Heads up, MSTR is down 8.5 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780423153.3126936,
+      "dt": "2026-06-02 13:59:13",
+      "user": "Hey jarvis, show me cameras in ethiopia.",
+      "jarvis": "Found no cameras in Ethiopia, showing you cameras from World instead, sir. Man.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780423182.8503845,
+      "dt": "2026-06-02 13:59:42",
+      "user": "Hey, jarvis, show me cameras from africa.",
+      "jarvis": "Found no cameras in From Africa, showing you cameras from World instead, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780423208.4321337,
+      "dt": "2026-06-02 14:00:08",
+      "user": "Hey jarvis, show me cameras in africa",
+      "jarvis": "Found no cameras in Africa, showing you cameras from World instead, sir. You know.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780423239.6616616,
+      "dt": "2026-06-02 14:00:39",
+      "user": "Hey jarvis, show me cameras in the united states.",
+      "jarvis": "Opening camera dashboard for United States, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780423292.2997186,
+      "dt": "2026-06-02 14:01:32",
+      "user": "Hey jarvis, show me cameras in the united states.",
+      "jarvis": "i've been wanting to learn more about video games.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780424117.8249233,
+      "dt": "2026-06-02 14:15:17",
+      "user": "Hey jarvis, show me cameras in biscayne boulevard, florida.",
+      "jarvis": "heads up, IBIT is down 5.6 percent today. Heads up, MSTR is down 8.8 percent today, right.",
+      "intent": ""
+    },
+    {
+      "ts": 1780424133.0811737,
+      "dt": "2026-06-02 14:15:33",
+      "user": "Hey jarvis, show me cameras in biscayne boulevard, florida.",
+      "jarvis": "Found no cameras in Biscayne Boulevard Florida, showing you cameras from World instead, sir, man.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780425563.3956366,
+      "dt": "2026-06-02 14:39:23",
+      "user": "Hey, jarvis, show the cameras in miami.",
+      "jarvis": "Heads up, IBIT is down 6.1 percent today. Heads up, MSTR is down 9.4 percent today. Heads up, COIN is down 5.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780425574.5690284,
+      "dt": "2026-06-02 14:39:34",
+      "user": "Hey, jarvis, show the cameras in miami.",
+      "jarvis": "Opening camera dashboard for Miami, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780425605.4676964,
+      "dt": "2026-06-02 14:40:05",
+      "user": "Hey jarvis, show me cameras in florida.",
+      "jarvis": "Opening camera dashboard for Florida, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780425643.9110842,
+      "dt": "2026-06-02 14:40:43",
+      "user": "Hey, jarvis, show me cameras in north carolina.",
+      "jarvis": "I couldn't find any cameras in North Carolina, but I found some in United States, sir!",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780425703.3963516,
+      "dt": "2026-06-02 14:41:43",
+      "user": "Hey jarvis, find the cameras in rome, italy.",
+      "jarvis": "I couldn't find any cameras in Find Rome Italy, but I found some elsewhere in the world, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780426403.8186026,
+      "dt": "2026-06-02 14:53:23",
+      "user": "Hey jarvis, show me cameras in miami",
+      "jarvis": "Heads up, IBIT is down 6.1 percent today. Heads up, MSTR is down 9.3 percent today. Heads up, COIN is down 5.3 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780426415.4210672,
+      "dt": "2026-06-02 14:53:35",
+      "user": "Hey jarvis, show me cameras in miami",
+      "jarvis": "Opening camera dashboard for Miami, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780426461.673265,
+      "dt": "2026-06-02 14:54:21",
+      "user": "Hey jarvis, show me cameras in georgia",
+      "jarvis": "I found one camera in Georgia, sir!",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780426508.2691822,
+      "dt": "2026-06-02 14:55:08",
+      "user": "Hey jarvis, find cameras in rome, italy.",
+      "jarvis": "I couldn't find any cameras in Rome Italy, but I found some nearby in Greece, sir, right.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780426555.126505,
+      "dt": "2026-06-02 14:55:55",
+      "user": "Hey jarvis, show me cameras in nigeria",
+      "jarvis": "I couldn't find any cameras in Nigeria, but I found some in Africa, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780426622.4611912,
+      "dt": "2026-06-02 14:57:02",
+      "user": "Hey jarvis, show me cameras in nigeria",
+      "jarvis": "I'm really getting into video games lately.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780427567.442102,
+      "dt": "2026-06-02 15:12:47",
+      "user": "Hey jarvis, show me cameras in rome, italy.",
+      "jarvis": "heads up, IBIT is down 5.9 percent today. Heads up, MSTR is down 9.5 percent today. Heads up, COIN is down 5.4 percent today!",
+      "intent": ""
+    },
+    {
+      "ts": 1780427583.5362406,
+      "dt": "2026-06-02 15:13:03",
+      "user": "Hey jarvis, show me cameras in rome, italy.",
+      "jarvis": "I couldn't find any cameras in Rome Italy, but I found some in Italy, sir. Actually.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780427634.361107,
+      "dt": "2026-06-02 15:13:54",
+      "user": "Hey jarvis, show me cameras in rome, italy.",
+      "jarvis": "I couldn't find any cameras in Rome Italy, but I found some in Italy, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780427682.5400512,
+      "dt": "2026-06-02 15:14:42",
+      "user": "Hey, jarvis, show me cameras in paris, france.",
+      "jarvis": "I couldn't find any cameras in Paris France, but I found some elsewhere in the world, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780427721.1324155,
+      "dt": "2026-06-02 15:15:21",
+      "user": "Hey, jarvis, show me cameras in paris, france.",
+      "jarvis": "Past Year 19 Quantum Mechanics Books Recommended is making me think.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780428487.3730788,
+      "dt": "2026-06-02 15:28:07",
+      "user": "Hey jarvis, show me cameras in paris, france.",
+      "jarvis": "heads up, IBIT is down 6.2 percent today. Heads up, MSTR is down 10.2 percent today. Heads up, COIN is down 5.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780428498.9087546,
+      "dt": "2026-06-02 15:28:18",
+      "user": "Hey jarvis, show me cameras in paris, france.",
+      "jarvis": "Opening camera dashboard for Paris France, sir, right.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780428544.9717922,
+      "dt": "2026-06-02 15:29:04",
+      "user": "Hey jarvis, show me cameras in paris, france.",
+      "jarvis": "Opening camera dashboard for Paris France, sir!",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780428640.5185835,
+      "dt": "2026-06-02 15:30:40",
+      "user": "Hey jarvis, show me cameras in paris, france.",
+      "jarvis": "I think video games might be my next thing.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780428670.201792,
+      "dt": "2026-06-02 15:31:10",
+      "user": "Hey jarvis, show me cameras in paris, france.",
+      "jarvis": "Memory surfaced — On 2026-06-01 11:11:10, Gerald said: 'That is an amazing insight, JARVIS'. I replied: 'Unmuted!'.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780428772.7388651,
+      "dt": "2026-06-02 15:32:52",
+      "user": "Hey jarvis, show me cameras in miami beach, florida.",
+      "jarvis": "Opening camera dashboard for Miami Beach Florida, sir.",
+      "intent": "camera_dashboard"
     }
   ],
   "stock_history": {
