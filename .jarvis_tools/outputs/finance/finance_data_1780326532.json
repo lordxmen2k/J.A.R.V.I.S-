@@ -1,0 +1,46 @@
+{
+  "mode": "stock",
+  "stock": {
+    "source": "yfinance",
+    "symbol": "TSLA",
+    "price": 420.85,
+    "change": -14.94,
+    "change_pct": -3.43,
+    "prev_close": 435.79,
+    "volume": 15811390,
+    "avg_volume_20d": 50098764,
+    "volume_spike": false,
+    "52_week_high": 498.83,
+    "52_week_low": 273.21,
+    "sma_20": 422.9,
+    "sma_50": 392.61,
+    "sma_200": 412.54,
+    "rsi_14": 40.24,
+    "market_cap": 1580596330496,
+    "pe_ratio": 386.10092,
+    "dividend_yield": null,
+    "beta": 1.793,
+    "eps": 1.09,
+    "sector": "Consumer Cyclical",
+    "industry": "Auto Manufacturers",
+    "company": "Tesla, Inc.",
+    "currency": "USD",
+    "analysis": "down -3.4% today \u2014 under pressure. Price is above the 50-day but below the 20-day \u2014 possible short-term pullback within a medium-term uptrend. RSI is 40.2 \u2014 neutral zone. P/E ratio of 386.1 is on the high side \u2014 priced for strong growth."
+  },
+  "news": [
+    "Get the latest Tesla, Inc. ( TSLA ) stock news and headlines to help you in your trading and investing decisions.",
+    "What&#x27;s going on at Tesla (NASDAQ:TSLA)? Read today&#x27;s TSLA news from trusted media outlets at MarketBeat.",
+    "TSLA | Complete Tesla Inc. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview.",
+    "Get the latest news and real-time alerts from Tesla, Inc. ( TSLA ) stock at Seeking Alpha.",
+    "View Tesla, Inc. TSLA stock quote prices, financial information, real-time forecasts, and company news from CNN."
+  ],
+  "charts": {
+    "1D": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_1D.png",
+    "1W": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_1W.png",
+    "1M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_1M.png",
+    "3M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_3M.png",
+    "6M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_6M.png",
+    "1Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_1Y.png",
+    "5Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\TSLA_chart_5Y.png"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "_note": "Camera database for JARVIS Dashboard. YouTube is primary source.",
+  "_readme": [
+    "type: 'stream' = direct MJPEG/HLS/RTSP URL",
+    "type: 'snapshot' = JPEG image URL (refreshes every N seconds)",
+    "type: 'youtube' = YouTube video ID (primary source - has pre-roll ads)"
+  ],
+  "enable_youtube": true,
+  "warmup_seconds": 15,
+  "dark_on_drop": true,
+  "drop_timeout_seconds": 10,
+
+  "pompano beach": [
+    {"name": "Pompano Pier", "url": "mV8zVsX_o_0", "type": "youtube"}
+  ],
+  "miami": [
+    {"name": "South Beach", "url": "g5BS95j2rmM", "type": "youtube"}
+  ],
+  "new york": [
+    {"name": "Times Square", "url": "z-jYdOIKcTQ", "type": "youtube"}
+  ],
+  "tokyo": [
+    {"name": "Shinjuku Kabukicho", "url": "DjdUEyjx8GM", "type": "youtube"}
+  ],
+  "london": [
+    {"name": "Abbey Road", "url": "M3EYAY2MftI", "type": "youtube"}
+  ],
+  "paris": [
+    {"name": "Sacré-Cœur", "url": "wo0wNhAy4NE", "type": "youtube"}
+  ],
+  "chicago": [
+    {"name": "Skydeck", "url": "O0UGT7AT3aw", "type": "youtube"}
+  ],
+  "las vegas": [
+    {"name": "Fremont Street", "url": "ZvYvZLfPatQ", "type": "youtube"}
+  ],
+  "san francisco": [
+    {"name": "Bay Bridge", "url": "CXYr04BWvmc", "type": "youtube"}
+  ],
+  "seattle": [
+    {"name": "UW Campus", "url": "4cgSE12k9Sc", "type": "youtube"}
+  ],
+  "honolulu": [
+    {"name": "Waikiki Beach", "url": "8waVy4wM1tM", "type": "youtube"}
+  ],
+  "hong kong": [
+    {"name": "Victoria Peak", "url": "GcACeOCPLZM", "type": "youtube"}
+  ],
+  "rome": [
+    {"name": "Rome Centre", "url": "89d3tEaqImM", "type": "youtube"}
+  ],
+  "barcelona": [
+    {"name": "Spain Cams", "url": "NHRDdaH4LpU", "type": "youtube"}
+  ],
+  "amsterdam": [
+    {"name": "Singel Hotel", "url": "ZnOoxCd7BGU", "type": "youtube"}
+  ],
+  "berlin": [
+    {"name": "Alexanderplatz", "url": "IRqboacDNFg", "type": "youtube"}
+  ],
+  "dubai": [
+    {"name": "Middle East Cams", "url": "oxT5R6I0N6E", "type": "youtube"}
+  ],
+  "moscow": [
+    {"name": "St. Petersburg", "url": "h1wly909BYw", "type": "youtube"}
+  ],
+  "santorini": [
+    {"name": "Greece Cams", "url": "5p-s-1453Us", "type": "youtube"}
+  ],
+  "singapore": [
+    {"name": "Downtown", "url": "9cfkyMzanbc", "type": "youtube"}
+  ],
+  "bali": [
+    {"name": "Bali Weather", "url": "L1duJDAqbJY", "type": "youtube"}
+  ],
+  "seoul": [
+    {"name": "Seoul 4K", "url": "vk5BHoDxXf0", "type": "youtube"}
+  ],
+  "mumbai": [
+    {"name": "Chaweng Beach", "url": "VR-x3HdhKLQ", "type": "youtube"}
+  ],
+  "istanbul": [
+    {"name": "Bosphorus", "url": "Veq52FdYk0s", "type": "youtube"}
+  ],
+  "sydney": [
+    {"name": "Harbour", "url": "5uZa3-RMFos", "type": "youtube"}
+  ],
+  "melbourne": [
+    {"name": "City Streets", "url": "gEbrHdFRgpQ", "type": "youtube"}
+  ],
+  "auckland": [
+    {"name": "Harbour", "url": "PaLDpyFxpXE", "type": "youtube"}
+  ],
+  "rio de janeiro": [
+    {"name": "Copacabana", "url": "pGfeCgCs6Q4", "type": "youtube"}
+  ],
+  "buenos aires": [
+    {"name": "World Cams", "url": "EFum1rGUdkk", "type": "youtube"}
+  ],
+  "santiago": [
+    {"name": "Chile Cams", "url": "VR-x3HdhKLQ", "type": "youtube"}
+  ],
+  "cancun": [
+    {"name": "Royal Cancun", "url": "5D8BK_MLd-I", "type": "youtube"}
+  ],
+  "panama city": [
+    {"name": "World Cams", "url": "EFum1rGUdkk", "type": "youtube"}
+  ],
+  "cairo": [
+    {"name": "World Cams", "url": "xeQJBMx2abw", "type": "youtube"}
+  ],
+  "cape town": [
+    {"name": "Clifton Beach", "url": "IGu55JrxyHU", "type": "youtube"}
+  ],
+  "marrakech": [
+    {"name": "earthTV", "url": "HfgIFGbdGJ0", "type": "youtube"}
+  ],
+  "nairobi": [
+    {"name": "Okaukuejo", "url": "AeMUdOPFcXI", "type": "youtube"}
+  ],
+  "casablanca": [
+    {"name": "World Cams", "url": "EFum1rGUdkk", "type": "youtube"}
+  ],
+  "jerusalem": [
+    {"name": "Western Wall", "url": "77akujLn4k8", "type": "youtube"}
+  ],
+  "cartagena": [
+    {"name": "Aruba Beach", "url": "_ZXMjk5K0_s", "type": "youtube"}
+  ],
+  "san jose costa rica": [
+    {"name": "Curacao", "url": "28U-t3fA9ks", "type": "youtube"}
+  ],
+  "guanacaste": [
+    {"name": "Costa Rica", "url": "28U-t3fA9ks", "type": "youtube"}
+  ],
+  "jackson hole": [
+    {"name": "Town Square", "url": "1EiC9bvVGnk", "type": "youtube"}
+  ],
+  "beijing": [
+    {"name": "Shinjuku", "url": "DjdUEyjx8GM", "type": "youtube"}
+  ],
+  "shanghai": [
+    {"name": "Miami Condo", "url": "CoP5wLD9clU", "type": "youtube"}
+  ],
+
+  "_custom": [
+    {"name": "Example Stream", "url": "http://example.com/video.mjpg", "type": "stream"}
+  ]
+}

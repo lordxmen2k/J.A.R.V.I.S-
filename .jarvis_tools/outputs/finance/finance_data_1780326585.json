@@ -1,0 +1,46 @@
+{
+  "mode": "stock",
+  "stock": {
+    "source": "yfinance",
+    "symbol": "ETH",
+    "price": 18.7,
+    "change": -0.44,
+    "change_pct": -2.3,
+    "prev_close": 19.14,
+    "volume": 1539531,
+    "avg_volume_20d": 2357886,
+    "volume_spike": false,
+    "52_week_high": 45.78,
+    "52_week_low": 17.07,
+    "sma_20": 20.79,
+    "sma_50": 20.96,
+    "sma_200": 28.57,
+    "rsi_14": 15.49,
+    "market_cap": null,
+    "pe_ratio": null,
+    "dividend_yield": null,
+    "beta": null,
+    "eps": null,
+    "sector": null,
+    "industry": null,
+    "company": "Grayscale Ethereum Mini Trust ETF",
+    "currency": "USD",
+    "analysis": "down -2.3% today \u2014 under pressure. Price is below all key moving averages \u2014 classic downtrend structure. RSI is 15.5 \u2014 oversold territory. Could see a bounce."
+  },
+  "news": [
+    "Find the live Ethereum USD ( ETH -USD) price, history, news and other vital information to help with your cryptocurrency trading and investing.",
+    "Considering Ethereum ( ETH ) for your crypto portfolio? View ETH&#x27;s latest price, chart, headlines, social sentiment, price prediction and more.",
+    "Latest Ethereum news today with live updates, summaries, market sentiment, recent price moves, trends, and more from trusted sources.",
+    "Latest Ethereum News - Discover Market Trends, Price Updates, and Insights on the Future of Ethereum for Traders and Investors.",
+    "Get the latest Ethereum USD ( ETH -USD) cryptocurrency price, charts, news , analysis, and investment tools. Check vital information to help with your crypto investing."
+  ],
+  "charts": {
+    "1D": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\ETH_chart_1D.png",
+    "1W": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\ETH_chart_1W.png",
+    "1M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\ETH_chart_1M.png",
+    "3M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\ETH_chart_3M.png",
+    "6M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\ETH_chart_6M.png",
+    "1Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\ETH_chart_1Y.png",
+    "5Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\ETH_chart_5Y.png"
+  }
+}

@@ -18,7 +18,7 @@
     "technology": 0.5,
     "artificial intelligence": 0.52,
     "space exploration": 0.5,
-    "consciousness": 0.5,
+    "consciousness": 0.52,
     "mythology": 0.54,
     "economics": 0.5,
     "biographies": 0.5,
@@ -37,7 +37,7 @@
     "robotics": 0.5,
     "quantum mechanics": 0.5,
     "cybernetics": 0.5,
-    "cognitive science": 0.52
+    "cognitive science": 0.54
   },
   "discovery_cooldown": 0.0
 }

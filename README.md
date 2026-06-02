@@ -14,7 +14,7 @@ JARVIS is built differently:
 - **A brain that lives** — 16 quantum-oscillator nodes run continuously, resonating, dreaming, and surfacing thoughts even when you're not talking
 - **A memory that grows** — Every conversation, preference, and fact is stored in three interlocking rings that shape how he responds
 - **A voice that learns** — JARVIS observes *your* speech patterns and gradually starts talking like you do
-- **Hands that act** — He opens files, plays YouTube videos, searches images, checks your system, finds places on a map, draws pictures, and runs security audits
+- **Hands that act** — He opens files, plays YouTube videos, searches images, checks your system, finds places on a map, draws pictures, runs security audits, and shows live cameras from anywhere in the world
 - **A mind that wanders** — HobbyMind and ReadingMind let JARVIS search the web on his own, discover new interests, read books, and spontaneously share what he learns
 - **Free will** — He decides what to share, what to keep private, and occasionally surprises you with something he was sitting on
 - **Fast and local** — Kokoro TTS (primary) + Edge-TTS fallback + faster-whisper. No internet required for voice. No API keys. No subscription
@@ -143,6 +143,29 @@ He doesn't just talk — he acts:
 | "Close window" | Kills system monitor or drawing popup |
 | "System info" | Opens tkinter popup with specs + top 15 processes |
 
+### 🎥 Live Camera Dashboard *(v10+)*
+
+JARVIS finds and displays live YouTube cameras from anywhere in the world:
+
+| Command | What happens |
+|---|---|
+| "Show me Florida cameras" | Searches YouTube, opens 2×2 dashboard with live feeds |
+| "Show Florida camera locations" | Opens picker listing all cities in Florida |
+| "Show me Orlando" | Closes picker, opens Orlando cameras |
+| "Show me Tokyo cameras" | Finds up to 4 live Tokyo streams |
+| "Show me Europe cameras" | Auto-expands to London, Paris, Berlin, etc. |
+
+**How it works:**
+- YouTube Live only — no unreliable third-party camera directories
+- Up to 4 cameras in a fixed 2×2 grid (640×480 per tile)
+- Parallel URL resolution so the window opens instantly
+- 10-second grace period for HLS streams to buffer
+- Dead streams auto-retry next candidate in the list
+- Click the red X on any tile to close it
+- Press ESC to close the entire window
+
+**Location picker:** Saying "camera locations" opens a city list. Saying a city name from that list switches to the camera dashboard. Say a country or state name and JARVIS expands it to the major cities automatically.
+
 ### 🎨 Drawing Engine
 JARVIS draws based on web search results, not templates:
 
@@ -232,6 +255,86 @@ JARVIS remembers things you tell him:
 Memory retrieval is smart — it strips "Jarvis, remember..." prefixes, splits compound facts by "and/but/or", and returns only the clause relevant to your question.
 
 **Data lives in:** `jarvis_memories.json`
+
+### 📚 Knowledge Vault *(v10+)* — Offline Civilization Archive
+JARVIS stores a searchable archive of offline documents covering medical, survival, engineering, science, history, law, agriculture, and more. When the internet is unavailable or the question calls for authoritative reference material, JARVIS searches the vault instead of the web.
+
+**How it works:**
+- Documents are chunked (512 tokens, heading-aware), embedded with `all-MiniLM-L6-v2`, and stored in a local ChromaDB
+- Two collections: `"vault"` (all documents) and `"emergency"` (Tier 1: medical, survival, first aid)
+- Domain router classifies queries so medical questions search medical docs, not poetry
+- Emergency queries get fast-path search through the smaller emergency collection
+- Responses cite the source document verbatim — no LLM summarization, no hallucination risk
+
+**What you can ask:**
+
+| What you say | What happens |
+|---|---|
+| "How do I treat a snake bite?" | Searches emergency collection → reads US Army FM first-aid procedure |
+| "What are the symptoms of appendicitis?" | Searches medical docs → cites symptoms from CDC/WHO sources |
+| "How do I purify water in the wild?" | Searches survival docs → reads WHO water quality guidelines |
+| "How do I build a solar panel?" | Searches engineering/energy docs → cites NREL handbooks |
+| "What causes earthquakes?" | Searches geology/science docs → cites USGS surveys |
+
+**Adding your own documents:**
+Drop PDF, HTML, TXT, or Wiki XML files into `vault/raw/` and run ingestion:
+```python
+from modules.jarvis_knowledge_ingest import IngestionPipeline
+pipeline = IngestionPipeline()
+pipeline.ingest_file("my_manual.pdf", category="engineering")
+```
+
+**Full vault target:** ~73GB with embeddings across 19 domains (medical, survival, engineering, physics, chemistry, computing, agriculture, law, history, military, psychology, religion, geography, energy, arts, food, language, literature, navigation)
+
+**Modules:**
+- `modules/jarvis_knowledge_vault.py` — ChromaDB wrapper, query, ingest
+- `modules/jarvis_knowledge_domains.py` — Domain router (19 categories)
+- `modules/jarvis_knowledge_ingest.py` — Parser, chunker, embedder pipeline
+- `vault/chroma_db/` — Persistent ChromaDB storage
+- `vault/raw/` — Raw downloaded source documents
+- `vault/catalog.json` — Index of ingested sources
+
+**Data lives in:** `vault/`
+
+### ⏰ Proactive Scheduler *(v10+)* — Your Day, Managed
+JARVIS watches the clock so you don't have to. A background scheduler delivers time-aware announcements throughout the day — market bells, weather, news, and activity suggestions — only during natural silence gaps. Never interrupts. Never nags.
+
+**Scheduled Jobs:**
+
+| Time | Days | What JARVIS Says |
+|------|------|-----------------|
+| 9:30 AM | Mon–Fri | "The bell just rang. Markets are open. VTI at ..., SCHD at ..." |
+| 12:00 PM | Mon–Fri | Midday portfolio snapshot with time-until-close |
+| 4:00 PM | Mon–Fri | "Markets are closed. MSTR led, COIN lagged. Overall: ..." |
+| 7:00 AM | Daily | Morning weather: temp, feels-like, humidity, contextual suggestion |
+| 12:00 PM | Daily | Midday weather check |
+| 8:00 AM | Daily | Top 5 US news headlines |
+| 6:00 PM | Daily | Evening news headlines |
+| 10:00 AM | Daily | Activity suggestion: walking path based on current weather |
+
+**Weather awareness:**
+- Above 88°F + midday → suggests shaded routes only
+- Rain / storms → skips walk suggestion entirely, suggests waiting it out
+- 75–85°F + low humidity → "Beautiful weather for a walk"
+
+**Camera Dashboard:**
+- Multi-window tkinter grid showing Pompano Beach area cameras
+- Sources: Pier, Hillsboro Inlet, Deerfield Beach, Fort Lauderdale Beach, Boca Raton, weather radar
+- Layouts: 2×2, 2×4, 3×3, 4×2
+- Auto-refreshes every 60 seconds
+
+**Design rules:**
+- **Never interrupts** — only delivers during silence (8+ sec after last response)
+- **Respects mute** — queues up to 10 messages, drops oldest when full
+- **Rate limited** — max 1 proactive message per 3 minutes
+- **Time-aware framing** — "Market closes in 30 minutes" vs "Pre-market — opens in 15"
+
+**Modules:**
+- `modules/jarvis_scheduler.py` — Cron engine, daemon thread, delivery queue
+- `modules/jarvis_proactive_cards.py` — Card generators (market, weather, news, activity)
+- `modules/jarvis_camera_dashboard.py` — Multi-cam tkinter grid
+
+**Config:** `jarvis_config.json` → `scheduler` section
 
 ### 🛡️ Security Advisor
 JARVIS can audit your Windows system security and fix issues interactively.
@@ -581,8 +684,15 @@ After enough observations, JARVIS detects your routines:
 - **Evening** (last interaction after 8pm): Portfolio summary, tomorrow's calendar
 
 #### Anomaly Alerts
-- Watched stock drops >5% → "TSLA is down 6.2% since yesterday."
-- Volume spike >3x normal → "TSLA's volume is 3x normal. Something's happening."
+- Watched stock drops >5% → "Heads up, TSLA is down 6.2 percent today."
+- Volume spike >3x normal → "TSLA volume is spiking, 3.1 times average."
+- **Spoken once per session** — same alert never repeats; still visible in console
+
+#### Live Camera Dashboard
+- "Show Florida camera locations" → city picker window
+- "Show me Orlando" → closes picker, opens 2×2 live camera grid
+- Country/state names auto-expand: "Japan" → Tokyo, Osaka, Kyoto...
+- YouTube Live only — parallel URL resolution, instant window open
 
 ### 👁️ Phase 5: Multimodal Perception
 
@@ -621,10 +731,14 @@ JARVIS analyzes his own performance:
 | `modules/jarvis_music_v7.py` | **(v7)** Bark neural vocals + numpy instrumentals + pydub mixing |
 | `modules/jarvis_music_v8.py` | **(v8)** Edge TTS vocals + numpy instrumentals |
 | `modules/jarvis_music_v9.py` | **(v9/v10)** Kokoro TTS vocals + numpy instrumentals |
+| `modules/jarvis_camera_dashboard.py` | **(v10)** YouTube Live camera dashboard — location picker + 2×2 grid |
 | `modules/jarvis_session_memory.py` | **(v10)** Working memory, anaphora resolution, context tracking |
 | `modules/jarvis_intent_v2.py` | **(v10)** Hybrid intent classifier — keywords + embeddings + clarify |
 | `modules/jarvis_response_ranker.py` | **(v10)** Response quality gate — relevance, coherence, diversity, factuality |
 | `modules/jarvis_knowledge_graph.py` | **(v10)** SQLite triple store — entities, relations, facts |
+| `modules/jarvis_knowledge_vault.py` | **(v10)** ChromaDB document vault — offline semantic search |
+| `modules/jarvis_knowledge_domains.py` | **(v10)** Domain router — 19-category query classifier |
+| `modules/jarvis_knowledge_ingest.py` | **(v10)** Ingestion pipeline — PDF/HTML/Wiki → chunks → embeddings |
 | `modules/jarvis_fact_extractor.py` | **(v10)** Rule-based fact extraction from utterances |
 | `modules/jarvis_mcp_client.py` | **(v10)** Generic MCP client — JSON-RPC over stdio |
 | `modules/mcp_filesystem_server.py` | **(v10)** Filesystem MCP server — list, search, read, PDF |
@@ -636,10 +750,16 @@ JARVIS analyzes his own performance:
 | `modules/jarvis_vision.py` | **(v10)** Screen capture + OCR |
 | `modules/jarvis_learning.py` | **(v10)** Failure analysis log with taxonomy |
 | `modules/jarvis_quality.py` | **(v10)** Response quality tracker — implicit feedback |
+| `modules/jarvis_scheduler.py` | **(v10)** Proactive scheduler — cron jobs, daemon thread, delivery queue |
+| `modules/jarvis_proactive_cards.py` | **(v10)** Card generators — market, weather, news, activity |
+| `modules/jarvis_camera_dashboard.py` | **(v10)** Multi-camera tkinter dashboard |
 | `modules/jarvis_telegram.py` | **(v10)** Telegram Bot API bridge — text, voice, files |
 | `.jarvis_tools/telegram_config.json` | **(v10)** Bot token, chat ID, mirror mode settings |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
 | `jarvis_knowledge.db` | **(v10)** SQLite knowledge graph |
+| `vault/chroma_db/` | **(v10)** ChromaDB persistent document storage |
+| `vault/raw/` | **(v10)** Raw downloaded source documents |
+| `vault/catalog.json` | **(v10)** Index of ingested sources |
 | `jarvis_preferences.json` | Ring 2 learned preferences and cluster weights |
 | `jarvis_config.json` | Audio, TTS, and Whisper configuration |
 | `hobbies/jarvis_hobbies.json` | JARVIS's autonomous hobbies and discoveries |
@@ -687,6 +807,9 @@ pip install sentence-transformers scikit-learn
 
 # v10 Agentic Tools
 pip install duckduckgo-search pypdf python-docx
+
+# v10 Knowledge Vault
+pip install chromadb beautifulsoup4 lxml
 
 # v10 Vision (optional)
 pip install mss pytesseract
@@ -834,10 +957,26 @@ Create `.jarvis_tools/telegram_config.json`:
 > **JARVIS:** "Morning. Market's open — want the overview?"
 
 > *(TSLA drops 6.2% — you have it on your watchlist)*  
-> **JARVIS:** "Heads up — TSLA is down 6.2% since yesterday. Something's moving."
+> **JARVIS:** "Heads up, TSLA is down 6.2 percent today."
+
+> *(You ask about snakebites later — same session)*  
+> **JARVIS:** *(does NOT repeat the TSLA alert; already spoken once)*
 
 > *(2:00 PM, 30 minutes of silence)*  
 > **JARVIS:** "Want some music while you work?"
+
+### Live Camera Dashboard
+
+> **You:** "Show Florida camera locations"  
+> **JARVIS:** "Showing camera locations for Florida, sir." *(picker window opens)*
+>
+> *(window shows: Miami, Tampa, Orlando, Key West, Fort Lauderdale, Pompano Beach...)*
+>
+> **You:** "Show me Orlando"  
+> **JARVIS:** "Opening camera dashboard for Orlando." *(picker closes, 2×2 live dashboard opens)*
+>
+> **You:** "Show me Japan cameras"  
+> **JARVIS:** "Opening camera dashboard for Tokyo." *(streams from Tokyo, Osaka, Kyoto, Yokohama)*
 
 ### Document Understanding
 

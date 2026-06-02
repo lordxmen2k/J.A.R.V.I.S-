@@ -139,19 +139,29 @@ class AlertEngine:
         *,
         data_file: Path | str | None = None,
         default_thresholds: AlertThresholds | None = None,
+        default_watchlist: list[str] | None = None,
     ) -> None:
         """
         Args:
             data_file:          path to JSON persistence file.
             default_thresholds: fallback thresholds when a ticker has none.
+            default_watchlist:  initial watchlist if none stored on disk.
         """
         self.data_file = Path(data_file) if data_file else ALERTS_FILE
         self.default_thresholds = default_thresholds or AlertThresholds()
 
         state = _load_state(self.data_file)
-        self._watchlist: list[str] = [t.upper() for t in state.get("watchlist", [])]
+        stored = state.get("watchlist", [])
+        if stored:
+            self._watchlist = [t.upper() for t in stored]
+        elif default_watchlist:
+            self._watchlist = [t.upper() for t in default_watchlist]
+        else:
+            self._watchlist = []
         self._thresholds: dict[str, dict[str, float]] = state.get("thresholds", {})
         self._history: list[dict[str, Any]] = state.get("history", [])
+        # Session-level dedup: alerts already spoken today are not repeated
+        self._spoken_today: set[str] = set()
 
     # ── Persistence ─────────────────────────────────────────────────────────
 
@@ -315,8 +325,27 @@ class AlertEngine:
 
     # ── Convenience formatting ──────────────────────────────────────────────
 
+    def _alert_key(self, a: AlertMessage) -> str:
+        """Unique key for deduplication: TICKER|TYPE|DATE."""
+        from datetime import date
+        return f"{a.ticker}|{a.alert_type}|{date.today().isoformat()}"
+
+    def check_new_alerts(self) -> list[AlertMessage]:
+        """Return alerts that have NOT been spoken yet today."""
+        fresh = []
+        for a in self.check_alerts():
+            key = self._alert_key(a)
+            if key not in self._spoken_today:
+                fresh.append(a)
+        return fresh
+
+    def mark_spoken(self, alerts: list[AlertMessage]) -> None:
+        """Mark alerts as spoken so they won't repeat today."""
+        for a in alerts:
+            self._spoken_today.add(self._alert_key(a))
+
     def format_alerts(self, alerts: list[AlertMessage] | None = None) -> str:
-        """Return a human-readable string of alerts (or run check if None)."""
+        """Return a human-readable CONSOLE string of alerts."""
         if alerts is None:
             alerts = self.check_alerts()
         if not alerts:
@@ -328,6 +357,20 @@ class AlertEngine:
             )
             lines.append(f"  {emoji} [{a.severity.upper()}] {a.headline}")
         return "\n".join(lines)
+
+    def format_alerts_speech(self, alerts: list[AlertMessage]) -> str:
+        """Return NATURAL speech text for TTS — one sentence per alert."""
+        parts = []
+        for a in alerts:
+            if a.alert_type == "price_drop":
+                change = a.details.get("change_pct", 0)
+                parts.append(f"Heads up, {a.ticker} is down {abs(change):.1f} percent today.")
+            elif a.alert_type == "volume_spike":
+                ratio = a.details.get("ratio", 0)
+                parts.append(f"{a.ticker} volume is spiking, {ratio:.1f} times average.")
+            else:
+                parts.append(f"Alert on {a.ticker}: {a.headline}")
+        return " ".join(parts)
 
 
 # ══════════════════════════════════════════════════════════════════════════════

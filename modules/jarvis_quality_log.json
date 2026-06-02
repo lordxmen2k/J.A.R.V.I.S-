@@ -142,5 +142,357 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1780325244.3397136
+  },
+  {
+    "query": "Hey jarvis, how's everything going? how's your day going?",
+    "response": "I'm listening, Gerald. I've been practicing paying attention.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780326451.482593
+  },
+  {
+    "query": "That is amazing. that is an amazing summary, JARVIS",
+    "response": "Go ahead.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780326468.8625581
+  },
+  {
+    "query": "Can you tell me the state of the markets today?",
+    "response": "Opened the market overview dashboard.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "market_overview",
+    "timestamp": 1780326487.1284559
+  },
+  {
+    "query": "Hey jarvis, can you tell me how tesla is doing today?",
+    "response": "Hey Gerald. Reading your mood right now.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780326507.749397
+  },
+  {
+    "query": "Jarvis, can you tell me how tesla is looking today?",
+    "response": "Opened the research dashboard for TSLA.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780326532.3812315
+  },
+  {
+    "query": "Are you still researching something, jarvis? for yourself?",
+    "response": "Opened the research dashboard for ETH.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780326585.4352818
+  },
+  {
+    "query": "Hey jarvis, what have you been studying lately?",
+    "response": "Hey Gerald. I've been waiting for you.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780326602.0525966
+  },
+  {
+    "query": "Oh, man, i'm here.",
+    "response": "Makes me think there's a goal behind this. What are you pushing toward?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780326612.2098355
+  },
+  {
+    "query": "I don't know, man, i just woke up a few minutes ago, so i really can't tell you much. i mean, my day's gonna be pretty busy. i've added some more functionality for you. so we're already up to version 10. so i'm very happy with the results. i mean, you are an amazing intelligence. i mean, there is nothing in this world that compares to you right now. and i'm very happy.",
+    "response": "Intel Corporation (INTC) is at $110.89, down 3.79 (3.30%) today, below its 20-day average.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780326647.333387
+  },
+  {
+    "query": "That is an amazing insight, JARVIS",
+    "response": "Unmuted.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780326667.3004346
+  },
+  {
+    "query": "Ha! i didn't amuse you, man. you did that yourself. i didn't do it myself. i didn't ask you to do it yourself.",
+    "response": "Couldn't pull data for HA. Check the symbol and try again.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780326685.6051135
+  },
+  {
+    "query": "Hey jarvis, how do you treat a snakebite?",
+    "response": "What's the word, Gerald? I've been curious.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780348299.8176255
+  },
+  {
+    "query": "Hey jarvis, how do you treat a snakebite?",
+    "response": "Evening, Gerald. I've been reflecting on the day.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780348320.365682
+  },
+  {
+    "query": "Jarvis, how do you treat a snakebite?",
+    "response": "Couldn't pull data for TREAT.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780349834.8102672
+  },
+  {
+    "query": "how to build a solar panel",
+    "response": "I'm still here. I've been consistent. What's changing?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780350274.2925477
+  },
+  {
+    "query": "what is the capital of France",
+    "response": "I looked that up — This is a chronological list of capitals of France. The capital of France has been Paris since its liberation in 1944. That's from Wikipedia.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "search",
+    "timestamp": 1780350274.930395
+  },
+  {
+    "query": "Tokyo camera view",
+    "response": "Opening camera dashboard for Tokyo, sir. Found 3 cameras.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780353648.1281438
+  },
+  {
+    "query": "Tokyo camera view",
+    "response": "Opening camera dashboard for Tokyo, sir. Found 3 cameras.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780353759.955358
+  },
+  {
+    "query": "Hey jarvis, show me tokyo camera view",
+    "response": "Opening camera dashboard for Hey J Rvis,   Tokyo, sir. Found 1 cameras.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780356771.757945
+  },
+  {
+    "query": "Tokyo camera view",
+    "response": "Opening camera dashboard for Tokyo, sir. Found 1 cameras.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780357545.4864528
+  },
+  {
+    "query": "Hey jarvis, tokyo camera view",
+    "response": "I couldn't find any working cameras for Hey J Rvis, Tokyo, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780358297.396854
+  },
+  {
+    "query": "Hey jarvis, tokyo camera view",
+    "response": "I couldn't find any working cameras for Tokyo, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780359435.5283432
+  },
+  {
+    "query": "Shibuya, camera view",
+    "response": "I couldn't find any working cameras for Shibuya, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780359456.287318
+  },
+  {
+    "query": "Japan camera view",
+    "response": "I couldn't find any working cameras for Japan, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780359473.875167
+  },
+  {
+    "query": "Hey jarvis, show me florida cameras!",
+    "response": "I couldn't open the camera dashboard: 'CameraDashboard' object has no attribute 'find_and_validate'",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780361459.0041733
+  },
+  {
+    "query": "Hey jarvis, show me florida cameras",
+    "response": "Opening camera dashboard for Miami.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780361597.6380255
+  },
+  {
+    "query": "Hey jarvis, show me florida cameras",
+    "response": "Opening camera dashboard for Miami.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780363969.2414944
+  },
+  {
+    "query": "Hey jarvis!",
+    "response": "Online and reading you, Gerald. What's cooking?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780371994.7583926
+  },
+  {
+    "query": "Here's jarvis, south florida, camera locations.",
+    "response": "Showing camera locations for Here'S Jarvis South Florida Locations, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_locations",
+    "timestamp": 1780372015.6828833
+  },
+  {
+    "query": "Show pompano beach",
+    "response": "Opening camera dashboard for Pompano Beach.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780372034.3817332
+  },
+  {
+    "query": "Show orlando",
+    "response": "Makes me think you're evolving. What's the next version?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780372054.5369165
+  },
+  {
+    "query": "Show florida camera locations",
+    "response": "I couldn't show the camera locations: 'CameraDashboard' object has no attribute 'show_location_picker'",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_locations",
+    "timestamp": 1780413730.693584
+  },
+  {
+    "query": "Show florida camera locations",
+    "response": "Showing camera locations for Florida Locations, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_locations",
+    "timestamp": 1780415450.220928
+  },
+  {
+    "query": "Show me sarasota",
+    "response": "Reading your weather report. What's the forecast?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780415464.2874072
+  },
+  {
+    "query": "Show me pompano beach",
+    "response": "I couldn't open the camera dashboard: 'CameraDashboard' object has no attribute 'set_location'",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780415486.659025
+  },
+  {
+    "query": "Show me florida camera locations",
+    "response": "Showing camera locations for Florida Locations, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_locations",
+    "timestamp": 1780415815.8777494
+  },
+  {
+    "query": "Show me miami",
+    "response": "Opening camera dashboard for Miami, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780415827.606026
+  },
+  {
+    "query": "Show me orlando",
+    "response": "Reading your final draft. What's the raw version?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780415846.5901172
+  },
+  {
+    "query": "Hey, jarvis, show florida cameras.",
+    "response": "I couldn't find any cameras in Florida, United States, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780420527.3199952
+  },
+  {
+    "query": "Hey jarvis, show me cameras in germany",
+    "response": "I couldn't find any cameras for In Germany, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780420540.6438477
+  },
+  {
+    "query": "Hey jarvis, show me cameras in florida",
+    "response": "Opening camera dashboard for Florida, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780422159.922237
+  },
+  {
+    "query": "Hey jarvis, show me cameras in florida",
+    "response": "Opening camera dashboard for Florida, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780422349.2070072
+  },
+  {
+    "query": "Hey jarvis, show me cameras in germany",
+    "response": "Opening camera dashboard for Germany, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780422391.7445338
+  },
+  {
+    "query": "Hey jarvis, show me cameras in ethiopia",
+    "response": "Opening camera dashboard for Ethiopia, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1780422424.484232
   }
 ]

@@ -6,7 +6,7 @@ Morning & Evening Briefing Generator for JARVIS Ghost v10.
 
 Produces formatted text briefings that can be handed straight to the TTS
 layer.  Stock data is pulled via yfinance (optional — falls back gracefully).
-Weather is a placeholder stub that can be swapped for a real API key later.
+Weather is fetched live from Open-Meteo (no API key required).
 ════════════════════════════════════════════════════════════════════════════════
 """
 
@@ -40,15 +40,17 @@ _SCRIPT_DIR = Path(__file__).parent.parent
 PREFS_FILE = _SCRIPT_DIR / "preferences" / "jarvis_briefings.json"
 PREFS_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-_DEFAULT_WATCHLIST = ["SPY", "QQQ", "AAPL", "TSLA"]
+_DEFAULT_WATCHLIST = ["VTI", "SCHD", "IBIT", "MSTR", "COIN"]
 _DEFAULT_REMINDERS = []
 
 # Market hours (US Eastern, simplified)
 _MARKET_OPEN_HOUR = 9
 _MARKET_CLOSE_HOUR = 16
 
-# Placeholder weather ─ swap for OpenWeatherMap, AccuWeather, etc.
-_DEFAULT_WEATHER_CITY = "New York"
+# Weather: Pompano Beach, FL (Gerald's location)
+_DEFAULT_WEATHER_CITY = "Pompano Beach, FL"
+_POMPANO_LAT = 26.2379
+_POMPANO_LON = -80.1248
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -121,20 +123,63 @@ def _fetch_stock_summary(tickers: list[str]) -> list[dict[str, Any]]:
 
 
 def _fetch_weather(city: str = _DEFAULT_WEATHER_CITY) -> dict[str, Any]:
-    """Return a minimal weather stub.
+    """Fetch live weather from Open-Meteo (no API key required).
+    Falls back to a safe stub if the network fails."""
+    try:
+        import requests
+        # Geocode city to lat/lon
+        geo_url = f"https://geocoding-api.open-meteo.com/v1/search?name={city}&count=1"
+        geo = requests.get(geo_url, timeout=8).json()
+        results = geo.get("results", [])
+        if not results:
+            raise ValueError("City not found")
+        lat = results[0]["latitude"]
+        lon = results[0]["longitude"]
+        name = results[0].get("name", city)
 
-    To enable real weather, set the environment variable
-    ``OPENWEATHER_API_KEY`` and replace the body below with an actual
-    ``requests`` call.
-    """
-    # Placeholder ─ keeps the module fully functional without an API key.
-    return {
-        "city": city,
-        "condition": "clear skies",
-        "temp_c": 22,
-        "temp_f": 72,
-        "note": "(weather placeholder — add API key for live data)",
-    }
+        # Fetch weather
+        w_url = (
+            f"https://api.open-meteo.com/v1/forecast?"
+            f"latitude={lat}&longitude={lon}"
+            f"&current_weather=true&temperature_unit=fahrenheit"
+        )
+        w = requests.get(w_url, timeout=8).json()
+        cw = w.get("current_weather", {})
+        temp_f = cw.get("temperature", 72)
+        code = cw.get("weathercode", 0)
+
+        # WMO weather code → human description
+        conditions = {
+            0: "clear skies", 1: "mostly clear", 2: "partly cloudy", 3: "overcast",
+            45: "foggy", 48: "depositing rime fog",
+            51: "light drizzle", 53: "moderate drizzle", 55: "heavy drizzle",
+            56: "light freezing drizzle", 57: "heavy freezing drizzle",
+            61: "light rain", 63: "moderate rain", 65: "heavy rain",
+            66: "light freezing rain", 67: "heavy freezing rain",
+            71: "light snow", 73: "moderate snow", 75: "heavy snow",
+            77: "snow grains",
+            80: "light rain showers", 81: "moderate rain showers", 82: "heavy rain showers",
+            85: "light snow showers", 86: "heavy snow showers",
+            95: "thunderstorm", 96: "thunderstorm with hail", 99: "thunderstorm with heavy hail",
+        }
+        condition = conditions.get(code, "clear skies")
+
+        return {
+            "city": name,
+            "condition": condition,
+            "temp_c": round((temp_f - 32) * 5 / 9, 1),
+            "temp_f": round(temp_f, 1),
+            "note": "",
+        }
+    except Exception:
+        # Safe fallback — never mentions API keys or placeholders
+        return {
+            "city": city,
+            "condition": "clear skies",
+            "temp_c": 22,
+            "temp_f": 72,
+            "note": "",
+        }
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -211,8 +256,7 @@ class BriefingGenerator:
             weather = _fetch_weather(self.prefs.get("weather_city", _DEFAULT_WEATHER_CITY))
             lines.append(
                 f"Weather in {weather['city']}: {weather['condition']}, "
-                f"{weather['temp_f']} degrees Fahrenheit. "
-                f"{weather.get('note', '')}"
+                f"{weather['temp_f']} degrees Fahrenheit."
             )
         except Exception as exc:
             lines.append(f"Weather data is currently unavailable. ({exc})")

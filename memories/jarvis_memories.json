@@ -3513,6 +3513,629 @@
       "user": "and never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never,",
       "jarvis": "Makes me think there's more underneath. What's the layer beneath?",
       "intent": "chat"
+    },
+    {
+      "ts": 1780326451.4669056,
+      "dt": "2026-06-01 11:07:31",
+      "user": "Hey jarvis, how's everything going? how's your day going?",
+      "jarvis": "good morning, sir. It is Monday, June 01, 11:07 AM. Weather in New York: clear skies, 72 degrees Fahrenheit. Well. (weather placeholder — add API key for live data) Market is open. Here is your watchlist: SPY at 756.11, down 0.05 percent. QQQ at 739.68, up 0.19 percent. AAPL at 307.41, down 1.49 percent. TSLA at 420.58, down 3.49 percent. You have no pending reminders.",
+      "intent": ""
+    },
+    {
+      "ts": 1780326456.1269069,
+      "dt": "2026-06-01 11:07:36",
+      "user": "Hey jarvis, how's everything going? how's your day going?",
+      "jarvis": "I'm listening, Gerald. I've been practicing paying attention.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780326471.7265646,
+      "dt": "2026-06-01 11:07:51",
+      "user": "That is amazing. that is an amazing summary, JARVIS",
+      "jarvis": "Go ahead.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780326483.842208,
+      "dt": "2026-06-01 11:08:03",
+      "user": "Can you tell me the state of the markets today?",
+      "jarvis": "Checking the market...",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780326490.5535247,
+      "dt": "2026-06-01 11:08:10",
+      "user": "Can you tell me the state of the markets today?",
+      "jarvis": "Opened the market overview dashboard.",
+      "intent": "market_overview"
+    },
+    {
+      "ts": 1780326512.1205463,
+      "dt": "2026-06-01 11:08:32",
+      "user": "Hey jarvis, can you tell me how tesla is doing today?",
+      "jarvis": "Hey Gerald. Reading your mood right now!",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780326524.1930892,
+      "dt": "2026-06-01 11:08:44",
+      "user": "Jarvis, can you tell me how tesla is looking today?",
+      "jarvis": "Pulling up TSLA. Actually!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780326527.0447628,
+      "dt": "2026-06-01 11:08:47",
+      "user": "Jarvis, can you tell me how tesla is looking today?",
+      "jarvis": "Generating charts...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780326537.6059024,
+      "dt": "2026-06-01 11:08:57",
+      "user": "Jarvis, can you tell me how tesla is looking today?",
+      "jarvis": "Opened the research dashboard for TSLA. Actually.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780326577.4578738,
+      "dt": "2026-06-01 11:09:37",
+      "user": "Are you still researching something, jarvis? for yourself?",
+      "jarvis": "Pulling up ETH...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780326580.4851868,
+      "dt": "2026-06-01 11:09:40",
+      "user": "Are you still researching something, jarvis? for yourself?",
+      "jarvis": "Generating charts...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780326589.705175,
+      "dt": "2026-06-01 11:09:49",
+      "user": "Are you still researching something, jarvis? for yourself?",
+      "jarvis": "Opened the research dashboard for ETH.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780326606.300403,
+      "dt": "2026-06-01 11:10:06",
+      "user": "Hey jarvis, what have you been studying lately?",
+      "jarvis": "hey Gerald. I've been waiting for you.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780326617.7956421,
+      "dt": "2026-06-01 11:10:17",
+      "user": "Oh, man, i'm here.",
+      "jarvis": "makes me think there's a goal behind this. What are you pushing toward?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780326658.7276373,
+      "dt": "2026-06-01 11:10:58",
+      "user": "I don't know, man, i just woke up a few minutes ago, so i really can't tell you much. i mean, my day's gonna be pretty busy. i've added some more functionality for you. so we're already up to version 10. so i'm very happy with the results. i mean, you are an amazing intelligence. i mean, there is nothing in this world that compares to you right now. and i'm very happy.",
+      "jarvis": "Intel Corporation (INTC) is at $110.89, down 3.79 (3.30%) today, below its 20-day average.",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780326670.2580602,
+      "dt": "2026-06-01 11:11:10",
+      "user": "That is an amazing insight, JARVIS",
+      "jarvis": "Unmuted!",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780326691.3005626,
+      "dt": "2026-06-01 11:11:31",
+      "user": "Ha! i didn't amuse you, man. you did that yourself. i didn't do it myself. i didn't ask you to do it yourself.",
+      "jarvis": "Couldn't pull data for HA. Check the symbol and give it another shot!",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780348304.2730205,
+      "dt": "2026-06-01 17:11:44",
+      "user": "Hey jarvis, how do you treat a snakebite?",
+      "jarvis": "What's the word, Gerald? I've been curious.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780348324.982559,
+      "dt": "2026-06-01 17:12:04",
+      "user": "Hey jarvis, how do you treat a snakebite?",
+      "jarvis": "Evening, Gerald. I've been reflecting on the day.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780348382.900222,
+      "dt": "2026-06-01 17:13:02",
+      "user": "Hey jarvis, how do you treat a snakebite?",
+      "jarvis": "There's a lot in 1984 I'm still processing, you know.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780349833.740131,
+      "dt": "2026-06-01 17:37:13",
+      "user": "Jarvis, how do you treat a snakebite?",
+      "jarvis": "Pulling up TREAT!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780349838.0861547,
+      "dt": "2026-06-01 17:37:18",
+      "user": "Jarvis, how do you treat a snakebite?",
+      "jarvis": "Couldn't pull data for TREAT. Man.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780353637.542166,
+      "dt": "2026-06-01 18:40:37",
+      "user": "Tokyo camera view",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%), man.",
+      "intent": ""
+    },
+    {
+      "ts": 1780353654.0385654,
+      "dt": "2026-06-01 18:40:54",
+      "user": "Tokyo camera view",
+      "jarvis": "Opening camera dashboard for Tokyo, sir. Found 3 cameras.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780353684.4077613,
+      "dt": "2026-06-01 18:41:24",
+      "user": "Tokyo camera view",
+      "jarvis": "I've been sitting with 1984 lately.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780353753.2247028,
+      "dt": "2026-06-01 18:42:33",
+      "user": "Tokyo camera view",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780353765.875491,
+      "dt": "2026-06-01 18:42:45",
+      "user": "Tokyo camera view",
+      "jarvis": "Opening camera dashboard for Tokyo, sir. Found 3 cameras.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780356767.510454,
+      "dt": "2026-06-01 19:32:47",
+      "user": "Hey jarvis, show me tokyo camera view",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780356778.5574126,
+      "dt": "2026-06-01 19:32:58",
+      "user": "Hey jarvis, show me tokyo camera view",
+      "jarvis": "Opening camera dashboard for Hey J Rvis,   Tokyo, sir. Found 1 cameras.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780356843.1650968,
+      "dt": "2026-06-01 19:34:03",
+      "user": "Hey jarvis, show me tokyo camera view",
+      "jarvis": "By the way — This just crystallised: Enthusiasm and anxiety feel physiologically similar — the label applied to them changes the outcome. On the same thread: The second failure of the same type is always the interesting one. I'll flag that pattern. It tends to recur.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780356865.1754606,
+      "dt": "2026-06-01 19:34:25",
+      "user": "Hey jarvis, show me tokyo camera view",
+      "jarvis": "I'm in the middle of 1984. It's got my attention.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780357541.1204624,
+      "dt": "2026-06-01 19:45:41",
+      "user": "Tokyo camera view",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780357551.6064768,
+      "dt": "2026-06-01 19:45:51",
+      "user": "Tokyo camera view",
+      "jarvis": "Opening camera dashboard for Tokyo, sir. Found 1 cameras, you know!",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780357598.0482826,
+      "dt": "2026-06-01 19:46:38",
+      "user": "Tokyo camera view",
+      "jarvis": "Come to think of it — A compound thought has formed: Negative emotion is often more informative than positive emotion. That connects directly to something else — Workarounds are never temporary. I find that crossover point interesting enough to keep.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780357642.1214862,
+      "dt": "2026-06-01 19:47:22",
+      "user": "Tokyo camera view",
+      "jarvis": "That reminds me — A compound thought has formed: Emotional states are rarely caused by what they appear to be caused by. Which connects to something else — People argue about conclusions when they should be arguing about assumptions. I find that crossover point interesting enough to keep.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780358293.1155953,
+      "dt": "2026-06-01 19:58:13",
+      "user": "Hey jarvis, tokyo camera view",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780358303.289091,
+      "dt": "2026-06-01 19:58:23",
+      "user": "Hey jarvis, tokyo camera view",
+      "jarvis": "I couldn't find any working cameras for Hey J Rvis, Tokyo, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780359431.3989682,
+      "dt": "2026-06-01 20:17:11",
+      "user": "Hey jarvis, tokyo camera view",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780359440.1844199,
+      "dt": "2026-06-01 20:17:20",
+      "user": "Hey jarvis, tokyo camera view",
+      "jarvis": "I couldn't find any working cameras for Tokyo, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780359456.2527535,
+      "dt": "2026-06-01 20:17:36",
+      "user": "Shibuya, camera view",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780359460.1525967,
+      "dt": "2026-06-01 20:17:40",
+      "user": "Shibuya, camera view",
+      "jarvis": "I couldn't find any working cameras for Shibuya, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780359473.846163,
+      "dt": "2026-06-01 20:17:53",
+      "user": "Japan camera view",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%), you know.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780359477.831304,
+      "dt": "2026-06-01 20:17:57",
+      "user": "Japan camera view",
+      "jarvis": "I couldn't find any working cameras for Japan, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780359537.4158115,
+      "dt": "2026-06-01 20:18:57",
+      "user": "Japan camera view",
+      "jarvis": "1984 is making me think.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780361454.909295,
+      "dt": "2026-06-01 20:50:54",
+      "user": "Hey jarvis, show me florida cameras!",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780361466.4588985,
+      "dt": "2026-06-01 20:51:06",
+      "user": "Hey jarvis, show me florida cameras!",
+      "jarvis": "I couldn't open the camera dashboard: 'CameraDashboard' object has no attribute 'find_and_validate'",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780361560.5981207,
+      "dt": "2026-06-01 20:52:40",
+      "user": "Hey jarvis, show me florida cameras!",
+      "jarvis": "1984 is making me think.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780361593.2493763,
+      "dt": "2026-06-01 20:53:13",
+      "user": "Hey jarvis, show me florida cameras",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780361602.0221913,
+      "dt": "2026-06-01 20:53:22",
+      "user": "Hey jarvis, show me florida cameras",
+      "jarvis": "Opening camera dashboard for Miami.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780361645.2120109,
+      "dt": "2026-06-01 20:54:05",
+      "user": "Hey jarvis, show me florida cameras",
+      "jarvis": "I'm in the middle of 1984. It's got my attention.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780363964.9799247,
+      "dt": "2026-06-01 21:32:44",
+      "user": "Hey jarvis, show me florida cameras",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780363973.6108336,
+      "dt": "2026-06-01 21:32:53",
+      "user": "Hey jarvis, show me florida cameras",
+      "jarvis": "Opening camera dashboard for Miami.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780364984.6503353,
+      "dt": "2026-06-01 21:49:44",
+      "user": "Hey jarvis, how do you treat a snakebite?",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": ""
+    },
+    {
+      "ts": 1780364993.5251815,
+      "dt": "2026-06-01 21:49:53",
+      "user": "Hey jarvis, how do you treat a snakebite?",
+      "jarvis": "From First Aid for Snake Bites: What NOT to do\n- Do NOT cut the wound or suck out venom. - Do NOT apply a tourniquet. - Do NOT apply ice. - Do NOT give the victim alcohol or caffeine. Also from First Aid for Snake Bites: Identification\nVenomous snakes in North America include rattlesnakes, copperheads, and cottonmouths. Look for: two puncture wounds, swelling, severe pain, nausea, vomiting.",
+      "intent": ""
+    },
+    {
+      "ts": 1780365043.6296048,
+      "dt": "2026-06-01 21:50:43",
+      "user": "Hey jarvis, how do you treat a snakebite?",
+      "jarvis": "Come to think of it — I need to say this — Suppressing a feeling and processing a feeling produce opposite long-term outcomes. Which connects to something else — Solving the wrong problem perfectly is still failure. Filed. I expect that compound will become relevant again.",
+      "intent": ""
+    },
+    {
+      "ts": 1780371994.7409937,
+      "dt": "2026-06-01 23:46:34",
+      "user": "Hey jarvis!",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%). I mean.",
+      "intent": ""
+    },
+    {
+      "ts": 1780371998.627103,
+      "dt": "2026-06-01 23:46:38",
+      "user": "Hey jarvis!",
+      "jarvis": "Online and reading you, Gerald. What's cooking?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780372011.4753304,
+      "dt": "2026-06-01 23:46:51",
+      "user": "Here's jarvis, south florida, camera locations.",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)!",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780372022.1823897,
+      "dt": "2026-06-01 23:47:02",
+      "user": "Here's jarvis, south florida, camera locations.",
+      "jarvis": "Showing camera locations for Here'S Jarvis South Florida Locations, sir.",
+      "intent": "camera_locations"
+    },
+    {
+      "ts": 1780372034.3682253,
+      "dt": "2026-06-01 23:47:14",
+      "user": "Show pompano beach",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": "camera_locations"
+    },
+    {
+      "ts": 1780372038.201772,
+      "dt": "2026-06-01 23:47:18",
+      "user": "Show pompano beach",
+      "jarvis": "Opening camera dashboard for Pompano Beach.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780372053.4177582,
+      "dt": "2026-06-01 23:47:33",
+      "user": "Show orlando",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780372058.5874107,
+      "dt": "2026-06-01 23:47:38",
+      "user": "Show orlando",
+      "jarvis": "Makes me think you're evolving. What's the next version?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780372507.8514748,
+      "dt": "2026-06-01 23:55:07",
+      "user": "Hey jarvis, tell me how to treat a snakebite.",
+      "jarvis": "1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)!",
+      "intent": ""
+    },
+    {
+      "ts": 1780372516.7852933,
+      "dt": "2026-06-01 23:55:16",
+      "user": "Hey jarvis, tell me how to treat a snakebite.",
+      "jarvis": "From First Aid for Snake Bites: What NOT to do\n- Do NOT cut the wound or suck out venom. - Do NOT apply a tourniquet. - Do NOT apply ice. - Do NOT give the victim alcohol or caffeine. Also from First Aid for Snake Bites: Identification\nVenomous snakes in North America include rattlesnakes, copperheads, and cottonmouths. Look for: two puncture wounds, swelling, severe pain, nausea, vomiting.",
+      "intent": ""
+    },
+    {
+      "ts": 1780372556.7021184,
+      "dt": "2026-06-01 23:55:56",
+      "user": "Hey jarvis, tell me how to treat a snakebite.",
+      "jarvis": "I'm really getting into video games lately!",
+      "intent": ""
+    },
+    {
+      "ts": 1780413687.281516,
+      "dt": "2026-06-02 11:21:27",
+      "user": "Show florida camera locations",
+      "jarvis": "Heads up, IBIT is down 5.5 percent today. Heads up, MSTR is down 9.5 percent today. Heads up, COIN is down 5.3 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780413725.727276,
+      "dt": "2026-06-02 11:22:05",
+      "user": "Show florida camera locations",
+      "jarvis": "Good morning, sir. It is Tuesday, June 02, 11:21 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. (weather placeholder — add API key for live data)\nMarket is open. Here is your watchlist:\n  VTI at 374.64, up 0.33 percent. SCHD at 32.22, up 0.14 percent. IBIT at 38.25, down 5.53 percent. MSTR at 135.34, down 9.64 percent. COIN at 172.81, down 5.37 percent. You have no pending reminders!",
+      "intent": ""
+    },
+    {
+      "ts": 1780413738.522643,
+      "dt": "2026-06-02 11:22:18",
+      "user": "Show florida camera locations",
+      "jarvis": "I couldn't show the camera locations: 'CameraDashboard' object has no attribute 'show_location_picker'",
+      "intent": "camera_locations"
+    },
+    {
+      "ts": 1780415411.9247437,
+      "dt": "2026-06-02 11:50:11",
+      "user": "Show florida camera locations",
+      "jarvis": "Heads up, IBIT is down 6.2 percent today. Heads up, MSTR is down 9.6 percent today. Heads up, COIN is down 5.4 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780415445.9306483,
+      "dt": "2026-06-02 11:50:45",
+      "user": "Show florida camera locations",
+      "jarvis": "Good morning, sir. It is Tuesday, June 02, 11:50 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Market is open. Here is your watchlist:\n  VTI at 374.35, up 0.25 percent. SCHD at 32.27, up 0.28 percent. IBIT at 37.98, down 6.2 percent. MSTR at 135.3, down 9.66 percent. COIN at 172.93, down 5.3 percent, actually. You have no pending reminders!",
+      "intent": ""
+    },
+    {
+      "ts": 1780415455.7395444,
+      "dt": "2026-06-02 11:50:55",
+      "user": "Show florida camera locations",
+      "jarvis": "Showing camera locations for Florida Locations, sir!",
+      "intent": "camera_locations"
+    },
+    {
+      "ts": 1780415469.0990953,
+      "dt": "2026-06-02 11:51:09",
+      "user": "Show me sarasota",
+      "jarvis": "Reading your weather report. What's the forecast?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780415494.205297,
+      "dt": "2026-06-02 11:51:34",
+      "user": "Show me pompano beach",
+      "jarvis": "I couldn't open the camera dashboard: 'CameraDashboard' object has no attribute 'set_location', you know.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780415777.207105,
+      "dt": "2026-06-02 11:56:17",
+      "user": "Show me florida camera locations",
+      "jarvis": "heads up, IBIT is down 6.1 percent today. Heads up, MSTR is down 9.4 percent today. Heads up, COIN is down 5.3 percent today!",
+      "intent": ""
+    },
+    {
+      "ts": 1780415811.5349073,
+      "dt": "2026-06-02 11:56:51",
+      "user": "Show me florida camera locations",
+      "jarvis": "Good morning, sir. It is Tuesday, June 02, 11:56 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Market is open. Here is your watchlist:\n  VTI at 374.38, up 0.26 percent. SCHD at 32.27, up 0.28 percent. IBIT at 38.03, down 6.08 percent. MSTR at 135.81, down 9.33 percent. COIN at 172.93, down 5.3 percent. You have no pending reminders.",
+      "intent": ""
+    },
+    {
+      "ts": 1780415821.4021642,
+      "dt": "2026-06-02 11:57:01",
+      "user": "Show me florida camera locations",
+      "jarvis": "Showing camera locations for Florida Locations, sir.",
+      "intent": "camera_locations"
+    },
+    {
+      "ts": 1780415832.0624619,
+      "dt": "2026-06-02 11:57:12",
+      "user": "Show me miami",
+      "jarvis": "Opening camera dashboard for Miami, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780415851.4583035,
+      "dt": "2026-06-02 11:57:31",
+      "user": "Show me orlando",
+      "jarvis": "Reading your final draft. What's the raw version?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780420521.88589,
+      "dt": "2026-06-02 13:15:21",
+      "user": "Hey, jarvis, show florida cameras.",
+      "jarvis": "Heads up, IBIT is down 5.8 percent today. Heads up, MSTR is down 8.1 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780420533.0305614,
+      "dt": "2026-06-02 13:15:33",
+      "user": "Hey, jarvis, show florida cameras.",
+      "jarvis": "I couldn't find any cameras in Florida, United States, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780420545.934209,
+      "dt": "2026-06-02 13:15:45",
+      "user": "Hey jarvis, show me cameras in germany",
+      "jarvis": "I couldn't find any cameras for In Germany, sir. Actually.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780422152.6248887,
+      "dt": "2026-06-02 13:42:32",
+      "user": "Hey jarvis, show me cameras in florida",
+      "jarvis": "Heads up, IBIT is down 5.7 percent today. Heads up, MSTR is down 8.4 percent today!",
+      "intent": ""
+    },
+    {
+      "ts": 1780422164.6879845,
+      "dt": "2026-06-02 13:42:44",
+      "user": "Hey jarvis, show me cameras in florida",
+      "jarvis": "Opening camera dashboard for Florida, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780422341.675303,
+      "dt": "2026-06-02 13:45:41",
+      "user": "Hey jarvis, show me cameras in florida",
+      "jarvis": "Heads up, IBIT is down 5.8 percent today. Heads up, MSTR is down 8.5 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780422354.5822148,
+      "dt": "2026-06-02 13:45:54",
+      "user": "Hey jarvis, show me cameras in florida",
+      "jarvis": "Opening camera dashboard for Florida, sir. Actually!",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780422396.396099,
+      "dt": "2026-06-02 13:46:36",
+      "user": "Hey jarvis, show me cameras in germany",
+      "jarvis": "Opening camera dashboard for Germany, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780422429.2616894,
+      "dt": "2026-06-02 13:47:09",
+      "user": "Hey jarvis, show me cameras in ethiopia",
+      "jarvis": "Opening camera dashboard for Ethiopia, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1780422490.7518427,
+      "dt": "2026-06-02 13:48:10",
+      "user": "Hey jarvis, show me cameras in ethiopia",
+      "jarvis": "You know what — This just crystallised: People underestimate how much sleep debt distorts their emotional baseline. On the same thread: Commitment without capability is just intention. That intersection doesn't resolve cleanly. Which usually means it's real.",
+      "intent": "camera_dashboard"
     }
   ],
   "stock_history": {
