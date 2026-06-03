@@ -262,7 +262,10 @@ def main():
                     elif cmd == "stockfish":
                         page.evaluate("() => { window._aiDecision = 'stockfish'; }")
                     elif cmd:
-                        page.evaluate(f"() => {{ window._aiDecision = 'move:{cmd}'; }}")
+                        # Pass raw command — wrapper hook handles move:/opponent:/setname:/setcolor: prefixes
+                        import json as _json
+                        js_cmd = _json.dumps(cmd)
+                        page.evaluate(f"() => {{ window._aiDecision = {js_cmd}; }}")
                 except Exception as cmd_err:
                     print(f"  [Human Chess Runner] Command error: {cmd_err}", flush=True)
 
