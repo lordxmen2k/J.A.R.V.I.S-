@@ -10,7 +10,9 @@
   },
   "tts": {
     "voice": "en-US-GuyNeural",
-    "tmp_audio": "outputs/v13_speech.mp3"
+    "tmp_audio": "outputs/v13_speech.mp3",
+    "kokoro_enabled": true,
+    "kokoro_voice": "bm_daniel"
   },
   "cognitive_orchestrator": {
     "output_dir": "outputs",

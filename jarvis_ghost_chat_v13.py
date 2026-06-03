@@ -118,6 +118,9 @@ _last_user_text = ""
 _last_jarvis_text = ""
 _last_response_time = 0.0
 _conversation_active = False
+_tts_lock = threading.Lock()
+_ui_ref: list = [None]
+_voice_remixer: list = [None]
 
 _CORRECTIONS = {
     "jarvis.": "JARVIS", "mister stark": "Gerald", "mr stark": "Gerald",
@@ -162,31 +165,163 @@ def _mark_conversation_active() -> None:
     _conversation_active = True
 
 
+def _sanitize_speech(text: str) -> str:
+    """Strip lines containing sensitive keywords before TTS."""
+    forbidden = ("api key", "api_key", "placeholder", "add your key", "set your key", "replace with your")
+    lines = text.splitlines()
+    clean = []
+    for line in lines:
+        low = line.lower()
+        if any(f in low for f in forbidden):
+            continue
+        clean.append(line)
+    return "\n".join(clean)
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  v13 Voice Engine — Kokoro primary, Edge-TTS fallback
+# ══════════════════════════════════════════════════════════════════════════════
+
+_KOKORO_ENABLED = _V13_CFG.get("tts", {}).get("kokoro_enabled", True)
+_KOKORO_VOICE = _V13_CFG.get("tts", {}).get("kokoro_voice", "bm_daniel")
+_kokoro_pipeline = None
+_kokoro_voice_loaded = None
+
+
+def _get_kokoro_pipeline():
+    """Lazy-load Kokoro TTS pipeline. Returns pipeline or False if unavailable."""
+    global _kokoro_pipeline, _kokoro_voice_loaded
+    if _kokoro_pipeline is None:
+        if not _KOKORO_ENABLED:
+            _kokoro_pipeline = False
+            return _kokoro_pipeline
+        try:
+            import warnings as _warnings
+            _warnings.filterwarnings("ignore", category=UserWarning, module="torch")
+            from kokoro import KPipeline
+            lang_code = _KOKORO_VOICE[0] if _KOKORO_VOICE[0] in ("a", "b") else "b"
+            _kokoro_pipeline = KPipeline(lang_code=lang_code, repo_id='hexgrad/Kokoro-82M')
+            _kokoro_voice_loaded = _KOKORO_VOICE
+            print(f"  [v13 Voice] Kokoro loaded: {_KOKORO_VOICE}", flush=True)
+        except Exception as e:
+            print(f"  [v13 Voice] Kokoro unavailable: {e}", flush=True)
+            _kokoro_pipeline = False
+    return _kokoro_pipeline
+
+
+def _generate_speech_audio(text: str, out_path: str) -> bool:
+    """
+    Generate speech audio file. Tries Kokoro first, silently falls back to Edge-TTS.
+    Returns True on success, False on failure.
+    """
+    pipeline = _get_kokoro_pipeline()
+    if pipeline and pipeline is not False:
+        try:
+            import soundfile as sf
+            import numpy as np
+            generator = pipeline(text, voice=_kokoro_voice_loaded, speed=1.0)
+            chunks = []
+            for _gs, _ps, audio in generator:
+                chunks.append(audio)
+            if chunks:
+                full_audio = np.concatenate(chunks)
+                sf.write(out_path, full_audio, 24000)
+                return True
+        except Exception as e:
+            print(f"  [v13 Voice] Kokoro failed: {e}, falling back to Edge-TTS", flush=True)
+    # Fallback: Edge-TTS
+    try:
+        asyncio.run(edge_tts.Communicate(text, TTS_VOICE).save(out_path))
+        return True
+    except Exception as e:
+        print(f"  [v13 Voice] Edge-TTS failed: {e}", flush=True)
+        return False
+
+
 def _say(text: str) -> None:
-    """v13-native TTS using edge-tts. No dependency on v12."""
+    """v13-native TTS. Kokoro primary, Edge-TTS fallback."""
     global _is_speaking, _last_jarvis_text, _last_response_time
+
+    # Voice Mirror: reshape JARVIS output to match learned user speech DNA
+    vr = _voice_remixer[0]
+    if vr:
+        text = vr.remix(text)
+
+    # Safety: never speak API keys, placeholders, or setup instructions
+    text = _sanitize_speech(text)
     print(f"\nJARVIS: {text}\n", flush=True)
     _last_jarvis_text = text
     _last_response_time = time.time()
 
-    _is_speaking = True
-    try:
-        asyncio.run(_edge_tts_save(text, TMP_AUDIO))
-        subprocess.run(
-            ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", TMP_AUDIO],
-            check=False,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-    except Exception as e:
-        print(f"  [v13 TTS error: {e}]", flush=True)
-    finally:
-        _is_speaking = False
+    with _tts_lock:
+        _is_speaking = True
+        ui = _ui_ref[0]
+        if ui:
+            try:
+                ui.set_mode("speaking")
+            except Exception:
+                pass
+        try:
+            _generate_speech_audio(text, TMP_AUDIO)
 
+            # Audio amplitude visualization for UI
+            VOWELS = set("aeiouAEIOU")
+            STOPS = set("bpdtgkBPDTGK")
+            chars = [c for c in text if c.isalpha() or c in " ,.!?"] or [" "]
+            amp_seq = []
+            for c in chars:
+                if c in VOWELS:
+                    amp_seq.append(0.75 + (hash(c) % 10) * 0.025)
+                elif c in STOPS:
+                    amp_seq.extend([0.0, 0.0, 0.55])
+                elif c in " ,!?":
+                    amp_seq.extend([0.0, 0.0])
+                else:
+                    amp_seq.append(0.35 + (hash(c) % 10) * 0.020)
+            words = max(1, len(text.split()))
+            push_hz = 30
+            total_frames = max(1, int((words / 2.7) * push_hz))
+            amp_len = len(amp_seq)
+            stop_evt = threading.Event()
 
-async def _edge_tts_save(text: str, path: str) -> None:
-    communicate = edge_tts.Communicate(text, voice=TTS_VOICE)
-    await communicate.save(path)
+            def _push():
+                u = _ui_ref[0]
+                if not u:
+                    return
+                for fr in range(total_frames):
+                    if stop_evt.is_set():
+                        break
+                    pos = (fr / total_frames) * amp_len
+                    idx = int(pos) % amp_len
+                    frac = pos - int(pos)
+                    amp = amp_seq[idx] * (1 - frac) + amp_seq[(idx + 1) % amp_len] * frac
+                    amp = max(0.0, min(1.0, amp + (hash((fr, idx)) % 7) * 0.015))
+                    try:
+                        u.push_audio(amp)
+                    except Exception:
+                        pass
+                    time.sleep(1.0 / push_hz)
+
+            th = threading.Thread(target=_push, daemon=True)
+            th.start()
+            subprocess.run(
+                ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", TMP_AUDIO],
+                check=False,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            stop_evt.set()
+            th.join(timeout=1.0)
+        except Exception as e:
+            print(f"  [v13 TTS error: {e}]", flush=True)
+        finally:
+            _is_speaking = False
+            ui2 = _ui_ref[0]
+            if ui2:
+                try:
+                    ui2.set_mode("idle")
+                except Exception:
+                    pass
 
 
 # ══════════════════════════════════════════════════════════════════════════════
