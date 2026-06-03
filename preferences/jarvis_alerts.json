@@ -5350,6 +5350,84 @@
         "threshold_pct": 5.0
       },
       "timestamp": "2026-06-03T04:22:06.632121"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 5.62% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 164.2198028564453,
+        "prev_close": 173.99000549316406,
+        "change_pct": -5.62,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T12:40:33.661856"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 5.62% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 164.2198028564453,
+        "prev_close": 173.99000549316406,
+        "change_pct": -5.62,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T12:40:33.777074"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 5.26% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 164.83810424804688,
+        "prev_close": 173.99000549316406,
+        "change_pct": -5.26,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T12:56:02.818815"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 5.26% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 164.83810424804688,
+        "prev_close": 173.99000549316406,
+        "change_pct": -5.26,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T12:56:02.932884"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 5.26% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 164.82989501953125,
+        "prev_close": 173.99000549316406,
+        "change_pct": -5.26,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T12:56:27.154444"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 5.26% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 164.82989501953125,
+        "prev_close": 173.99000549316406,
+        "change_pct": -5.26,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T12:56:27.275362"
     }
   ]
 }

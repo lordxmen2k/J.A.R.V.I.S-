@@ -327,11 +327,17 @@ class RelaxModeEngine:
         last_decide_time = 0.0    # timestamp when we last decided a move
         last_decided_move = ""    # the SAN we last sent
         DECISION_COOLDOWN = 4.0   # seconds: must exceed round-trip (write→runner→browser→state→read)
+        DECISION_STALE_TIMEOUT = 8.0  # clear last_decided_move if stuck this long
 
         # Watchdog: if state file is stale for 30s, kill and restart runner
         last_state_mtime = 0.0
         STALE_TIMEOUT = 30.0
         stale_cycles = 0
+
+        # Restart guard: give up after 3 restarts within 60s (user closed window)
+        RESTART_LIMIT = 3
+        RESTART_WINDOW = 60.0
+        restart_times: list[float] = []
 
         def _read_state_safe(path: Path, retries: int = 3):
             for _ in range(retries):
@@ -342,8 +348,17 @@ class RelaxModeEngine:
             return {}
 
         def _restart_runner():
-            """Kill current runner subprocess and spawn a new one."""
+            """Kill current runner subprocess and spawn a new one.
+            Returns True if restart succeeded, False if limit reached."""
             nonlocal proc, last_state_mtime, stale_cycles, last_fen, last_spoke_fen
+            now = time.time()
+            # Purge old restart entries outside the window
+            while restart_times and (now - restart_times[0]) > RESTART_WINDOW:
+                restart_times.pop(0)
+            if len(restart_times) >= RESTART_LIMIT:
+                print(f"  [Relax] Restart limit ({RESTART_LIMIT}) reached — user likely closed window. Exiting Chessmate.", flush=True)
+                return False
+            restart_times.append(now)
             print("  [Relax] Chessmate runner stale — restarting...", flush=True)
             try:
                 proc.terminate()
@@ -361,6 +376,7 @@ class RelaxModeEngine:
             stale_cycles = 0
             # Keep last_fen so we don't re-speak on restore
             last_spoke_fen = last_fen
+            return True
 
         while not self._stop_event.is_set():
             try:
@@ -396,27 +412,34 @@ class RelaxModeEngine:
                         stale_cycles += 1
                         # 30s stale = 60 cycles at 0.5s interval
                         if stale_cycles > int(STALE_TIMEOUT / poll_interval) or not runner_alive_ok:
-                            _restart_runner()
+                            print(f"  [Relax] Watchdog triggered — stale={stale_cycles} alive_ok={runner_alive_ok}", flush=True)
+                            if not _restart_runner():
+                                print("  [Relax] Too many restarts — giving up. Say 'Hey Jarvis' to play again.", flush=True)
+                                self._speak_safe("Chessmate keeps crashing. I'm stepping back.")
+                                self._stop_event.set()
+                                break
                             self._stop_event.wait(6.0)  # let runner initialize
                             continue
 
                     # Game over handling
                     if game_over and not game_over_handled:
                         result = state.get("lastThought", "Game over.")
+                        print(f"  [Relax] Game over: {result}", flush=True)
                         self._speak_safe(result)
                         # Learn from the game
                         if engine:
                             try:
                                 result_clean = "1-0" if "JARVIS wins" in result else "0-1" if "Stockfish wins" in result else "½-½"
                                 engine.learn_from_game(move_history, result_clean, jarvis_color)
-                            except Exception:
-                                pass
+                            except Exception as learn_err:
+                                print(f"  [Relax] learn_from_game error: {learn_err}", flush=True)
                         game_over_handled = True
                         # Wait 12 seconds before auto-restarting (or until user says stop)
                         self._stop_event.wait(12.0)
                         if not self._stop_event.is_set():
                             try:
                                 next_file.write_text("restart", encoding="utf-8")
+                                print("  [Relax] Auto-restarting game...", flush=True)
                             except Exception:
                                 pass
                         continue
@@ -443,12 +466,25 @@ class RelaxModeEngine:
                         self._speak_safe(f"Stockfish played {last_move}.")
                         last_spoke_fen = fen
 
+                    # ── Stuck-decision guard: clear if decision never executed ──
+                    if last_decided_move and (time.time() - last_decide_time) > DECISION_STALE_TIMEOUT:
+                        print(f"  [Relax] Clearing stuck decision: {last_decided_move}", flush=True)
+                        last_decided_move = ""
+
                     # JARVIS's turn: think, speak, decide, write next file
                     # Dual guard: time cooldown + move-based dedup
                     if is_jarvis_turn and not game_over and engine and not next_file.exists():
-                        if (time.time() - last_decide_time) > DECISION_COOLDOWN and not last_decided_move:
+                        time_since_last = time.time() - last_decide_time
+                        if time_since_last > DECISION_COOLDOWN and not last_decided_move:
+                            print(f"  [Relax] JARVIS deciding move... (cooldown={time_since_last:.1f}s)", flush=True)
                             san, thought = engine.decide_move(fen)
+                            # Verify the move is actually legal for this position
+                            legal_moves = state.get("legalMoves", [])
+                            if san and san not in legal_moves:
+                                print(f"  [Relax] WARNING: Engine decided illegal move '{san}' for position {fen[:40]}... Legal: {legal_moves}", flush=True)
+                                san = None  # force re-decision next tick
                             if san:
+                                print(f"  [Relax] JARVIS decided: {san}", flush=True)
                                 self._speak_safe(thought)
                                 try:
                                     next_file.write_text(san, encoding="utf-8")
@@ -458,6 +494,13 @@ class RelaxModeEngine:
                                 last_decided_move = san
                                 last_decide_time = time.time()
                                 moves_made += 1
+                            else:
+                                print("  [Relax] Engine returned no move!", flush=True)
+                                last_decide_time = time.time()  # backoff before retry
+                        elif last_decided_move:
+                            print(f"  [Relax] JARVIS turn skipped — already decided {last_decided_move}", flush=True)
+                        else:
+                            print(f"  [Relax] JARVIS turn waiting — cooldown={time_since_last:.1f}s", flush=True)
 
                     # Stockfish's turn: trigger it
                     if not is_jarvis_turn and not game_over and not next_file.exists():

@@ -1166,5 +1166,29 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780503124.5563266
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780504839.1003735
+  },
+  {
+    "query": "Hey jarvis, play chestnut",
+    "response": "That reminds me — I've been meaning to check in. How are you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780505775.6837099
+  },
+  {
+    "query": "Hey jarvis, play chessmate.",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780505787.290898
   }
 ]

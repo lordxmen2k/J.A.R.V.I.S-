@@ -1,14 +1,14 @@
 {
   "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b": {
     "e5": {
-      "games": 2,
-      "wins": 2
+      "games": 4,
+      "wins": 4
     }
   },
   "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b": {
     "Qh4": {
-      "games": 1,
-      "wins": 1
+      "games": 2,
+      "wins": 2
     }
   },
   "rnb1kbnr/pppp1ppp/8/4p3/4P2q/2N3P1/PPPP1P1P/R1BQKBNR b": {
@@ -151,7 +151,7 @@
   },
   "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w": {
     "Nf3": {
-      "games": 6,
+      "games": 7,
       "wins": 0
     }
   },
@@ -761,7 +761,7 @@
   },
   "rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w": {
     "Nc3": {
-      "games": 2,
+      "games": 3,
       "wins": 0
     }
   },
@@ -2159,6 +2159,528 @@
     "Bxg2": {
       "games": 1,
       "wins": 1
+    }
+  },
+  "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b": {
+    "Nc6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b": {
+    "Nf6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b": {
+    "d5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1bqkb1r/ppp2ppp/2n2n2/3Bp3/4P3/2N2N2/PPPP1PPP/R1BQK2R b": {
+    "Qd7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1b1kb1r/pppq1ppp/2n2n2/3Bp3/4P3/2NP1N2/PPP2PPP/R1BQK2R b": {
+    "Bb4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1b1k2r/pppq1ppp/2n2n2/4p3/1b2P3/1BNP1N2/PPP2PPP/R1BQK2R b": {
+    "Qg4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1b1k2r/ppp2ppp/2n2n2/4p3/1b2P1q1/1BNP1N2/PPP2PPP/R1BQ1RK1 b": {
+    "Bxc3": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1b1k2r/ppp2ppp/2n2n2/4p3/4P1q1/1BPP1N2/P1P2PPP/R1BQ1RK1 b": {
+    "Qh5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1b1k2r/ppp2ppp/2n2n2/4p2q/4P3/1BPP1N1P/P1P2PP1/R1BQ1RK1 b": {
+    "Bd7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3k2r/pppb1ppp/2n2n2/4p2q/4P3/1BPP1N1P/P1P2PP1/R1BQR1K1 b": {
+    "Na5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3k2r/pppb1ppp/5n2/n3p2q/4P3/1BPP1N1P/P1PB1PP1/R2QR1K1 b": {
+    "O-O": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r4rk1/pppb1ppp/5n2/n3p2q/2P1P3/1B1P1N1P/P1PB1PP1/R2QR1K1 b": {
+    "Nxb3": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r4rk1/pppb1ppp/5n2/4p2q/2P1P3/1P1P1N1P/2PB1PP1/R2QR1K1 b": {
+    "c5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r4rk1/pp1b1ppp/5n2/2p1p2q/2P1P3/1PBP1N1P/2P2PP1/R2QR1K1 b": {
+    "Rfe8": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/pp1b1ppp/5n2/2p1p2q/2P1P3/RPBP1N1P/2P2PP1/3QR1K1 b": {
+    "a5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/1p1b1ppp/5n2/p1p1p2q/2P1P3/1PBP1N1P/2P2PP1/R2QR1K1 b": {
+    "Ra6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "4r1k1/1p1b1ppp/r4n2/p1p1p2q/2P1P3/1PBPRN1P/2P2PP1/R2Q2K1 b": {
+    "h6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "4r1k1/1p1b1pp1/r4n1p/p1p1p2q/2P1P3/1PBPRN1P/R1P2PP1/3Q2K1 b": {
+    "Raa8": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/1p1b1pp1/5n1p/p1p1p2q/2P1P3/1PBPRN1P/R1P2PP1/Q5K1 b": {
+    "a4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/1p1b1pp1/5n1p/2p1B2q/p1P1P3/1P1PRN1P/R1P2PP1/Q5K1 b": {
+    "Bxh3": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/1p3pp1/5B1p/2p4q/p1P1P3/1P1PRN1b/R1P2PP1/Q5K1 b": {
+    "Qg4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/1p3pp1/5B1p/2p5/p1P1P1q1/1P1PR2b/R1P2PP1/Q3N1K1 b": {
+    "gxf6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/1p3p2/5p1p/2p5/p1P1P1q1/1P1P2Rb/R1P2PP1/Q3N1K1 b": {
+    "Qxg3": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/1p3p2/5p1p/2p5/p1P1P3/1P1P2Pb/R1P3P1/Q3N1K1 b": {
+    "Bg4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3r1k1/1p3p2/5p1p/2p5/R1P1P1b1/1P1P2P1/2P3P1/Q3N1K1 b": {
+    "Rxa4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "4r1k1/1p3p2/5p1p/2p5/P1P1P1b1/3P2P1/2P3P1/Q3N1K1 b": {
+    "f5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "4r1k1/1p3p2/7p/2p2p2/P1P1P1b1/3P2P1/1QP3P1/4N1K1 b": {
+    "fxe4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "4r1k1/1Q3p2/7p/2p5/P1P1p1b1/3P2P1/2P3P1/4N1K1 b": {
+    "Bf5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "4r1k1/5p2/2Q4p/2p2b2/P1P1p3/3P2P1/2P3P1/4N1K1 b": {
+    "Re6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "6k1/5p2/4r2p/2pQ1b2/P1P1p3/3P2P1/2P3P1/4N1K1 b": {
+    "Bg6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "6k1/5p2/4r1bp/P1pQ4/2P1p3/3P2P1/2P3P1/4N1K1 b": {
+    "Kh7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5p1k/4r1bp/P1pQ4/2P1P3/6P1/2P3P1/4N1K1 b": {
+    "Rxe4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5p1k/6bp/P1pQ4/2P1r3/6P1/2P2KP1/4N3 b": {
+    "Rd4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5p1k/6bp/P1Q5/2Pr4/6P1/2P2KP1/4N3 b": {
+    "Rd2+": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5p1k/6bp/P1Q5/2P5/6P1/2Pr2P1/4NK2 b": {
+    "Bxc2": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5p1k/7p/P1Q5/2P5/6P1/2Nr2P1/5K2 b": {
+    "Rd1+": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5p1k/7p/P1Q5/2P5/6P1/2N1K1P1/3r4 b": {
+    "Rb1": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5p1k/7p/P4Q2/2P5/6P1/2N1K1P1/1r6 b": {
+    "Kg7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5pk1/P6p/5Q2/2P5/6P1/2N1K1P1/1r6 b": {
+    "Rg1": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5pk1/P6p/5Q2/2P5/6P1/2N2KP1/6r1 b": {
+    "Rd1": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5pk1/P6p/8/2P3Q1/6P1/2N2KP1/3r4 b": {
+    "Kh8": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "7k/5p2/P6p/8/2P5/6P1/2N2KP1/3Q4 b": {
+    "Kh7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/5p1k/P6p/7Q/2P5/6P1/2N2KP1/8 b": {
+    "Kg7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/P4pk1/7p/7Q/2P5/6P1/2N2KP1/8 b": {
+    "f6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/P5k1/5p1p/7Q/2PN4/6P1/5KP1/8 b": {
+    "Kh7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "8/P4Q1k/5p1p/8/2PN4/6P1/5KP1/8 b": {
+    "Kh8": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "rnb1kbnr/pppp1ppp/8/4p3/4P2q/2N2N2/PPPP1PPP/R1BQKB1R b": {
+    "Qe7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "rnb1kbnr/ppppqppp/8/4p3/4P3/2N2N2/PPPPBPPP/R1BQK2R b": {
+    "Nf6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "rnb1kb1r/ppppqppp/5n2/4p3/4P3/2NP1N2/PPP1BPPP/R1BQK2R b": {
+    "h6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "rnb1kb1r/ppppqpp1/5n1p/4p3/3PP3/2N2N2/PPP1BPPP/R1BQK2R b": {
+    "exd4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "rnb1kb1r/ppppqpp1/5n1p/1N6/3pP3/5N2/PPP1BPPP/R1BQK2R b": {
+    "d6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "rnb1kb1r/ppp1qpp1/3p1n1p/1N6/3NP3/8/PPP1BPPP/R1BQK2R b": {
+    "Nxe4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "rnb1kb1r/ppp1qpp1/3p3p/1N6/3Nn3/8/PPP1BPPP/R1BQ1RK1 b": {
+    "Nc6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1b1kb1r/ppp1qpp1/2np3p/1N6/3Nn3/5P2/PPP1B1PP/R1BQ1RK1 b": {
+    "Nc5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r1b1kb1r/ppp1qpp1/2np3p/1Nn5/3N4/5P2/PPP1B1PP/R1BQR1K1 b": {
+    "Be6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3kb1r/ppp1qpp1/2npb2p/1Nn5/3N4/2P2P2/PP2B1PP/R1BQR1K1 b": {
+    "a6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "r3kb1r/1pp1qpp1/p1npb2p/1Nn5/3N1P2/2P5/PP2B1PP/R1BQR1K1 b": {
+    "O-O-O": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "2kr1b1r/1pp1qpp1/p1Npb2p/1Nn5/5P2/2P5/PP2B1PP/R1BQR1K1 b": {
+    "bxc6": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "2kr1b1r/2p1qpp1/p1ppb2p/2n5/3N1P2/2P5/PP2B1PP/R1BQR1K1 b": {
+    "Qd7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "2kr1b1r/2pq1pp1/p1ppb2p/2n5/1P1N1P2/2P5/P3B1PP/R1BQR1K1 b": {
+    "Nb7": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "2kr1b1r/1npq1pp1/p1ppb2p/8/1P1N1P2/2PQ4/P3B1PP/R1B1R1K1 b": {
+    "c5": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "2kr1b1r/1npq1pp1/Q2pb2p/2p5/1P1N1P2/2P5/P3B1PP/R1B1R1K1 b": {
+    "cxd4": {
+      "games": 1,
+      "wins": 1
+    }
+  },
+  "rnbqkbnr/ppp2ppp/4p3/3p4/8/2N2N2/PPPPPPPP/R1BQKB1R w": {
+    "e4": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "rnbqkb1r/ppp2ppp/4pn2/3p4/4P3/2N2N2/PPPP1PPP/R1BQKB1R w": {
+    "Bb5+": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "rnbqkb1r/pp3ppp/2p1pn2/1B1p4/4P3/2N2N2/PPPP1PPP/R1BQK2R w": {
+    "Bd3": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bqkb1r/pp1n1ppp/2p1pn2/3p4/4P3/2NB1N2/PPPP1PPP/R1BQK2R w": {
+    "e5": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bqkb1r/pp1n1ppp/2p1p3/3pP3/6n1/2NB1N2/PPPP1PPP/R1BQK2R w": {
+    "h3": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bqkb1r/pp1n1ppp/2p1p3/3pn3/8/2NB1N1P/PPPP1PP1/R1BQK2R w": {
+    "O-O": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bqkb1r/pp1n1ppp/2p1p3/3p4/8/2NB1n1P/PPPP1PP1/R1BQ1RK1 w": {
+    "Qxf3": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bqk2r/pp1nbppp/2p1p3/3p4/8/2NB1Q1P/PPPP1PP1/R1B2RK1 w": {
+    "Qh5": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bqk2r/pp1nbp1p/2p1p1p1/3p3Q/8/2NB3P/PPPP1PP1/R1B2RK1 w": {
+    "Qh6": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bqkb1r/pp1n1p1p/2p1p1pQ/3p4/8/2NB3P/PPPP1PP1/R1B2RK1 w": {
+    "Qf4": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1kb1r/pp1nqp1p/2p1p1p1/3p4/5Q2/2NB3P/PPPP1PP1/R1B2RK1 w": {
+    "Qc7": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1kb1r/ppQnqp2/2p1p1p1/3p3p/8/2NB3P/PPPP1PP1/R1B2RK1 w": {
+    "Re1": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1kb1r/ppQnqp2/2p3p1/3pp2p/8/2NB3P/PPPP1PP1/R1B1R1K1 w": {
+    "Rd1": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1kb1r/1pQnqp2/2p3p1/p2pp2p/8/2NB3P/PPPP1PP1/R1BR2K1 w": {
+    "Re1": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1kb1r/1pQn1p2/2p2qp1/p2pp2p/8/2NB3P/PPPP1PP1/R1B1R1K1 w": {
+    "f4": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1kb1r/1pQn1p2/2p2qp1/p2p3p/4pP2/2NB3P/PPPP2P1/R1B1R1K1 w": {
+    "Kf1": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1k2r/1pQn1p2/2pb1qp1/p2p3p/4pP2/2NB3P/PPPP2P1/R1B1RK2 w": {
+    "Nxd5": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1k2r/1pQn1p2/3b1qp1/p2p3p/4pP2/3B3P/PPPP2P1/R1B1RK2 w": {
+    "Qc3": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1k2r/1p1n1p2/5qp1/p2pb2p/4pP2/2QB3P/PPPP2P1/R1B1RK2 w": {
+    "Qb3": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1k2r/1p1n1p2/6p1/p2pb2p/4pq2/1Q1B3P/PPPP2P1/R1B1RK2 w": {
+    "Kg1": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1k2r/1p1n1p2/6p1/p2pb2p/4p3/1Q1B3P/PPPP2Pq/R1B1R1K1 w": {
+    "Kf1": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1b1k2r/1p1n1p2/6p1/p2p3p/4p3/1Q1B2bP/PPPP2Pq/R1B1RK2 w": {
+    "Rxe4+": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bk3r/1p1n1p2/6p1/p2p3p/4R3/1Q1B2bP/PPPP2Pq/R1B2K2 w": {
+    "Qxd5": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bk3r/1p1n1p2/6p1/p2Q3p/4R3/3B2bP/PPPP2P1/R1B2K1q w": {
+    "Ke2": {
+      "games": 1,
+      "wins": 0
+    }
+  },
+  "r1bk3r/1p1n1p2/6p1/p2Q3p/4R3/3B2bP/PPPPK1P1/R1B1q3 w": {
+    "Kf3": {
+      "games": 1,
+      "wins": 0
     }
   }
 }

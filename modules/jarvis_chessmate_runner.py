@@ -160,6 +160,7 @@ def main():
     stop_file = root / "hobbies" / "relax_display" / "chessmate.stop"
     next_file = root / "hobbies" / "relax_display" / "chessmate_next.txt"
 
+    print(f"  [Chessmate Runner] Starting — port={port}, root={root}", flush=True)
     stop_file.unlink(missing_ok=True)
     state_file.unlink(missing_ok=True)
     next_file.unlink(missing_ok=True)
@@ -173,9 +174,12 @@ def main():
     consecutive_failures = 0
     MAX_FAILURES = 5
     TICK_INTERVAL = 0.3
+    tick_count = 0
+    last_status_print = time.time()
 
     try:
         while not stop_file.exists():
+            tick_count += 1
             tick_ok = False
             try:
                 raw_state = page.evaluate("() => window._aiState || {}")
@@ -183,6 +187,13 @@ def main():
                 _write_state_safe(state_file, raw_state)
                 tick_ok = True
                 consecutive_failures = 0
+                # Print heartbeat every 30s
+                if time.time() - last_status_print > 30:
+                    fen = raw_state.get("fen", "")[:30]
+                    turn = raw_state.get("turn", "?")
+                    last = raw_state.get("lastMove", "?")
+                    print(f"  [Chessmate Runner] Alive — turn={turn} last={last} fen={fen}...", flush=True)
+                    last_status_print = time.time()
             except Exception as e:
                 consecutive_failures += 1
                 print(
@@ -195,12 +206,14 @@ def main():
                 try:
                     context.close()
                     browser.close()
-                except Exception:
-                    pass
+                except Exception as close_err:
+                    print(f"  [Chessmate Runner] Close error: {close_err}", flush=True)
                 try:
                     browser, context, page = _launch_page(pw, url)
                     _restore_game(page, state_file)
                     consecutive_failures = 0
+                    tick_count = 0
+                    last_status_print = time.time()
                     print("  [Chessmate Runner] Browser relaunched and game restored.", flush=True)
                 except Exception as relaunch_err:
                     print(f"  [Chessmate Runner] Relaunch failed: {relaunch_err}", flush=True)
@@ -211,20 +224,22 @@ def main():
                 try:
                     cmd = next_file.read_text(encoding="utf-8").strip()
                     next_file.unlink(missing_ok=True)
+                    print(f"  [Chessmate Runner] Command received: {cmd}", flush=True)
                     if cmd == "restart":
                         page.evaluate("() => { window._aiDecision = 'restart'; }")
                     elif cmd == "stockfish":
                         page.evaluate("() => { window._aiDecision = 'stockfish'; }")
                     elif cmd:
                         page.evaluate(f"() => {{ window._aiDecision = 'move:{cmd}'; }}")
-                except Exception:
-                    pass
+                except Exception as cmd_err:
+                    print(f"  [Chessmate Runner] Command error: {cmd_err}", flush=True)
 
             time.sleep(TICK_INTERVAL)
 
     except KeyboardInterrupt:
-        pass
+        print("  [Chessmate Runner] Interrupted — shutting down.", flush=True)
     finally:
+        print("  [Chessmate Runner] Cleanup started.", flush=True)
         try:
             context.close()
         except Exception:
@@ -240,6 +255,7 @@ def main():
         stop_file.unlink(missing_ok=True)
         state_file.unlink(missing_ok=True)
         next_file.unlink(missing_ok=True)
+        print("  [Chessmate Runner] Cleanup complete.", flush=True)
 
 
 if __name__ == "__main__":

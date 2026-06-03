@@ -230,8 +230,8 @@
 
 <!-- chess.js for rules -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<!-- Stockfish WASM via CDN -->
-<script src="https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js"></script>
+<!-- Stockfish WASM — local first, CDN fallback -->
+<script src="stockfish.js" onerror="console.log('[Chessmate] Local stockfish.js failed, falling back to CDN'); var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js'; document.head.appendChild(s);"></script>
 
 <script>
 // ═══════════════════════════════════════════════════════════════
@@ -387,8 +387,9 @@ function showResult(text) {
 //  MOVE LOGIC — JARVIS (called from Python via _aiDecision)
 // ═══════════════════════════════════════════════════════════════
 window.makeJarvisMove = function(san) {
+  console.log('[Chessmate] makeJarvisMove called:', san);
   if (!window.gameActive || !window.chess) {
-    console.log('[Chessmate] makeJarvisMove called but game not active');
+    console.log('[Chessmate] makeJarvisMove rejected — game not active');
     return false;
   }
   try {
@@ -397,6 +398,7 @@ window.makeJarvisMove = function(san) {
       console.log('[Chessmate] Invalid move:', san);
       return false;
     }
+    console.log('[Chessmate] JARVIS move accepted:', move.san);
     updateMoveInfo(move.san, move.from, move.to);
     renderBoard();
     setThought('J.A.R.V.I.S. played ' + move.san);
@@ -405,7 +407,7 @@ window.makeJarvisMove = function(san) {
     checkGameOver();
     return true;
   } catch(e) {
-    console.log('[Chessmate] Move error:', e);
+    console.error('[Chessmate] makeJarvisMove error:', e.message);
     return false;
   }
 };
@@ -417,18 +419,39 @@ let stockfish = null;
 let sfThinking = false;
 
 function initStockfish() {
-  try {
-    stockfish = new Worker(URL.createObjectURL(new Blob([
-      'importScripts("https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js")'
-    ], { type: 'text/javascript' })));
-  } catch(e) {
-    stockfish = typeof STOCKFISH !== 'undefined' ? STOCKFISH() : null;
+  console.log('[Chessmate] initStockfish() starting...');
+  const localUrl = new URL('stockfish.js', window.location.href).href;
+  const cdnUrl = 'https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js';
+
+  function tryLoad(src) {
+    console.log('[Chessmate] Trying Stockfish from:', src);
+    try {
+      const workerSrc = 'importScripts("' + src + '");';
+      const worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'text/javascript' })));
+      console.log('[Chessmate] Worker created successfully from', src);
+      return worker;
+    } catch(e) {
+      console.log('[Chessmate] Worker creation failed from', src, ':', e.message);
+      return null;
+    }
+  }
+
+  // Try local first, then CDN fallback
+  stockfish = tryLoad(localUrl);
+  if (!stockfish) {
+    console.log('[Chessmate] Local Stockfish failed, trying CDN fallback...');
+    stockfish = tryLoad(cdnUrl);
   }
 
   if (!stockfish) {
+    console.error('[Chessmate] CRITICAL: Could not create Stockfish worker from any source');
     setThought('Stockfish unavailable — using fallback');
     return;
   }
+
+  stockfish.onerror = function(e) {
+    console.error('[Chessmate] Stockfish worker error:', e.message || e);
+  };
 
   stockfish.onmessage = function(event) {
     const line = typeof event === 'string' ? event : event.data;
@@ -449,13 +472,14 @@ function initStockfish() {
       sfThinking = false;
       const parts = line.split(' ');
       const uci = parts[1];
-      if (!uci || uci === '(none)') { checkGameOver(); return; }
+      console.log('[Chessmate] Stockfish bestmove:', uci);
+      if (!uci || uci === '(none)') { console.log('[Chessmate] No bestmove, checking game over'); checkGameOver(); return; }
 
       try {
         const from = uci.slice(0, 2), to = uci.slice(2, 4);
         const promo = uci.length === 5 ? uci[4] : undefined;
         const move = window.chess.move({ from, to, promotion: promo || 'q' });
-        if (!move) { checkGameOver(); return; }
+        if (!move) { console.log('[Chessmate] Invalid move from Stockfish:', uci); checkGameOver(); return; }
 
         updateMoveInfo(move.san, from, to);
         renderBoard();
@@ -465,29 +489,42 @@ function initStockfish() {
         window.waitingForAI = false;
         checkGameOver();
       } catch(e) {
+        console.error('[Chessmate] Stockfish move error:', e.message);
         setThought('Stockfish move error: ' + e.message);
         window.waitingForAI = false;
       }
     }
   };
 
+  console.log('[Chessmate] Sending UCI init messages...');
   stockfish.postMessage('uci');
   stockfish.postMessage('setoption name Skill Level value 10');
   stockfish.postMessage('isready');
+  console.log('[Chessmate] initStockfish() complete');
 }
 
 window.triggerStockfishMove = function() {
-  if (!window.gameActive || !window.chess || sfThinking) return false;
-  if (window.chess.game_over()) { checkGameOver(); return false; }
+  console.log('[Chessmate] triggerStockfishMove called');
+  if (!window.gameActive || !window.chess) {
+    console.log('[Chessmate] triggerStockfishMove rejected — game not active');
+    return false;
+  }
+  if (sfThinking) {
+    console.log('[Chessmate] triggerStockfishMove rejected — already thinking');
+    return false;
+  }
+  if (window.chess.game_over()) { console.log('[Chessmate] Game over detected'); checkGameOver(); return false; }
   sfThinking = true;
   window.waitingForAI = true;
   setThought('Stockfish is thinking...');
 
   if (stockfish) {
+    console.log('[Chessmate] Sending position to Stockfish...');
     stockfish.postMessage('position fen ' + window.chess.fen());
     stockfish.postMessage('go movetime 1000');
     return true;
   } else {
+    console.log('[Chessmate] No Stockfish worker — using random fallback');
     // Fallback: random move
     sfThinking = false;
     const moves = window.chess.moves({ verbose: true });
@@ -509,6 +546,7 @@ window.triggerStockfishMove = function() {
 // ═══════════════════════════════════════════════════════════════
 function checkGameOver() {
   if (!window.chess || !window.chess.game_over()) return false;
+  console.log('[Chessmate] Game over detected');
   window.gameActive = false;
   let result = '½–½ Draw';
   if (window.chess.in_checkmate()) {
@@ -532,6 +570,7 @@ function checkGameOver() {
 //  GAME INIT
 // ═══════════════════════════════════════════════════════════════
 window.startNewGame = function() {
+  console.log('[Chessmate] startNewGame() called');
   window.chess = new Chess();
   window.lastMove = '';
   window.lastThought = '';
@@ -539,8 +578,10 @@ window.startNewGame = function() {
   fromSq = null; toSq = null;
   sfThinking = false;
   window.waitingForAI = false;
-  document.getElementById('game-result').style.display = 'none';
-  document.getElementById('move-history').textContent = '';
+  var resultEl = document.getElementById('result-overlay');
+  if (resultEl) resultEl.style.display = 'none';
+  var moveHistEl = document.getElementById('move-history');
+  if (moveHistEl) moveHistEl.textContent = '';
   document.getElementById('move-text').textContent = '—';
 
   // Randomly assign colors each game
@@ -552,7 +593,9 @@ window.startNewGame = function() {
   renderBoard();
   setActiveCard('w');
   setThought('New game — J.A.R.V.I.S. plays ' + window.jarvisColor.toUpperCase());
-  document.getElementById('loading-msg').style.display = 'none';
+  var loadingEl = document.getElementById('loading-msg');
+  if (loadingEl) loadingEl.style.display = 'none';
+  console.log('[Chessmate] New game started — JARVIS is', window.jarvisColor);
 };
 
 window.loadFromFen = function(fen, history, jColor, lThought) {
