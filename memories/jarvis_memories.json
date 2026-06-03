@@ -15,27 +15,6 @@
   },
   "conversations": [
     {
-      "ts": 1780469423.660173,
-      "dt": "2026-06-03 02:50:23",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played Nf6!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469428.4847748,
-      "dt": "2026-06-03 02:50:28",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "e4. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469433.9778628,
-      "dt": "2026-06-03 02:50:33",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played d5, right!",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780469438.3713415,
       "dt": "2026-06-03 02:50:38",
       "user": "Hey jarvis, play chessmate",
@@ -14013,6 +13992,27 @@
       "user": "Hey jarvis, play chessmate",
       "jarvis": "Board saved. What do you need, sir?",
       "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780530173.9889073,
+      "dt": "2026-06-03 19:42:53",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today!",
+      "intent": ""
+    },
+    {
+      "ts": 1780530180.8553987,
+      "dt": "2026-06-03 19:43:00",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Human Chess is live on port 62098. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780530184.0659015,
+      "dt": "2026-06-03 19:43:04",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome back, Gerald, i mean.",
+      "intent": ""
     }
   ],
   "stock_history": {
