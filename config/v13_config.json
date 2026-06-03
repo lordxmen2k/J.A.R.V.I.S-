@@ -1,6 +1,17 @@
 {
-  "version": "13.4.0",
-  "phase": "Phase 4 — Visual Cortex + Data Bridge",
+  "version": "13.5.0",
+  "phase": "Phase 5 — Complete",
+  "audio": {
+    "sample_rate": 16000,
+    "device_index": null,
+    "energy_threshold": 3000,
+    "listen_timeout": 10,
+    "silence_cutoff": 1.5
+  },
+  "tts": {
+    "voice": "en-US-GuyNeural",
+    "tmp_audio": "outputs/v13_speech.mp3"
+  },
   "cognitive_orchestrator": {
     "output_dir": "outputs",
     "semantic_memory_max_turns": 20
@@ -42,12 +53,6 @@
       "rss_reddit": false
     },
     "update_interval_minutes": 15
-  },
-  "visual_cortex": {
-    "screen_capture_enabled": false,
-    "camera_enabled": false,
-    "gesture_enabled": false,
-    "screenshot_dir": "outputs/screenshots"
   },
   "reflection_engine": {
     "enabled": true,
