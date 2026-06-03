@@ -114,6 +114,7 @@ class GhostChatV13(v12_module.GhostChat):
                     intent_detector=self._detect_intent_for_orchestrator,
                     ghost_responder=self._ghost_respond_fallback,
                     knowledge_vault=getattr(self, "_vault", None),
+                    output_dir=Path("outputs"),
                 )
                 print("  [v13] CognitiveOrchestrator online.", flush=True)
             except Exception as e:

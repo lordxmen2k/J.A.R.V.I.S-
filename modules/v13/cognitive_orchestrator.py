@@ -28,6 +28,12 @@ try:
 except ImportError:
     _HAS_REASONING = False
 
+try:
+    from modules.v13.response_forge import ResponseForge
+    _HAS_FORGE = True
+except ImportError:
+    _HAS_FORGE = False
+
 
 class SemanticWorkingMemory:
     """
@@ -151,6 +157,7 @@ class CognitiveOrchestrator:
         intent_detector: Callable[[str], str],
         ghost_responder: Callable[[str], str],
         knowledge_vault: Any | None = None,
+        output_dir: Path | None = None,
     ):
         self.say = say_func
         self.detect_intent = intent_detector
@@ -160,6 +167,7 @@ class CognitiveOrchestrator:
         self.reasoning = ReasoningChain(
             knowledge_lookup=self._vault_lookup if knowledge_vault else None
         ) if _HAS_REASONING else None
+        self.forge = ResponseForge(output_dir or Path("outputs")) if _HAS_FORGE else None
 
     # ── Main entry point ───────────────────────────────────────────────────────
 
@@ -231,9 +239,23 @@ class CognitiveOrchestrator:
         return f"{summary} I have the full breakdown if you want it."
 
     def _handle_render(self, query: str, intent: str) -> str:
-        """Generate a file/format. For now, fall back to speech until ResponseForge is built."""
-        # Phase 2 will replace this with actual formatters
-        return self.ghost_respond(query) + " (File generation coming in v13 Phase 2.)"
+        """Generate a file/format via ResponseForge."""
+        if not self.forge:
+            return self.ghost_respond(query) + " (Output formatting unavailable.)"
+
+        # Get ghost's content first
+        content = self.ghost_respond(query)
+
+        # Route through forge
+        artifact = self.forge.forge(query, content, intent)
+
+        # If a file was generated, mention it
+        if artifact.file_path:
+            self.say(artifact.spoken_summary)
+            # Could also auto-open the file here
+            return f"File generated: {artifact.file_path.name}. Opening now..."
+
+        return artifact.spoken_summary
 
     def _handle_act(self, query: str, intent: str) -> str:
         """Perform an action. For now, fall back to speech until WebAgent is built."""
