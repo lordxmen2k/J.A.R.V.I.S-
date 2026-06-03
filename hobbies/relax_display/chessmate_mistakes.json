@@ -166,5 +166,65 @@
     "move_uci": "e1e4",
     "better_move": "b3c3",
     "reason": "Blunder: lost 275 cp vs best"
+  },
+  {
+    "fen": "r1bqk2r/p3bppp/1pn1p3/2pn4/2Np1B2/1P1P1N1P/P1PQPPP1/R3KB1R w",
+    "move_uci": "f3e5",
+    "better_move": "f4e5",
+    "reason": "Blunder: lost 285 cp vs best"
+  },
+  {
+    "fen": "rn1qk2r/p3bppp/bp2p3/2pnN3/P1Np1B2/1P1P3P/2PQPPP1/R3KB1R w",
+    "move_uci": "e5f3",
+    "better_move": "f4g3",
+    "reason": "Blunder: lost 320 cp vs best"
+  },
+  {
+    "fen": "r2q1rk1/p4pp1/bp2p2p/2p5/P2n2N1/1PbP1NQP/2P1BPP1/2KR3R w",
+    "move_uci": "d1d2",
+    "better_move": "f3d4",
+    "reason": "Blunder: lost 735 cp vs best"
+  },
+  {
+    "fen": "r6k/p3qrp1/bp2p3/8/P2p4/1PbP2QP/2PRBPP1/2K4R w",
+    "move_uci": "e2f3",
+    "better_move": "d2d1",
+    "reason": "Blunder: lost 400 cp vs best"
+  },
+  {
+    "fen": "2r4k/p3qrp1/bp2p3/8/P2p4/1PbP1BQP/2PR1PP1/2K4R w",
+    "move_uci": "c1d1",
+    "better_move": "d2e2",
+    "reason": "Blunder: lost 395 cp vs best"
+  },
+  {
+    "fen": "2r4k/p4rp1/bp2p3/8/P2p4/1q1P1BQP/2P2PP1/2K4R w",
+    "move_uci": "f3c6",
+    "better_move": "g3h4",
+    "reason": "Blunder: lost 385 cp vs best"
+  },
+  {
+    "fen": "7k/p4rp1/bpr1p3/8/P2p4/1q1P2QP/2P2PP1/2K4R w",
+    "move_uci": "c2c4",
+    "better_move": "g3h4",
+    "reason": "Blunder: lost 270 cp vs best"
+  },
+  {
+    "fen": "4Q3/p4rpk/1pr1p3/8/P2p4/1q1b3P/5PP1/2K4R w",
+    "move_uci": "c1d2",
+    "better_move": "e8c6",
+    "reason": "Blunder: lost 655 cp vs best"
+  },
+  {
+    "fen": "4B1k1/5r2/8/2Qp4/1R2p3/4P1P1/5P2/6K1 w",
+    "move_uci": "b4b8",
+    "better_move": "c5d5",
+    "reason": "Blunder: lost 490 cp vs best"
+  },
+  {
+    "fen": "1R6/4Q3/7k/8/4B3/4P1P1/5P2/6K1 w",
+    "move_uci": "b8h8",
+    "better_move": "e7f7",
+    "reason": "Blunder: lost 102419 cp vs best"
   }
 ]
