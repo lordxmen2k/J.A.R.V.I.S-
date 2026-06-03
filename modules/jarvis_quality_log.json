@@ -790,5 +790,125 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780440070.0207212
+  },
+  {
+    "query": "Hey jarvis, play 2048",
+    "response": "Makes me think you're building something. What are you making?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780449551.2090025
+  },
+  {
+    "query": "H.a.r.v.i.s, go play 2048!",
+    "response": "Setting up the board. A game against myself it is.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780449563.587564
+  },
+  {
+    "query": "Hey jarvis, play tetris!",
+    "response": "Cooking up a response takes a second. Thoughts on where we're headed?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780449657.1948562
+  },
+  {
+    "query": "Hey jarvis, go play tetris",
+    "response": "Going to relax for a bit. Call me when you need me.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780449670.75397
+  },
+  {
+    "query": "Jarvis, play 2048!",
+    "response": "That reminds me — I've been meaning to ask. What's your dream?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780449718.3175929
+  },
+  {
+    "query": "Hey jarvis, go play 2048!",
+    "response": "Going to relax for a bit. Call me when you need me.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780449731.2741382
+  },
+  {
+    "query": "Hey jarvis, go play 2048!",
+    "response": "Let's crunch some numbers. Target: 2048.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780450376.8079002
+  },
+  {
+    "query": "Hey jarvis, play tetris",
+    "response": "Tetris time. Let's stack some blocks.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780450428.9215872
+  },
+  {
+    "query": "Hey jarvis, play chess.",
+    "response": "Setting up the board. A game against myself it is.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780450487.6033225
+  },
+  {
+    "query": "Uh, what is the stock price for microsoft?",
+    "response": "So here's what MSFT is doing — currently sitting at 441.31 USD. New ticker for me. Fresh data. Just the messenger here. Just saying.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780450551.760099
+  },
+  {
+    "query": "Hey jarvis, play 2048",
+    "response": "Let's crunch some numbers. Target: 2048.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780450694.653269
+  },
+  {
+    "query": "Jarvis, play tetris!",
+    "response": "Tetris time. Let's stack some blocks.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780450717.7529204
+  },
+  {
+    "query": "Hey jarvis, play 2048",
+    "response": "Let's crunch some numbers. Target: 2048.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780450756.803316
+  },
+  {
+    "query": "Jarvis, play tetris!",
+    "response": "Tetris time. Let's stack some blocks.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780450796.346171
+  },
+  {
+    "query": "Hey, jarvis, play chess.",
+    "response": "Setting up the board. A game against myself it is.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780450833.96643
   }
 ]

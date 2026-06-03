@@ -4489,6 +4489,7 @@ def detect_intent(text: str) -> dict:
     _RELAX_ENTER_KW = {
         "enter relax mode": 6, "go relax": 5, "take a break": 5,
         "go play something": 5, "go play": 4, "play something": 4,
+        "play a game": 4, "play chess": 5, "play 2048": 5, "play tetris": 5,
         "chill": 4, "chill out": 5, "relax": 4, "downtime": 4,
         "entertain yourself": 5, "do something fun": 5, "have fun": 4,
         "you can relax": 4, "go have fun": 5,
@@ -9135,19 +9136,19 @@ root.mainloop()
         # Parse requested activity from query
         requested = None
         q = query.lower()
-        if any(w in q for w in ("racing", "race", "drive", "driving", "car", "f1", "formula")):
-            requested = "racing"
-        elif any(w in q for w in ("chess", "board game")):
+        if any(w in q for w in ("chess", "board game")):
             requested = "chess"
-        elif any(w in q for w in ("pacman", "pac-man", "pac man", "ghost")):
-            requested = "pacman"
+        elif any(w in q for w in ("2048", "twenty forty-eight", "twentyfortyeight")):
+            requested = "2048"
+        elif any(w in q for w in ("tetris", "blocks", "stack")):
+            requested = "tetris"
         elif any(w in q for w in ("fan fiction", "fanfiction", "reading", "story", "book", "read")):
             requested = "fanfiction"
         activity = self._relax_engine.start(requested)
         lines = {
-            "pacman": "Firing up Pac-Man. Let's chase some ghosts.",
             "chess": "Setting up the board. A game against myself it is.",
-            "racing": "Starting the engine. Let's set a fast lap.",
+            "2048": "Let's crunch some numbers. Target: 2048.",
+            "tetris": "Tetris time. Let's stack some blocks.",
             "fanfiction": "Settling in with a good story.",
         }
         return lines.get(activity, "Going to relax for a bit. Call me when you need me.")
@@ -9452,7 +9453,8 @@ root.mainloop()
         t_lower = text.lower().strip()
         _RELAX_ENTER_FAST = (
             "enter relax mode", "go relax", "take a break", "go play something",
-            "go play", "play something", "chill out", "chill", "downtime",
+            "go play", "play something", "play a game", "play chess", "play 2048",
+            "play tetris", "chill out", "chill", "downtime",
             "entertain yourself", "do something fun", "have fun", "you can relax",
             "go have fun", "go read", "go read something", "read something",
             "reading", "read a story", "read a book", "tell me a story", "read to me",

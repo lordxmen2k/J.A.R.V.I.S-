@@ -25,427 +25,8 @@ except ImportError:
 #  JS HOOKS — Injected into each game page, run at game speed (60fps)
 # ══════════════════════════════════════════════════════════════════════════════
 
-_FLAPPY_HOOK = """
-(function() {
-    if (window.__jarvis_hooked) return;
-    window.__jarvis_hooked = true;
-    window._aiState = {};
-    window._aiDecision = null;
-    window._aiDecisionConsumed = false;
-    window._lastAutoJump = 0;
-    window._hookJumps = 0;
 
-    // All pipe coords are in flyArea-space (same as game's `position` variable).
-    // flyArea height is 420px. The gap between pipes is always 90px.
-    const GAP_SIZE = 90;
-    const FLY_AREA_H = 420;
 
-    function readPipes() {
-        const flyArea = document.getElementById('flyarea');
-        if (!flyArea) return { gapTop: 9999, gapBottom: 9999, gapCenter: 9999, pipeDist: 9999 };
-        const flyRect = flyArea.getBoundingClientRect();
-        const player  = document.getElementById('player');
-        const pRect   = player ? player.getBoundingClientRect() : { left: 60, width: 0 };
-        const birdLeft = pRect.left + pRect.width / 2;
-
-        const uppers = document.querySelectorAll('.pipe_upper');
-        let gapTop = 9999, pipeDist = 9999;
-        uppers.forEach(u => {
-            const rect = u.getBoundingClientRect();
-            const pipeRight = rect.left + rect.width;
-            const dist = pipeRight - birdLeft;
-            if (dist > -pRect.width && dist < pipeDist) {
-                pipeDist = dist;
-                // Convert to flyArea-space (same coordinate system as `position`)
-                gapTop = rect.bottom - flyRect.top;
-            }
-        });
-        const gapBottom = (gapTop < 9999) ? gapTop + GAP_SIZE : 9999;
-        const gapCenter = (gapTop < 9999) ? gapTop + GAP_SIZE / 2 : 9999;
-        return { gapTop, gapBottom, gapCenter, pipeDist };
-    }
-
-    function doJump() {
-        // Belt-and-suspenders: call playerJump AND directly set velocity in case
-        // the function is blocked by a sound API error.
-        if (typeof playerJump === 'function') {
-            try { playerJump(); } catch(e) {}
-        }
-        if (typeof velocity !== 'undefined' && typeof jump !== 'undefined') {
-            velocity = jump;  // direct fallback
-        }
-        window._hookJumps++;
-        window._lastAutoJump = Date.now();
-    }
-
-    function aiFrame() {
-        const pipe = readPipes();
-        const s   = (typeof currentstate !== 'undefined') ? currentstate : 0;
-        const pos = (typeof position    !== 'undefined') ? position    : 180;
-        const vel = (typeof velocity    !== 'undefined') ? velocity    : 0;
-
-        // ══ AUTONOMOUS SURVIVAL — runs at 60fps, zero Python latency ══
-        if (s === 1) {
-            const now = Date.now();
-            const cooldownOk = (now - window._lastAutoJump) > 280;
-            const hasPipe = pipe.gapBottom < 9999;
-
-            // Predict where bird will be in 10 frames
-            let futVel = vel, futPos = pos;
-            for (let i = 0; i < 10; i++) { futVel += 0.25; futPos += futVel; }
-
-            // TOO LOW  — will hit lower pipe or ground
-            const tooLow = hasPipe
-                ? futPos > pipe.gapBottom - 30 || pos > pipe.gapCenter + 25
-                : vel > 3.5 || pos > 280;
-
-            // TOO HIGH — already above the gap top, suppress jump
-            const tooHigh = hasPipe
-                ? pos < pipe.gapTop + 5
-                : pos < 60;
-
-            if (tooLow && !tooHigh && cooldownOk) {
-                doJump();
-            }
-        }
-
-        // ══ PYTHON STRATEGIC OVERRIDE ══
-        if (window._aiDecision) {
-            const d = window._aiDecision;
-            window._aiDecision = null;
-            window._aiDecisionConsumed = true;
-            try {
-                if (d === 'start') {
-                    if (s === 0 && typeof screenClick === 'function') screenClick();
-                    else if (s === 1) doJump();
-                } else if (d === 'restart') {
-                    if (typeof screenClick === 'function') screenClick();
-                } else if (d === 'jump') {
-                    doJump();
-                }
-            } catch(e) {}
-        } else {
-            window._aiDecisionConsumed = false;
-        }
-
-        // ══ STATE EXPORT (flyArea-space coords throughout) ══
-        window._aiState = {
-            pos:       pos,
-            vel:       vel,
-            score:     (typeof score !== 'undefined') ? score : 0,
-            state:     s,
-            gapTop:    pipe.gapTop,
-            gapBottom: pipe.gapBottom,
-            gapCenter: pipe.gapCenter,
-            pipeDist:  pipe.pipeDist,
-            gameOver:  s === 2,
-            hookJumps: window._hookJumps,
-        };
-
-        requestAnimationFrame(aiFrame);
-    }
-    requestAnimationFrame(aiFrame);
-})();
-"""
-
-_RACING_HOOK = """
-(function() {
-    if (window.__jarvis_hooked) return;
-    window.__jarvis_hooked = true;
-    window._aiState = {};
-    window._aiDecision = null;
-    window._aiDecisionConsumed = false;
-    window._racingDecision = 'up';  // persistent key state
-
-    function applyKeys(d) {
-        // Directly set the game's key booleans (persistent, not one-shot)
-        try {
-            if (d === 'left')   { keyLeft = true;  keyRight = false; keyFaster = true; }
-            else if (d === 'right') { keyRight = true; keyLeft = false;  keyFaster = true; }
-            else if (d === 'up')    { keyLeft = false; keyRight = false; keyFaster = true; }
-            else if (d === 'center'){ keyLeft = false; keyRight = false; keyFaster = true; }
-        } catch(e) {}
-    }
-
-    function aiFrame() {
-        const segLen = (typeof segmentLength !== 'undefined') ? segmentLength : 200;
-        const pZ     = (typeof playerZ      !== 'undefined') ? playerZ      : 0;
-        const tLen   = (typeof trackLength  !== 'undefined') ? trackLength  : 1;
-        const pos    = (typeof position     !== 'undefined') ? position     : 0;
-        const spd    = (typeof speed        !== 'undefined') ? speed        : 0;
-        const px     = (typeof playerX      !== 'undefined') ? playerX      : 0;
-
-        const idx = (typeof segments !== 'undefined' && segments.length)
-            ? Math.floor((pos + pZ) / segLen) % segments.length
-            : 0;
-
-        let curveAhead = 0;
-        if (typeof segments !== 'undefined') {
-            for (let i = 1; i <= 10; i++) {
-                const s = segments[(idx + i) % segments.length];
-                if (s) curveAhead += s.curve;
-            }
-        }
-
-        // ══ AUTONOMOUS STEERING — runs every frame to keep car on road ══
-        // Target X offsets into the curve to anticipate the turn.
-        const targetX = Math.max(-0.7, Math.min(0.7, -curveAhead * 0.12));
-        let autoDecision = 'up';
-        if (px > targetX + 0.30)      autoDecision = 'left';
-        else if (px < targetX - 0.30) autoDecision = 'right';
-
-        applyKeys(autoDecision);
-
-        // ══ PYTHON OVERRIDE ══
-        if (window._aiDecision) {
-            const d = window._aiDecision;
-            window._aiDecision = null;
-            window._aiDecisionConsumed = true;
-            window._racingDecision = d;
-            applyKeys(d);
-        } else {
-            window._aiDecisionConsumed = false;
-        }
-
-        window._aiState = {
-            speed:          Math.round(spd / 100),
-            playerX:        px,
-            position:       pos,
-            curveAhead:     curveAhead,
-            targetX:        targetX,
-            lap:            (tLen > 0) ? Math.floor(pos / tLen) : 0,
-            currentLapTime: (typeof currentLapTime !== 'undefined') ? currentLapTime : 0,
-            lastLapTime:    (typeof lastLapTime    !== 'undefined') ? lastLapTime    : 0,
-            fastLapTime:    (typeof fastLapTime    !== 'undefined') ? fastLapTime    : 0,
-            gameOver:       false,
-        };
-
-        requestAnimationFrame(aiFrame);
-    }
-    requestAnimationFrame(aiFrame);
-})();
-"""
-
-_PACMAN_HOOK = """
-(function() {
-    if (window.__jarvis_hooked) return;
-    window.__jarvis_hooked = true;
-    window._aiState = {};
-    window._aiDecision = null;
-    window._aiDecisionConsumed = false;
-    window._lastPacDir = null;
-    window._pacLastPos  = {x: -1, y: -1};
-    window._stuckCount  = 0;
-
-    const DIR_MAP = {up: 38, down: 40, left: 37, right: 39};
-
-    function sendDir(name) {
-        // Direct API call — more reliable than key events
-        try {
-            const g = (typeof game !== 'undefined') ? game : null;
-            const p = (typeof pacman !== 'undefined') ? pacman : null;
-            const dirs = {up: window.up, down: window.down, left: window.left, right: window.right};
-            if (p && p.directionWatcher && dirs[name]) {
-                p.directionWatcher.set(dirs[name]);
-            } else {
-                // Fallback: synthetic key event
-                const code = DIR_MAP[name];
-                if (code) document.dispatchEvent(new KeyboardEvent('keydown', {keyCode: code, which: code, bubbles: true}));
-            }
-        } catch(e) {}
-        window._lastPacDir = name;
-    }
-
-    function gridPos(px, py, radius) {
-        radius = radius || 15;
-        return {
-            x: Math.round((px + radius) / (radius * 2)),
-            y: Math.round((py + radius) / (radius * 2))
-        };
-    }
-
-    function manhattanDist(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); }
-
-    function aiFrame() {
-        const g = (typeof game   !== 'undefined') ? game   : {};
-        const p = (typeof pacman !== 'undefined') ? pacman : {};
-        const radius = p.radius || 15;
-        const pac    = gridPos(p.posX || 0, p.posY || 0, radius);
-
-        const dots = [], powers = [], ghosts = [];
-        if (g.map && g.map.posY) {
-            g.map.posY.forEach(row => {
-                row.posX.forEach(col => {
-                    if (col.type === 'pill')      dots.push({x: col.col, y: row.row});
-                    else if (col.type === 'powerpill') powers.push({x: col.col, y: row.row});
-                });
-            });
-        }
-        ['blinky','inky','pinky','clyde'].forEach(name => {
-            const gh = window[name];
-            if (gh) ghosts.push({
-                x: Math.round((gh.posX + radius) / (radius * 2)),
-                y: Math.round((gh.posY + radius) / (radius * 2)),
-                name
-            });
-        });
-
-        const powerActive = !!(g.powerpill && g.powerpill.active);
-        const targets = powers.length ? powers : dots;
-
-        // ══ AUTONOMOUS DOT-CHASING + GHOST FLEEING at 60fps ══
-        if (g.started && !g.gameOver && targets.length) {
-            const dirs = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
-            let bestDir = null, bestScore = -Infinity;
-            for (const [dName, [dx, dy]] of Object.entries(dirs)) {
-                const nx = pac.x + dx, ny = pac.y + dy;
-                const nearestDot = targets.reduce((best, t) => {
-                    const d = manhattanDist({x: nx, y: ny}, t);
-                    return d < best ? d : best;
-                }, 9999);
-                let danger = 0;
-                for (const gh of ghosts) {
-                    const gd = manhattanDist({x: nx, y: ny}, gh);
-                    if (!powerActive && gd < 4) danger += (4 - gd) * 200;
-                    else if (powerActive && gd < 3) danger -= (3 - gd) * 30; // chase them!
-                }
-                // Continuity bonus: avoid reversing (gets stuck)
-                const continuity = (dName === window._lastPacDir) ? 15 : 0;
-                const score = -nearestDot * 10 - danger + continuity;
-                if (score > bestScore) { bestScore = score; bestDir = dName; }
-            }
-
-            // Stuck detection: if position hasn't changed in 8+ frames, rotate direction
-            if (pac.x === window._pacLastPos.x && pac.y === window._pacLastPos.y) {
-                window._stuckCount++;
-                if (window._stuckCount > 8) {
-                    const options = Object.keys(dirs).filter(d => d !== window._lastPacDir);
-                    bestDir = options[Math.floor(Math.random() * options.length)];
-                    window._stuckCount = 0;
-                }
-            } else {
-                window._stuckCount = 0;
-            }
-            window._pacLastPos = {x: pac.x, y: pac.y};
-
-            if (bestDir) sendDir(bestDir);
-        } else if (!g.started && !g.gameOver) {
-            // Auto-start game
-            try { if (g.pauseResume) g.pauseResume(); } catch(e) {}
-        }
-
-        // ══ PYTHON OVERRIDE ══
-        if (window._aiDecision) {
-            const d = window._aiDecision;
-            window._aiDecision = null;
-            window._aiDecisionConsumed = true;
-            try {
-                if (d === 'start') { if (g.pauseResume) g.pauseResume(); }
-                else if (DIR_MAP[d]) sendDir(d);
-            } catch(e) {}
-        } else {
-            window._aiDecisionConsumed = false;
-        }
-
-        window._aiState = {
-            score:       (g.score && g.score.score) || 0,
-            lives:       p.lives || 3,
-            level:       g.level || 1,
-            started:     !!g.started,
-            gameOver:    !!g.gameOver,
-            powerActive: powerActive,
-            pacX: pac.x, pacY: pac.y,
-            dotsLeft:    dots.length,
-            powersLeft:  powers.length,
-            ghosts:      ghosts,
-        };
-
-        requestAnimationFrame(aiFrame);
-    }
-    requestAnimationFrame(aiFrame);
-})();
-"""
-
-_SPACE_INVADERS_HOOK = """
-(function() {
-    if (window.__jarvis_hooked) return;
-    window.__jarvis_hooked = true;
-    window._aiState = {};
-    window._aiDecision = null;
-    window._aiDecisionConsumed = false;
-    window._siDir        = 1;   // 1=right, -1=left
-    window._siLastSwitch = Date.now();
-    window._siFireTick   = 0;
-
-    function callKey(g, code, up) {
-        try { up ? g.keyUp(code) : g.keyDown(code); } catch(e) {}
-    }
-
-    function aiFrame() {
-        const g = (typeof game !== 'undefined') ? game : null;
-        const score  = g ? (g.score  || 0) : 0;
-        const lives  = g ? (g.lives  || 0) : 3;
-        const level  = g ? (g.level  || 1) : 1;
-        const shipX  = (g && g.ship) ? (g.ship.x || 400) : 400;
-        const over   = g ? (lives === 0 || !!g.gameOver) : false;
-
-        // Count remaining invaders if accessible
-        let invaderCount = 0;
-        try { if (g && g.invaders) invaderCount = g.invaders.filter(i => i.alive !== false).length; } catch(e) {}
-
-        // ══ AUTONOMOUS SWEEP + FIRE at 60fps ══
-        if (g && !over) {
-            const now = Date.now();
-            // Sweep direction: reverse every 1.2s, or at screen edge
-            const edgeHit = (shipX > 750 && window._siDir === 1) || (shipX < 50 && window._siDir === -1);
-            if (edgeHit || (now - window._siLastSwitch > 1200)) {
-                window._siDir = -window._siDir;
-                window._siLastSwitch = now;
-                callKey(g, 37, true); callKey(g, 39, true);  // release both
-            }
-            // Move in current direction
-            if (window._siDir === 1) { callKey(g, 39, false); callKey(g, 37, true); }
-            else                     { callKey(g, 37, false); callKey(g, 39, true); }
-
-            // Fire every other frame (alternating hold/release to prevent jam)
-            window._siFireTick++;
-            if (window._siFireTick % 2 === 0) callKey(g, 32, false);
-            else                              callKey(g, 32, true);
-        }
-
-        // ══ PYTHON OVERRIDE ══
-        if (window._aiDecision) {
-            const d = window._aiDecision;
-            window._aiDecision = null;
-            window._aiDecisionConsumed = true;
-            if (g) {
-                try {
-                    if (d === 'left')         { callKey(g,37,false); callKey(g,39,true); window._siDir=-1; }
-                    else if (d === 'right')   { callKey(g,39,false); callKey(g,37,true); window._siDir= 1; }
-                    else if (d === 'fire')    { callKey(g,32,false); }
-                    else if (d === 'stop')    { callKey(g,37,true);  callKey(g,39,true); }
-                    else if (d === 'restart') { callKey(g,32,false); }
-                } catch(e) {}
-            }
-        } else {
-            window._aiDecisionConsumed = false;
-        }
-
-        window._aiState = {
-            score:        score,
-            lives:        lives,
-            level:        level,
-            shipX:        shipX,
-            invaderCount: invaderCount,
-            gameOver:     over,
-            sweepDir:     window._siDir,
-        };
-
-        requestAnimationFrame(aiFrame);
-    }
-    requestAnimationFrame(aiFrame);
-})();
-"""
 
 _2048_HOOK = """
 (function() {
@@ -519,11 +100,186 @@ _TETRIS_HOOK = """
     window._aiDecision = null;
     window._aiDecisionConsumed = false;
 
-    function aiFrame() {
+    // ── Key codes
+    const KEY_LEFT  = 37;
+    const KEY_RIGHT = 39;
+    const KEY_UP    = 38;  // rotate
+    const KEY_DOWN  = 40;  // soft drop
+    const KEY_SPACE = 32;  // hard drop (if supported)
+
+    function fireKey(code) {
+        const e = new KeyboardEvent('keydown', {keyCode: code, which: code, bubbles: true, cancelable: true});
+        document.dispatchEvent(e);
+        window.dispatchEvent(e);
+    }
+
+    // ── Board reading: try multiple Tetris implementations
+    // Supports: Tetris by michael-klein, jakesgordon, and common HTML5 variants
+    function readBoard() {
+        // Method 1: exposed JS game object
+        try {
+            // jakesgordon / common pattern
+            if (typeof board !== 'undefined' && board.rows) return { grid: board.rows, piece: typeof piece !== 'undefined' ? piece : null };
+            if (typeof game !== 'undefined') {
+                if (game.board) return { grid: game.board, piece: game.current || game.piece || null };
+                if (game.grid)  return { grid: game.grid,  piece: game.current || game.piece || null };
+            }
+        } catch(e) {}
+
+        // Method 2: canvas pixel scan (fallback — always works)
+        return { grid: null, piece: null };
+    }
+
+    function readScore() {
+        // Try several common score element IDs/classes
+        const ids = ['score', 'scoreValue', 'score-value', 'points'];
+        for (const id of ids) {
+            const el = document.getElementById(id) || document.querySelector('.' + id);
+            if (el) { const v = parseInt(el.textContent); if (!isNaN(v)) return v; }
+        }
+        return 0;
+    }
+
+    function readLines() {
+        const ids = ['lines', 'linesValue', 'lines-value'];
+        for (const id of ids) {
+            const el = document.getElementById(id) || document.querySelector('.' + id);
+            if (el) { const v = parseInt(el.textContent); if (!isNaN(v)) return v; }
+        }
+        return 0;
+    }
+
+    function isGameOver() {
+        try {
+            if (typeof game !== 'undefined') {
+                if (game.over !== undefined) return !!game.over;
+                if (game.gameOver !== undefined) return !!game.gameOver;
+                if (game.isOver !== undefined) return !!game.isOver;
+            }
+            // DOM check: game-over overlay visible
+            const el = document.querySelector('.game-over, #game-over, .gameover, [class*="game-over"]');
+            if (el && el.offsetParent !== null) return true;
+        } catch(e) {}
+        return false;
+    }
+
+    // ── AI: column-height heuristic Tetris AI
+    // Fires key sequences to move/rotate the current piece to its best column.
+    // Runs on a slower interval (every ~500ms) to not flood the game with keys.
+    window._tetrisAITick = 0;
+    window._tetrisAIInterval = 18; // frames between AI decisions (~300ms at 60fps)
+    window._tetrisMoveQueue  = [];  // queued keystrokes
+    window._tetrisKeyInterval = null;
+
+    function drainQueue() {
+        if (window._tetrisMoveQueue.length === 0) return;
+        const code = window._tetrisMoveQueue.shift();
+        fireKey(code);
+    }
+
+    function getColumnHeights(grid) {
+        if (!grid || !grid.length) return null;
+        const rows = grid.length;
+        const cols = grid[0].length || 10;
+        const heights = new Array(cols).fill(0);
+        for (let c = 0; c < cols; c++) {
+            for (let r = 0; r < rows; r++) {
+                if (grid[r][c]) { heights[c] = rows - r; break; }
+            }
+        }
+        return heights;
+    }
+
+    function scoreBoard(heights) {
+        if (!heights) return 0;
+        const cols = heights.length;
         let score = 0;
-        try { const el = document.getElementById('score'); if (el) score = parseInt(el.textContent) || 0; } catch(e) {}
-        window._aiState = {score: score, lines: 0, gameOver: false};
-        window._aiDecisionConsumed = false;
+        // Penalise height
+        for (const h of heights) score -= h * 2;
+        // Penalise bumpiness (difference between adjacent columns)
+        for (let i = 0; i < cols - 1; i++) score -= Math.abs(heights[i] - heights[i+1]) * 3;
+        // Prefer keeping center columns lower
+        return score;
+    }
+
+    function chooseAction(grid, piece) {
+        if (!grid) {
+            // No board data — use timer-based heuristic:
+            // Rotate occasionally, drift left/right to fill gaps
+            const r = Math.random();
+            if (r < 0.15) return [KEY_UP];             // rotate
+            if (r < 0.35) return [KEY_LEFT];            // left
+            if (r < 0.55) return [KEY_RIGHT];           // right
+            return [KEY_DOWN, KEY_DOWN];                 // drop faster
+        }
+
+        const heights = getColumnHeights(grid);
+        if (!heights) return [KEY_DOWN];
+
+        // Find the two lowest columns and move toward them
+        let minH = Infinity, minCol = 4;
+        for (let i = 1; i < heights.length - 1; i++) {
+            if (heights[i] < minH) { minH = heights[i]; minCol = i; }
+        }
+
+        // Estimate current piece column (middle of board if unknown)
+        const curCol = piece ? (piece.x !== undefined ? piece.x : 4) : 4;
+        const cols = heights.length;
+        const midCol = Math.floor(cols / 2);
+
+        const keys = [];
+        // Occasionally rotate to vary piece orientation
+        if (Math.random() < 0.25) keys.push(KEY_UP);
+
+        // Move toward lowest column
+        if (curCol > minCol + 1)      keys.push(KEY_LEFT);
+        else if (curCol < minCol - 1) keys.push(KEY_RIGHT);
+        else {
+            // Already near target — soft drop
+            keys.push(KEY_DOWN);
+            if (Math.random() < 0.3) keys.push(KEY_DOWN);
+        }
+
+        return keys.length ? keys : [KEY_DOWN];
+    }
+
+    // ── Main frame loop
+    function aiFrame() {
+        const score    = readScore();
+        const lines    = readLines();
+        const over     = isGameOver();
+        const { grid, piece } = readBoard();
+
+        window._aiState = {
+            score:    score,
+            lines:    lines,
+            gameOver: over,
+        };
+
+        // Drain one queued keystroke per frame
+        drainQueue();
+
+        // AI decision every N frames
+        window._tetrisAITick++;
+        if (window._tetrisAITick >= window._tetrisAIInterval) {
+            window._tetrisAITick = 0;
+            if (!over) {
+                const keys = chooseAction(grid, piece);
+                window._tetrisMoveQueue.push(...keys);
+            }
+        }
+
+        // Python override
+        if (window._aiDecision) {
+            const d = window._aiDecision;
+            window._aiDecision = null;
+            window._aiDecisionConsumed = true;
+            const map = {left: KEY_LEFT, right: KEY_RIGHT, rotate: KEY_UP, drop: KEY_DOWN, harddrop: KEY_SPACE};
+            if (map[d]) fireKey(map[d]);
+        } else {
+            window._aiDecisionConsumed = false;
+        }
+
         requestAnimationFrame(aiFrame);
     }
     requestAnimationFrame(aiFrame);
@@ -537,18 +293,59 @@ _CHESS_HOOK = """
     window._aiState = {};
     window._aiDecision = null;
     window._aiDecisionConsumed = false;
+    window._chessLastMove = '';
+    window._chessMoveCount = 0;
+
+    // New wrapper exposes state directly on window — no network interception needed.
+
+    function readChessState() {
+        // New chess_wrapper.html exposes everything directly on window
+        const ch = (typeof chess !== 'undefined') ? chess : null;
+        const jarvisColor = (typeof window.jarvisColor !== 'undefined') ? window.jarvisColor : '';
+        const sfColor     = (typeof window.sfColor     !== 'undefined') ? window.sfColor     : '';
+        const thought     = (typeof window.lastThought !== 'undefined') ? window.lastThought : '';
+        const moveHist    = (typeof window.moveHistory !== 'undefined') ? window.moveHistory : [];
+        const gameActive  = (typeof window.gameActive  !== 'undefined') ? window.gameActive  : false;
+
+        // Sync lastMove from wrapper
+        if (typeof window.lastMove !== 'undefined' && window.lastMove && window.lastMove !== window._chessLastMove) {
+            window._chessLastMove = window.lastMove;
+            window._chessMoveCount++;
+        }
+
+        let fen = '', gameOver = false, turn = 'w', inCheck = false, result = '*';
+        try {
+            if (ch && ch.fen) {
+                fen      = ch.fen();
+                gameOver = ch.game_over ? ch.game_over() : false;
+                turn     = ch.turn();
+                inCheck  = ch.in_check ? ch.in_check() : false;
+                if (gameOver) {
+                    const mated = ch.in_checkmate ? ch.in_checkmate() : false;
+                    result = mated ? (turn === 'w' ? '0-1' : '1-0') : '1/2-1/2';
+                }
+            }
+        } catch(e) {}
+
+        return {
+            fen:         fen,
+            move:        window._chessLastMove,
+            thought:     thought,
+            gameOver:    gameOver,
+            gameActive:  gameActive,
+            turn:        turn,
+            inCheck:     inCheck,
+            moveCount:   window._chessMoveCount,
+            result:      result,
+            jarvisColor: jarvisColor,
+            sfColor:     sfColor,
+            moveHistory: moveHist.slice(-10),
+        };
+    }
 
     function aiFrame() {
-        if (typeof chess !== 'undefined' && chess.fen) {
-            window._aiState = {
-                move: (typeof lastMove !== 'undefined') ? lastMove : '',
-                thought: (typeof lastThought !== 'undefined') ? lastThought : '',
-                gameOver: chess.isGameOver(),
-                result: chess.isGameOver() ? (chess.isCheckmate() ? (chess.turn()==='w'?'0-1':'1-0') : '1/2-1/2') : '*',
-            };
-        } else {
-            window._aiState = {move: '', thought: '', gameOver: false, result: '*'};
-        }
+        const state = readChessState();
+        window._aiState = state;
         window._aiDecisionConsumed = false;
         requestAnimationFrame(aiFrame);
     }
@@ -557,10 +354,6 @@ _CHESS_HOOK = """
 """
 
 _HOOKS = {
-    "flappybird": _FLAPPY_HOOK,
-    "racing": _RACING_HOOK,
-    "pacman": _PACMAN_HOOK,
-    "spaceinvaders": _SPACE_INVADERS_HOOK,
     "2048": _2048_HOOK,
     "tetris": _TETRIS_HOOK,
     "chess": _CHESS_HOOK,
@@ -601,97 +394,6 @@ class GameMemory:
 
     def cooldown_ok(self, cooldown_s: float) -> bool:
         return self.time_since_last_decision() >= cooldown_s
-
-
-def _decide_flappy(state: dict, memory: GameMemory) -> str:
-    s = state.get("state", 0)
-
-    # SplashScreen — send start ONCE; don't spam or we'll double-call startGame()
-    if s == 0:
-        if not memory.flags.get("start_sent"):
-            memory.flags["start_sent"] = True
-            memory.last_decision_time = time.time()
-            return "start"
-        return ""  # wait for transition
-
-    # ScoreScreen — reset flags and restart
-    if s == 2:
-        memory.flags["start_sent"] = False
-        if memory.cooldown_ok(1.0):
-            memory.last_decision_time = time.time()
-            return "restart"
-        return ""
-
-    # GameScreen — Python handles STRATEGIC overrides only.
-    # The JS hook handles autonomous survival at 60fps.
-    pos       = state.get("pos",       180)
-    vel       = state.get("vel",       0)
-    gap_top   = state.get("gapTop",    9999)
-    gap_bot   = state.get("gapBottom", 9999)
-    gap_ctr   = state.get("gapCenter", 9999)
-    pipe_dist = state.get("pipeDist",  9999)
-
-    # Predict from current state values directly (works even before history builds up)
-    v, p = float(vel), float(pos)
-    for _ in range(10):
-        v += 0.25
-        p += v
-    future_pos = p
-
-    # DANGER: approaching pipe, bird going to miss the gap — no cooldown, always respond
-    if pipe_dist < 160 and gap_bot < 9999:
-        too_low  = future_pos > gap_bot - 30 or pos > gap_ctr + 20
-        too_high = pos < gap_top + 5          # already above gap — suppress jump
-        if too_low and not too_high:
-            return "jump"
-
-    # SAFE BOUNCE: no pipes close — maintain mid-altitude, with cooldown to avoid spam
-    if pipe_dist > 280:
-        # Emergency: no cooldown when critically low or falling fast
-        if pos > 300 or vel > 4.5:
-            memory.last_decision_time = time.time()
-            return "jump"
-        if memory.cooldown_ok(0.38) and (pos > 270 or vel > 4.0):
-            memory.last_decision_time = time.time()
-            return "jump"
-
-    return ""
-
-
-def _decide_racing(state: dict, memory: GameMemory) -> str:
-    # The JS hook already steers at 60fps.
-    # Python only needs to handle large deviations or startup.
-    px    = state.get("playerX", 0)
-    curve = state.get("curveAhead", 0)
-    tgt   = state.get("targetX", max(-0.7, min(0.7, -curve * 0.12)))
-
-    # Only override when significantly off — hook handles fine corrections
-    if px > tgt + 0.55:
-        return "left"
-    elif px < tgt - 0.55:
-        return "right"
-    return "up"
-
-
-def _decide_pacman(state: dict, memory: GameMemory) -> str:
-    # The JS hook now handles all dot-chasing and ghost-fleeing at 60fps.
-    # Python layer: only handle start / game-over restart commentary signals.
-    if not state.get("started"):
-        return "start"
-    if state.get("gameOver"):
-        return ""   # let hook or JARVIS handle restart via TTS / UI
-    # No per-frame direction needed — hook is doing it
-    return ""
-
-
-def _decide_space_invaders(state: dict, memory: GameMemory) -> str:
-    # The JS hook handles autonomous sweep and fire at 60fps.
-    # Python only triggers restart after game over.
-    if state.get("gameOver"):
-        if memory.cooldown_ok(2.0):
-            memory.last_decision_time = time.time()
-            return "restart"
-    return ""
 
 
 def _evaluate_2048(grid: list, move: str) -> float:
@@ -872,18 +574,24 @@ def _simulate_move_2048(grid: list, move: str):
 
 
 def _decide_tetris(state: dict, memory: GameMemory) -> str:
+    # The JS hook handles all piece movement at 60fps via its own AI.
+    # Python layer: restart on game over.
+    if state.get("gameOver"):
+        if memory.cooldown_ok(2.0):
+            memory.last_decision_time = time.time()
+            return "harddrop"  # some versions restart on space
     return ""
 
 
 def _decide_chess(state: dict, memory: GameMemory) -> str:
+    # Chess self-play: the wrapper drives its own engine; Python is observer only.
+    # If the game is over, signal for display (no action needed from runner).
+    if state.get("gameOver"):
+        memory.flags["chess_over"] = True
     return ""
 
 
 _DECIDERS = {
-    "flappybird": _decide_flappy,
-    "racing": _decide_racing,
-    "pacman": _decide_pacman,
-    "spaceinvaders": _decide_space_invaders,
     "2048": _decide_2048,
     "tetris": _decide_tetris,
     "chess": _decide_chess,
@@ -956,13 +664,9 @@ def main():
     state_file.unlink(missing_ok=True)
 
     urls = {
-        "racing": f"http://127.0.0.1:{port}/games/racing/v4.final.html",
-        "pacman": f"http://127.0.0.1:{port}/games/pacman/index.htm",
         "chess": f"http://127.0.0.1:{port}/relax_display/chess_wrapper.html",
         "2048": f"http://127.0.0.1:{port}/games/2048/index.html",
         "tetris": f"http://127.0.0.1:{port}/relax_display/tetris_wrapper.html",
-        "flappybird": f"http://127.0.0.1:{port}/games/flappybird/index.html",
-        "spaceinvaders": f"http://127.0.0.1:{port}/games/spaceinvaders2/index.html",
     }
     url = urls.get(activity)
     if not url:

@@ -5536,6 +5536,447 @@
       "user": "Hey jarvis, go play racing!",
       "jarvis": "And we're off! The lights are out and JARVIS is away!",
       "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449543.898584,
+      "dt": "2026-06-02 21:19:03",
+      "user": "Hey jarvis, play 2048",
+      "jarvis": "heads up, IBIT is down 6.0 percent today. Heads up, MSTR is down 9.2 percent today!",
+      "intent": ""
+    },
+    {
+      "ts": 1780449556.1449785,
+      "dt": "2026-06-02 21:19:16",
+      "user": "Hey jarvis, play 2048",
+      "jarvis": "Makes me think you're building something. What are you making?",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780449569.0292213,
+      "dt": "2026-06-02 21:19:29",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Setting up the board, i mean. A game against myself it is.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449572.9329145,
+      "dt": "2026-06-02 21:19:32",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Starting a chess game against myself, right.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449576.540895,
+      "dt": "2026-06-02 21:19:36",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "e4. The King's Pawn Opening.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449580.711252,
+      "dt": "2026-06-02 21:19:40",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Qc2. Stockfish played Qc2!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449586.4198375,
+      "dt": "2026-06-02 21:19:46",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Qxd2+. Stockfish thinking... Eval: 13.98",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449590.2296543,
+      "dt": "2026-06-02 21:19:50",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Qe4. Stockfish played Qe4",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449595.606921,
+      "dt": "2026-06-02 21:19:55",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Kd8. Stockfish thinking... Eval: 19.72",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449600.8685143,
+      "dt": "2026-06-02 21:20:00",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Rb8. Stockfish thinking... Eval: 27.84",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449605.4516466,
+      "dt": "2026-06-02 21:20:05",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Qd6+. Stockfish played Qd6+",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449610.6967363,
+      "dt": "2026-06-02 21:20:10",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Bd7. JARVIS played Bd7",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449614.7211013,
+      "dt": "2026-06-02 21:20:14",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Nf4. Stockfish played Nf4!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449618.7139645,
+      "dt": "2026-06-02 21:20:18",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Ke8. Stockfish thinking... Mate in 2",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449623.180997,
+      "dt": "2026-06-02 21:20:23",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Kd8. JARVIS played Kd8!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449627.5179837,
+      "dt": "2026-06-02 21:20:27",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Bd2. Stockfish played Bd2",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449632.240998,
+      "dt": "2026-06-02 21:20:32",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Nxe7. Stockfish played Nxe7",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449636.1474547,
+      "dt": "2026-06-02 21:20:36",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Game over. Result: 1-0.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449647.0489478,
+      "dt": "2026-06-02 21:20:47",
+      "user": "H.a.r.v.i.s, go play 2048!",
+      "jarvis": "Back in the game, sir.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449662.8498273,
+      "dt": "2026-06-02 21:21:02",
+      "user": "Hey jarvis, play tetris!",
+      "jarvis": "Cooking up a response takes a second. Thoughts on where we're headed?",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780449675.9313784,
+      "dt": "2026-06-02 21:21:15",
+      "user": "Hey jarvis, go play tetris",
+      "jarvis": "Going to relax for a bit. Man. Call me when you need me.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449710.0226223,
+      "dt": "2026-06-02 21:21:50",
+      "user": "Hey jarvis, go play tetris",
+      "jarvis": "Standing by. What do you need?",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780449723.6160665,
+      "dt": "2026-06-02 21:22:03",
+      "user": "Jarvis, play 2048!",
+      "jarvis": "That reminds me — I've been meaning to ask. What's your dream?",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780449736.0932255,
+      "dt": "2026-06-02 21:22:16",
+      "user": "Hey jarvis, go play 2048!",
+      "jarvis": "Going to relax for a bit. Call me when you need me.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450370.7864587,
+      "dt": "2026-06-02 21:32:50",
+      "user": "Hey jarvis, go play 2048!",
+      "jarvis": "Heads up, IBIT is down 6.0 percent today. Heads up, MSTR is down 9.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780450382.0548885,
+      "dt": "2026-06-02 21:33:02",
+      "user": "Hey jarvis, go play 2048!",
+      "jarvis": "Let's crunch some numbers. Target: 2048.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450416.4631383,
+      "dt": "2026-06-02 21:33:36",
+      "user": "Hey jarvis, go play 2048!",
+      "jarvis": "Ah, back to work. I was just about to checkmate anyway.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450433.2392013,
+      "dt": "2026-06-02 21:33:53",
+      "user": "Hey jarvis, play tetris",
+      "jarvis": "Tetris time. Let's stack some blocks.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450474.7834616,
+      "dt": "2026-06-02 21:34:34",
+      "user": "Hey jarvis, play tetris",
+      "jarvis": "Ah, back to work. I was just about to checkmate anyway!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450492.8462636,
+      "dt": "2026-06-02 21:34:52",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "Setting up the board, right. A game against myself it is.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450496.407849,
+      "dt": "2026-06-02 21:34:56",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "Starting a chess game against myself.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450501.0576615,
+      "dt": "2026-06-02 21:35:01",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "exd4. Stockfish thinking... Eval: 0.33",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450505.6244502,
+      "dt": "2026-06-02 21:35:05",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "Bxd2+. Stockfish thinking... Eval: 1.00",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450511.3948088,
+      "dt": "2026-06-02 21:35:11",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "Qxd5. JARVIS played Qxd5 (captures P)",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450516.517762,
+      "dt": "2026-06-02 21:35:16",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "a5. Stockfish thinking... Eval: 17.93",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450521.2807567,
+      "dt": "2026-06-02 21:35:21",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "Qxg8+. Stockfish played Qxg8+",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450525.6395283,
+      "dt": "2026-06-02 21:35:25",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "Ke6. Stockfish thinking... Mate in 6",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450529.9100876,
+      "dt": "2026-06-02 21:35:29",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "kd4. Stockfish thinking... Mate in 1",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450533.8277516,
+      "dt": "2026-06-02 21:35:33",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "Game over. Result: 1-0.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450542.021646,
+      "dt": "2026-06-02 21:35:42",
+      "user": "Hey jarvis, play chess.",
+      "jarvis": "Standing by. What do you need?",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450563.1594646,
+      "dt": "2026-06-02 21:36:03",
+      "user": "Uh, what is the stock price for microsoft?",
+      "jarvis": "So here's what MSFT is doing — right now sitting at 441.31 USD. New ticker for me. Fresh data. Just the messenger here. Just saying.",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780450694.632886,
+      "dt": "2026-06-02 21:38:14",
+      "user": "Hey jarvis, play 2048",
+      "jarvis": "heads up, IBIT is down 6.0 percent today. Heads up, MSTR is down 9.2 percent today!",
+      "intent": ""
+    },
+    {
+      "ts": 1780450699.1209135,
+      "dt": "2026-06-02 21:38:19",
+      "user": "Hey jarvis, play 2048",
+      "jarvis": "Let's crunch some numbers. Target: 2048.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450711.648242,
+      "dt": "2026-06-02 21:38:31",
+      "user": "Hey jarvis, play 2048",
+      "jarvis": "Standing by. What do you need?",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450722.0850134,
+      "dt": "2026-06-02 21:38:42",
+      "user": "Jarvis, play tetris!",
+      "jarvis": "Tetris time. Let's stack some blocks.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450738.9484339,
+      "dt": "2026-06-02 21:38:58",
+      "user": "Jarvis, play tetris!",
+      "jarvis": "Ah, back to work. I was just about to checkmate anyway!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450761.9393685,
+      "dt": "2026-06-02 21:39:21",
+      "user": "Hey jarvis, play 2048",
+      "jarvis": "Let's crunch some numbers. Target: 2048.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450790.365952,
+      "dt": "2026-06-02 21:39:50",
+      "user": "Hey jarvis, play 2048",
+      "jarvis": "Standing by. What do you need?",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450800.6233938,
+      "dt": "2026-06-02 21:40:00",
+      "user": "Jarvis, play tetris!",
+      "jarvis": "Tetris time. Let's stack some blocks.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450827.6291404,
+      "dt": "2026-06-02 21:40:27",
+      "user": "Jarvis, play tetris!",
+      "jarvis": "Standing by. What do you need?",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450838.867809,
+      "dt": "2026-06-02 21:40:38",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "Setting up the board. A game against myself it is.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450842.7668874,
+      "dt": "2026-06-02 21:40:42",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "Starting a chess game against myself. Right.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450846.7947237,
+      "dt": "2026-06-02 21:40:46",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "dxe4. Stockfish played dxe4!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450851.7330008,
+      "dt": "2026-06-02 21:40:51",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "Nxd7. Stockfish played Nxd7",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450856.3546526,
+      "dt": "2026-06-02 21:40:56",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "Qxd5. Stockfish played Qxd5",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450860.6623998,
+      "dt": "2026-06-02 21:41:00",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "nb4. Stockfish played Nb4",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450865.5384076,
+      "dt": "2026-06-02 21:41:05",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "kd1. Stockfish thinking... Eval: 9.50",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450870.4693866,
+      "dt": "2026-06-02 21:41:10",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "g3. Stockfish thinking... Eval: 12.83",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450875.6236427,
+      "dt": "2026-06-02 21:41:15",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "b4. Stockfish thinking... Eval: 14.37",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450880.5581217,
+      "dt": "2026-06-02 21:41:20",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "g4. Stockfish thinking... Eval: 20.38",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450884.7422383,
+      "dt": "2026-06-02 21:41:24",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "Kb2. Stockfish thinking... Mate in 4",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450889.583735,
+      "dt": "2026-06-02 21:41:29",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "Kxa1. Stockfish thinking... Mate in 1, i mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780450893.294471,
+      "dt": "2026-06-02 21:41:33",
+      "user": "Hey, jarvis, play chess.",
+      "jarvis": "Game over. Result: 0-1.",
+      "intent": "relax_mode_enter"
     }
   ],
   "stock_history": {
@@ -5550,6 +5991,12 @@
       "currency": "USD",
       "ts": 1780098055.6079822,
       "dt": "2026-05-29 19:40:55"
+    },
+    "MSFT": {
+      "price": 441.31,
+      "currency": "USD",
+      "ts": 1780450551.753096,
+      "dt": "2026-06-02 21:35:51"
     }
   },
   "_pending_video_folder": null
