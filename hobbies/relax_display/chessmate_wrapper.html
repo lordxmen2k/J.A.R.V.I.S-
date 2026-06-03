@@ -555,6 +555,30 @@ window.startNewGame = function() {
   document.getElementById('loading-msg').style.display = 'none';
 };
 
+window.loadFromFen = function(fen, history, jColor, lThought) {
+  try {
+    window.chess = new Chess(fen);
+    window.moveHistory = history || [];
+    window.jarvisColor = jColor || 'white';
+    window.sfColor = (window.jarvisColor === 'white') ? 'black' : 'white';
+    window.lastThought = lThought || '';
+    window.lastMove = (history && history.length) ? history[history.length - 1] : '';
+    fromSq = null; toSq = null;
+    sfThinking = false;
+    window.waitingForAI = false;
+    window.gameActive = true;
+    document.getElementById('game-result').style.display = 'none';
+    setupColorUI();
+    renderBoard();
+    setActiveCard(window.chess.turn());
+    setThought('Game restored — J.A.R.V.I.S. plays ' + window.jarvisColor.toUpperCase());
+    return true;
+  } catch(e) {
+    console.log('[Chessmate] loadFromFen error:', e);
+    return false;
+  }
+};
+
 // ═══════════════════════════════════════════════════════════════
 //  BOOT
 // ═══════════════════════════════════════════════════════════════

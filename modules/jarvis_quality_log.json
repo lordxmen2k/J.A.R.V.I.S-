@@ -1078,5 +1078,69 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780469819.3071434
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780470645.635231
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "I've been walking your path. Where does it fork?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780474942.7139094
+  },
+  {
+    "query": "Welcome back, gerald, i mean.",
+    "response": "Thoughts on what you'd tell your past self? I've been reflecting.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780494213.3192377
+  },
+  {
+    "query": "I'm not supposed to do this, am i? no, i'm not.",
+    "response": "I've been thinking about what you said. What's the angle?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780494618.6675038
+  },
+  {
+    "query": "I don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't know, i don't",
+    "response": "Makes me think there's more underneath. What's the layer beneath?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780497035.5372732
+  },
+  {
+    "query": "Hey jarvis",
+    "response": "That reminds me of a crossroads. What choice defined you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780497077.0003643
+  },
+  {
+    "query": "Go play some chess mate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780497091.252928
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780499931.7227201
   }
 ]

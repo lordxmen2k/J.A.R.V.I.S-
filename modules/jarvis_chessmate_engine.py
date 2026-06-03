@@ -103,7 +103,7 @@ class ChessmateEngine:
         5: PST_QUEEN,
     }
 
-    def __init__(self, data_dir: Path, search_depth: int = 3):
+    def __init__(self, data_dir: Path, search_depth: int = 4):
         self.data_dir = Path(data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.config = self._load_json("chessmate_config.json", {"search_depth": search_depth})
@@ -112,6 +112,7 @@ class ChessmateEngine:
         self.mistakes = self._load_json("chessmate_mistakes.json", [])
         self.games_played = 0
         self._transposition = {}
+        self._migrate_jsonl()
 
     def _load_json(self, name: str, default):
         p = self.data_dir / name
@@ -121,6 +122,29 @@ class ChessmateEngine:
             except Exception:
                 pass
         return default
+
+    def _migrate_jsonl(self):
+        """One-time migration: add 'moves' list to legacy JSONL entries."""
+        log_file = self.data_dir / "chessmate_games.jsonl"
+        if not log_file.exists():
+            return
+        try:
+            lines = log_file.read_text(encoding="utf-8").strip().split("\n")
+            updated = False
+            new_lines = []
+            for line in lines:
+                if not line.strip():
+                    continue
+                entry = json.loads(line)
+                if "moves" not in entry and "pgn" in entry:
+                    entry["moves"] = entry["pgn"].split()
+                    updated = True
+                new_lines.append(json.dumps(entry, ensure_ascii=False))
+            if updated:
+                log_file.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+                print("  [ChessmateEngine] Migrated game log to include moves list.", flush=True)
+        except Exception:
+            pass
 
     def _save_json(self, name: str, data):
         p = self.data_dir / name
@@ -153,7 +177,7 @@ class ChessmateEngine:
             if move.uci() in forbidden:
                 continue
             board.push(move)
-            score = -self._alpha_beta(board, self.search_depth - 1, -999999, 999999)
+            score = -self._alpha_beta(board, self._effective_depth(board) - 1, -999999, 999999)
             board.pop()
             if score > best_score:
                 best_score = score
@@ -198,9 +222,23 @@ class ChessmateEngine:
                 forbidden.add(m.get("move_uci", ""))
         return forbidden
 
+    def _effective_depth(self, board: chess.Board) -> int:
+        """Raise depth in endgames where tactics are sharper."""
+        depth = self.search_depth
+        total_material = sum(
+            self.PIECE_VALUES.get(board.piece_at(sq).piece_type, 0)
+            for sq in chess.SQUARES
+            if board.piece_at(sq)
+        )
+        if total_material < 3000:
+            depth += 1
+        return depth
+
     def _alpha_beta(self, board: chess.Board, depth: int, alpha: float, beta: float) -> float:
-        if depth == 0 or board.is_game_over():
+        if board.is_game_over():
             return self._evaluate(board)
+        if depth <= 0:
+            return self._quiescence(board, alpha, beta, depth=2)
 
         moves = list(board.legal_moves)
         # Move ordering: captures first, then checks, then center moves
@@ -232,6 +270,53 @@ class ChessmateEngine:
             score += 100
         return score
 
+    def _quiescence(self, board: chess.Board, alpha: float, beta: float, depth: int = 2) -> float:
+        """Extend search at leaf nodes by evaluating capture sequences only.
+        Prevents horizon-effect blunders (e.g. pushing a passed pawn into a rook)."""
+        stand_pat = self._evaluate(board)
+        if stand_pat >= beta:
+            return beta
+        if alpha < stand_pat:
+            alpha = stand_pat
+        if depth <= 0:
+            return stand_pat
+
+        captures = [m for m in board.legal_moves if board.is_capture(m)]
+        captures.sort(key=lambda m: self._move_priority(board, m), reverse=True)
+        for move in captures:
+            board.push(move)
+            score = -self._quiescence(board, -beta, -alpha, depth - 1)
+            board.pop()
+            if score >= beta:
+                return beta
+            if score > alpha:
+                alpha = score
+        return alpha
+
+    def _king_safety_penalty(self, board: chess.Board, color) -> int:
+        """Penalize exposed kings (missing pawn shield)."""
+        king_sq = board.king(color)
+        if king_sq is None:
+            return 0
+        penalty = 0
+        file = chess.square_file(king_sq)
+        rank_dir = 1 if color == chess.WHITE else -1
+        for df in [-1, 0, 1]:
+            f = file + df
+            if 0 <= f <= 7:
+                found_pawn = False
+                for dr in [1, 2]:
+                    r = chess.square_rank(king_sq) + dr * rank_dir
+                    if 0 <= r <= 7:
+                        sq = chess.square(f, r)
+                        p = board.piece_at(sq)
+                        if p and p.piece_type == chess.PAWN and p.color == color:
+                            found_pawn = True
+                            break
+                if not found_pawn:
+                    penalty += 25
+        return penalty
+
     def _evaluate(self, board: chess.Board) -> float:
         if board.is_checkmate():
             return -99999 if board.turn else 99999
@@ -258,6 +343,10 @@ class ChessmateEngine:
                 score += val
             else:
                 score -= val
+
+        # King safety
+        score -= self._king_safety_penalty(board, chess.WHITE)
+        score += self._king_safety_penalty(board, chess.BLACK)
 
         # Mobility bonus
         white_mob = len(list(board.legal_moves)) if board.turn == chess.WHITE else 0
@@ -341,7 +430,7 @@ class ChessmateEngine:
         # Log game
         log_file = self.data_dir / "chessmate_games.jsonl"
         with open(log_file, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"pgn": " ".join(move_history), "result": result, "jarvis_color": jarvis_color}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({"pgn": " ".join(move_history), "moves": move_history, "result": result, "jarvis_color": jarvis_color}, ensure_ascii=False) + "\n")
 
         # Phase 1: Update opening book by replaying SAN moves
         if chess is not None and move_history:

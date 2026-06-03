@@ -309,7 +309,7 @@ class RelaxModeEngine:
         engine = None
         try:
             from modules.jarvis_chessmate_engine import ChessmateEngine
-            engine = ChessmateEngine(self._display_dir, search_depth=3)
+            engine = ChessmateEngine(self._display_dir, search_depth=4)
             print("  [Relax] Chessmate engine loaded.", flush=True)
         except Exception as e:
             print(f"  [Relax] Chessmate engine failed to load: {type(e).__name__}: {e}", flush=True)
@@ -321,12 +321,17 @@ class RelaxModeEngine:
 
         poll_interval = 0.5
         last_fen = ""
-        last_spoke_move = ""
+        last_spoke_fen = ""       # FEN-based dedup prevents duplicate speech
         game_over_handled = False
         moves_made = 0
         last_decide_time = 0.0    # timestamp when we last decided a move
         last_decided_move = ""    # the SAN we last sent
         DECISION_COOLDOWN = 4.0   # seconds: must exceed round-trip (write→runner→browser→state→read)
+
+        # Watchdog: if state file is stale for 30s, kill and restart runner
+        last_state_mtime = 0.0
+        STALE_TIMEOUT = 30.0
+        stale_cycles = 0
 
         def _read_state_safe(path: Path, retries: int = 3):
             for _ in range(retries):
@@ -336,9 +341,31 @@ class RelaxModeEngine:
                     time.sleep(0.05)
             return {}
 
+        def _restart_runner():
+            """Kill current runner subprocess and spawn a new one."""
+            nonlocal proc, last_state_mtime, stale_cycles, last_fen, last_spoke_fen
+            print("  [Relax] Chessmate runner stale — restarting...", flush=True)
+            try:
+                proc.terminate()
+                proc.wait(timeout=3)
+            except Exception:
+                try:
+                    proc.kill()
+                    proc.wait(timeout=2)
+                except Exception:
+                    pass
+            # Spawn fresh runner
+            with open(log_file, "a", encoding="utf-8") as log_fh:
+                proc = subprocess.Popen(cmd, stdout=log_fh, stderr=subprocess.STDOUT)
+            last_state_mtime = time.time()
+            stale_cycles = 0
+            # Keep last_fen so we don't re-speak on restore
+            last_spoke_fen = last_fen
+
         while not self._stop_event.is_set():
             try:
                 if state_file.exists():
+                    mtime = state_file.stat().st_mtime
                     state = _read_state_safe(state_file)
                     if state:
                         self._update_json("chessmate", state)
@@ -350,11 +377,28 @@ class RelaxModeEngine:
                     game_over = state.get("gameOver", False)
                     last_move = state.get("lastMove", "")
                     move_history = state.get("moveHistory", [])
+                    runner_alive = state.get("_runner_alive", 0)
 
                     # Skip if board hasn't initialized yet
                     if not fen:
                         self._stop_event.wait(poll_interval)
                         continue
+
+                    # ── Watchdog: detect stale or dead runner ──
+                    now = time.time()
+                    state_changed = (mtime != last_state_mtime)
+                    runner_alive_ok = (now - runner_alive) < STALE_TIMEOUT if runner_alive else True
+
+                    if state_changed:
+                        last_state_mtime = mtime
+                        stale_cycles = 0
+                    elif not game_over:
+                        stale_cycles += 1
+                        # 30s stale = 60 cycles at 0.5s interval
+                        if stale_cycles > int(STALE_TIMEOUT / poll_interval) or not runner_alive_ok:
+                            _restart_runner()
+                            self._stop_event.wait(6.0)  # let runner initialize
+                            continue
 
                     # Game over handling
                     if game_over and not game_over_handled:
@@ -385,9 +429,10 @@ class RelaxModeEngine:
                         last_decided_move = ""
 
                     # Speak about Stockfish's move when it happens
-                    if last_move and last_move != last_spoke_move and is_jarvis_turn:
+                    # FEN-based dedup: only speak when position is new
+                    if last_move and fen != last_spoke_fen and is_jarvis_turn:
                         self._speak_safe(f"Stockfish played {last_move}.")
-                        last_spoke_move = last_move
+                        last_spoke_fen = fen
 
                     # JARVIS's turn: think, speak, decide, write next file
                     # Dual guard: time cooldown + move-based dedup
@@ -400,7 +445,7 @@ class RelaxModeEngine:
                                     next_file.write_text(san, encoding="utf-8")
                                 except Exception:
                                     pass
-                                last_spoke_move = san
+                                last_spoke_fen = fen
                                 last_decided_move = san
                                 last_decide_time = time.time()
                                 moves_made += 1

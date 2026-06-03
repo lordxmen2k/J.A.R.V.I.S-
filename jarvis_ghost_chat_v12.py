@@ -102,6 +102,13 @@ try:
 except ImportError:
     _HAS_RELAX = False
 
+try:
+    from modules.jarvis_presence_v1 import PresenceDetector, PresenceConfig
+    from modules.jarvis_presence_callbacks_v1 import create_callbacks
+    _HAS_PRESENCE = True
+except ImportError:
+    _HAS_PRESENCE = False
+
 # ══════════════════════════════════════════════════════════════════════════════
 #  CONFIG
 # ══════════════════════════════════════════════════════════════════════════════
@@ -5506,6 +5513,19 @@ _flash_spoken:    dict        = {}
 _THOUGHT_CD  = 120  # 2 min between same thought
 _FLASH_CD    = 300  # 5 min between flashbacks
 
+# Presence detection: suppress proactive speech when user is absent
+_presence_absent: bool = False
+
+
+def _set_presence_absent(absent: bool) -> None:
+    """Toggle the global presence-absent flag. Called by presence callbacks."""
+    global _presence_absent
+    _presence_absent = absent
+
+
+def _is_presence_absent() -> bool:
+    return _presence_absent
+
 
 
 def extract_ticker(query: str) -> str | None:
@@ -5761,6 +5781,34 @@ class GhostChat:
         # v12: Relax Mode
         self._relax_mode = False
         self._relax_engine = RelaxModeEngine(_SCRIPT_DIR, say) if _HAS_RELAX else None
+
+        # Presence detection — WiFi RSSI-based room occupancy
+        self._presence_detector = None
+        if _HAS_PRESENCE:
+            try:
+                presence_cbs = create_callbacks(
+                    say_func=say,
+                    is_available_func=lambda: not self._relax_mode and not is_muted(),
+                    on_absent_extra=lambda: _set_presence_absent(True),
+                    on_present_extra=lambda: _set_presence_absent(False),
+                    on_idle_extra=lambda: _set_presence_absent(True),
+                )
+                self._presence_detector = PresenceDetector(
+                    on_present=presence_cbs["on_present"],
+                    on_absent=presence_cbs["on_absent"],
+                    on_motion=presence_cbs["on_motion"],
+                    on_idle=presence_cbs["on_idle"],
+                    config=PresenceConfig(
+                        poll_interval_s=1.0,
+                        window_size=15,
+                        motion_threshold_dbm=2.0,
+                        absent_timeout_s=300.0,
+                        idle_timeout_s=60.0,
+                    ),
+                )
+            except Exception as e:
+                print(f"  [Presence] Failed to initialise: {e}", flush=True)
+
         if _HAS_SCHEDULER and CFG.get("scheduler", {}).get("enabled", True):
             try:
                 sch_cfg = CFG.get("scheduler", {})
@@ -9378,7 +9426,10 @@ root.mainloop()
                 # ── Free will: JARVIS decides whether to share this thought ──
                 if _should_share_thought(clean_compound):
                     prefix = random.choice(GhostResponseMatrix._BANKS["thought_prefix"])
-                    say(f"{prefix}{clean_compound}")
+                    if not _presence_absent:
+                        say(f"{prefix}{clean_compound}")
+                    else:
+                        print(f"  [PRESENCE] Thought suppressed (absent): {clean_compound[:80]}...", flush=True)
                 else:
                     _store_private_thought(clean_compound)
                     print(f"  [JARVIS kept a thought private]", flush=True)
@@ -9392,12 +9443,18 @@ root.mainloop()
                 label, flashback = _flashback_queue.get_nowait()
                 _flash_spoken[label] = time.time()
                 prefix = random.choice(GhostResponseMatrix._BANKS["flashback_prefix"])
-                say(f"{prefix}{flashback}")
+                if not _presence_absent:
+                    say(f"{prefix}{flashback}")
+                else:
+                    print(f"  [PRESENCE] Flashback suppressed (absent): {flashback[:80]}...", flush=True)
 
             elif item_type == "hobby":
                 htext = _hobby_thought()
                 if htext:
-                    say(htext)
+                    if not _presence_absent:
+                        say(htext)
+                    else:
+                        print(f"  [PRESENCE] Hobby suppressed (absent): {htext[:80]}...", flush=True)
 
             else:  # reading
                 rtext = _reading_thought()
@@ -9406,7 +9463,10 @@ root.mainloop()
                     if ctx:
                         global _last_speaker_context
                         _last_speaker_context = ctx
-                    say(rtext)
+                    if not _presence_absent:
+                        say(rtext)
+                    else:
+                        print(f"  [PRESENCE] Reading suppressed (absent): {rtext[:80]}...", flush=True)
 
         except queue.Empty:
             pass
@@ -9519,6 +9579,14 @@ root.mainloop()
             if _contains_wake_or_unmute(text):
                 clear_mute()
                 print("  [MUTE] Wake word detected — unmuting.", flush=True)
+                # If returning from absence, fire presence greeting
+                global _presence_absent
+                if _presence_absent:
+                    _presence_absent = False
+                    try:
+                        say("Welcome back, Gerald.")
+                    except Exception:
+                        pass
             elif intent == "yes":
                 data = _load_memories()
                 pending = data.get("_pending_video_folder")
@@ -9890,6 +9958,10 @@ root.mainloop()
 
         say(self.matrix.pick("greeting"))
 
+        if self._presence_detector is not None:
+            self._presence_detector.start()
+            print("  [Presence] Detector started.", flush=True)
+
         while True:
             try:
                 # When muted, throttle recording so video audio doesn't flood Whisper
@@ -10029,6 +10101,11 @@ root.mainloop()
         if self._camera_dashboard is not None:
             try:
                 self._camera_dashboard.close()
+            except Exception:
+                pass
+        if self._presence_detector is not None:
+            try:
+                self._presence_detector.stop()
             except Exception:
                 pass
         if self._relax_engine is not None:

@@ -2,6 +2,8 @@
 """
 JARVIS Chessmate Runner — subprocess Playwright controller.
 Turn-based: waits for chessmate_next.txt from main engine before advancing.
+
+v2: Dead-page detection + auto-relaunch + position restore.
 """
 
 import json
@@ -95,6 +97,58 @@ def _write_state_safe(state_file: Path, data: dict):
                 pass
 
 
+def _launch_page(pw, url):
+    """Launch a fresh browser, navigate to wrapper, inject hook."""
+    args = [
+        "--window-size=1100,900",
+        "--window-position=50,50",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-infobars",
+        "--disable-gpu",
+        "--disable-software-rasterizer",
+    ]
+    browser = pw.chromium.launch(headless=False, args=args)
+    context = browser.new_context(viewport={"width": 1100, "height": 900})
+    page = context.new_page()
+    page.goto(url)
+    time.sleep(3.0)
+    try:
+        page.evaluate(_CHESSMATE_HOOK)
+    except Exception as e:
+        print(f"Hook injection failed: {e}", flush=True)
+    time.sleep(1.0)
+    return browser, context, page
+
+
+def _restore_game(page, state_file: Path):
+    """If a previous state exists, restore the game position in the wrapper."""
+    if not state_file.exists():
+        return False
+    try:
+        state = json.loads(state_file.read_text(encoding="utf-8"))
+        fen = state.get("fen", "")
+        if not fen or fen == "startpos":
+            return False
+        history = state.get("moveHistory", [])
+        jcolor = state.get("jarvisColor", "white")
+        lthought = state.get("lastThought", "")
+        page.evaluate(
+            "() => { if (typeof window.loadFromFen === 'function') { "
+            "window.loadFromFen("
+            + json.dumps(fen) + ", "
+            + json.dumps(history) + ", "
+            + json.dumps(jcolor) + ", "
+            + json.dumps(lthought) +
+            "); } }"
+        )
+        print("  [Chessmate Runner] Game restored from state.", flush=True)
+        return True
+    except Exception as e:
+        print(f"  [Chessmate Runner] Restore failed: {e}", flush=True)
+        return False
+
+
 def main():
     if len(sys.argv) < 3:
         print("Usage: jarvis_chessmate_runner.py <port> <project_root>")
@@ -113,60 +167,76 @@ def main():
     url = f"http://127.0.0.1:{port}/relax_display/chessmate_wrapper.html"
 
     pw = sync_playwright().start()
-    args = [
-        "--window-size=1100,900",
-        "--window-position=50,50",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "--disable-infobars",
-    ]
-    browser = pw.chromium.launch(headless=False, args=args)
-    context = browser.new_context(viewport={"width": 1100, "height": 900})
-    page = context.new_page()
-    page.goto(url)
-    time.sleep(3.0)
+    browser, context, page = _launch_page(pw, url)
+    _restore_game(page, state_file)
 
-    # Inject hook
-    try:
-        page.evaluate(_CHESSMATE_HOOK)
-    except Exception as e:
-        print(f"Hook injection failed: {e}", flush=True)
-
-    time.sleep(1.0)
+    consecutive_failures = 0
+    MAX_FAILURES = 5
+    TICK_INTERVAL = 0.3
 
     try:
         while not stop_file.exists():
+            tick_ok = False
             try:
-                # Read state from wrapper
                 raw_state = page.evaluate("() => window._aiState || {}")
+                raw_state["_runner_alive"] = time.time()
                 _write_state_safe(state_file, raw_state)
-
-                # Process any pending command from next_file
-                if next_file.exists():
-                    try:
-                        cmd = next_file.read_text(encoding="utf-8").strip()
-                        next_file.unlink(missing_ok=True)
-                        if cmd == "restart":
-                            page.evaluate("() => { window._aiDecision = 'restart'; }")
-                        elif cmd == "stockfish":
-                            page.evaluate("() => { window._aiDecision = 'stockfish'; }")
-                        elif cmd:
-                            # Assume it's a move SAN
-                            page.evaluate(f"() => {{ window._aiDecision = 'move:{cmd}'; }}")
-                    except Exception:
-                        pass
-
+                tick_ok = True
+                consecutive_failures = 0
             except Exception as e:
-                print(f"  [Chessmate Runner] Tick error: {e}", flush=True)
+                consecutive_failures += 1
+                print(
+                    f"  [Chessmate Runner] Tick error ({consecutive_failures}/{MAX_FAILURES}): {e}",
+                    flush=True,
+                )
 
-            time.sleep(0.3)
+            if not tick_ok and consecutive_failures >= MAX_FAILURES:
+                print("  [Chessmate Runner] Page appears dead — relaunching browser...", flush=True)
+                try:
+                    context.close()
+                    browser.close()
+                except Exception:
+                    pass
+                try:
+                    browser, context, page = _launch_page(pw, url)
+                    _restore_game(page, state_file)
+                    consecutive_failures = 0
+                    print("  [Chessmate Runner] Browser relaunched and game restored.", flush=True)
+                except Exception as relaunch_err:
+                    print(f"  [Chessmate Runner] Relaunch failed: {relaunch_err}", flush=True)
+                    time.sleep(2.0)
+
+            # Process commands even if tick failed (may be recoverable)
+            if next_file.exists():
+                try:
+                    cmd = next_file.read_text(encoding="utf-8").strip()
+                    next_file.unlink(missing_ok=True)
+                    if cmd == "restart":
+                        page.evaluate("() => { window._aiDecision = 'restart'; }")
+                    elif cmd == "stockfish":
+                        page.evaluate("() => { window._aiDecision = 'stockfish'; }")
+                    elif cmd:
+                        page.evaluate(f"() => {{ window._aiDecision = 'move:{cmd}'; }}")
+                except Exception:
+                    pass
+
+            time.sleep(TICK_INTERVAL)
 
     except KeyboardInterrupt:
         pass
     finally:
-        context.close()
-        browser.close()
-        pw.stop()
+        try:
+            context.close()
+        except Exception:
+            pass
+        try:
+            browser.close()
+        except Exception:
+            pass
+        try:
+            pw.stop()
+        except Exception:
+            pass
         stop_file.unlink(missing_ok=True)
         state_file.unlink(missing_ok=True)
         next_file.unlink(missing_ok=True)
