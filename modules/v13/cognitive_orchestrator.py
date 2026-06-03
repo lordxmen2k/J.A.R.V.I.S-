@@ -34,6 +34,30 @@ try:
 except ImportError:
     _HAS_FORGE = False
 
+try:
+    from modules.v13.web_agent import WebAgent
+    _HAS_WEB_AGENT = True
+except ImportError:
+    _HAS_WEB_AGENT = False
+
+try:
+    from modules.v13.communication_hub import CommunicationHub
+    _HAS_COMM_HUB = True
+except ImportError:
+    _HAS_COMM_HUB = False
+
+try:
+    from modules.v13.visual_cortex import VisualCortex
+    _HAS_VISUAL = True
+except ImportError:
+    _HAS_VISUAL = False
+
+try:
+    from modules.v13.data_bridge import DataBridge
+    _HAS_DATA_BRIDGE = True
+except ImportError:
+    _HAS_DATA_BRIDGE = False
+
 
 class SemanticWorkingMemory:
     """
@@ -112,9 +136,9 @@ class CognitiveOrchestrator:
     # Intent → cognitive mode mapping
     _MODE_MAP = {
         # Analytical intents → reason
-        "stock_price": "speak",           # simple lookup
+        "stock_price": "speak",
         "stock_research": "speak",
-        "portfolio_advice": "reason",      # may involve calculations
+        "portfolio_advice": "reason",
         "market_overview": "speak",
         "financial_education": "speak",
         "trading_platform": "speak",
@@ -149,6 +173,18 @@ class CognitiveOrchestrator:
         "screen_read": "act",
         "make_dashboard": "render",
         "make_spreadsheet": "render",
+        "check_email": "act",
+        "draft_email": "act",
+        "send_email": "act",
+        "suggest_meeting": "act",
+        "send_sms": "act",
+        "find_price": "act",
+        "check_status": "act",
+        "book_appointment": "act",
+        # Phase 4 — Visual + Data
+        "screen_read": "act",
+        "morning_briefing": "act",
+        "check_alerts": "act",
     }
 
     def __init__(
@@ -168,6 +204,10 @@ class CognitiveOrchestrator:
             knowledge_lookup=self._vault_lookup if knowledge_vault else None
         ) if _HAS_REASONING else None
         self.forge = ResponseForge(output_dir or Path("outputs")) if _HAS_FORGE else None
+        self.web_agent = WebAgent() if _HAS_WEB_AGENT else None
+        self.comm_hub = CommunicationHub() if _HAS_COMM_HUB else None
+        self.visual = VisualCortex() if _HAS_VISUAL else None
+        self.data_bridge = DataBridge() if _HAS_DATA_BRIDGE else None
 
     # ── Main entry point ───────────────────────────────────────────────────────
 
@@ -258,9 +298,75 @@ class CognitiveOrchestrator:
         return artifact.spoken_summary
 
     def _handle_act(self, query: str, intent: str) -> str:
-        """Perform an action. For now, fall back to speech until WebAgent is built."""
-        # Phase 3 will replace this with actual agents
-        return self.ghost_respond(query) + " (Web actions coming in v13 Phase 3.)"
+        """Perform an action via WebAgent or CommunicationHub."""
+        if intent in ("web_search", "find_price") and self.web_agent:
+            # Extract search query from the text
+            search_q = query.lower().replace("find", "").replace("search", "").replace("price", "").replace("for", "").strip(" ?")
+            result = self.web_agent.search_and_compare(search_q)
+            return result.get("summary", "Search completed.")
+
+        if intent in ("check_status", "screen_read") and self.web_agent:
+            # Extract URL if present
+            import re
+            urls = re.findall(r'https?://[^\s]+', query)
+            if urls:
+                result = self.web_agent.check_status(urls[0])
+                return result.get("summary", "Status check completed.")
+            return "I need a URL to check the status. What's the website?"
+
+        if intent == "check_email" and self.comm_hub:
+            return self.comm_hub.summarize_unread()
+
+        if intent == "draft_email" and self.comm_hub:
+            # Parse: "draft a reply to client@example.com about project update saying it's ready"
+            return self.comm_hub.draft_reply("Subject", "recipient@example.com", query)
+
+        if intent == "suggest_meeting" and self.comm_hub:
+            return self.comm_hub.suggest_meeting_times()
+
+        if intent == "book_appointment" and self.web_agent:
+            # Parse: "book me a table at olive garden friday 8pm"
+            import re
+            url_match = re.search(r'https?://[^\s]+', query)
+            if url_match:
+                url = url_match.group(0)
+            else:
+                # Default: try OpenTable or a generic fallback
+                url = "https://www.opentable.com"
+            result = self.web_agent.book_appointment(
+                url=url,
+                details={"date": "Friday", "time": "8:00 PM", "party_size": "2"},
+            )
+            return result.get("summary", "Booking form prepared for your review.")
+
+        if intent == "send_sms" and self.comm_hub:
+            return "SMS requires explicit confirmation. Configure Twilio in config/communication.json first."
+
+        # Phase 4 — Visual Cortex
+        if intent == "screen_read" and self.visual:
+            return self.visual.analyze_screen(query)
+
+        # Phase 4 — Data Bridge
+        if intent == "morning_briefing" and self.data_bridge:
+            try:
+                briefing = self.data_bridge.get_briefing()
+                return briefing
+            except Exception as e:
+                print(f"  [Orchestrator] DataBridge briefing failed: {e}", flush=True)
+                return "Morning briefing is unavailable at the moment, sir."
+
+        if intent == "check_alerts" and self.data_bridge:
+            try:
+                alerts = self.data_bridge.check_alerts()
+                if not alerts:
+                    return "No urgent alerts at this time, sir."
+                return f"{len(alerts)} alert(s): " + " | ".join(alerts[:5])
+            except Exception as e:
+                print(f"  [Orchestrator] DataBridge alerts failed: {e}", flush=True)
+                return "Alert check is unavailable at the moment, sir."
+
+        # Fallback
+        return self.ghost_respond(query) + " (Action mode unavailable for this intent.)"
 
     # ── Helpers ─────────────────────────────────────────────────────────────────
 

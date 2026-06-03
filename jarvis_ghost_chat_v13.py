@@ -215,8 +215,9 @@ class GhostChatV13(v12_module.GhostChat):
 
 if __name__ == "__main__":
     print("=" * 62, flush=True)
-    print("  JARVIS Ghost v13 — Cognitive OS (Phase 1: Foundation)", flush=True)
-    print("  Ghost brain  •  ReasoningChain  •  CognitiveOrchestrator", flush=True)
+    print("  JARVIS Ghost v13 — Cognitive OS (Phase 4: Visual + Data)", flush=True)
+    print("  Ghost brain  •  ReasoningChain  •  ResponseForge  •  WebAgent", flush=True)
+    print("  CommHub  •  VisualCortex  •  DataBridge", flush=True)
     print("=" * 62, flush=True)
 
     chat = GhostChatV13()

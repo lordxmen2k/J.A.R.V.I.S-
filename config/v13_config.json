@@ -1,0 +1,50 @@
+{
+  "version": "13.4.0",
+  "phase": "Phase 4 — Visual Cortex + Data Bridge",
+  "cognitive_orchestrator": {
+    "output_dir": "outputs",
+    "semantic_memory_max_turns": 20
+  },
+  "reasoning_chain": {
+    "enabled": true,
+    "fallback_to_ghost": true
+  },
+  "response_forge": {
+    "pdf_enabled": true,
+    "pdf_backend": "reportlab",
+    "html_enabled": true,
+    "code_enabled": true,
+    "spreadsheet_enabled": true
+  },
+  "web_agent": {
+    "screenshot_dir": "outputs/screenshots",
+    "headless": true,
+    "timeout_ms": 15000
+  },
+  "communication_hub": {
+    "config_path": "config/communication.json",
+    "auto_draft": false
+  },
+  "visual_cortex": {
+    "screen_capture_enabled": false,
+    "camera_enabled": false,
+    "gesture_enabled": false,
+    "screenshot_dir": "outputs/screenshots"
+  },
+  "data_bridge": {
+    "enabled": true,
+    "feeds": {
+      "news": false,
+      "crypto": false,
+      "sports": false,
+      "traffic": false,
+      "github": false
+    },
+    "update_interval_minutes": 15
+  },
+  "proactive": {
+    "morning_briefing": false,
+    "alert_polling": false,
+    "presence_greeting": true
+  }
+}

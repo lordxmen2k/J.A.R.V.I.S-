@@ -1,0 +1,32 @@
+{
+  "_comment": "JARVIS v13 Communication Hub Configuration. Set 'enabled' to true and fill in credentials for services you want to use.",
+
+  "email": {
+    "enabled": false,
+    "_comment": "Gmail example shown. For other providers, adjust server/ports.",
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 465,
+    "imap_server": "imap.gmail.com",
+    "imap_port": 993,
+    "username": "your_email@gmail.com",
+    "password": "your_app_password",
+    "_note": "Use an App Password, NOT your regular Gmail password. Generate at: https://myaccount.google.com/apppasswords"
+  },
+
+  "calendar": {
+    "enabled": false,
+    "_comment": "Calendar integration (Google/Outlook) — Phase 4+",
+    "provider": "google",
+    "api_key": "",
+    "calendar_id": "primary"
+  },
+
+  "sms": {
+    "enabled": false,
+    "_comment": "Twilio configuration for SMS alerts.",
+    "account_sid": "your_twilio_account_sid",
+    "auth_token": "your_twilio_auth_token",
+    "from_number": "+1234567890",
+    "_note": "Sign up at https://twilio.com/try-twilio to get SID and token."
+  }
+}

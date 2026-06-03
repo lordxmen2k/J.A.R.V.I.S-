@@ -159,6 +159,54 @@ _INTENT_PHRASES: dict[str, list[str]] = {
         "Chat with me", "Conversation", "Talk to me", "Bored",
         "What's on your mind?", "Any thoughts?", "What's the vibe?",
     ],
+
+    # v13: Action intents
+    "web_search": [
+        "Search the web for", "Look up online", "Find on the internet",
+        "Google this", "Search for", "What's the price of", "Compare prices",
+        "Best deal on", "Where can I buy", "Find me a",
+    ],
+    "check_status": [
+        "Check my flight", "Track my package", "Order status",
+        "Is my flight on time", "Where is my delivery", "Package tracking",
+        "Check status of", "What's the status",
+    ],
+    "check_email": [
+        "Check my email", "Any new emails", "Unread messages",
+        "What's in my inbox", "Email summary", "Do I have mail",
+    ],
+    "draft_email": [
+        "Draft an email", "Write a reply to", "Email response",
+        "Compose a message", "Reply to client", "Send a note",
+    ],
+    "suggest_meeting": [
+        "When should we meet", "Suggest a meeting time", "Schedule a call",
+        "Find a time slot", "Meeting availability", "Book a meeting",
+    ],
+    "send_sms": [
+        "Send a text", "Text message", "SMS alert",
+        "Send notification", "Alert me via text",
+    ],
+    "find_price": [
+        "Find the best price", "Price comparison", "Cheapest option",
+        "How much does it cost", "Cost comparison", "Best deal",
+    ],
+    "book_appointment": [
+        "Book a table", "Make a reservation", "Schedule an appointment",
+        "Book me", "Reserve a table", "Set up a meeting",
+    ],
+    "screen_read": [
+        "What's on my screen", "Read this page", "Analyze this website",
+        "What's this say", "Read the error", "Summarize this chart",
+    ],
+    "morning_briefing": [
+        "Morning briefing", "Daily briefing", "What's happening today",
+        "Start my day", "Brief me", "News summary", "Daily update",
+    ],
+    "check_alerts": [
+        "Any alerts", "What's urgent", "Any notifications",
+        "Check alerts", "Proactive alerts", "What's happening",
+    ],
 }
 
 
