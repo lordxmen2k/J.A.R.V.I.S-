@@ -58,6 +58,18 @@ try:
 except ImportError:
     _HAS_DATA_BRIDGE = False
 
+try:
+    from modules.v13.reflection_engine import ReflectionEngine
+    _HAS_REFLECTION = True
+except ImportError:
+    _HAS_REFLECTION = False
+
+try:
+    from modules.v13.project_forge import ProjectForge
+    _HAS_PROJECT = True
+except ImportError:
+    _HAS_PROJECT = False
+
 
 class SemanticWorkingMemory:
     """
@@ -185,6 +197,12 @@ class CognitiveOrchestrator:
         "screen_read": "act",
         "morning_briefing": "act",
         "check_alerts": "act",
+        # Phase 5 — Project + Reflection
+        "create_project": "project",
+        "check_in_project": "project",
+        "project_status": "project",
+        "generate_drills": "project",
+        "reflect": "reflect",
     }
 
     def __init__(
@@ -208,6 +226,10 @@ class CognitiveOrchestrator:
         self.comm_hub = CommunicationHub() if _HAS_COMM_HUB else None
         self.visual = VisualCortex() if _HAS_VISUAL else None
         self.data_bridge = DataBridge() if _HAS_DATA_BRIDGE else None
+        self.reflection = ReflectionEngine(
+            knowledge_lookup=self._vault_lookup if knowledge_vault else None,
+        ) if _HAS_REFLECTION else None
+        self.project_forge = ProjectForge() if _HAS_PROJECT else None
 
     # ── Main entry point ───────────────────────────────────────────────────────
 
@@ -234,10 +256,26 @@ class CognitiveOrchestrator:
             response = self._handle_render(user_text, intent)
         elif mode == "act":
             response = self._handle_act(user_text, intent)
+        elif mode == "project":
+            response = self._handle_project(user_text, intent)
         else:
             response = self._handle_speak(user_text, intent)
 
-        # 5. Record in semantic memory
+        # 5. Post-response reflection (Phase 5)
+        if self.reflection and len(response) > 50:
+            try:
+                reflection = self.reflection.reflect(response, user_text)
+                if reflection.corrected_response:
+                    response = reflection.corrected_response
+                elif reflection.flags:
+                    # Append humility note without rewriting
+                    humility = " ".join(f.flag_note for f in reflection.flags if f.flag_note)
+                    if humility:
+                        response += f" ({humility})"
+            except Exception as e:
+                print(f"  [Orchestrator] Reflection failed: {e}", flush=True)
+
+        # 6. Record in semantic memory
         self.semantic_memory.record(user_text, intent, response)
 
         return response
@@ -365,10 +403,48 @@ class CognitiveOrchestrator:
                 print(f"  [Orchestrator] DataBridge alerts failed: {e}", flush=True)
                 return "Alert check is unavailable at the moment, sir."
 
+        # Phase 5 — Project Forge
+        if intent == "create_project" and self.project_forge:
+            # Parse: "I want to learn Spanish in 6 months"
+            import re
+            goal = query
+            deadline_match = re.search(r'(\d+)\s*months?', query, re.I)
+            deadline = f"{deadline_match.group(1)} months" if deadline_match else "3 months"
+            category = "general"
+            if any(w in query.lower() for w in ("spanish", "french", "german", "language", "learn")):
+                category = "language"
+            elif any(w in query.lower() for w in ("fitness", "gym", "workout", "run", "lose weight")):
+                category = "fitness"
+            elif any(w in query.lower() for w in ("book", "read", "reading")):
+                category = "reading"
+            elif any(w in query.lower() for w in ("cert", "certification", "exam")):
+                category = "certification"
+            proj = self.project_forge.create_project(goal, deadline, category)
+            return f"Project '{proj.name}' created with {len(proj.milestones)} milestones. First up: {proj.milestones[0].title}."
+
+        if intent == "check_in_project" and self.project_forge:
+            # Parse: "I finished my vocabulary drill" or generic check-in
+            return self.project_forge.check_in("latest", "active", 25)
+
+        if intent == "project_status" and self.project_forge:
+            return self.project_forge.get_status("latest")
+
+        if intent == "generate_drills" and self.project_forge:
+            drills = self.project_forge.generate_drills("latest")
+            drill_names = ", ".join(d["type"] for d in drills[:4])
+            return f"Generated {len(drills)} drills: {drill_names}. Good luck, sir."
+
         # Fallback
         return self.ghost_respond(query) + " (Action mode unavailable for this intent.)"
 
     # ── Helpers ─────────────────────────────────────────────────────────────────
+
+    def _handle_project(self, query: str, intent: str) -> str:
+        """Handle project/goal-tracking intents."""
+        if not self.project_forge:
+            return self.ghost_respond(query) + " (Project tracking unavailable.)"
+        # Delegate to _handle_act for specific project intents
+        return self._handle_act(query, intent)
 
     def _vault_lookup(self, query: str) -> list[dict]:
         if self.vault is None:

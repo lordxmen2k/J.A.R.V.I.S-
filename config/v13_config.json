@@ -38,9 +38,26 @@
       "crypto": false,
       "sports": false,
       "traffic": false,
-      "github": false
+      "github": false,
+      "rss_reddit": false
     },
     "update_interval_minutes": 15
+  },
+  "visual_cortex": {
+    "screen_capture_enabled": false,
+    "camera_enabled": false,
+    "gesture_enabled": false,
+    "screenshot_dir": "outputs/screenshots"
+  },
+  "reflection_engine": {
+    "enabled": true,
+    "min_response_words": 50,
+    "humility_memory_path": "outputs/humility_memory.json"
+  },
+  "project_forge": {
+    "enabled": true,
+    "projects_dir": "outputs/projects",
+    "default_category": "general"
   },
   "proactive": {
     "morning_briefing": false,

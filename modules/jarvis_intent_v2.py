@@ -207,6 +207,27 @@ _INTENT_PHRASES: dict[str, list[str]] = {
         "Any alerts", "What's urgent", "Any notifications",
         "Check alerts", "Proactive alerts", "What's happening",
     ],
+    # Phase 5 — Project + Reflection
+    "create_project": [
+        "I want to learn", "Start a project", "Set a goal",
+        "I want to get better at", "Help me learn", "Track my progress",
+    ],
+    "check_in_project": [
+        "I finished", "I completed", "Check in", "Update my progress",
+        "I did my drill", "I practiced today",
+    ],
+    "project_status": [
+        "How is my project going", "Project status", "Am I on track",
+        "What's my progress", "Milestone status",
+    ],
+    "generate_drills": [
+        "Give me drills", "Practice exercises", "Daily drill",
+        "What should I practice", "Generate exercises",
+    ],
+    "reflect": [
+        "Double check that", "Is that correct", "Verify what you said",
+        "Fact check", "Are you sure",
+    ],
 }
 
 
