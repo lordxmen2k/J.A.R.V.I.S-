@@ -205,7 +205,7 @@ except ImportError as e:
 # ══════════════════════════════════════════════════════════════════════════════
 
 import jarvis_ghost_chat_v12 as v12_module
-from jarvis_intent_v2 import detect_intent as _detect_intent
+from jarvis_ghost_chat_v12 import detect_intent as _detect_intent
 
 
 class GhostChatV13(v12_module.GhostChat):
