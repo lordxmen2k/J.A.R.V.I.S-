@@ -4490,6 +4490,7 @@ def detect_intent(text: str) -> dict:
         "enter relax mode": 6, "go relax": 5, "take a break": 5,
         "go play something": 5, "go play": 4, "play something": 4,
         "play a game": 4, "play chess": 5, "play 2048": 5, "play tetris": 5,
+        "play chessmate": 6, "chessmate": 5,
         "chill": 4, "chill out": 5, "relax": 4, "downtime": 4,
         "entertain yourself": 5, "do something fun": 5, "have fun": 4,
         "you can relax": 4, "go have fun": 5,
@@ -9136,7 +9137,9 @@ root.mainloop()
         # Parse requested activity from query
         requested = None
         q = query.lower()
-        if any(w in q for w in ("chess", "board game")):
+        if any(w in q for w in ("chessmate", "chess mate")):
+            requested = "chessmate"
+        elif any(w in q for w in ("chess", "board game")):
             requested = "chess"
         elif any(w in q for w in ("2048", "twenty forty-eight", "twentyfortyeight")):
             requested = "2048"
@@ -9147,6 +9150,7 @@ root.mainloop()
         activity = self._relax_engine.start(requested)
         lines = {
             "chess": "Setting up the board. A game against Grand Master Stockfish.",
+            "chessmate": "Starting Chessmate. I'm going to learn from every move.",
             "2048": "Let's crunch some numbers. Target: 2048.",
             "tetris": "Tetris time. Let's stack some blocks.",
             "fanfiction": "Settling in with a good story.",
@@ -9454,7 +9458,7 @@ root.mainloop()
         _RELAX_ENTER_FAST = (
             "enter relax mode", "go relax", "take a break", "go play something",
             "go play", "play something", "play a game", "play chess", "play 2048",
-            "play tetris", "chill out", "chill", "downtime",
+            "play tetris", "play chessmate", "chessmate", "chill out", "chill", "downtime",
             "entertain yourself", "do something fun", "have fun", "you can relax",
             "go have fun", "go read", "go read something", "read something",
             "reading", "read a story", "read a book", "tell me a story", "read to me",

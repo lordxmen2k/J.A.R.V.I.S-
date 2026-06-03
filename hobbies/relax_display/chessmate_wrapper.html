@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chessmate — J.A.R.V.I.S. vs Stockfish</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 18px 10px 10px;
+  }
+
+  h1 {
+    font-size: 1.15rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #00d4ff;
+    margin-bottom: 14px;
+    text-shadow: 0 0 12px #00d4ff88;
+  }
+
+  /* ── Player panels ── */
+  #players {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    width: 500px;
+  }
+
+  .player-card {
+    flex: 1;
+    border: 1px solid #1e2a3a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: #0f1520;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .player-card.active {
+    border-color: #00d4ff;
+    box-shadow: 0 0 14px #00d4ff44;
+  }
+
+  .player-name {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .player-color-badge {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 3px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  .badge-white { background: #f0f0f0; color: #111; }
+  .badge-black { background: #1a1a1a; color: #ccc; border: 1px solid #444; }
+
+  .player-score { font-size: 0.75rem; color: #888; }
+
+  /* ── Chess board ── */
+  #board-wrap {
+    position: relative;
+    width: 500px;
+    height: 500px;
+  }
+
+  #board {
+    width: 500px;
+    height: 500px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    border: 2px solid #1e3a5a;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .sq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    cursor: default;
+    position: relative;
+    transition: background 0.15s;
+  }
+
+  .sq.light { background: #c8b77a; }
+  .sq.dark  { background: #6b4f2a; }
+  .sq.highlight-from { background: #baca2b99 !important; }
+  .sq.highlight-to   { background: #f6f669aa !important; }
+  .sq.check { background: #cc333388 !important; }
+
+  .coord-rank {
+    position: absolute;
+    top: 2px; left: 3px;
+    font-size: 0.55rem;
+    font-weight: bold;
+    opacity: 0.6;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .coord-file {
+    position: absolute;
+    bottom: 2px; right: 3px;
+    font-size: 0.55rem;
+    font-weight: bold;
+    opacity: 0.6;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ── Status bar ── */
+  #status-bar {
+    width: 500px;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  #move-info {
+    background: #0f1520;
+    border: 1px solid #1e2a3a;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+  }
+
+  .label { color: #00d4ff; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; }
+  #move-text { color: #e0e0e0; }
+
+  #thought-box {
+    background: #0a1018;
+    border: 1px solid #1a2530;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.72rem;
+    color: #7aaabb;
+    min-height: 30px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  #move-history {
+    background: #0f1520;
+    border: 1px solid #1e2a3a;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.72rem;
+    color: #aaa;
+    min-height: 32px;
+    max-height: 60px;
+    overflow-y: auto;
+    line-height: 1.6;
+    font-family: 'Courier New', monospace;
+    word-break: break-all;
+  }
+
+  #game-result {
+    display: none;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #00d4ff;
+    letter-spacing: 2px;
+    padding: 8px;
+    text-shadow: 0 0 10px #00d4ff88;
+  }
+
+  #loading-msg {
+    color: #5588aa;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 6px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<h1>⚡ Chessmate — J.A.R.V.I.S. vs Stockfish</h1>
+
+<div id="players">
+  <div class="player-card" id="card-jarvis">
+    <div class="player-name" style="color:#00d4ff">J.A.R.V.I.S.</div>
+    <div class="player-color-badge" id="jarvis-badge">—</div>
+    <div class="player-score" id="jarvis-score">Waiting...</div>
+  </div>
+  <div class="player-card" id="card-stockfish">
+    <div class="player-name" style="color:#ff9900">Stockfish</div>
+    <div class="player-color-badge" id="sf-badge">—</div>
+    <div class="player-score" id="sf-score">Waiting...</div>
+  </div>
+</div>
+
+<div id="board-wrap">
+  <div id="board"></div>
+</div>
+
+<div id="status-bar">
+  <div id="move-info">
+    <span class="label">Last Move</span>
+    <span id="move-text">—</span>
+  </div>
+  <div id="thought-box" id="thought-box">Initializing...</div>
+  <div id="move-history"></div>
+  <div id="game-result"></div>
+  <div id="loading-msg">Loading chess engine...</div>
+</div>
+
+<!-- chess.js for rules -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<!-- Stockfish WASM via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js"></script>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  GLOBALS (exposed for runner hook)
+// ═══════════════════════════════════════════════════════════════
+window.chess        = null;   // chess.js instance
+window.lastMove     = '';     // SAN of last move played
+window.lastThought  = '';     // thought / eval string
+window.jarvisColor  = 'white';// 'white' or 'black'
+window.sfColor      = 'black';// opposite
+window.moveHistory  = [];     // full SAN list
+window.gameActive   = false;
+window.waitingForAI = false;  // true when waiting for Python to send next move
+
+// ═══════════════════════════════════════════════════════════════
+//  BOARD RENDERING
+// ═══════════════════════════════════════════════════════════════
+const FILES = ['a','b','c','d','e','f','g','h'];
+const RANKS = ['8','7','6','5','4','3','2','1'];
+
+const PIECE_UNICODE = {
+  wK:'♔', wQ:'♕', wR:'♖', wB:'♗', wN:'♘', wP:'♙',
+  bK:'♚', bQ:'♛', bR:'♜', bB:'♝', bN:'♞', bP:'♟',
+};
+
+let fromSq = null, toSq = null;
+
+function renderBoard() {
+  const boardEl = document.getElementById('board');
+  boardEl.innerHTML = '';
+  if (!window.chess) return;
+  const board = window.chess.board();
+
+  // If JARVIS is black, flip the board (rank 1 at top)
+  const flipped = (window.jarvisColor === 'black');
+
+  const ranks = flipped ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
+  const files = flipped ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
+
+  for (const ri of ranks) {
+    for (const fi of files) {
+      const sq = document.createElement('div');
+      const isLight = (ri + fi) % 2 === 0;
+      sq.className = 'sq ' + (isLight ? 'light' : 'dark');
+
+      const sqName = FILES[fi] + (ri + 1);
+      sq.dataset.sq = sqName;
+
+      // Highlight last move
+      if (sqName === fromSq) sq.classList.add('highlight-from');
+      if (sqName === toSq)   sq.classList.add('highlight-to');
+
+      // Check highlight
+      if (window.chess.in_check()) {
+        const turn = window.chess.turn();
+        const kingSquare = findKing(turn);
+        if (sqName === kingSquare) sq.classList.add('check');
+      }
+
+      // Piece
+      const piece = board[7 - ri] ? board[7 - ri][fi] : null;
+      if (piece) {
+        const glyph = PIECE_UNICODE[piece.color + piece.type.toUpperCase()];
+        sq.textContent = glyph || '';
+        sq.style.color = piece.color === 'w' ? '#fff' : '#111';
+        sq.style.textShadow = piece.color === 'w'
+          ? '0 1px 3px #0005, 0 0 6px #0008'
+          : '0 1px 3px #fff3, 0 0 6px #0006';
+      }
+
+      // Rank label (left column)
+      if (fi === (flipped ? 7 : 0)) {
+        const rl = document.createElement('span');
+        rl.className = 'coord-rank';
+        rl.textContent = ri + 1;
+        sq.appendChild(rl);
+      }
+      // File label (bottom row)
+      if (ri === (flipped ? 7 : 0)) {
+        const fl = document.createElement('span');
+        fl.className = 'coord-file';
+        fl.textContent = FILES[fi];
+        sq.appendChild(fl);
+      }
+
+      boardEl.appendChild(sq);
+    }
+  }
+}
+
+function findKing(color) {
+  const board = window.chess.board();
+  for (let r = 0; r < 8; r++) {
+    for (let f = 0; f < 8; f++) {
+      const p = board[r][f];
+      if (p && p.type === 'k' && p.color === color) {
+        return FILES[f] + (r + 1);
+      }
+    }
+  }
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  UI HELPERS
+// ═══════════════════════════════════════════════════════════════
+function setThought(msg) {
+  window.lastThought = msg;
+  document.getElementById('thought-box').textContent = msg;
+}
+
+function setActiveCard(turn) {
+  const jarvisIsWhite = window.jarvisColor === 'white';
+  const jarvisTurn = (turn === 'w') === jarvisIsWhite;
+  document.getElementById('card-jarvis').classList.toggle('active', jarvisTurn);
+  document.getElementById('card-stockfish').classList.toggle('active', !jarvisTurn);
+}
+
+function updateMoveInfo(san, from, to) {
+  window.lastMove = san;
+  fromSq = from; toSq = to;
+  document.getElementById('move-text').textContent = san || '—';
+  if (san) window.moveHistory.push(san);
+  const histEl = document.getElementById('move-history');
+  const pairs = [];
+  for (let i = 0; i < window.moveHistory.length; i += 2) {
+    const n = Math.floor(i/2) + 1;
+    pairs.push(n + '. ' + window.moveHistory[i] + (window.moveHistory[i+1] ? ' ' + window.moveHistory[i+1] : ''));
+  }
+  histEl.textContent = pairs.join('  ');
+  histEl.scrollTop = histEl.scrollHeight;
+}
+
+function setupColorUI() {
+  const jBadge = document.getElementById('jarvis-badge');
+  const sBadge = document.getElementById('sf-badge');
+  jBadge.textContent  = window.jarvisColor === 'white' ? '♔ White' : '♚ Black';
+  jBadge.className    = 'player-color-badge ' + (window.jarvisColor === 'white' ? 'badge-white' : 'badge-black');
+  sBadge.textContent  = window.sfColor === 'white' ? '♔ White' : '♚ Black';
+  sBadge.className    = 'player-color-badge ' + (window.sfColor === 'white' ? 'badge-white' : 'badge-black');
+  document.getElementById('jarvis-score').textContent = 'Ready';
+  document.getElementById('sf-score').textContent     = 'Ready';
+}
+
+function showResult(text) {
+  const el = document.getElementById('game-result');
+  el.style.display = 'block';
+  el.textContent = text;
+  document.getElementById('jarvis-score').textContent = text;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  MOVE LOGIC — JARVIS (called from Python via _aiDecision)
+// ═══════════════════════════════════════════════════════════════
+window.makeJarvisMove = function(san) {
+  if (!window.gameActive || !window.chess) {
+    console.log('[Chessmate] makeJarvisMove called but game not active');
+    return false;
+  }
+  try {
+    const move = window.chess.move(san);
+    if (!move) {
+      console.log('[Chessmate] Invalid move:', san);
+      return false;
+    }
+    updateMoveInfo(move.san, move.from, move.to);
+    renderBoard();
+    setThought('J.A.R.V.I.S. played ' + move.san);
+    setActiveCard(window.chess.turn());
+    window.waitingForAI = false;
+    checkGameOver();
+    return true;
+  } catch(e) {
+    console.log('[Chessmate] Move error:', e);
+    return false;
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  MOVE LOGIC — STOCKFISH
+// ═══════════════════════════════════════════════════════════════
+let stockfish = null;
+let sfThinking = false;
+
+function initStockfish() {
+  try {
+    stockfish = new Worker(URL.createObjectURL(new Blob([
+      'importScripts("https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js")'
+    ], { type: 'text/javascript' })));
+  } catch(e) {
+    stockfish = typeof STOCKFISH !== 'undefined' ? STOCKFISH() : null;
+  }
+
+  if (!stockfish) {
+    setThought('Stockfish unavailable — using fallback');
+    return;
+  }
+
+  stockfish.onmessage = function(event) {
+    const line = typeof event === 'string' ? event : event.data;
+    if (!line) return;
+
+    if (line.startsWith('info depth')) {
+      const scoreMatch = line.match(/score (cp|mate) (-?\d+)/);
+      if (scoreMatch) {
+        const type = scoreMatch[1], val = parseInt(scoreMatch[2]);
+        const evalStr = type === 'mate'
+          ? (val > 0 ? 'Mate in ' + val : 'Mated in ' + Math.abs(val))
+          : 'Eval: ' + (val / 100).toFixed(2);
+        setThought('Stockfish thinking... ' + evalStr);
+      }
+    }
+
+    if (line.startsWith('bestmove')) {
+      sfThinking = false;
+      const parts = line.split(' ');
+      const uci = parts[1];
+      if (!uci || uci === '(none)') { checkGameOver(); return; }
+
+      try {
+        const from = uci.slice(0, 2), to = uci.slice(2, 4);
+        const promo = uci.length === 5 ? uci[4] : undefined;
+        const move = window.chess.move({ from, to, promotion: promo || 'q' });
+        if (!move) { checkGameOver(); return; }
+
+        updateMoveInfo(move.san, from, to);
+        renderBoard();
+        setThought('Stockfish played ' + move.san);
+        setActiveCard(window.chess.turn());
+        document.getElementById('sf-score').textContent = 'Last: ' + move.san;
+        window.waitingForAI = false;
+        checkGameOver();
+      } catch(e) {
+        setThought('Stockfish move error: ' + e.message);
+        window.waitingForAI = false;
+      }
+    }
+  };
+
+  stockfish.postMessage('uci');
+  stockfish.postMessage('setoption name Skill Level value 10');
+  stockfish.postMessage('isready');
+}
+
+window.triggerStockfishMove = function() {
+  if (!window.gameActive || !window.chess || sfThinking) return false;
+  if (window.chess.game_over()) { checkGameOver(); return false; }
+  sfThinking = true;
+  window.waitingForAI = true;
+  setThought('Stockfish is thinking...');
+
+  if (stockfish) {
+    stockfish.postMessage('position fen ' + window.chess.fen());
+    stockfish.postMessage('go movetime 1000');
+    return true;
+  } else {
+    // Fallback: random move
+    sfThinking = false;
+    const moves = window.chess.moves({ verbose: true });
+    if (!moves.length) { checkGameOver(); return false; }
+    const m = moves[Math.floor(Math.random() * moves.length)];
+    const result = window.chess.move(m.san);
+    updateMoveInfo(result.san, m.from, m.to);
+    renderBoard();
+    setThought('Stockfish (fallback) played ' + result.san);
+    setActiveCard(window.chess.turn());
+    window.waitingForAI = false;
+    checkGameOver();
+    return true;
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  GAME OVER CHECK
+// ═══════════════════════════════════════════════════════════════
+function checkGameOver() {
+  if (!window.chess || !window.chess.game_over()) return false;
+  window.gameActive = false;
+  let result = '½–½ Draw';
+  if (window.chess.in_checkmate()) {
+    const loser = window.chess.turn();
+    const loserName = (loser === 'w') === (window.jarvisColor === 'white') ? 'J.A.R.V.I.S.' : 'Stockfish';
+    const winnerName = loserName === 'J.A.R.V.I.S.' ? 'Stockfish' : 'J.A.R.V.I.S.';
+    result = winnerName + ' wins by checkmate!';
+  } else if (window.chess.in_stalemate()) {
+    result = 'Draw — Stalemate';
+  } else if (window.chess.in_threefold_repetition()) {
+    result = 'Draw — Threefold Repetition';
+  } else if (window.chess.insufficient_material()) {
+    result = 'Draw — Insufficient Material';
+  }
+  showResult(result);
+  setThought(result);
+  return true;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  GAME INIT
+// ═══════════════════════════════════════════════════════════════
+window.startNewGame = function() {
+  window.chess = new Chess();
+  window.lastMove = '';
+  window.lastThought = '';
+  window.moveHistory = [];
+  fromSq = null; toSq = null;
+  sfThinking = false;
+  window.waitingForAI = false;
+  document.getElementById('game-result').style.display = 'none';
+  document.getElementById('move-history').textContent = '';
+  document.getElementById('move-text').textContent = '—';
+
+  // Randomly assign colors each game
+  window.jarvisColor = Math.random() < 0.5 ? 'white' : 'black';
+  window.sfColor     = window.jarvisColor === 'white' ? 'black' : 'white';
+  window.gameActive  = true;
+
+  setupColorUI();
+  renderBoard();
+  setActiveCard('w');
+  setThought('New game — J.A.R.V.I.S. plays ' + window.jarvisColor.toUpperCase());
+  document.getElementById('loading-msg').style.display = 'none';
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════════════════
+window.addEventListener('load', function() {
+  initStockfish();
+  setTimeout(window.startNewGame, 1500);
+});
+</script>
+</body>
+</html>

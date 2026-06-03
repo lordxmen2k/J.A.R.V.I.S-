@@ -103,7 +103,7 @@ class ChessCommentaryEngine:
 # ══════════════════════════════════════════════════════════════════════════════
 
 class RelaxModeEngine:
-    ACTIVITIES = ["chess", "2048", "tetris", "fanfiction"]
+    ACTIVITIES = ["chess", "chessmate", "2048", "tetris", "fanfiction"]
 
     BROWSER_PATHS = [
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -213,6 +213,8 @@ class RelaxModeEngine:
         try:
             if activity == "fanfiction":
                 self._read_fanfiction()
+            elif activity == "chessmate":
+                self._run_chessmate()
             else:
                 self._run_game_subprocess(activity)
         except Exception as e:
@@ -240,6 +242,7 @@ class RelaxModeEngine:
 
         opening_lines = {
             "chess": "Starting a chess game against Grand Master Stockfish.",
+            "chessmate": "Starting Chessmate. I'm going to learn from every move.",
         }
         if activity in opening_lines:
             self._speak_safe(opening_lines[activity])
@@ -282,6 +285,146 @@ class RelaxModeEngine:
             except Exception:
                 pass
         stop_file.unlink(missing_ok=True)
+
+    def _run_chessmate(self) -> None:
+        """Chessmate — JARVIS plays turn-based chess against Stockfish, learns from every game."""
+        port = self._http_port
+        state_file = self._display_dir / "chessmate_state.json"
+        stop_file = self._display_dir / "chessmate.stop"
+        next_file = self._display_dir / "chessmate_next.txt"
+        runner = self.root / "modules" / "jarvis_chessmate_runner.py"
+        log_file = self._display_dir / "chessmate_runner.log"
+
+        # Clean up any stale files from previous sessions
+        stop_file.unlink(missing_ok=True)
+        state_file.unlink(missing_ok=True)
+        next_file.unlink(missing_ok=True)
+
+        # Start runner with logging to file so we can debug crashes
+        cmd = [sys.executable, str(runner), str(port), str(self.root)]
+        with open(log_file, "w", encoding="utf-8") as log_fh:
+            proc = subprocess.Popen(cmd, stdout=log_fh, stderr=subprocess.STDOUT)
+
+        # Import engine lazily
+        engine = None
+        try:
+            from modules.jarvis_chessmate_engine import ChessmateEngine
+            engine = ChessmateEngine(self._display_dir, search_depth=3)
+            print("  [Relax] Chessmate engine loaded.", flush=True)
+        except Exception as e:
+            print(f"  [Relax] Chessmate engine failed to load: {type(e).__name__}: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+
+        # Give runner time to initialize wrapper before polling
+        self._stop_event.wait(6.0)
+
+        poll_interval = 0.5
+        last_fen = ""
+        last_spoke_move = ""
+        game_over_handled = False
+        moves_made = 0
+
+        while not self._stop_event.is_set():
+            try:
+                if state_file.exists():
+                    state = json.loads(state_file.read_text(encoding="utf-8"))
+                    self._update_json("chessmate", state)
+
+                    fen = state.get("fen", "")
+                    turn = state.get("turn", "w")
+                    jarvis_color = state.get("jarvisColor", "white")
+                    is_jarvis_turn = (turn == "w" and jarvis_color == "white") or (turn == "b" and jarvis_color == "black")
+                    game_over = state.get("gameOver", False)
+                    last_move = state.get("lastMove", "")
+                    move_history = state.get("moveHistory", [])
+
+                    # Skip if board hasn't initialized yet
+                    if not fen:
+                        self._stop_event.wait(poll_interval)
+                        continue
+
+                    # Game over handling
+                    if game_over and not game_over_handled:
+                        result = state.get("lastThought", "Game over.")
+                        self._speak_safe(result)
+                        # Learn from the game
+                        if engine:
+                            try:
+                                pgn = " ".join(move_history)
+                                result_clean = "1-0" if "JARVIS wins" in result else "0-1" if "Stockfish wins" in result else "½-½"
+                                engine.learn_from_game(pgn, result_clean, jarvis_color)
+                            except Exception:
+                                pass
+                        game_over_handled = True
+                        # Wait 12 seconds before auto-restarting (or until user says stop)
+                        self._stop_event.wait(12.0)
+                        if not self._stop_event.is_set():
+                            try:
+                                next_file.write_text("restart", encoding="utf-8")
+                            except Exception:
+                                pass
+                        continue
+
+                    if not game_over:
+                        game_over_handled = False
+
+                    # Speak about Stockfish's move when it happens
+                    if last_move and last_move != last_spoke_move and is_jarvis_turn:
+                        self._speak_safe(f"Stockfish played {last_move}.")
+                        last_spoke_move = last_move
+
+                    # JARVIS's turn: think, speak, decide, write next file
+                    if is_jarvis_turn and not game_over and engine and not next_file.exists():
+                        san, thought = engine.decide_move(fen)
+                        legal_moves = state.get("legalMoves", [])
+                        # Validate: if engine move isn't legal, pick random legal
+                        if san and legal_moves and san not in legal_moves:
+                            print(f"  [Relax] Engine move '{san}' not legal, picking from {len(legal_moves)} legal moves", flush=True)
+                            import random
+                            san = random.choice(legal_moves)
+                            thought = f"I'll play {san}."
+                        if san:
+                            self._speak_safe(thought)
+                            try:
+                                next_file.write_text(san, encoding="utf-8")
+                            except Exception:
+                                pass
+                            last_spoke_move = san
+                            moves_made += 1
+
+                    # Stockfish's turn: trigger it
+                    if not is_jarvis_turn and not game_over and not next_file.exists():
+                        try:
+                            next_file.write_text("stockfish", encoding="utf-8")
+                        except Exception:
+                            pass
+
+                    last_fen = fen
+                else:
+                    # State file missing — runner may not have started yet
+                    if moves_made == 0:
+                        print("  [Relax] Chessmate waiting for runner state...", flush=True)
+
+                self._stop_event.wait(poll_interval)
+            except Exception as e:
+                print(f"  [Relax] Chessmate poll error: {e}", flush=True)
+                self._stop_event.wait(1.0)
+
+        # Cleanup
+        try:
+            stop_file.write_text("stop", encoding="utf-8")
+            proc.terminate()
+            proc.wait(timeout=3)
+        except Exception:
+            try:
+                proc.kill()
+                proc.wait(timeout=2)
+            except Exception:
+                pass
+        stop_file.unlink(missing_ok=True)
+        state_file.unlink(missing_ok=True)
+        next_file.unlink(missing_ok=True)
 
     def _read_fanfiction(self) -> None:
         files = list(self._fanfic_dir.glob("*.txt"))
