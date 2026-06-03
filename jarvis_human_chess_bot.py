@@ -356,8 +356,33 @@ def main():
         print("[Human Chess] Could not authenticate. Check your token.")
         sys.exit(1)
     if me.get("title") != "BOT":
-        print(f"[Human Chess] Account '{jarvis_bot_id}' is not a BOT account.")
-        print("  Upgrade it at: https://lichess.org/api#tag/Bot/operation/botAccountUpgrade")
+        print(f"[Human Chess] Account '{jarvis_bot_id}' is not a BOT account.", flush=True)
+        print("[Human Chess] Attempting auto-upgrade...", flush=True)
+        upgrade = requests.post(
+            f"{LICHESS_BASE}/api/bot/account/upgrade",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        if upgrade.ok:
+            print(f"[Human Chess] Upgrade accepted! Account is now a BOT.", flush=True)
+            print(f"[Human Chess] WARNING: This account can never play as a human again.", flush=True)
+            # Re-fetch to confirm
+            time.sleep(1)
+            me = requests.get(
+                f"{LICHESS_BASE}/api/account",
+                headers={"Authorization": f"Bearer {token}"},
+            ).json()
+        else:
+            print(f"[Human Chess] Auto-upgrade failed: {upgrade.status_code} {upgrade.text}", flush=True)
+            print(f"[Human Chess] You can upgrade manually via curl:", flush=True)
+            print(f"", flush=True)
+            print(f'  curl -X POST https://lichess.org/api/bot/account/upgrade \\', flush=True)
+            print(f'    -H "Authorization: Bearer {token}"', flush=True)
+            print(f"", flush=True)
+            print(f"[Human Chess] Or visit: https://lichess.org/api#tag/Bot/operation/botAccountUpgrade", flush=True)
+            sys.exit(1)
+    if me.get("title") != "BOT":
+        print(f"[Human Chess] Account '{jarvis_bot_id}' is still not a BOT account after upgrade attempt.")
+        print(f"[Human Chess] Please upgrade manually with the curl command above.")
         sys.exit(1)
 
     print(f"[Human Chess] Connected as BOT: {jarvis_bot_id}", flush=True)
