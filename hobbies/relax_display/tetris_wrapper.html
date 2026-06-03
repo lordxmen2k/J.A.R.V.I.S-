@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>JARVIS — Tetris</title>
+<style>
+body { margin: 0; padding: 0; background: #111; color: #fff; font-family: 'Segoe UI', sans-serif; text-align: center; }
+#game { width: 400px; height: 600px; margin: 20px auto; }
+#hud { margin-top: 10px; font-size: 18px; color: #0f0; }
+</style>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="../games/tetris2/dist/blockrain.jquery.min.js"></script>
+<link rel="stylesheet" href="../games/tetris2/dist/blockrain.css">
+</head>
+<body>
+<h1>🎮 JARVIS is playing Tetris</h1>
+<div id="game"></div>
+<div id="hud">Score: <span id="score">0</span> | Lines: <span id="lines">0</span></div>
+<script>
+$(function() {
+  var $game = $('#game');
+  $game.blockrain({
+    autoplay: true,
+    autoplayRestart: true,
+    speed: 20,
+    theme: 'candy',
+    onGameOver: function(score) {
+      console.log('Game Over! Score: ' + score);
+    },
+    onLine: function(lines, scoreIncrement, score) {
+      window._tetris_lastScore = score;
+      window._tetris_lastLines = lines;
+      $('#score').text(score);
+    }
+  });
+  window._tetris_score = 0;
+  window._tetris_lines = 0;
+  setInterval(function() {
+    var score = $game.data('aerolab-blockrain') ? $game.data('aerolab-blockrain')._filled.score : 0;
+    window._tetris_score = score;
+    $('#score').text(score);
+  }, 500);
+});
+</script>
+</body>
+</html>
