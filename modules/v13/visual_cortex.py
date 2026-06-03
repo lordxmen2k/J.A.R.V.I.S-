@@ -24,6 +24,20 @@ try:
 except ImportError:
     _HAS_VISION = False
 
+# Lazy cv2 import for camera intelligence
+try:
+    import cv2
+    _HAS_CV2 = True
+except ImportError:
+    _HAS_CV2 = False
+
+# NumPy is usually pulled in by cv2, but guard just in case
+try:
+    import numpy as np
+    _HAS_NUMPY = True
+except ImportError:
+    _HAS_NUMPY = False
+
 
 class VisualCortex:
     """
@@ -49,6 +63,7 @@ class VisualCortex:
         self.screenshot_dir = screenshot_dir or Path("outputs/screenshots")
         self.screenshot_dir.mkdir(parents=True, exist_ok=True)
         self._screen_reader = ScreenReader() if _HAS_VISION else None
+        self.camera_intel = CameraIntelligence()
 
     def available(self) -> bool:
         return self._screen_reader is not None
@@ -234,10 +249,227 @@ class VisualCortex:
         return f"I can see: '{summary[:300]}'"
 
 
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Camera Intelligence (Section 5.2)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+class CameraIntelligence:
+    """
+    Lightweight camera/gesture/face/object analysis.
+    Works with or without OpenCV — degrades gracefully.
+    """
+
+    def __init__(self):
+        self._cascade = None
+        self._prev_gray = None
+        self._motion_history: list[tuple[float, float]] = []
+
+    # ── Helpers ────────────────────────────────────────────────────────────────
+
+    def _to_array(self, frame: Any) -> Any:
+        """Normalise frame to a numpy ndarray (HWC, BGR/RGB or grey)."""
+        if not _HAS_NUMPY:
+            raise RuntimeError("Camera intelligence requires NumPy.")
+
+        if isinstance(frame, str | Path):
+            if _HAS_CV2:
+                arr = cv2.imread(str(frame))
+                if arr is None:
+                    raise ValueError(f"Could not load image from {frame}")
+                return arr
+            else:
+                raise RuntimeError("Camera intelligence requires OpenCV to load image paths.")
+
+        # PIL Image
+        if hasattr(frame, "convert"):
+            import numpy as np
+            return np.array(frame)
+
+        # Already ndarray
+        if hasattr(frame, "shape"):
+            return frame
+
+        raise TypeError(f"Unsupported frame type: {type(frame)}")
+
+    def _to_gray(self, arr: Any) -> Any:
+        """Convert ndarray to single-channel greyscale."""
+        if _HAS_CV2:
+            if len(arr.shape) == 3 and arr.shape[2] == 3:
+                return cv2.cvtColor(arr, cv2.COLOR_BGR2GRAY)
+            if len(arr.shape) == 3 and arr.shape[2] == 4:
+                return cv2.cvtColor(arr, cv2.COLOR_BGRA2GRAY)
+        # Pure numpy fallback (rough luminance)
+        if len(arr.shape) == 3:
+            return arr[:, :, :3].dot([0.2989, 0.5870, 0.1140]).astype(arr.dtype)
+        return arr
+
+    def _resize(self, arr: Any, width: int, height: int) -> Any:
+        if _HAS_CV2:
+            return cv2.resize(arr, (width, height))
+        # Very naive numpy downsample — enough for heuristics
+        from math import floor
+        h, w = arr.shape[:2]
+        y_steps = [floor(h * i / height) for i in range(height)]
+        x_steps = [floor(w * i / width) for i in range(width)]
+        return arr[np.ix_(y_steps, x_steps)] if arr.ndim == 2 else arr[np.ix_(y_steps, x_steps, range(arr.shape[2]))]
+
+    # ── Public API ─────────────────────────────────────────────────────────────
+
+    def available(self) -> bool:
+        return _HAS_CV2 and _HAS_NUMPY
+
+    def detect_face(self, frame: Any) -> dict:
+        """
+        Detect faces in *frame*.
+        Returns {"faces": [{"x", "y", "w", "h"}], "count": int}
+        """
+        if not self.available():
+            return {"error": "Camera intelligence requires OpenCV", "faces": [], "count": 0}
+
+        try:
+            arr = self._to_array(frame)
+        except Exception as exc:
+            return {"error": str(exc), "faces": [], "count": 0}
+
+        gray = self._to_gray(arr)
+
+        # Lazy-load Haar cascade once
+        if self._cascade is None:
+            cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+            self._cascade = cv2.CascadeClassifier(cascade_path)
+
+        faces = self._cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=4, minSize=(48, 48))
+        results = []
+        for (x, y, w, h) in faces:
+            results.append({"x": int(x), "y": int(y), "w": int(w), "h": int(h)})
+        return {"faces": results, "count": len(results)}
+
+    def detect_gesture(self, frame: Any) -> dict:
+        """
+        Detect simple gestures: wave, thumbs_up, point.
+        Returns {"gesture": str|None, "confidence": str}
+        """
+        if not self.available():
+            return {"gesture": None, "confidence": "low", "error": "Camera intelligence requires OpenCV"}
+
+        try:
+            arr = self._to_array(frame)
+        except Exception as exc:
+            return {"gesture": None, "confidence": "low", "error": str(exc)}
+
+        gray = self._to_gray(arr)
+        gray = self._resize(gray, 320, 240)
+
+        # --- Frame differencing for motion -----------------------------------
+        if self._prev_gray is not None:
+            diff = cv2.absdiff(self._prev_gray, gray) if _HAS_CV2 else np.abs(self._prev_gray.astype(np.int16) - gray.astype(np.int16)).astype(np.uint8)
+            _, thresh = cv2.threshold(diff, 25, 255, cv2.THRESH_BINARY) if _HAS_CV2 else (None, (diff > 25).astype(np.uint8) * 255)
+            contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE) if _HAS_CV2 else ([], None)
+
+            motion_centroids = []
+            for cnt in contours:
+                area = cv2.contourArea(cnt) if _HAS_CV2 else len(cnt)
+                if area > 300:
+                    M = cv2.moments(cnt)
+                    if M["m00"] != 0:
+                        cx = int(M["m10"] / M["m00"])
+                        cy = int(M["m01"] / M["m00"])
+                        motion_centroids.append((cx, cy, area))
+
+            # Update history
+            if motion_centroids:
+                avg_cx = sum(c[0] for c in motion_centroids) / len(motion_centroids)
+                avg_cy = sum(c[1] for c in motion_centroids) / len(motion_centroids)
+                self._motion_history.append((avg_cx, avg_cy))
+                if len(self._motion_history) > 10:
+                    self._motion_history.pop(0)
+
+                # Gesture heuristics -----------------------------------------
+                # WAVE: horizontal oscillation
+                if len(self._motion_history) >= 4:
+                    xs = [p[0] for p in self._motion_history]
+                    dxs = [xs[i] - xs[i - 1] for i in range(1, len(xs))]
+                    direction_changes = sum(1 for i in range(1, len(dxs)) if dxs[i] * dxs[i - 1] < 0)
+                    if direction_changes >= 2 and max(xs) - min(xs) > 60:
+                        self._prev_gray = gray.copy()
+                        return {"gesture": "wave", "confidence": "medium", "note": "Horizontal oscillation detected"}
+
+                # POINT / THUMBS_UP via contour shape in the most recent frame
+                # Use the largest contour
+                largest = max(contours, key=lambda c: cv2.contourArea(c) if _HAS_CV2 else len(c))
+                x, y, w, h = cv2.boundingRect(largest) if _HAS_CV2 else (0, 0, 10, 10)
+                aspect = h / w if w > 0 else 1.0
+                # Simple region-of-interest check: upper half = thumbs, side = point
+                if aspect > 1.4 and y < gray.shape[0] * 0.5:
+                    self._prev_gray = gray.copy()
+                    return {"gesture": "thumbs_up", "confidence": "low", "note": "Vertical shape in upper frame"}
+                if aspect > 1.2 and x > gray.shape[1] * 0.6:
+                    self._prev_gray = gray.copy()
+                    return {"gesture": "point", "confidence": "low", "note": "Extended shape on right side"}
+
+        self._prev_gray = gray.copy()
+        return {"gesture": None, "confidence": "low", "note": "No clear gesture detected"}
+
+    def detect_object(self, frame: Any, object_name: str) -> dict:
+        """
+        Lightweight object detection stub.
+        Uses colour/blob heuristics + template-match fallback.
+        Returns {"found": bool, "locations": [{"x", "y", "w", "h"}], "method": str}
+        """
+        if not self.available():
+            return {"found": False, "error": "Camera intelligence requires OpenCV", "locations": [], "method": "none"}
+
+        try:
+            arr = self._to_array(frame)
+        except Exception as exc:
+            return {"found": False, "error": str(exc), "locations": [], "method": "none"}
+
+        gray = self._to_gray(arr)
+        locations = []
+        method = "unknown"
+
+        # Colour heuristic for common items
+        lowered = object_name.lower()
+        if "key" in lowered or "keys" in lowered:
+            method = "blob+colour"
+            # Keys are often metallic — look for bright saturated blobs in grey
+            _, thresh = cv2.threshold(gray, 180, 255, cv2.THRESH_BINARY)
+            contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            for cnt in contours:
+                area = cv2.contourArea(cnt)
+                if 200 < area < 3000:
+                    x, y, w, h = cv2.boundingRect(cnt)
+                    locations.append({"x": int(x), "y": int(y), "w": int(w), "h": int(h)})
+
+        elif "phone" in lowered or "remote" in lowered:
+            method = "rectangle"
+            # Dark rectangular blobs
+            _, thresh = cv2.threshold(gray, 80, 255, cv2.THRESH_BINARY_INV)
+            contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            for cnt in contours:
+                x, y, w, h = cv2.boundingRect(cnt)
+                if 2000 < w * h < 40000 and 1.2 < (h / w) < 3.0:
+                    locations.append({"x": int(x), "y": int(y), "w": int(w), "h": int(h)})
+
+        else:
+            # Generic bright-blob fallback
+            method = "blob"
+            _, thresh = cv2.threshold(gray, 150, 255, cv2.THRESH_BINARY)
+            contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            for cnt in contours:
+                area = cv2.contourArea(cnt)
+                if 500 < area < 10000:
+                    x, y, w, h = cv2.boundingRect(cnt)
+                    locations.append({"x": int(x), "y": int(y), "w": int(w), "h": int(h)})
+
+        return {"found": bool(locations), "locations": locations, "method": method}
+
+
 # ── Smoke test ─────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     vc = VisualCortex()
-    print(f"Available: {vc.available()}")
+    print(f"VisualCortex available: {vc.available()}")
+    print(f"CameraIntelligence available: {vc.camera_intel.available()}")
 
     # Test text-based analysis (no actual screenshot needed)
     test_scam = "URGENT: Your account has been suspended. Click here to verify immediately."
@@ -251,3 +483,35 @@ NameError: name 'user_password' is not defined"""
 
     test_chart = "Q1: $12,340\nQ2: $15,600\nQ3: $14,200\nQ4: $18,900"
     print(f"\nChart analysis:\n{vc._analyze_chart(test_chart)}")
+
+    # Camera smoke tests
+    print("\n--- CameraIntelligence smoke tests ---")
+    ci = vc.camera_intel
+
+    # 1. Graceful degradation when cv2 missing
+    if not ci.available():
+        print("OpenCV not installed — verifying graceful degradation:")
+        print(ci.detect_face(None))
+        print(ci.detect_gesture(None))
+        print(ci.detect_object(None, "keys"))
+    else:
+        print("OpenCV is available — testing with synthetic frames:")
+        import numpy as np
+        # Synthetic black frame
+        black = np.zeros((240, 320, 3), dtype=np.uint8)
+        print("Face on black frame:", ci.detect_face(black))
+        print("Gesture on black frame:", ci.detect_gesture(black))
+        print("Object on black frame:", ci.detect_object(black, "keys"))
+
+        # Synthetic bright frame (big white blob)
+        white = np.ones((240, 320, 3), dtype=np.uint8) * 255
+        print("Object on white frame:", ci.detect_object(white, "keys"))
+
+        # Wave gesture simulation via horizontal motion
+        ci2 = CameraIntelligence()
+        for i in range(12):
+            img = np.zeros((240, 320, 3), dtype=np.uint8)
+            x = 100 + (i % 4) * 40
+            cv2.circle(img, (x, 120), 20, (255, 255, 255), -1)
+            result = ci2.detect_gesture(img)
+        print("Simulated wave gesture:", result)

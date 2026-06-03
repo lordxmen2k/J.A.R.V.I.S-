@@ -3,9 +3,9 @@
 JARVIS v13 — Data Bridge
 ═══════════════════════════════════════════════════════════════════════════════
 Ingests live data feeds, filters for relevance to the user,
-andsurfaces only what matters via proactive alerts.
+and surfaces only what matters via proactive alerts.
 
-Feeds: News, Crypto, Sports, Traffic, Flights, GitHub, RSS/Reddit
+Feeds: News, Crypto, Sports, Weather, Traffic, GitHub, RSS/Reddit
 No raw dumping — JARVIS curates based on user profile.
 """
 
@@ -18,10 +18,26 @@ from typing import Any, Callable
 
 import requests
 
+try:
+    import feedparser
+    _HAS_FEEDPARSER = True
+except Exception:
+    _HAS_FEEDPARSER = False
+
 
 class DataBridge:
     """
     Live data ingestion with user-relevance filtering.
+
+    Feeds:
+        - news_headlines() — NewsAPI + DuckDuckGo fallback
+        - crypto_prices() — CoinGecko
+        - sports_scores() — ESPN NFL
+        - weather_current() — Open-Meteo
+        - traffic_conditions() — TomTom Traffic + local JSON fallback
+        - github_activity() — GitHub REST API (public repos)
+        - rss_reddit() — RSS/Reddit via feedparser or requests+ET
+
     All heavy dependencies are optional.
     """
 
@@ -44,6 +60,7 @@ class DataBridge:
         url: str,
         parser: Callable[[dict | str], list[dict]],
         poll_interval: float = 300.0,
+        extra_headers: dict[str, str] | None = None,
     ) -> list[dict]:
         """
         Fetch data from a source, with caching and rate limiting.
@@ -56,8 +73,12 @@ class DataBridge:
 
         self._last_poll[source] = now
 
+        headers = {"User-Agent": "JARVIS-v13/1.0"}
+        if extra_headers:
+            headers.update(extra_headers)
+
         try:
-            resp = requests.get(url, timeout=15, headers={"User-Agent": "JARVIS-v13/1.0"})
+            resp = requests.get(url, timeout=15, headers=headers)
             resp.raise_for_status()
             data = resp.json() if resp.headers.get("content-type", "").startswith("application/json") else resp.text
             items = parser(data)
@@ -284,6 +305,187 @@ class DataBridge:
         results = self.fetch(source_key, url, parser, poll_interval=600)
         return results[0] if results else None
 
+    def traffic_conditions(self, city: str | None = None) -> list[dict]:
+        """
+        Fetch traffic incidents via TomTom Traffic API.
+        Falls back to a local JSON cache if no API key.
+        """
+        city = city or self.profile.get("location", "New York")
+        coords = self._resolve_coords(city)
+        if coords is None:
+            coords = (40.71, -74.01)
+        lat, lon = coords
+
+        api_key = self.profile.get("tomtom_api_key", "")
+        if api_key:
+            delta = 0.08
+            bbox = f"{lon - delta},{lat - delta},{lon + delta},{lat + delta}"
+            url = (
+                f"https://api.tomtom.com/traffic/services/5/incidentDetails"
+                f"?key={api_key}&bbox={bbox}"
+                f"&fields={{incidents{{type,geometry{{type,coordinates}},properties{{iconCategory,description,from,to,length}}}}}}"
+                f"&language=en-US&timeValidityFilter=present"
+            )
+
+            def parser(data):
+                incidents = []
+                for inc in data.get("incidents", []):
+                    props = inc.get("properties", {})
+                    incidents.append({
+                        "type": "incident",
+                        "category": props.get("iconCategory"),
+                        "description": props.get("description"),
+                        "from": props.get("from"),
+                        "to": props.get("to"),
+                        "length": props.get("length"),
+                        "city": city,
+                    })
+                return incidents
+
+            return self.fetch("traffic", url, parser, poll_interval=300)
+
+        # Fallback: local JSON cache
+        cache_file = self.cache_dir / "traffic_fallback.json"
+        if cache_file.exists():
+            try:
+                with open(cache_file, "r", encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception as e:
+                print(f"  [DataBridge] traffic fallback read failed: {e}", flush=True)
+        return []
+
+    def github_activity(self, max_repos: int = 3) -> list[dict]:
+        """
+        Fetch recent commits from watched repos via GitHub REST API.
+        No authentication required for public repos.
+        """
+        username = self.profile.get("github_username", "")
+        if not username:
+            return []
+
+        def parser(data):
+            repos = []
+            for repo in data:
+                repos.append({
+                    "owner": repo.get("owner", {}).get("login"),
+                    "name": repo.get("name"),
+                    "full_name": repo.get("full_name"),
+                })
+            return repos
+
+        watched = self.fetch(
+            "github_watched",
+            f"https://api.github.com/users/{username}/subscriptions?per_page={max_repos}",
+            parser,
+            poll_interval=600,
+        )
+
+        activity = []
+        for repo in watched[:max_repos]:
+            owner = repo.get("owner")
+            name = repo.get("name")
+            if not owner or not name:
+                continue
+
+            def make_commit_parser(full_name: str):
+                def commit_parser(data):
+                    commits = []
+                    for commit in data:
+                        c = commit.get("commit", {})
+                        commits.append({
+                            "repo": full_name,
+                            "message": c.get("message", "").split("\n")[0],
+                            "author": c.get("author", {}).get("name"),
+                            "date": c.get("author", {}).get("date"),
+                            "url": commit.get("html_url"),
+                            "type": "commit",
+                        })
+                    return commits
+                return commit_parser
+
+            commits = self.fetch(
+                f"github_commits_{owner}_{name}",
+                f"https://api.github.com/repos/{owner}/{name}/commits?per_page=2",
+                make_commit_parser(repo["full_name"]),
+                poll_interval=600,
+            )
+            activity.extend(commits)
+
+        return activity
+
+    def rss_reddit(self, limit: int = 5) -> list[dict]:
+        """
+        Fetch RSS feeds (Reddit or generic) from user profile.
+        Uses feedparser if available, else requests + xml.etree.ElementTree.
+        """
+        feeds = self.profile.get("rss_feeds", [])
+        subreddits = self.profile.get("reddit_subreddits", [])
+        all_feeds = list(feeds)
+
+        for sub in subreddits:
+            all_feeds.append(f"https://www.reddit.com/r/{sub}/.rss")
+
+        if not all_feeds:
+            return []
+
+        entries = []
+        for feed_url in all_feeds:
+            source_key = f"rss_{feed_url.replace('/', '_').replace(':', '')}"
+
+            if _HAS_FEEDPARSER:
+                def parser(text):
+                    parsed = feedparser.parse(text)
+                    return [
+                        {
+                            "title": entry.get("title", ""),
+                            "link": entry.get("link", ""),
+                            "source": parsed.feed.get("title", feed_url),
+                        }
+                        for entry in parsed.entries[:limit]
+                    ]
+            else:
+                def parser(text):
+                    import xml.etree.ElementTree as ET
+                    root = ET.fromstring(text)
+                    items = []
+                    # RSS 2.0
+                    channel = root.find("channel")
+                    if channel is not None:
+                        for item in channel.findall("item")[:limit]:
+                            title = item.findtext("title", default="")
+                            link = item.findtext("link", default="")
+                            items.append({"title": title, "link": link, "source": feed_url})
+                    else:
+                        # Atom (Reddit)
+                        ns = {"atom": "http://www.w3.org/2005/Atom"}
+                        for entry in root.findall("atom:entry", ns)[:limit]:
+                            title = entry.findtext("atom:title", default="", namespaces=ns)
+                            link_elem = entry.find("atom:link", ns)
+                            link = link_elem.get("href", "") if link_elem is not None else ""
+                            items.append({"title": title, "link": link, "source": feed_url})
+                    return items
+
+            result = self.fetch(
+                source_key,
+                feed_url,
+                parser,
+                poll_interval=300,
+                extra_headers={"User-Agent": "JARVIS-v13/1.0 RSS Reader"},
+            )
+            entries.extend(result)
+
+        # Deduplicate by link
+        seen = set()
+        unique = []
+        for e in entries:
+            key = e.get("link") or e.get("title")
+            if key and key not in seen:
+                seen.add(key)
+                unique.append(e)
+                if len(unique) >= limit:
+                    break
+        return unique
+
     # ── Proactive alerts ────────────────────────────────────────────────────────
 
     def check_alerts(self) -> list[str]:
@@ -311,6 +513,11 @@ class DataBridge:
         elif weather and weather.get("temperature", 20) < -10:
             alerts.append(f"❄️ Cold alert: {weather['temperature']}°C. Bundle up.")
 
+        # Traffic alert
+        traffic = self.traffic_conditions()
+        if traffic:
+            alerts.append(f"🚗 Traffic: {len(traffic)} incident(s) reported near your area.")
+
         return alerts
 
     def get_briefing(self) -> str:
@@ -323,6 +530,11 @@ class DataBridge:
             city_name = w.get('city', 'your location')
             parts.append(f"Weather in {city_name}: {w['temperature']}°C, wind {w['wind_speed']} km/h.")
 
+        # Traffic
+        traffic = self.traffic_conditions()
+        if traffic:
+            parts.append(f"Traffic: {len(traffic)} incident(s) near your area.")
+
         # Crypto
         crypto = self.crypto_prices()
         if crypto:
@@ -334,6 +546,17 @@ class DataBridge:
         if games:
             g = games[0]
             parts.append(f"Sports: {g['away']} {g['away_score']} vs {g['home']} {g['home_score']} — {g['status']}.")
+
+        # GitHub
+        github = self.github_activity()
+        if github:
+            latest = github[0]
+            parts.append(f"GitHub: latest {latest['type']} to '{latest['repo']}' — '{latest['message']}'.")
+
+        # RSS/Reddit
+        rss = self.rss_reddit(limit=2)
+        if rss:
+            parts.append(f"Feed: '{rss[0]['title']}' from {rss[0]['source']}.")
 
         # News
         news = self.news_headlines(limit=2)
