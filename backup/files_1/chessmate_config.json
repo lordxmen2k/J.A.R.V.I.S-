@@ -1,0 +1,10 @@
+{
+  "search_depth": 4,
+  "lichess_token": "YOUR_LICHESS_API_TOKEN_HERE",
+  "lichess_mode": false,
+  "lichess_accept_rated": true,
+  "lichess_accept_casual": true,
+  "lichess_time_controls": ["bullet", "blitz", "rapid"],
+  "lichess_max_concurrent": 1,
+  "movetime_ms": 1500
+}

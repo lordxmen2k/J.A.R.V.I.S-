@@ -226,5 +226,11 @@
     "move_uci": "b8h8",
     "better_move": "e7f7",
     "reason": "Blunder: lost 102419 cp vs best"
+  },
+  {
+    "fen": "1rr2q1k/pppb2p1/5PRp/2Pp4/3P1Q1R/3BP3/P2BK3/8 b",
+    "move_uci": "d7g4",
+    "better_move": "g7f6",
+    "reason": "Blunder: lost 280 cp vs best"
   }
 ]

@@ -70,6 +70,12 @@ try:
 except ImportError:
     _HAS_PROJECT = False
 
+try:
+    from modules.v13.human_chess import HumanChessManager
+    _HAS_HUMAN_CHESS = True
+except ImportError:
+    _HAS_HUMAN_CHESS = False
+
 
 class SemanticWorkingMemory:
     """
@@ -203,6 +209,8 @@ class CognitiveOrchestrator:
         "project_status": "project",
         "generate_drills": "project",
         "reflect": "reflect",
+        # Human Chess (v13 standalone — completely separate from v12 relax mode)
+        "human_chess": "act",
     }
 
     def __init__(
@@ -230,6 +238,7 @@ class CognitiveOrchestrator:
             knowledge_lookup=self._vault_lookup if knowledge_vault else None,
         ) if _HAS_REFLECTION else None
         self.project_forge = ProjectForge() if _HAS_PROJECT else None
+        self.human_chess = HumanChessManager(Path(".")) if _HAS_HUMAN_CHESS else None
 
     # ── Main entry point ───────────────────────────────────────────────────────
 
@@ -433,6 +442,14 @@ class CognitiveOrchestrator:
             drills = self.project_forge.generate_drills("latest")
             drill_names = ", ".join(d["type"] for d in drills[:4])
             return f"Generated {len(drills)} drills: {drill_names}. Good luck, sir."
+
+        # Human Chess (v13 standalone)
+        if intent == "human_chess" and self.human_chess:
+            q = query.lower().strip()
+            stop_words = ("stop", "end", "quit", "shut down", "close")
+            if any(w in q for w in stop_words):
+                return self.human_chess.stop()
+            return self.human_chess.start()
 
         # Fallback
         return self.ghost_respond(query) + " (Action mode unavailable for this intent.)"

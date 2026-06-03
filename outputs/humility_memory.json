@@ -1,0 +1,61 @@
+[
+  {
+    "timestamp": 1780526689.3776612,
+    "query": "test geography",
+    "bad_claims": [
+      {
+        "text": "The Earth is flat according to some ancient myths, but modern science disagrees",
+        "status": "contradicted",
+        "confidence": 0.92
+      },
+      {
+        "text": "The Great Wall of China is over 13,000 miles long and was built over many centuries",
+        "status": "tentative",
+        "confidence": 0.0
+      },
+      {
+        "text": "13,000 miles",
+        "status": "tentative",
+        "confidence": 0.0
+      },
+      {
+        "text": "Seine River",
+        "status": "tentative",
+        "confidence": 0.0
+      }
+    ],
+    "action": "self_corrected"
+  },
+  {
+    "timestamp": 1780526689.383661,
+    "query": "test unchecked",
+    "bad_claims": [
+      {
+        "text": "Paris is the capital of France, a beautiful city on the Seine River",
+        "status": "unchecked",
+        "confidence": 0.0
+      },
+      {
+        "text": "The Earth is flat according to some ancient myths, but modern science disagrees",
+        "status": "unchecked",
+        "confidence": 0.0
+      },
+      {
+        "text": "The Great Wall of China is over 13,000 miles long and was built over many centuries",
+        "status": "unchecked",
+        "confidence": 0.0
+      },
+      {
+        "text": "13,000 miles",
+        "status": "unchecked",
+        "confidence": 0.0
+      },
+      {
+        "text": "Seine River",
+        "status": "unchecked",
+        "confidence": 0.0
+      }
+    ],
+    "action": "self_corrected"
+  }
+]

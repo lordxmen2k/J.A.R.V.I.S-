@@ -1,0 +1,8 @@
+To: client@example.com
+Subject: Re: Project Update
+
+Hi,
+
+The report is ready.
+
+Best regards

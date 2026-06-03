@@ -77,6 +77,8 @@ class GhostChatV13(v12_module.GhostChat):
         # Phase 5 — Project + Reflection
         "create_project", "check_in_project", "project_status",
         "generate_drills", "reflect",
+        # Human Chess (v13 standalone)
+        "human_chess",
     })
 
     def __init__(self):
@@ -96,7 +98,25 @@ class GhostChatV13(v12_module.GhostChat):
                 print(f"  [v13] Orchestrator init failed: {e}", flush=True)
 
     def _detect_intent_for_orchestrator(self, text: str) -> str:
-        """Bridge v12's intent detection to the orchestrator."""
+        """Bridge v12's intent detection to the orchestrator.
+        v13 exclusive intents are detected first so v12 never sees them."""
+        t = text.lower().strip()
+
+        # Human Chess (v13 standalone — completely separate from v12 relax mode)
+        _HC_START = (
+            "human chess", "play human chess", "start human chess",
+            "launch human chess", "begin human chess", "lichess bot",
+            "play on lichess", "start lichess",
+        )
+        _HC_STOP = (
+            "stop human chess", "end human chess", "quit human chess",
+            "shut down human chess", "close human chess",
+        )
+        if any(p in t for p in _HC_STOP):
+            return "human_chess"
+        if any(p in t for p in _HC_START):
+            return "human_chess"
+
         result = _detect_intent(text)
         if isinstance(result, dict):
             return result.get("intent", "chat")

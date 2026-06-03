@@ -5428,6 +5428,58 @@
         "threshold_pct": 5.0
       },
       "timestamp": "2026-06-03T12:56:27.275362"
+    },
+    {
+      "ticker": "MSTR",
+      "alert_type": "price_drop",
+      "headline": "MSTR dropped 7.01% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 126.54499816894531,
+        "prev_close": 136.0800018310547,
+        "change_pct": -7.01,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T19:23:22.996825"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 6.19% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 163.22000122070312,
+        "prev_close": 173.99000549316406,
+        "change_pct": -6.19,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T19:23:23.079336"
+    },
+    {
+      "ticker": "MSTR",
+      "alert_type": "price_drop",
+      "headline": "MSTR dropped 7.01% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 126.54499816894531,
+        "prev_close": 136.0800018310547,
+        "change_pct": -7.01,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T19:23:23.169170"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 6.19% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 163.22000122070312,
+        "prev_close": 173.99000549316406,
+        "change_pct": -6.19,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-03T19:23:23.188170"
     }
   ]
 }

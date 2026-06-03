@@ -1,0 +1,6 @@
+# JARVIS Secrets — never commit tokens or credentials
+hobbies/human_chess/human_chess_config.json
+config/communication.json
+*.token
+*.key
+.env
