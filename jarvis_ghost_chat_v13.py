@@ -103,19 +103,30 @@ class GhostChatV13(v12_module.GhostChat):
         t = text.lower().strip()
 
         # Human Chess (v13 standalone — completely separate from v12 relax mode)
+        _HC_STOP = (
+            "stop human chess", "end human chess", "quit human chess",
+            "shut down human chess", "close human chess",
+        )
         _HC_START = (
             "human chess", "play human chess", "start human chess",
             "launch human chess", "begin human chess", "lichess bot",
             "play on lichess", "start lichess",
         )
-        _HC_STOP = (
-            "stop human chess", "end human chess", "quit human chess",
-            "shut down human chess", "close human chess",
-        )
         if any(p in t for p in _HC_STOP):
             return "human_chess"
         if any(p in t for p in _HC_START):
             return "human_chess"
+
+        # Wake phrases also stop Human Chess if it's currently running
+        if (self._orchestrator and self._orchestrator.human_chess and
+                self._orchestrator.human_chess.is_running()):
+            wake_phrases = [
+                "hey jarvis", "jarvis", "wake up", "back to work",
+                "i need you", "time to work", "stop playing",
+                "return to work", "i'm back", "im back",
+            ]
+            if any(p in t for p in wake_phrases):
+                return "human_chess"
 
         result = _detect_intent(text)
         if isinstance(result, dict):

@@ -445,9 +445,7 @@ class CognitiveOrchestrator:
 
         # Human Chess (v13 standalone)
         if intent == "human_chess" and self.human_chess:
-            q = query.lower().strip()
-            stop_words = ("stop", "end", "quit", "shut down", "close")
-            if any(w in q for w in stop_words):
+            if self.human_chess.is_running():
                 return self.human_chess.stop()
             return self.human_chess.start()
 
