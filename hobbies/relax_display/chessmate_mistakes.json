@@ -1,0 +1,20 @@
+[
+  {
+    "fen": "1rb1k2r/ppppnppB/8/4P3/1nPP1P2/5N2/P1PQ1K2/R6R b",
+    "move_uci": "a7a5",
+    "better_move": "b4c6",
+    "reason": "Blunder: lost 305 cp vs best"
+  },
+  {
+    "fen": "1rb1k2r/1pp2pQB/n1n5/p2pPP2/2PP4/P4N2/2P2K2/R6R b",
+    "move_uci": "h8f8",
+    "better_move": "h8h7",
+    "reason": "Blunder: lost 305 cp vs best"
+  },
+  {
+    "fen": "1rb1kr2/1pp2pQB/n1n1P3/p2p1P2/2PP4/P4N2/2P2K2/R6R b",
+    "move_uci": "d5c4",
+    "better_move": "e8d8",
+    "reason": "Blunder: lost 255 cp vs best"
+  }
+]

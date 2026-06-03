@@ -106,7 +106,8 @@ class ChessmateEngine:
     def __init__(self, data_dir: Path, search_depth: int = 3):
         self.data_dir = Path(data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
-        self.search_depth = search_depth
+        self.config = self._load_json("chessmate_config.json", {"search_depth": search_depth})
+        self.search_depth = self.config.get("search_depth", search_depth)
         self.openings = self._load_json("chessmate_openings.json", {})
         self.mistakes = self._load_json("chessmate_mistakes.json", [])
         self.games_played = 0
@@ -304,7 +305,17 @@ class ChessmateEngine:
         elif move.to_square in [chess.D4, chess.E4, chess.D5, chess.E5]:
             thoughts.append(f"{san}. Seizing the center. Classic and strong.")
         elif board.fullmove_number <= 5:
-            thoughts.append(f"{san}. Developing my pieces in the opening.")
+            # Piece-specific opening commentary for variety
+            piece_map = {'N': 'knight', 'B': 'bishop', 'R': 'rook', 'Q': 'queen', 'K': 'king'}
+            piece = piece_map.get(san[0], 'piece') if san else 'piece'
+            opening_thoughts = [
+                f"{san}. Bringing out my {piece} to an active square.",
+                f"{san}. Developing my {piece} — piece activity is key.",
+                f"{san}. Getting my {piece} into the game early.",
+                f"{san}. Following opening principles with the {piece}.",
+                f"{san}. A solid developing move for the {piece}.",
+            ]
+            thoughts.append(random.choice(opening_thoughts))
         else:
             thoughts.append(f"{san}. This improves my position.")
 
@@ -323,35 +334,108 @@ class ChessmateEngine:
 
         return base
 
-    def learn_from_game(self, pgn: str, result: str, jarvis_color: str):
-        """Record game and update opening book / mistakes."""
+    def learn_from_game(self, move_history: list[str], result: str, jarvis_color: str):
+        """Record game and update opening book / mistakes / depth."""
         self.games_played += 1
 
         # Log game
         log_file = self.data_dir / "chessmate_games.jsonl"
         with open(log_file, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"pgn": pgn, "result": result, "jarvis_color": jarvis_color}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({"pgn": " ".join(move_history), "result": result, "jarvis_color": jarvis_color}, ensure_ascii=False) + "\n")
 
-        # Update opening book from PGN
+        # Phase 1: Update opening book by replaying SAN moves
+        if chess is not None and move_history:
+            try:
+                board = chess.Board()
+                for i, san in enumerate(move_history):
+                    is_jarvis_move = (i % 2 == 0 and jarvis_color == "white") or (i % 2 == 1 and jarvis_color == "black")
+                    if is_jarvis_move:
+                        fen_key = " ".join(board.fen().split(" ")[:2])
+                        if fen_key not in self.openings:
+                            self.openings[fen_key] = {}
+                        if san not in self.openings[fen_key]:
+                            self.openings[fen_key][san] = {"games": 0, "wins": 0}
+                        self.openings[fen_key][san]["games"] += 1
+                        if (jarvis_color == "white" and result == "1-0") or (jarvis_color == "black" and result == "0-1"):
+                            self.openings[fen_key][san]["wins"] += 1
+                    board.push_san(san)
+            except Exception:
+                pass
+            self._save_json("chessmate_openings.json", self.openings)
+
+        # Phase 2: Adjust search depth based on recent performance
+        self._adjust_depth(jarvis_color)
+
+        # Phase 3: Detect blunders from this game
+        self._detect_blunders(move_history, jarvis_color)
+
+    def _jarvis_won(self, game_record: dict, jarvis_color: str) -> bool:
+        result = game_record.get("result", "")
+        return (jarvis_color == "white" and result == "1-0") or (jarvis_color == "black" and result == "0-1")
+
+    def _adjust_depth(self, jarvis_color: str):
+        """Raise depth on win streak, lower on loss streak."""
+        log_file = self.data_dir / "chessmate_games.jsonl"
+        if not log_file.exists():
+            return
         try:
-            game = chess.pgn.read_game(pgn)
-            if game:
-                board = game.board()
-                for move in game.mainline_moves():
-                    fen_key = " ".join(board.fen().split(" ")[:2])
-                    san = board.san(move)
-                    if fen_key not in self.openings:
-                        self.openings[fen_key] = {}
-                    if san not in self.openings[fen_key]:
-                        self.openings[fen_key][san] = {"games": 0, "wins": 0}
-                    self.openings[fen_key][san]["games"] += 1
-                    if (jarvis_color == "white" and result == "1-0") or (jarvis_color == "black" and result == "0-1"):
-                        self.openings[fen_key][san]["wins"] += 1
-                    board.push(move)
-        except Exception:
-            pass
+            lines = log_file.read_text(encoding="utf-8").strip().split("\n")
+            recent = [json.loads(line) for line in lines[-5:] if line.strip()]
+            wins = sum(1 for g in recent if self._jarvis_won(g, g.get("jarvis_color", jarvis_color)))
+            losses = sum(1 for g in recent if g.get("result") in ("1-0", "0-1") and not self._jarvis_won(g, g.get("jarvis_color", jarvis_color)))
 
-        self._save_json("chessmate_openings.json", self.openings)
+            old_depth = self.search_depth
+            if wins >= 3 and self.search_depth < 4:
+                self.search_depth += 1
+            elif losses >= 2 and self.search_depth > 2:
+                self.search_depth -= 1
+
+            if self.search_depth != old_depth:
+                self.config["search_depth"] = self.search_depth
+                self._save_json("chessmate_config.json", self.config)
+        except Exception as e:
+            print(f"  [ChessmateEngine] Depth adjustment error: {e}", flush=True)
+
+    def _detect_blunders(self, move_history: list[str], jarvis_color: str):
+        """Replay JARVIS's moves and record positions where a better move existed."""
+        if chess is None or not move_history:
+            return
+        # Skip opening moves — shallow search misidentifies tactical shots as blunders
+        OPENING_CUTOFF = 6
+        BLUNDER_THRESHOLD = 250  # centipawns (higher = fewer false positives)
+        ANALYSIS_DEPTH = 2
+        try:
+            board = chess.Board()
+            for i, san in enumerate(move_history):
+                is_jarvis_turn = (i % 2 == 0 and jarvis_color == "white") or (i % 2 == 1 and jarvis_color == "black")
+                if is_jarvis_turn and i >= OPENING_CUTOFF:
+                    # Find best move at shallow analysis depth
+                    best_move = None
+                    best_score = -999999
+                    for move in board.legal_moves:
+                        board.push(move)
+                        score = -self._alpha_beta(board, ANALYSIS_DEPTH - 1, -999999, 999999)
+                        board.pop()
+                        if score > best_score:
+                            best_score = score
+                            best_move = move
+
+                    # Evaluate JARVIS's actual move
+                    actual_move = board.parse_san(san)
+                    board.push(actual_move)
+                    actual_score = -self._alpha_beta(board, ANALYSIS_DEPTH - 1, -999999, 999999)
+                    board.pop()
+
+                    if best_move and best_score - actual_score > BLUNDER_THRESHOLD:
+                        self.record_mistake(
+                            fen=board.fen(),
+                            move_uci=actual_move.uci(),
+                            better_move=best_move.uci(),
+                            reason=f"Blunder: lost {int(best_score - actual_score)} cp vs best",
+                        )
+                board.push_san(san)
+        except Exception as e:
+            print(f"  [ChessmateEngine] Blunder detection error: {e}", flush=True)
 
     def record_mistake(self, fen: str, move_uci: str, better_move: str, reason: str):
         self.mistakes.append({

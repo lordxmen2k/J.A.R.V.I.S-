@@ -1038,5 +1038,45 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780464523.135539
+  },
+  {
+    "query": "H.a.r.v.i.s. played, chessmate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780467919.7803364
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780468716.6993165
+  },
+  {
+    "query": "Hey jarvis, play translate",
+    "response": "Reading your words carefully. What's between them?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780469365.4996085
+  },
+  {
+    "query": "Hey jarvis, play chessmate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780469377.7971425
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780469819.3071434
   }
 ]

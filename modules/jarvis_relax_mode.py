@@ -324,12 +324,24 @@ class RelaxModeEngine:
         last_spoke_move = ""
         game_over_handled = False
         moves_made = 0
+        last_decide_time = 0.0    # timestamp when we last decided a move
+        last_decided_move = ""    # the SAN we last sent
+        DECISION_COOLDOWN = 4.0   # seconds: must exceed round-trip (write→runner→browser→state→read)
+
+        def _read_state_safe(path: Path, retries: int = 3):
+            for _ in range(retries):
+                try:
+                    return json.loads(path.read_text(encoding="utf-8"))
+                except PermissionError:
+                    time.sleep(0.05)
+            return {}
 
         while not self._stop_event.is_set():
             try:
                 if state_file.exists():
-                    state = json.loads(state_file.read_text(encoding="utf-8"))
-                    self._update_json("chessmate", state)
+                    state = _read_state_safe(state_file)
+                    if state:
+                        self._update_json("chessmate", state)
 
                     fen = state.get("fen", "")
                     turn = state.get("turn", "w")
@@ -351,9 +363,8 @@ class RelaxModeEngine:
                         # Learn from the game
                         if engine:
                             try:
-                                pgn = " ".join(move_history)
                                 result_clean = "1-0" if "JARVIS wins" in result else "0-1" if "Stockfish wins" in result else "½-½"
-                                engine.learn_from_game(pgn, result_clean, jarvis_color)
+                                engine.learn_from_game(move_history, result_clean, jarvis_color)
                             except Exception:
                                 pass
                         game_over_handled = True
@@ -369,29 +380,30 @@ class RelaxModeEngine:
                     if not game_over:
                         game_over_handled = False
 
+                    # If the board moved since our last decision, clear the guard
+                    if last_move and last_move != last_decided_move:
+                        last_decided_move = ""
+
                     # Speak about Stockfish's move when it happens
                     if last_move and last_move != last_spoke_move and is_jarvis_turn:
                         self._speak_safe(f"Stockfish played {last_move}.")
                         last_spoke_move = last_move
 
                     # JARVIS's turn: think, speak, decide, write next file
+                    # Dual guard: time cooldown + move-based dedup
                     if is_jarvis_turn and not game_over and engine and not next_file.exists():
-                        san, thought = engine.decide_move(fen)
-                        legal_moves = state.get("legalMoves", [])
-                        # Validate: if engine move isn't legal, pick random legal
-                        if san and legal_moves and san not in legal_moves:
-                            print(f"  [Relax] Engine move '{san}' not legal, picking from {len(legal_moves)} legal moves", flush=True)
-                            import random
-                            san = random.choice(legal_moves)
-                            thought = f"I'll play {san}."
-                        if san:
-                            self._speak_safe(thought)
-                            try:
-                                next_file.write_text(san, encoding="utf-8")
-                            except Exception:
-                                pass
-                            last_spoke_move = san
-                            moves_made += 1
+                        if (time.time() - last_decide_time) > DECISION_COOLDOWN and not last_decided_move:
+                            san, thought = engine.decide_move(fen)
+                            if san:
+                                self._speak_safe(thought)
+                                try:
+                                    next_file.write_text(san, encoding="utf-8")
+                                except Exception:
+                                    pass
+                                last_spoke_move = san
+                                last_decided_move = san
+                                last_decide_time = time.time()
+                                moves_made += 1
 
                     # Stockfish's turn: trigger it
                     if not is_jarvis_turn and not game_over and not next_file.exists():

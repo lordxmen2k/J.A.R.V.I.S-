@@ -9311,10 +9311,13 @@ root.mainloop()
         """
         After each turn, check both queues and probabilistically deliver
         a compound thought, flashback, or hobby thought.
-        Suppressed when muted, right after a response, or during active conversation.
-        Humans don't drift in thought while talking — only in silence.
+        Suppressed when muted, right after a response, during active conversation,
+        or during relax mode (games, reading, etc.).
         """
         if is_muted():
+            return
+        # Relax mode lock — no interruptions during games, reading, etc.
+        if self._relax_mode:
             return
         # Post-speech suppression — don't fire thoughts right after a response
         if time.time() - _last_response_time < 8.0:
