@@ -375,7 +375,8 @@ class GhostChatV13(v12_module.GhostChat):
     def _ghost_respond_fallback(self, query: str) -> str:
         """Bridge v12's response generation as orchestrator fallback."""
         try:
-            return self.matrix.pick("chat")
+            resp, _ = self._process_query(query)
+            return resp
         except Exception:
             return "I'm processing that, sir."
 
