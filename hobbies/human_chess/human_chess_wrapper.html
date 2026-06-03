@@ -198,7 +198,7 @@
 </head>
 <body>
 
-<h1>⚡ Chessmate — J.A.R.V.I.S. vs <span id="opponent-title">Stockfish</span></h1>
+<h1>⚡ Human Chess — J.A.R.V.I.S. vs <span id="opponent-title">Waiting...</span></h1>
 
 <div id="players">
   <div class="player-card" id="card-jarvis">
@@ -207,7 +207,7 @@
     <div class="player-score" id="jarvis-score">Waiting...</div>
   </div>
   <div class="player-card" id="card-stockfish">
-    <div class="player-name" style="color:#ff9900" id="opponent-name">Stockfish</div>
+    <div class="player-name" style="color:#ff9900" id="opponent-name">Waiting...</div>
     <div class="player-color-badge" id="sf-badge">—</div>
     <div class="player-score" id="sf-score">Waiting...</div>
   </div>
@@ -245,11 +245,11 @@ window.sfColor      = 'black';// opposite
 window.moveHistory  = [];     // full SAN list
 window.gameActive   = false;
 window.waitingForAI = false;  // true when waiting for Python to send next move
-window.opponentName = 'Stockfish'; // updated by Lichess bridge when a human plays
+window.opponentName = 'Waiting...'; // updated by Lichess bridge when a human plays
 
 // Set opponent name dynamically (called by Lichess bridge or runner)
 window.setOpponentName = function(name) {
-  window.opponentName = name || 'Stockfish';
+  window.opponentName = name || 'Waiting...';
   var el = document.getElementById('opponent-name');
   if (el) el.textContent = window.opponentName;
   var title = document.getElementById('opponent-title');
@@ -512,7 +512,7 @@ function initStockfish() {
         const evalStr = type === 'mate'
           ? (val > 0 ? 'Mate in ' + val : 'Mated in ' + Math.abs(val))
           : 'Eval: ' + (val / 100).toFixed(2);
-        setThought((window.opponentName || 'Stockfish') + ' thinking... ' + evalStr);
+        setThought((window.opponentName || 'Waiting...') + ' thinking... ' + evalStr);
       }
     }
 
@@ -531,7 +531,7 @@ function initStockfish() {
 
         updateMoveInfo(move.san, from, to);
         renderBoard();
-        setThought((window.opponentName || 'Stockfish') + ' played ' + move.san);
+        setThought((window.opponentName || 'Waiting...') + ' played ' + move.san);
         setActiveCard(window.chess.turn());
         document.getElementById('sf-score').textContent = 'Last: ' + move.san;
         window.waitingForAI = false;
@@ -564,7 +564,7 @@ window.triggerStockfishMove = function() {
   if (window.chess.game_over()) { console.log('[Chessmate] Game over detected'); checkGameOver(); return false; }
   sfThinking = true;
   window.waitingForAI = true;
-  setThought((window.opponentName || 'Stockfish') + ' is thinking...');
+  setThought((window.opponentName || 'Waiting...') + ' is thinking...');
 
   if (stockfish) {
     console.log('[Chessmate] Sending position to Stockfish...');
@@ -581,7 +581,7 @@ window.triggerStockfishMove = function() {
     const result = window.chess.move(m.san);
     updateMoveInfo(result.san, m.from, m.to);
     renderBoard();
-    setThought((window.opponentName || 'Stockfish') + ' (fallback) played ' + result.san);
+    setThought((window.opponentName || 'Waiting...') + ' (fallback) played ' + result.san);
     setActiveCard(window.chess.turn());
     window.waitingForAI = false;
     checkGameOver();

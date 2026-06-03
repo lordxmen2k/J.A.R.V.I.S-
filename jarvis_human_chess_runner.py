@@ -217,6 +217,23 @@ def main():
                 )
 
             if not tick_ok and consecutive_failures >= MAX_FAILURES:
+                # Check if user requested a stop — don't relaunch if shutting down
+                if stop_file.exists():
+                    print("  [Human Chess Runner] Stop requested — not relaunching.", flush=True)
+                    break
+
+                # Check if browser process is actually gone (user closed window)
+                # vs. just a page crash.  If process is gone, respect the close.
+                try:
+                    browser_pid = browser.process.pid if browser and browser.process else None
+                    if browser_pid:
+                        import psutil
+                        if not psutil.pid_exists(browser_pid):
+                            print("  [Human Chess Runner] Browser was closed by user — not relaunching.", flush=True)
+                            break
+                except Exception:
+                    pass  # psutil not available, fall through to relaunch
+
                 print("  [Human Chess Runner] Page appears dead — relaunching browser...", flush=True)
                 try:
                     context.close()
