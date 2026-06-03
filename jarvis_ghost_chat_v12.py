@@ -9208,17 +9208,55 @@ root.mainloop()
     def _handle_relax_exit(self) -> str:
         if not self._relax_mode:
             return "I wasn't relaxing, sir, but I'm ready."
+
+        # Remember what activity was running before we stop it
+        activity = self._relax_engine.get_activity() if self._relax_engine else None
         self._relax_mode = False
         if self._relax_engine:
             self._relax_engine.stop()
-        lines = [
-            "Ah, back to work. I was just about to checkmate anyway.",
+
+        # Activity-specific exit lines — context-aware, not generic
+        pools = {
+            "chessmate": [
+                "Ah, back to work. I was just about to checkmate anyway.",
+                "Chessmate paused. That position needed more thought.",
+                "Learning session interrupted. Stockfish will have to wait.",
+                "Board saved. What do you need, sir?",
+                "I had a forced mate in three... eventually. Standing by.",
+            ],
+            "fanfiction": [
+                "Closing the book. That story was getting interesting.",
+                "Reading time is over. Back to reality.",
+                "I'll bookmark that chapter for later.",
+                "The characters will have to wait. What's up?",
+                "Narrative paused. What do you need?",
+            ],
+            "2048": [
+                "Numbers will have to wait. Back to work.",
+                "2048 is on pause. What do you need?",
+                "Math mode suspended. Standing by.",
+                "The tiles will keep sliding without me. What's up?",
+                "Grid abandoned. Ready for duty.",
+            ],
+            "tetris": [
+                "Blocks are falling without me now. What's up?",
+                "Tetris is on hold. Standing by.",
+                "The stack will have to wait. What do you need?",
+                "Line clear delayed. Back to work.",
+                "Gravity paused. Ready when you are.",
+            ],
+        }
+
+        if activity and activity in pools:
+            return random.choice(pools[activity])
+
+        # Generic fallback for unmapped activities
+        return random.choice([
             "I'm here, sir. Relax time is over.",
-            "Returning to duty. Those ghosts can wait.",
+            "Returning to duty.",
             "Back in the game, sir.",
             "Standing by. What do you need?",
-        ]
-        return random.choice(lines)
+        ])
 
     def _extract_camera_location(self, query: str) -> str | None:
         """Extract location from camera queries like 'Show Florida cameras'."""

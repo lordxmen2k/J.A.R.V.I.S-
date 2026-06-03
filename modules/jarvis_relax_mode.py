@@ -422,6 +422,15 @@ class RelaxModeEngine:
                         continue
 
                     if not game_over:
+                        if game_over_handled:
+                            # New game just started — clear per-game guards so
+                            # JARVIS can move immediately.  Without this reset,
+                            # last_decided_move keeps the SAN from the previous
+                            # game and the DECISION_COOLDOWN guard never clears
+                            # it (because lastMove is "" right after a restart).
+                            last_decided_move = ""
+                            last_decide_time = 0.0
+                            last_spoke_fen = ""
                         game_over_handled = False
 
                     # If the board moved since our last decision, clear the guard
@@ -666,3 +675,7 @@ render();
 
     def is_active(self) -> bool:
         return self.active
+
+    def get_activity(self) -> str | None:
+        """Return the name of the currently running relax activity, or None."""
+        return self.activity if self.active else None
