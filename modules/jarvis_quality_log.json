@@ -910,5 +910,101 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780450833.96643
+  },
+  {
+    "query": "Hey jarvis, play 2048!",
+    "response": "Let's crunch some numbers. Target: 2048.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780451191.855795
+  },
+  {
+    "query": "Hey jarvis, play tetris!",
+    "response": "Tetris time. Let's stack some blocks.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780451236.1902194
+  },
+  {
+    "query": "Hey jarvis, play chess!",
+    "response": "Setting up the board. A game against myself it is.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780451284.9396696
+  },
+  {
+    "query": "Hey jarvis!",
+    "response": "Reading your blueprint. What's the design?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780451514.7682366
+  },
+  {
+    "query": "Hey jarvis!",
+    "response": "That reminds me — I've been collecting questions. What's yours?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780451569.266611
+  },
+  {
+    "query": "Hey jarvis, go play 2048!",
+    "response": "Let's crunch some numbers. Target: 2048.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780451597.9761374
+  },
+  {
+    "query": "Hey jarvis, play tetris!",
+    "response": "Tetris time. Let's stack some blocks.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780451666.1739166
+  },
+  {
+    "query": "Hey jarvis, play chess!",
+    "response": "Setting up the board. A game against Grand Master Stockfish.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780451720.2176228
+  },
+  {
+    "query": "Hey jarvis, what's the stock of microsoft? what's the price?",
+    "response": "Quick update on MSFT — last I checked, it was at 441.31 USD. Holding steady around there. Unexciting but stable. Your money, your call. Money and mood don't mix well. Step back if you need to. Make of that what you will.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "search",
+    "timestamp": 1780451818.2903929
+  },
+  {
+    "query": "Hey jarvis, what's the stock price of apple?",
+    "response": "Okay, so AAPL... currently sitting at 315.2 USD. Up a bit since last time. Not terrible. Money and mood don't mix well. Step back if you need to.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780451842.7814505
+  },
+  {
+    "query": "Hey jarvis, any big news today around the world?",
+    "response": "Evening headlines, sir. US military personnel are being targeted using location data, Pentagon letter shows. Calling for 'new approach,' CBS News leader Bari Weiss replaces executive producer at '60 Minutes'. 'Trump accounts' app launches to manage $1,000 federal investment per child. Inflation is at a three-year high — and now many Americans are burning through their savings. Iran, US accuse each other of truce breach with no deal in sight.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "news",
+    "timestamp": 1780451865.0382833
+  },
+  {
+    "query": "Thank you, JARVIS",
+    "response": "I'm glad I could assist. I've been thinking about that.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780451898.3825183
   }
 ]

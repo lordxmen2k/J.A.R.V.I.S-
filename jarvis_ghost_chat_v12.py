@@ -9146,7 +9146,7 @@ root.mainloop()
             requested = "fanfiction"
         activity = self._relax_engine.start(requested)
         lines = {
-            "chess": "Setting up the board. A game against myself it is.",
+            "chess": "Setting up the board. A game against Grand Master Stockfish.",
             "2048": "Let's crunch some numbers. Target: 2048.",
             "tetris": "Tetris time. Let's stack some blocks.",
             "fanfiction": "Settling in with a good story.",

@@ -5977,14 +5977,287 @@
       "user": "Hey, jarvis, play chess.",
       "jarvis": "Game over. Result: 0-1.",
       "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451191.8351614,
+      "dt": "2026-06-02 21:46:31",
+      "user": "Hey jarvis, play 2048!",
+      "jarvis": "Heads up, IBIT is down 6.0 percent today. Heads up, MSTR is down 9.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780451196.360971,
+      "dt": "2026-06-02 21:46:36",
+      "user": "Hey jarvis, play 2048!",
+      "jarvis": "Let's crunch some numbers. Target: 2048!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451229.3625507,
+      "dt": "2026-06-02 21:47:09",
+      "user": "Hey jarvis, play 2048!",
+      "jarvis": "I'm here, sir. Relax time is over.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451240.516312,
+      "dt": "2026-06-02 21:47:20",
+      "user": "Hey jarvis, play tetris!",
+      "jarvis": "Tetris time. Let's stack some blocks.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451278.6230404,
+      "dt": "2026-06-02 21:47:58",
+      "user": "Hey jarvis, play tetris!",
+      "jarvis": "I'm here, sir. Relax time is over.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451289.8283958,
+      "dt": "2026-06-02 21:48:09",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Setting up the board. A game against myself it is.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451293.3809931,
+      "dt": "2026-06-02 21:48:13",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Starting a chess game against Stockfish!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451297.983112,
+      "dt": "2026-06-02 21:48:17",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "exf4. JARVIS played exf4 (captures P)",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451302.2003667,
+      "dt": "2026-06-02 21:48:22",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "d5. JARVIS played d5",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451508.73484,
+      "dt": "2026-06-02 21:51:48",
+      "user": "Hey jarvis!",
+      "jarvis": "Heads up, IBIT is down 6.0 percent today. Heads up, MSTR is down 9.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780451519.2089653,
+      "dt": "2026-06-02 21:51:59",
+      "user": "Hey jarvis!",
+      "jarvis": "Reading your blueprint. What's the design?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780451563.0752473,
+      "dt": "2026-06-02 21:52:43",
+      "user": "Hey jarvis!",
+      "jarvis": "Heads up, IBIT is down 6.0 percent today. Heads up, MSTR is down 9.2 percent today!",
+      "intent": ""
+    },
+    {
+      "ts": 1780451574.6523712,
+      "dt": "2026-06-02 21:52:54",
+      "user": "Hey jarvis!",
+      "jarvis": "That reminds me — I've been collecting questions. What's yours?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780451603.1775918,
+      "dt": "2026-06-02 21:53:23",
+      "user": "Hey jarvis, go play 2048!",
+      "jarvis": "Let's crunch some numbers. Target: 2048.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451658.434262,
+      "dt": "2026-06-02 21:54:18",
+      "user": "Hey jarvis, go play 2048!",
+      "jarvis": "I'm here, sir. Relax time is over!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451670.4744277,
+      "dt": "2026-06-02 21:54:30",
+      "user": "Hey jarvis, play tetris!",
+      "jarvis": "Tetris time. Let's stack some blocks.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451714.0464566,
+      "dt": "2026-06-02 21:55:14",
+      "user": "Hey jarvis, play tetris!",
+      "jarvis": "Ah, back to work. I was just about to checkmate anyway.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451725.5188687,
+      "dt": "2026-06-02 21:55:25",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Setting up the board. A game against Grand Master Stockfish.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451730.3007247,
+      "dt": "2026-06-02 21:55:30",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Starting a chess game against Grand Master Stockfish. Right.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451734.021468,
+      "dt": "2026-06-02 21:55:34",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Nd2. Stockfish played Nd2!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451737.8074083,
+      "dt": "2026-06-02 21:55:37",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "e4. The King's Pawn Opening.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451742.4046214,
+      "dt": "2026-06-02 21:55:42",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "d2+. JARVIS played d2+",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451747.053425,
+      "dt": "2026-06-02 21:55:47",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Bxg7. Stockfish played Bxg7",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451751.629975,
+      "dt": "2026-06-02 21:55:51",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Qxd1. Stockfish played Qxd1",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451755.8300123,
+      "dt": "2026-06-02 21:55:55",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Qg4. Stockfish played Qg4",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451760.1482606,
+      "dt": "2026-06-02 21:56:00",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Kd7. Stockfish thinking... Mate in 5",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451764.8371096,
+      "dt": "2026-06-02 21:56:04",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Bd5. JARVIS played Bd5",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451768.9995167,
+      "dt": "2026-06-02 21:56:08",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "h6. JARVIS played h6",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451773.2240098,
+      "dt": "2026-06-02 21:56:13",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Rf5+. Stockfish played Rf5+!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451777.3374174,
+      "dt": "2026-06-02 21:56:17",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Ra6. Stockfish thinking... Mate in 2",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451781.8101633,
+      "dt": "2026-06-02 21:56:21",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Kxb7. Stockfish thinking... Mate in 4",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451786.5882816,
+      "dt": "2026-06-02 21:56:26",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Nc6. JARVIS played Nc6",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451790.3244233,
+      "dt": "2026-06-02 21:56:30",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "Game over. Result: 1-0.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451799.568499,
+      "dt": "2026-06-02 21:56:39",
+      "user": "Hey jarvis, play chess!",
+      "jarvis": "I'm here, sir. Relax time is over.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780451833.6324217,
+      "dt": "2026-06-02 21:57:13",
+      "user": "Hey jarvis, what's the stock of microsoft? what's the price?",
+      "jarvis": "Quick update on MSFT — last I checked, it was at 441.31 USD. Holding steady around there. Unexciting but stable. Your money, your call. Money and mood don't mix well. Step back if you need to. Make of that what you will!",
+      "intent": "search"
+    },
+    {
+      "ts": 1780451854.7686129,
+      "dt": "2026-06-02 21:57:34",
+      "user": "Hey jarvis, what's the stock price of apple?",
+      "jarvis": "Okay, so AAPL... at the moment sitting at 315.2 USD. Up a bit since last time. Not terrible. Money and mood don't mix well. Step back if you need to.",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780451890.128828,
+      "dt": "2026-06-02 21:58:10",
+      "user": "Hey jarvis, any big news today around the world?",
+      "jarvis": "Evening headlines, sir. US military personnel are being targeted using location data, Pentagon letter shows. Calling for 'new approach,' CBS News leader Bari Weiss replaces executive producer at '60 Minutes'. 'Trump accounts' app launches to manage $1,000 federal investment per child. Inflation is at a three-year high — and now many Americans are burning through their savings. Iran, US accuse each other of truce breach with no deal in sight.",
+      "intent": "news"
+    },
+    {
+      "ts": 1780451903.2570593,
+      "dt": "2026-06-02 21:58:23",
+      "user": "Thank you, JARVIS",
+      "jarvis": "i'm glad I could assist. I've been thinking about that.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780451955.660766,
+      "dt": "2026-06-02 21:59:15",
+      "user": "Thank you, JARVIS",
+      "jarvis": "Model Building feels like something I'd enjoy exploring!",
+      "intent": "unmute"
     }
   ],
   "stock_history": {
     "AAPL": {
-      "price": 312.06,
+      "price": 315.2,
       "currency": "USD",
-      "ts": 1780097449.5918808,
-      "dt": "2026-05-29 19:30:49"
+      "ts": 1780451842.774823,
+      "dt": "2026-06-02 21:57:22"
     },
     "NVDA": {
       "price": 211.14,
@@ -5995,8 +6268,8 @@
     "MSFT": {
       "price": 441.31,
       "currency": "USD",
-      "ts": 1780450551.753096,
-      "dt": "2026-06-02 21:35:51"
+      "ts": 1780451818.2838893,
+      "dt": "2026-06-02 21:56:58"
     }
   },
   "_pending_video_folder": null

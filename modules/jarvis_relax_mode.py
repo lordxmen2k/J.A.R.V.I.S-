@@ -239,7 +239,7 @@ class RelaxModeEngine:
             commentary = ChessCommentaryEngine(self._speak_safe)
 
         opening_lines = {
-            "chess": "Starting a chess game against Stockfish.",
+            "chess": "Starting a chess game against Grand Master Stockfish.",
         }
         if activity in opening_lines:
             self._speak_safe(opening_lines[activity])

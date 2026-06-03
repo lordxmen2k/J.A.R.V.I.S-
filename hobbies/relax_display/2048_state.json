@@ -1,1 +1,1 @@
-{"action": "up", "score": 1336, "over": false, "won": false, "grid": [[2, 16, 4, 2], [64, 2, 32, 4], [2, 64, 16, 8], [64, 16, 2, 32]], "gameOver": false, "maxTile": 64, "_predicted_pos_12f": 19.5, "_time": 1780450785.9909139}
+{"action": "down", "score": 5112, "over": false, "won": false, "grid": [[4, 2, 0, 0], [8, 0, 0, 0], [128, 8, 0, 0], [512, 64, 0, 0]], "gameOver": false, "maxTile": 512, "_predicted_pos_12f": 19.5, "_time": 1780451653.5398984}
