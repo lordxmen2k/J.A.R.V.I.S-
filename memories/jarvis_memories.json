@@ -15,27 +15,6 @@
   },
   "conversations": [
     {
-      "ts": 1780469860.1176,
-      "dt": "2026-06-03 02:57:40",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played g3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469865.1946356,
-      "dt": "2026-06-03 02:57:45",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played f4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469870.048213,
-      "dt": "2026-06-03 02:57:50",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "exf4. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780469873.6740253,
       "dt": "2026-06-03 02:57:53",
       "user": "Hey jarvis, play chessmate!",
@@ -14012,6 +13991,27 @@
       "dt": "2026-06-03 21:10:09",
       "user": "Hey jarvis, play human chess!",
       "jarvis": "Human Chess is live on port 60185. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780537230.8268602,
+      "dt": "2026-06-03 21:40:30",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780537237.589535,
+      "dt": "2026-06-03 21:40:37",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Human Chess is live on port 55016. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780537240.375545,
+      "dt": "2026-06-03 21:40:40",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome back, Gerald.",
       "intent": ""
     }
   ],

@@ -315,7 +315,7 @@ def _jarvis_move(token: str, game_id: str, board: chess.Board,
     try:
         mode_names = {0: "Normal", 1: "Endgame", 2: "Annihilation"}
         print(f"[Human Chess] Mode: {mode_names.get(aggression, 'Normal')}", flush=True)
-        san, thought = engine.decide_move(board.fen(), aggression=aggression)
+        san, thought = engine.decide_move(board.fen(), aggression=aggression, movetime_ms=movetime_ms)
         if not san:
             print("[Human Chess] Engine returned empty move — skipping.", flush=True)
             return

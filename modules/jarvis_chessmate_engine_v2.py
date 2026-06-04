@@ -180,14 +180,20 @@ class ChessmateEngine:
 
     # ── Public API ─────────────────────────────────────────────────────────────
 
-    def decide_move(self, fen: str, aggression: int = 0) -> tuple[str, str]:
+    def decide_move(self, fen: str, aggression: int = 0,
+                    movetime_ms: int = 1500) -> tuple[str, str]:
         """
         Returns (san_move, thought_text).
 
         aggression: 0 = normal, 1 = endgame, 2 = annihilation (queen hunter)
+        movetime_ms: hard time limit for the search. Defaults to 1.5s.
         """
         if chess is None:
             return "e4", "python-chess not available. Defaulting to e4."
+
+        import time as _time
+        start_time = _time.time()
+        deadline = start_time + (movetime_ms / 1000.0)
 
         board = chess.Board(fen)
         moves = list(board.legal_moves)
@@ -205,58 +211,78 @@ class ChessmateEngine:
         # 2. Mistake avoidance
         forbidden = self._check_mistakes(board)
 
-        # 3. Search
-        best_move = None
-        best_score = -999999
-        depth = self._effective_depth(board, aggression)
+        # 3. Iterative deepening with time cutoff
+        #    Start shallow, go deeper until time runs out.  This guarantees
+        #    we ALWAYS have a move ready, even if only depth 1.
         is_endgame = self._is_endgame(board)
         opp_queen_sq = self._opponent_queen_square(board)
+        best_move = moves[0]
+        best_score = -999999
 
-        for move in moves:
-            if move.uci() in forbidden:
-                continue
+        # Cap max depth so annihilation doesn't explode
+        max_depth = self._effective_depth(board, aggression)
+        if aggression >= 2:
+            max_depth = min(max_depth, self.search_depth + 1)
 
-            board.push(move)
-            score = -self._alpha_beta(board, depth - 1, -999999, 999999,
-                                      aggression=aggression)
-            board.pop()
+        for depth in range(1, max_depth + 1):
+            if _time.time() >= deadline:
+                print(f"  [Chessmate v2] Time cutoff at depth {depth - 1}", flush=True)
+                break
 
-            # ── Post-search scoring adjustments ──────────────────────────
+            iteration_best = None
+            iteration_score = -999999
 
-            # Shuffle penalty (stronger in annihilation)
-            if is_endgame or aggression >= 2:
-                if self._is_shuffle(move, board):
-                    score += self.SHUFFLE_PENALTY * (2 if aggression >= 2 else 1)
+            for move in moves:
+                if _time.time() >= deadline:
+                    break
+                if move.uci() in forbidden:
+                    continue
 
-            # Annihilation: direct queen attack bonus
-            if aggression >= 2 and opp_queen_sq is not None:
-                if self._attacks_square(board, move, opp_queen_sq):
-                    score += self.QUEEN_ATTACK_BONUS
-
-            # Annihilation: checks are extremely valuable
-            if aggression >= 2 and board.gives_check(move):
-                score += self.CHECK_BONUS_ANNIHIL
-
-            # Annihilation: forcing moves (limit opponent replies)
-            if aggression >= 2:
                 board.push(move)
-                opp_moves = len(list(board.legal_moves))
+                score = -self._alpha_beta(board, depth - 1, -999999, 999999,
+                                          aggression=aggression, deadline=deadline)
                 board.pop()
-                if opp_moves <= 3:
-                    score += self.FORCING_BONUS
-                if opp_moves <= 1:
-                    score += self.FORCING_BONUS * 2
 
-            if score > best_score:
-                best_score = score
-                best_move = move
+                if score is None:  # timed out inside alpha-beta
+                    break
 
-        if best_move is None and moves:
-            best_move = moves[0]
+                # ── Post-search scoring adjustments ──────────────────
+
+                if is_endgame or aggression >= 2:
+                    if self._is_shuffle(move, board):
+                        score += self.SHUFFLE_PENALTY * (2 if aggression >= 2 else 1)
+
+                if aggression >= 2 and opp_queen_sq is not None:
+                    if self._attacks_square(board, move, opp_queen_sq):
+                        score += self.QUEEN_ATTACK_BONUS
+
+                if aggression >= 2 and board.gives_check(move):
+                    score += self.CHECK_BONUS_ANNIHIL
+
+                if aggression >= 2:
+                    board.push(move)
+                    opp_moves = len(list(board.legal_moves))
+                    board.pop()
+                    if opp_moves <= 3:
+                        score += self.FORCING_BONUS
+                    if opp_moves <= 1:
+                        score += self.FORCING_BONUS * 2
+
+                if score > iteration_score:
+                    iteration_score = score
+                    iteration_best = move
+
+            # Only commit this iteration if it completed without timing out
+            if iteration_best is not None and _time.time() < deadline:
+                best_move = iteration_best
+                best_score = iteration_score
+                # print(f"  [Chessmate v2] Depth {depth} complete: {best_score}", flush=True)
 
         san = board.san(best_move)
         thought = self._generate_thought(san, best_score, board, best_move,
                                          is_endgame, aggression)
+        elapsed = (_time.time() - start_time) * 1000
+        print(f"  [Chessmate v2] Move chosen in {elapsed:.0f}ms (depth max={max_depth})", flush=True)
         return san, thought
 
     # ── Book / mistakes ────────────────────────────────────────────────────────
@@ -301,26 +327,29 @@ class ChessmateEngine:
         )
         if total_material < 3000:
             depth += 1
-        if total_material < 1500:
-            depth += 1
-        if aggression >= 2:
-            depth += 1  # Hunt mode gets extra depth
+        # Don't add more depth in annihilation — iterative deepening handles it
         return depth
 
     def _alpha_beta(self, board: chess.Board, depth: int, alpha: float, beta: float,
-                    aggression: int = 0) -> float:
+                    aggression: int = 0, deadline: float | None = None) -> float | None:
+        if deadline is not None:
+            import time as _time
+            if _time.time() >= deadline:
+                return None
         if board.is_game_over():
             return self._evaluate(board, aggression)
         if depth <= 0:
-            return self._quiescence(board, alpha, beta, depth=2, aggression=aggression)
+            return self._quiescence(board, alpha, beta, depth=2, aggression=aggression, deadline=deadline)
 
         moves = list(board.legal_moves)
         moves.sort(key=lambda m: self._move_priority(board, m, aggression), reverse=True)
 
         for move in moves:
             board.push(move)
-            score = -self._alpha_beta(board, depth - 1, -beta, -alpha, aggression)
+            score = -self._alpha_beta(board, depth - 1, -beta, -alpha, aggression, deadline)
             board.pop()
+            if score is None:
+                return None
             if score >= beta:
                 return beta
             if score > alpha:
@@ -328,7 +357,11 @@ class ChessmateEngine:
         return alpha
 
     def _quiescence(self, board: chess.Board, alpha: float, beta: float, depth: int = 2,
-                    aggression: int = 0) -> float:
+                    aggression: int = 0, deadline: float | None = None) -> float | None:
+        if deadline is not None:
+            import time as _time
+            if _time.time() >= deadline:
+                return None
         stand_pat = self._evaluate(board, aggression)
         if stand_pat >= beta:
             return beta
@@ -346,8 +379,10 @@ class ChessmateEngine:
         captures.sort(key=lambda m: self._move_priority(board, m, aggression), reverse=True)
         for move in captures:
             board.push(move)
-            score = -self._quiescence(board, -beta, -alpha, depth - 1, aggression)
+            score = -self._quiescence(board, -beta, -alpha, depth - 1, aggression, deadline)
             board.pop()
+            if score is None:
+                return None
             if score >= beta:
                 return beta
             if score > alpha:
