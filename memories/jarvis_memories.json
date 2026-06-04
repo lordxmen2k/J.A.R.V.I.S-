@@ -15,34 +15,6 @@
   },
   "conversations": [
     {
-      "ts": 1780469438.3713415,
-      "dt": "2026-06-03 02:50:38",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "exd5. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469442.319635,
-      "dt": "2026-06-03 02:50:42",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played d5. You know.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469446.8955624,
-      "dt": "2026-06-03 02:50:46",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "exd5. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469453.9393518,
-      "dt": "2026-06-03 02:50:53",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Qe2+. Check! Forcing Stockfish to respond. Actually.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780469459.1145995,
       "dt": "2026-06-03 02:50:59",
       "user": "Hey jarvis, play chessmate",
@@ -14012,6 +13984,34 @@
       "dt": "2026-06-03 19:43:04",
       "user": "Hey jarvis, play human chess!",
       "jarvis": "Welcome back, Gerald, i mean.",
+      "intent": ""
+    },
+    {
+      "ts": 1780530773.3367102,
+      "dt": "2026-06-03 19:52:53",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today!",
+      "intent": ""
+    },
+    {
+      "ts": 1780530780.8607988,
+      "dt": "2026-06-03 19:53:00",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Human Chess is live on port 61547. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780530783.707885,
+      "dt": "2026-06-03 19:53:03",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome back, Gerald!",
+      "intent": ""
+    },
+    {
+      "ts": 1780531728.0353804,
+      "dt": "2026-06-03 20:08:48",
+      "user": "Hey jarvis",
+      "jarvis": "Human Chess has been shut down.",
       "intent": ""
     }
   ],
