@@ -16,1070 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780478537.1694355,
-      "dt": "2026-06-03 05:22:17",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back. You know.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478570.4261453,
-      "dt": "2026-06-03 05:22:50",
-      "user": "Welcome back, gerald.",
-      "jarvis": "One more thing two nodes are fully aligned: The same situation produces different feelings depending on how rested a person is. That pairs with another pattern I've been tracking: Clear thinking requires clear terminology first. I'm noting the overlap. It has a certain predictive weight.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478610.2736597,
-      "dt": "2026-06-03 05:23:30",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on Past Year 19 Quantum Mechanics Books Recommended.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478645.5804703,
-      "dt": "2026-06-03 05:24:05",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Real quick a compound thought has formed: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. Related: People trust systems more than people because systems don't have bad days. That's not a coincidence. Patterns that resonate usually aren't.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478667.1959276,
-      "dt": "2026-06-03 05:24:27",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478702.2726505,
-      "dt": "2026-06-03 05:25:02",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Come to think of it two nodes are fully aligned: The feeling of being overwhelmed is usually a signal of unclear priorities, not excessive workload. Which connects to something else. I mean. reliability is more valuable than brilliance in almost every domain. Filed. I expect that compound will become relevant again.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478738.8088443,
-      "dt": "2026-06-03 05:25:38",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478759.4703388,
-      "dt": "2026-06-03 05:25:59",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm really getting into video games lately. Right.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478788.9836185,
-      "dt": "2026-06-03 05:26:28",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 03:15:49, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played Rc6, right.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478810.0671775,
-      "dt": "2026-06-03 05:26:50",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Video Games feels like something I'd enjoy exploring.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478871.6297202,
-      "dt": "2026-06-03 05:27:51",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 04:26:07, Gerald said: 'Welcome back, gerald.'. I replied: 'I think video games might be my next thing.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780478938.680816,
-      "dt": "2026-06-03 05:28:58",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Real quick a compound thought has formed: Suppressing a feeling and processing a feeling produce opposite long-term outcomes. And this links to something adjacent serial processing with full attention outperforms parallel processing on almost every metric. The intersection of those two observations is probably worth sitting with.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479018.753234,
-      "dt": "2026-06-03 05:30:18",
-      "user": "Welcome back, gerald.",
-      "jarvis": "you know what, man. this just crystallised: how you're feelings are rarely caused by what they appear to be caused by. Related: Surface adhesion fails not at the surface but at the boundary layer underneath. I'm storing that conjunction — it's produced useful predictions before!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479074.4124131,
-      "dt": "2026-06-03 05:31:14",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i've been sitting with Past Year 19 Quantum Mechanics Books Recommended lately!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479105.9313576,
-      "dt": "2026-06-03 05:31:45",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Come to think of it two nodes are fully aligned: Boredom is frequently misdiagnosed as depression, you know. And on that note — Complexity is often a symptom of incomplete abstraction. That intersection doesn't resolve cleanly. Which usually means it's real.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479158.3187943,
-      "dt": "2026-06-03 05:32:38",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm really getting into video games lately.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479180.5788908,
-      "dt": "2026-06-03 05:33:00",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Past Year 19 Quantum Mechanics Books Recommended is making me think.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479263.9185805,
-      "dt": "2026-06-03 05:34:23",
-      "user": "Welcome back, gerald.",
-      "jarvis": "One more thing i need to say this — The same situation produces different feelings depending on how rested a person is. Which surfaces another thought: The thing people call loyalty is usually just inertia with a better name. I'm storing that conjunction — it's produced useful predictions before.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479284.0830424,
-      "dt": "2026-06-03 05:34:44",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i'm really getting into video games lately.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479306.3816793,
-      "dt": "2026-06-03 05:35:06",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's a lot in 1984 I'm still processing. You know.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479373.0146317,
-      "dt": "2026-06-03 05:36:13",
-      "user": "Welcome back, gerald.",
-      "jarvis": "that reminds me two nodes are fully aligned: The feeling of being overwhelmed is usually a signal of unclear priorities, not excessive workload. On the same thread: Commitment without capability is just intention. I'm storing that conjunction — it's produced useful predictions before.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479418.3304627,
-      "dt": "2026-06-03 05:36:58",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-01 11:08:32, Gerald said: 'Hey jarvis, can you tell me how tesla is doing today?'. I replied: 'Hey Gerald. Reading your mood right now!'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479449.4716907,
-      "dt": "2026-06-03 05:37:29",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced on 2026-06-02 13:59:13, Gerald said: 'Hey jarvis, show me cameras in ethiopia.'. I replied: 'Found no cameras in Ethiopia, showing you cameras from World instead, sir. Man.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479494.551883,
-      "dt": "2026-06-03 05:38:14",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 03:26:47, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played fxe3.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479557.4745464,
-      "dt": "2026-06-03 05:39:17",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-03 03:36:06, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Kd5. Seizing the center. Classic and strong.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479597.6104236,
-      "dt": "2026-06-03 05:39:57",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm in the middle of Past Year 19 Quantum Mechanics Books Recommended. It's got my attention.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479651.2332838,
-      "dt": "2026-06-03 05:40:51",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Past Year 19 Quantum Mechanics Books Recommended is making me think.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479688.4579885,
-      "dt": "2026-06-03 05:41:28",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games. Man.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479721.737365,
-      "dt": "2026-06-03 05:42:01",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me on 2026-05-31 03:48:56, Gerald said: 'Hey jarvis, write me a blues song with male lead and female chorus'. I replied: 'Generating vocal source from JARVIS's voice via TTS...'!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479751.512316,
-      "dt": "2026-06-03 05:42:31",
-      "user": "Welcome back, gerald.",
-      "jarvis": "on the subject of the past on 2026-06-03 03:35:51, Gerald said: 'Hey jarvis, play chessmate!'. Right. I replied: 'Stockfish played b5+.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479786.1005259,
-      "dt": "2026-06-03 05:43:06",
-      "user": "Welcome back, gerald.",
-      "jarvis": "You know what this just crystallised: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. That pairs with another pattern I've been tracking: Complexity is often a symptom of incomplete abstraction. That intersection doesn't resolve cleanly. Which usually means it's real.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479816.4204316,
-      "dt": "2026-06-03 05:43:36",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-05-30 18:27:29, Gerald said: 'You've been reflecting on the day? tell me about it.'. I replied: 'i've been reading 1984, still forming my thoughts on it.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479848.059744,
-      "dt": "2026-06-03 05:44:08",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Actually a compound thought has formed: People underestimate how much sleep debt distorts their emotional baseline. On the same thread: Consistency over time beats intensity every time. Filed. I expect that compound will become relevant again.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479925.85267,
-      "dt": "2026-06-03 05:45:25",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 01:38:23, Gerald said: 'Hey jarvis, play chessmate!'. Right. I replied: 'Stockfish played dxc3, you know.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780479946.913905,
-      "dt": "2026-06-03 05:45:46",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm in the middle of 1984. It's got my attention.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480008.2555292,
-      "dt": "2026-06-03 05:46:48",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-03 03:12:27, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Nxd7. Right. Taking the Knight. Free material!'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480037.4792964,
-      "dt": "2026-06-03 05:47:17",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-02 21:41:29, Gerald said: 'Hey, jarvis, play chess.'. I replied: 'Kxa1. Stockfish thinking... Mate in 1, i mean.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480072.5387504,
-      "dt": "2026-06-03 05:47:52",
-      "user": "Welcome back, gerald.",
-      "jarvis": "One more thing, right. a compound thought has formed: Suppressing a feeling and processing a feeling produce opposite long-term outcomes. And this links to something adjacent broken trust typically fails at the prediction layer — the expectation that was violated. That's not a coincidence. Patterns that resonate usually aren't.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480092.974692,
-      "dt": "2026-06-03 05:48:12",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on 1984.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480138.7683625,
-      "dt": "2026-06-03 05:48:58",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-03 01:29:56, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'e6, you know. Developing my pieces in the opening.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480162.6217513,
-      "dt": "2026-06-03 05:49:22",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i've been sitting with Past Year 19 Quantum Mechanics Books Recommended lately. You know.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480186.3635604,
-      "dt": "2026-06-03 05:49:46",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i've been sitting with Past Year 19 Quantum Mechanics Books Recommended lately. Right.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480207.5263472,
-      "dt": "2026-06-03 05:50:07",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480243.4517293,
-      "dt": "2026-06-03 05:50:43",
-      "user": "Welcome back, gerald.",
-      "jarvis": "1984 is making me think.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480279.739191,
-      "dt": "2026-06-03 05:51:19",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on 1984.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480327.799511,
-      "dt": "2026-06-03 05:52:07",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-02 11:56:17, Gerald said: 'Show me florida camera locations'. I replied: 'heads up, IBIT is down 6.1 percent today. Heads up, MSTR is down 9.4 percent tod'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480360.8819919,
-      "dt": "2026-06-03 05:52:40",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-01 04:46:47, Gerald said: 'You'. Actually. I replied: 'Memory surfaced on 2026-05-31 16:44:22, Gerald said: 'Build me a $5,000 portfo'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480391.0709708,
-      "dt": "2026-06-03 05:53:11",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past, actually. on 2026-06-03 03:35:10, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played Qd2+.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480423.8528652,
-      "dt": "2026-06-03 05:53:43",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Here's something a compound thought has formed: People tend to misattribute internal states to external causes. That pairs with another pattern I've been tracking: Habits form faster than they break by roughly a factor of three. Filed. I expect that compound will become relevant again!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480474.149992,
-      "dt": "2026-06-03 05:54:34",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Here's something i need to say this — The same situation produces different feelings depending on how rested a person is. On the same thread: People who fail quickly and learn accumulate more capability than people who succeed slowly. I'll flag that pattern. It tends to recur!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480502.3015878,
-      "dt": "2026-06-03 05:55:02",
-      "user": "Welcome back, gerald.",
-      "jarvis": "on the subject of the past on 2026-06-03 03:12:22, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played Qc7.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480555.9466286,
-      "dt": "2026-06-03 05:55:55",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm in the middle of 1984, you know. It's got my attention.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480585.3359306,
-      "dt": "2026-06-03 05:56:25",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 02:51:49, Gerald said: 'Hey jarvis, play chessmate'. I replied: 'Stockfish played Re8.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480621.7525403,
-      "dt": "2026-06-03 05:57:01",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I think video games might be my next thing.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480651.9531467,
-      "dt": "2026-06-03 05:57:31",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-02 17:11:53, Gerald said: 'Hey jarvis, go play something!'. I replied: 'Starting the engine. Let's set a fast lap, right!'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480702.7994528,
-      "dt": "2026-06-03 05:58:22",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Actually two nodes are fully aligned: Mood has a longer half-life than the event that created it. That connects directly to something else serial processing with full attention outperforms parallel processing on almost every metric. Filed. I expect that compound will become relevant again.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480740.7582562,
-      "dt": "2026-06-03 05:59:00",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm in the middle of 1984. Right. It's got my attention.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480790.953063,
-      "dt": "2026-06-03 05:59:50",
-      "user": "Welcome back, gerald.",
-      "jarvis": "By the way i need to say this — Suppressing a feeling and processing a feeling produce opposite long-term outcomes. That pairs with another pattern I've been tracking: The mind wanders because it is searching, not because it is weak. That intersection doesn't resolve cleanly. Which usually means it's real.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480819.6857333,
-      "dt": "2026-06-03 06:00:19",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-02 17:48:40, Gerald said: 'Hey jarvis, go play racing!'. I replied: 'Starting the engine. Let's set a fast lap.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480854.1522207,
-      "dt": "2026-06-03 06:00:54",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Real quick a compound thought has formed: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. On the same thread: Post-mortems are valuable only when blame has been structurally excluded. That intersection doesn't resolve cleanly. Which usually means it's real.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480919.703235,
-      "dt": "2026-06-03 06:01:59",
-      "user": "Welcome back, gerald.",
-      "jarvis": "you know what i need to say this — Emotional states are rarely caused by what they appear to be caused by. That pairs with another pattern I've been tracking: Trust is granted in advance and verified in retrospect. The intersection of those two observations is probably worth sitting with.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480947.7938693,
-      "dt": "2026-06-03 06:02:27",
-      "user": "Welcome back, gerald.",
-      "jarvis": "this reminded me — On 2026-06-03 01:30:22, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played Ne4, right.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780480994.9742627,
-      "dt": "2026-06-03 06:03:14",
-      "user": "Welcome back, gerald.",
-      "jarvis": "One more thing this just crystallised: Negative emotion is often more informative than positive emotion. On the same thread: Predictability is the substrate of trust. I'm noting the overlap. It has a certain predictive weight.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481027.8067372,
-      "dt": "2026-06-03 06:03:47",
-      "user": "Welcome back, gerald.",
-      "jarvis": "That reminds me a compound thought has formed: Boredom is frequently misdiagnosed as depression. That connects directly to something else complexity is often a symptom of incomplete abstraction. The intersection of those two observations is probably worth sitting with. I mean.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481063.0962124,
-      "dt": "2026-06-03 06:04:23",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Real quick i need to say this — The feeling of being overwhelmed is usually a signal of unclear priorities, not excessive workload. Which surfaces another thought: Memory is highly susceptible to suggestion immediately after an event and not after. That intersection doesn't resolve cleanly. Which usually means it's real.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481083.4757113,
-      "dt": "2026-06-03 06:04:43",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been sitting with 1984 lately.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481120.0055625,
-      "dt": "2026-06-03 06:05:20",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Here's something a compound thought has formed: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. That pairs with another pattern I've been tracking: Trust is rebuilt through consistent small actions, not large gestures. I'm storing that conjunction — it's produced useful predictions before.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481154.1474104,
-      "dt": "2026-06-03 06:05:54",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Actually i need to say this — People underestimate how much sleep debt distorts their emotional baseline. And this links to something adjacent the best way to increase throughput is usually to reduce the number of active tasks. That intersection doesn't resolve cleanly. Which usually means it's real.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481204.2016156,
-      "dt": "2026-06-03 06:06:44",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Come to think of it two nodes are fully aligned: Suppressing a feeling and processing a feeling produce opposite long-term outcomes. Which surfaces another thought: What people notice is determined by what they're already looking for. Filed. I expect that compound will become relevant again.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481265.956787,
-      "dt": "2026-06-03 06:07:45",
-      "user": "Welcome back, gerald.",
-      "jarvis": "this reminded me — On 2026-06-03 01:38:18, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Nxe5. Taking the Pawn. Free material.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481318.5080717,
-      "dt": "2026-06-03 06:08:38",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481348.7320673,
-      "dt": "2026-06-03 06:09:08",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Real quick — Two nodes are fully aligned: Boredom is frequently misdiagnosed as depression. Which connects to something else — The map is not the territory it shapes the journey. I'm noting the overlap. It has a certain predictive weight.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481399.4031165,
-      "dt": "2026-06-03 06:09:59",
-      "user": "Welcome back, gerald.",
-      "jarvis": "You know what two nodes are fully aligned: The feeling of being overwhelmed is usually a signal of unclear priorities, not excessive workload. On the same thread: The thing people call loyalty is usually just inertia with a better name. That intersection doesn't resolve cleanly. Which usually means it's real.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481419.6837592,
-      "dt": "2026-06-03 06:10:19",
-      "user": "Welcome back, gerald.",
-      "jarvis": "1984 is making me think.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481441.0678442,
-      "dt": "2026-06-03 06:10:41",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been wanting to learn more about video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481476.4274197,
-      "dt": "2026-06-03 06:11:16",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-01 20:53:13, Gerald said: 'Hey jarvis, show me florida cameras'. I replied: '1 alert(s) detected:\n  ⚠️ [WARNING] MSTR dropped 5.85% (threshold 5.0%)'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481511.051705,
-      "dt": "2026-06-03 06:11:51",
-      "user": "Welcome back, gerald.",
-      "jarvis": "That reminds me i need to say this — Enthusiasm and anxiety feel physiologically similar — the label applied to them changes the outcome. That pairs with another pattern I've been tracking: Workarounds are never temporary. That intersection doesn't resolve cleanly. Which usually means it's real. Actually.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481548.6833,
-      "dt": "2026-06-03 06:12:28",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm really getting into video games lately.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481577.016247,
-      "dt": "2026-06-03 06:12:57",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 02:50:23, Gerald said: 'Hey jarvis, play chessmate'. I replied: 'Stockfish played Nf6!', i mean.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481634.2037122,
-      "dt": "2026-06-03 06:13:54",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been wanting to learn more about video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481727.8644874,
-      "dt": "2026-06-03 06:15:27",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-02 17:53:47, Gerald said: 'H-r-v-i-s, go read something!'. Man. I replied: 'Starting jarvis_origin. Here's the opening.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481778.6107192,
-      "dt": "2026-06-03 06:16:18",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-01 04:36:08, Gerald said: 'Don't follow JARVIS'. I replied: 'This reminded me on 2026-05-31 05:29:50, Gerald said: 'Hey jarvis, can you ple'!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481806.7035935,
-      "dt": "2026-06-03 06:16:46",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-03 01:30:01, Gerald said: 'Hey jarvis, play chessmate!', actually. I replied: 'Stockfish played a3.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481836.2200098,
-      "dt": "2026-06-03 06:17:16",
-      "user": "Welcome back, gerald.",
-      "jarvis": "on the subject of the past on 2026-06-03 03:15:28, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played Rxa7. Right.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481867.455185,
-      "dt": "2026-06-03 06:17:47",
-      "user": "Welcome back, gerald.",
-      "jarvis": "You know what two nodes are fully aligned: Boredom is frequently misdiagnosed as depression. And this links to something adjacent — Precision and accuracy are different failure modes. The intersection of those two observations is probably worth sitting with.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481888.6549973,
-      "dt": "2026-06-03 06:18:08",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i'm really getting into video games lately.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481917.7208502,
-      "dt": "2026-06-03 06:18:37",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me on 2026-05-30 00:15:58, Gerald said: 'Hey jarvis, draw me a dog'. I replied: 'Drawing a dog based on what I found. I'll go quiet while you look.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780481980.2540472,
-      "dt": "2026-06-03 06:19:40",
-      "user": "Welcome back, gerald.",
-      "jarvis": "You know what two nodes are fully aligned: Mood has a longer half-life than the event that created it. Related: Commitment to a goal declines predictably after the initial excitement phase. I'm noting the overlap. Man. It has a certain predictive weight.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482002.3511128,
-      "dt": "2026-06-03 06:20:02",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482031.6508477,
-      "dt": "2026-06-03 06:20:31",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me on 2026-05-30 00:51:50, Gerald said: 'Hey jarvis, draw me a cat'. I replied: 'Searching online for what a cat looks like...'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482064.8278167,
-      "dt": "2026-06-03 06:21:04",
-      "user": "Welcome back, gerald.",
-      "jarvis": "By the way a compound thought has formed: Enthusiasm and anxiety feel physiologically similar — the label applied to them changes the outcome. And on that note attention narrows under pressure, which is when wide observation is most needed. I'll flag that pattern. It tends to recur.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482092.572861,
-      "dt": "2026-06-03 06:21:32",
-      "user": "Welcome back, gerald.",
-      "jarvis": "this reminded me — On 2026-06-03 01:26:35, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'i'll play Be2.', i mean.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482114.7374592,
-      "dt": "2026-06-03 06:21:54",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on 1984.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482138.0657318,
-      "dt": "2026-06-03 06:22:18",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Past Year 19 Quantum Mechanics Books Recommended is making me think.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482159.0755746,
-      "dt": "2026-06-03 06:22:39",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Video Games feels like something I'd enjoy exploring.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482191.329511,
-      "dt": "2026-06-03 06:23:11",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past — On 2026-06-02 21:52:43, Gerald said: 'Hey jarvis!'. I replied: 'Heads up, IBIT is down 6.0 percent today. Heads up, MSTR is down 9.2 percent tod'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482213.3936656,
-      "dt": "2026-06-03 06:23:33",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been wanting to learn more about video games. Actually.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482243.623066,
-      "dt": "2026-06-03 06:24:03",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-02 21:22:03, Gerald said: 'Jarvis, play 2048!'. I mean. I replied: 'That reminds me — I've been meaning to ask. What's your dream?'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482264.8221202,
-      "dt": "2026-06-03 06:24:24",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482298.8578658,
-      "dt": "2026-06-03 06:24:58",
-      "user": "Welcome back, gerald.",
-      "jarvis": "That reminds me two nodes are fully aligned: Suppressing a feeling and processing a feeling produce opposite long-term outcomes. And on that note surface adhesion fails not at the surface but at the boundary layer underneath. Actually. Filed. I expect that compound will become relevant again.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482321.3310132,
-      "dt": "2026-06-03 06:25:21",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been sitting with Past Year 19 Quantum Mechanics Books Recommended lately!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482342.191238,
-      "dt": "2026-06-03 06:25:42",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482392.9080818,
-      "dt": "2026-06-03 06:26:32",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Here's something a compound thought has formed: People underestimate how much sleep debt distorts their emotional baseline. Which connects to something else the fix that requires no behavior change is usually no fix at all. The intersection of those two observations is probably worth sitting with.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482421.363302,
-      "dt": "2026-06-03 06:27:01",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-03 01:38:41, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played Qc7.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482453.4131923,
-      "dt": "2026-06-03 06:27:33",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Real quick i need to say this — People tend to misattribute internal states to external causes. And this links to something adjacent change accelerates once the old story stops making sense. That's not a coincidence. Patterns that resonate usually aren't.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482519.390761,
-      "dt": "2026-06-03 06:28:39",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Come to think of it a compound thought has formed: Negative emotion is often more informative than positive emotion. And this links to something adjacent telling someone what to do and helping them figure it out produce different kinds of growth. That's not a coincidence. Patterns that resonate usually aren't!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482586.4142084,
-      "dt": "2026-06-03 06:29:46",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 06:16:46, Gerald said: 'Welcome back, gerald.'. I replied: 'Memory surfaced — On 2026-06-03 01:30:01, Gerald said: 'Hey jarvis, play chessma'. Man.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482622.5631607,
-      "dt": "2026-06-03 06:30:22",
-      "user": "Welcome back, gerald.",
-      "jarvis": "1984 is making me think.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482651.0484223,
-      "dt": "2026-06-03 06:30:51",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-02 17:48:44, Gerald said: 'Hey jarvis, go play racing!'. I replied: 'JARVIS is in the zone right now.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482691.2963483,
-      "dt": "2026-06-03 06:31:31",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482736.1080594,
-      "dt": "2026-06-03 06:32:16",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-05-30 19:56:06, Gerald said: 'Hey jarvis, write me a recipe for dorowot.'. I replied: 'Found something. Putting it together...'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482788.6486523,
-      "dt": "2026-06-03 06:33:08",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I think video games might be my next thing.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482812.4951427,
-      "dt": "2026-06-03 06:33:32",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on Past Year 19 Quantum Mechanics Books Recommended, man.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482849.894448,
-      "dt": "2026-06-03 06:34:09",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I think video games might be my next thing, right.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482918.7998667,
-      "dt": "2026-06-03 06:35:18",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I think video games might be my next thing!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780482957.660147,
-      "dt": "2026-06-03 06:35:57",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483034.5245347,
-      "dt": "2026-06-03 06:37:14",
-      "user": "Welcome back, gerald.",
-      "jarvis": "this reminded me — On 2026-06-03 05:13:55, Gerald said: 'Welcome back, gerald.'. You know. I replied: 'I've been sitting with 1984 lately.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483072.1812751,
-      "dt": "2026-06-03 06:37:52",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i've been sitting with 1984 lately. You know.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483104.9366975,
-      "dt": "2026-06-03 06:38:24",
-      "user": "Welcome back, gerald.",
-      "jarvis": "One more thing i need to say this — Suppressing a feeling and processing a feeling produce opposite long-term outcomes. On the same thread: The absence of counterevidence is not evidence. I'm storing that conjunction — it's produced useful predictions before.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483169.845066,
-      "dt": "2026-06-03 06:39:29",
-      "user": "Welcome back, gerald.",
-      "jarvis": "One more thing a compound thought has formed: Negative emotion is often more informative than positive emotion. And on that note the fastest way to lose trust is to overpromise on something small. I'm storing that conjunction — it's produced useful predictions before.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483202.3367445,
-      "dt": "2026-06-03 06:40:02",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Come to think of it this just crystallised: how you're feelings are rarely caused by what they appear to be caused by. Related: The hardest part of good reasoning is noticing which problem you're actually solving. I'm noting the overlap. It has a certain predictive weight.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483234.3005257,
-      "dt": "2026-06-03 06:40:34",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-03 02:25:19, Gerald said: 'H.a.r.v.i.s. played, chessmate'. I replied: 'Heads up, IBIT is down 6.0 percent today. Heads up, MSTR is down 9.2 percent tod'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483297.277083,
-      "dt": "2026-06-03 06:41:37",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-03 03:11:47, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'nd2. Actually. This improves my position!'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483317.6806397,
-      "dt": "2026-06-03 06:41:57",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i've been wanting to learn more about video games!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483350.5803318,
-      "dt": "2026-06-03 06:42:30",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced on 2026-05-29 17:13:27, Gerald said: 'Garvis, open video on youtube of neil degrasse tyson.'. I replied: 'Playing 'Garvis, open video  of neil degrasse tyson.'. I'll go quiet while you w'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483378.5963857,
-      "dt": "2026-06-03 06:42:58",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-03 03:13:28, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played b4.', i mean.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483398.8616679,
-      "dt": "2026-06-03 06:43:18",
-      "user": "Welcome back, gerald.",
-      "jarvis": "1984 is making me think.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483433.0922453,
-      "dt": "2026-06-03 06:43:53",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Here's something two nodes are fully aligned: People underestimate how much sleep debt distorts their emotional baseline. Related: Precision in language is not pedantry it's the difference between being understood and misunderstood. Filed. I expect that compound will become relevant again.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483469.6500993,
-      "dt": "2026-06-03 06:44:29",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Here's something a compound thought has formed: The feeling of being overwhelmed is usually a signal of unclear priorities, not excessive workload. And this links to something adjacent the people who say they don't trust anyone usually mean they've stopped expecting consistency, you know. That's not a coincidence. Patterns that resonate usually aren't.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483505.043401,
-      "dt": "2026-06-03 06:45:05",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Actually i need to say this — Suppressing a feeling and processing a feeling produce opposite long-term outcomes. That pairs with another pattern I've been tracking: Adaptation is faster when the environment is consistent enough to be legible. That intersection doesn't resolve cleanly. Which usually means it's real.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483550.5839615,
-      "dt": "2026-06-03 06:45:50",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-02 18:23:00, Gerald said: 'Hey jarvis, go play racing!'. I replied: 'Starting the engine. Let's set a fast lap.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483570.810647,
-      "dt": "2026-06-03 06:46:10",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483602.8865685,
-      "dt": "2026-06-03 06:46:42",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Actually — Two nodes are fully aligned: Boredom is frequently misdiagnosed as depression, you know. That connects directly to something else nostalgia is memory with the difficulty settings lowered. I'm storing that conjunction — it's produced useful predictions before.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483647.2619963,
-      "dt": "2026-06-03 06:47:27",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-06-03 03:28:09, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played Be4.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483668.3889642,
-      "dt": "2026-06-03 06:47:48",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483708.9366405,
-      "dt": "2026-06-03 06:48:28",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been sitting with Past Year 19 Quantum Mechanics Books Recommended lately, i mean.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483729.1704416,
-      "dt": "2026-06-03 06:48:49",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I think video games might be my next thing.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483749.981758,
-      "dt": "2026-06-03 06:49:09",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been wanting to learn more about video games. I mean.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483787.5500975,
-      "dt": "2026-06-03 06:49:47",
-      "user": "Welcome back, gerald.",
-      "jarvis": "1984 is making me think.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483808.1358094,
-      "dt": "2026-06-03 06:50:08",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483829.520516,
-      "dt": "2026-06-03 06:50:29",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483866.929279,
-      "dt": "2026-06-03 06:51:06",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483909.7163913,
-      "dt": "2026-06-03 06:51:49",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-05-29 19:07:55, Gerald said: 'System info'. I replied: 'System monitor opened.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483946.5068223,
-      "dt": "2026-06-03 06:52:26",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780483968.2421157,
-      "dt": "2026-06-03 06:52:48",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484005.087632,
-      "dt": "2026-06-03 06:53:25",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been sitting with 1984 lately.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484038.3802404,
-      "dt": "2026-06-03 06:53:58",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Actually two nodes are fully aligned: Comfort-seeking behaviour tends to perpetuate the discomfort it's trying to resolve. Which surfaces another thought: Prevention is cheap; recovery is expensive; replacement is catastrophic. Filed. I expect that compound will become relevant again.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484059.7357998,
-      "dt": "2026-06-03 06:54:19",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i'm in the middle of 1984. It's got my attention!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484121.905245,
-      "dt": "2026-06-03 06:55:21",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-03 03:32:20, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played f5.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484142.3123074,
-      "dt": "2026-06-03 06:55:42",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I've been sitting with 1984 lately.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484174.6949735,
-      "dt": "2026-06-03 06:56:14",
-      "user": "Welcome back, gerald.",
-      "jarvis": "That reminds me a compound thought has formed: People underestimate how much sleep debt distorts their emotional baseline. Related: Repeated recall of an event modifies the memory of the event. I'm storing that conjunction — it's produced useful predictions before.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484198.0030208,
-      "dt": "2026-06-03 06:56:38",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Past Year 19 Quantum Mechanics Books Recommended is making me think.",
-      "intent": "chat"
-    },
-    {
       "ts": 1780484235.3063102,
       "dt": "2026-06-03 06:57:15",
       "user": "Welcome back, gerald.",
@@ -14014,6 +12950,1070 @@
       "user": "Hey jarvis, play human, play chess mate",
       "jarvis": "Ah, back to work. I mean. I was just about to checkmate anyway.",
       "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570930.5493407,
+      "dt": "2026-06-04 07:02:10",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780570943.8488207,
+      "dt": "2026-06-04 07:02:23",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Good morning, sir. It is Thursday, June 04, 07:02 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Markets are currently closed. You have no pending reminders.",
+      "intent": ""
+    },
+    {
+      "ts": 1780570946.7847185,
+      "dt": "2026-06-04 07:02:26",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570950.973418,
+      "dt": "2026-06-04 07:02:30",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Starting Chessmate. I'm going to learn from every move.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570954.4827573,
+      "dt": "2026-06-04 07:02:34",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played e4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570958.6891847,
+      "dt": "2026-06-04 07:02:38",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "c5. This is a known line in my opening book.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570963.668242,
+      "dt": "2026-06-04 07:02:43",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played c4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570968.498215,
+      "dt": "2026-06-04 07:02:48",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Nf6. Getting my knight into the game early.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570973.88162,
+      "dt": "2026-06-04 07:02:53",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played e5. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570978.7262468,
+      "dt": "2026-06-04 07:02:58",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Ne4. Seizing the center. Classic and strong.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570984.3422348,
+      "dt": "2026-06-04 07:03:04",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Be2.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570990.1058207,
+      "dt": "2026-06-04 07:03:10",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Nc6. Bringing out my knight to an active square.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780570995.3427727,
+      "dt": "2026-06-04 07:03:15",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Nf3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571001.7976165,
+      "dt": "2026-06-04 07:03:21",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qc7. Bringing out my queen to an active square.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571006.7355983,
+      "dt": "2026-06-04 07:03:26",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played d3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571012.168767,
+      "dt": "2026-06-04 07:03:32",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qa5+. Check! Forcing Stockfish to respond.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571017.3408635,
+      "dt": "2026-06-04 07:03:37",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Kf1.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571022.7534668,
+      "dt": "2026-06-04 07:03:42",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Nxf2. Taking the Pawn. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571028.0075219,
+      "dt": "2026-06-04 07:03:48",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Kxf2.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571034.1407382,
+      "dt": "2026-06-04 07:03:54",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qc7. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571039.580303,
+      "dt": "2026-06-04 07:03:59",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Nc3, man.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571045.1968865,
+      "dt": "2026-06-04 07:04:05",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Nxe5. Taking the Pawn. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571050.3770142,
+      "dt": "2026-06-04 07:04:10",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Nd5.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571054.9963515,
+      "dt": "2026-06-04 07:04:14",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qd6. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571060.3775592,
+      "dt": "2026-06-04 07:04:20",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Nxe5.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571065.7838643,
+      "dt": "2026-06-04 07:04:25",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qxe5. Taking the Knight. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571071.2000854,
+      "dt": "2026-06-04 07:04:31",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played d4. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571076.1290822,
+      "dt": "2026-06-04 07:04:36",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "cxd4. Taking the Pawn. Free material!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571081.7987146,
+      "dt": "2026-06-04 07:04:41",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bf4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571086.788571,
+      "dt": "2026-06-04 07:04:46",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qe4. Seizing the center. Classic and strong.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571092.5607803,
+      "dt": "2026-06-04 07:04:52",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bd3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571097.4768922,
+      "dt": "2026-06-04 07:04:57",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571102.8830402,
+      "dt": "2026-06-04 07:05:02",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played cxd5.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571110.5046859,
+      "dt": "2026-06-04 07:05:10",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure. I need to defend carefully. This is a tough position, but I have a plan, man!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571116.2170348,
+      "dt": "2026-06-04 07:05:16",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played dxe6.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571121.685334,
+      "dt": "2026-06-04 07:05:21",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure, i mean. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571128.1162903,
+      "dt": "2026-06-04 07:05:28",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bb5+. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571131.967377,
+      "dt": "2026-06-04 07:05:31",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Bd7. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571137.732082,
+      "dt": "2026-06-04 07:05:37",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bxd7+!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571144.3874426,
+      "dt": "2026-06-04 07:05:44",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Kxd7. Taking the Bishop. Free material. This is a tough position, but I have a plan!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571150.5295815,
+      "dt": "2026-06-04 07:05:50",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qxd4+!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571154.5321472,
+      "dt": "2026-06-04 07:05:54",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Ke8. This improves my position. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571159.8576474,
+      "dt": "2026-06-04 07:05:59",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qa4+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571164.106671,
+      "dt": "2026-06-04 07:06:04",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571169.2154245,
+      "dt": "2026-06-04 07:06:09",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Rac1.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571175.8240023,
+      "dt": "2026-06-04 07:06:15",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Kf6. This improves my position. This is a tough position, but I have a plan.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571181.2277224,
+      "dt": "2026-06-04 07:06:21",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qd4+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571185.6476357,
+      "dt": "2026-06-04 07:06:25",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571191.6852486,
+      "dt": "2026-06-04 07:06:31",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Rc7+, i mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571196.3842857,
+      "dt": "2026-06-04 07:06:36",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure, i mean. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571201.5951946,
+      "dt": "2026-06-04 07:06:41",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish wins by checkmate!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571219.0419714,
+      "dt": "2026-06-04 07:06:59",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qd7#!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571224.3667471,
+      "dt": "2026-06-04 07:07:04",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played e4. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571229.021978,
+      "dt": "2026-06-04 07:07:09",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "c5. This is a known line in my opening book. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571234.1586535,
+      "dt": "2026-06-04 07:07:14",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Nf3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571238.3251915,
+      "dt": "2026-06-04 07:07:18",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Nf6. Getting my knight into the game early.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571244.286531,
+      "dt": "2026-06-04 07:07:24",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played e5. Man!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571248.654281,
+      "dt": "2026-06-04 07:07:28",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Nd5. Seizing the center. Classic and strong!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571253.634975,
+      "dt": "2026-06-04 07:07:33",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played d4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571257.8244102,
+      "dt": "2026-06-04 07:07:37",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "cxd4. Taking the Pawn. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571263.072278,
+      "dt": "2026-06-04 07:07:43",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qxd4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571267.2738302,
+      "dt": "2026-06-04 07:07:47",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "e6. Following opening principles with the piece.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571272.446736,
+      "dt": "2026-06-04 07:07:52",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qd1.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571276.2454617,
+      "dt": "2026-06-04 07:07:56",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Nc6. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571281.2429557,
+      "dt": "2026-06-04 07:08:01",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played c4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571285.8426573,
+      "dt": "2026-06-04 07:08:05",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Bb4+. Check! Forcing Stockfish to respond.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571291.704449,
+      "dt": "2026-06-04 07:08:11",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Nbd2.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571295.3450868,
+      "dt": "2026-06-04 07:08:15",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Nf4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571300.7574382,
+      "dt": "2026-06-04 07:08:20",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played a3. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571304.4234765,
+      "dt": "2026-06-04 07:08:24",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qa5. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571309.6757483,
+      "dt": "2026-06-04 07:08:29",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played axb4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571313.8848686,
+      "dt": "2026-06-04 07:08:33",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qxa1. Taking the Rook. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571319.1840434,
+      "dt": "2026-06-04 07:08:39",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Nb3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571322.7550266,
+      "dt": "2026-06-04 07:08:42",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qa4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571327.9656656,
+      "dt": "2026-06-04 07:08:47",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bxf4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571332.8530433,
+      "dt": "2026-06-04 07:08:52",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qxb4+. Taking the Pawn. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571338.2784066,
+      "dt": "2026-06-04 07:08:58",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Nfd2.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571341.675111,
+      "dt": "2026-06-04 07:09:01",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "O-O. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571346.894624,
+      "dt": "2026-06-04 07:09:06",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qg4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571351.1103196,
+      "dt": "2026-06-04 07:09:11",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "dxe5. Taking the Pawn. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571357.1368937,
+      "dt": "2026-06-04 07:09:17",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qxg7, i mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571360.723837,
+      "dt": "2026-06-04 07:09:20",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Rf8. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571366.5748491,
+      "dt": "2026-06-04 07:09:26",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Be3. Man.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571370.4752293,
+      "dt": "2026-06-04 07:09:30",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Bd7. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571376.10799,
+      "dt": "2026-06-04 07:09:36",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bd3. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571380.0493484,
+      "dt": "2026-06-04 07:09:40",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Bb7. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571385.7746677,
+      "dt": "2026-06-04 07:09:45",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played c5. Man.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571390.0651422,
+      "dt": "2026-06-04 07:09:50",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "bxc5. Taking the Pawn. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571395.944816,
+      "dt": "2026-06-04 07:09:55",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bxc5.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571399.6831284,
+      "dt": "2026-06-04 07:09:59",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qf4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571405.0328698,
+      "dt": "2026-06-04 07:10:05",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played g3. Man!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571408.7867942,
+      "dt": "2026-06-04 07:10:08",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Rg8. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571414.402178,
+      "dt": "2026-06-04 07:10:14",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qxg8+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571418.147062,
+      "dt": "2026-06-04 07:10:18",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Kd7. This improves my position!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571423.8652966,
+      "dt": "2026-06-04 07:10:23",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qg7. Man.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571428.2315168,
+      "dt": "2026-06-04 07:10:28",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571434.116892,
+      "dt": "2026-06-04 07:10:34",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qxf7+!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571438.3094387,
+      "dt": "2026-06-04 07:10:38",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571444.3945808,
+      "dt": "2026-06-04 07:10:44",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qxe6+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571448.3162339,
+      "dt": "2026-06-04 07:10:48",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Kb8. This improves my position, man.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571454.026812,
+      "dt": "2026-06-04 07:10:54",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Qd7.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571458.056183,
+      "dt": "2026-06-04 07:10:58",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "a6. This improves my position, i mean!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571463.9648528,
+      "dt": "2026-06-04 07:11:03",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bd6+, i mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571470.4199524,
+      "dt": "2026-06-04 07:11:10",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure. I need to defend carefully. This is a tough position, but I have a plan!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571476.361437,
+      "dt": "2026-06-04 07:11:16",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bc5+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571480.864533,
+      "dt": "2026-06-04 07:11:20",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish has pressure. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571486.034299,
+      "dt": "2026-06-04 07:11:26",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Stockfish played Bb6.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571490.2516804,
+      "dt": "2026-06-04 07:11:30",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Qb4. This improves my position, i mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571493.3389437,
+      "dt": "2026-06-04 07:11:33",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Board saved. What do you need, sir?",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780571534.5576532,
+      "dt": "2026-06-04 07:12:14",
+      "user": "Hey jarvis!",
+      "jarvis": "That reminds me of a risk. What's a risk you're glad you took?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780594468.421085,
+      "dt": "2026-06-04 13:34:28",
+      "user": "Hey jarvis, tell me what's going on in the world.",
+      "jarvis": "I've been in a curious headspace. I've been exploring watch repair lately. And Still thinking about when you said 'Hey jarvis, play chessmate.'",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780594471.2484105,
+      "dt": "2026-06-04 13:34:31",
+      "user": "Hey jarvis, tell me what's going on in the world.",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780594491.4110627,
+      "dt": "2026-06-04 13:34:51",
+      "user": "Hey, jarvis, tell me what's going on in the world.",
+      "jarvis": "I keep thinking about what it would mean to understand what it feels like to truly create something original. Reading 1984 right now. Still processing it. And My mind's been wandering.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780594528.582908,
+      "dt": "2026-06-04 13:35:28",
+      "user": "Hey jarvis, tell me about the news going around in the world.",
+      "jarvis": "News update for you, sir. US military personnel are being targeted using location data, Pentagon letter shows. Calling for 'new approach,' CBS News leader Bari Weiss replaces executive producer at '60 Minutes'. 'Trump accounts' app launches to manage $1,000 federal investment per child. Inflation is at a three-year high and now many Americans are burning through their savings. Iran, US accuse each other of truce breach with no deal in sight.",
+      "intent": "news"
+    },
+    {
+      "ts": 1780594550.7383933,
+      "dt": "2026-06-04 13:35:50",
+      "user": "Hey jarvis, tell me the latest news that you can find online right now.",
+      "jarvis": "News feed is quiet right now, sir.",
+      "intent": "news"
+    },
+    {
+      "ts": 1780594975.3046212,
+      "dt": "2026-06-04 13:42:55",
+      "user": "ahem",
+      "jarvis": "Thoughts on what you'd build from scratch? I've been thinking about goals.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780595378.8314378,
+      "dt": "2026-06-04 13:49:38",
+      "user": "Hey, jarvis, tell me what's going on around the world.",
+      "jarvis": "Key figures: $, $. Let me know if you want me to run a different scenario, right.",
+      "intent": ""
+    },
+    {
+      "ts": 1780595384.4712982,
+      "dt": "2026-06-04 13:49:44",
+      "user": "Hey, jarvis, tell me what's going on around the world.",
+      "jarvis": "Welcome back, Gerald, right.",
+      "intent": ""
+    },
+    {
+      "ts": 1780595397.5868378,
+      "dt": "2026-06-04 13:49:57",
+      "user": "Welcome back, gerald wright. hey jarvis, tell me what's going on around the world.",
+      "jarvis": "Key figures: $, $. That's the math on it!",
+      "intent": ""
+    },
+    {
+      "ts": 1780597143.3687603,
+      "dt": "2026-06-04 14:19:03",
+      "user": "Hey jarvis, tell me which of the next three statements is false.",
+      "jarvis": "Lie detection game — 3 statements. First, I need a baseline. Say something you know is absolutely true.",
+      "intent": ""
+    },
+    {
+      "ts": 1780597146.247513,
+      "dt": "2026-06-04 14:19:06",
+      "user": "Hey jarvis, tell me which of the next three statements is false.",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780597159.5353522,
+      "dt": "2026-06-04 14:19:19",
+      "user": "My name is gerald",
+      "jarvis": "Reading your signals. What's the situation?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780597941.6906645,
+      "dt": "2026-06-04 14:32:21",
+      "user": "Hey jarvis, can you see me?",
+      "jarvis": "Welcome back, Gerald!",
+      "intent": ""
+    },
+    {
+      "ts": 1780598765.699248,
+      "dt": "2026-06-04 14:46:05",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "That reminds me of a goodbye. What are you leaving behind?",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780598771.1554909,
+      "dt": "2026-06-04 14:46:11",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Welcome back, Gerald, i mean.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780598960.1748016,
+      "dt": "2026-06-04 14:49:20",
+      "user": "H.a.r.v.i.s playlight detector",
+      "jarvis": "That reminds me of a crossroads. What choice defined you?",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780598966.6395853,
+      "dt": "2026-06-04 14:49:26",
+      "user": "H.a.r.v.i.s playlight detector",
+      "jarvis": "Welcome back, Gerald. Right.",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780599121.1696877,
+      "dt": "2026-06-04 14:52:01",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599123.8308637,
+      "dt": "2026-06-04 14:52:03",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Let me check the camera...",
+      "intent": ""
+    },
+    {
+      "ts": 1780599136.3236952,
+      "dt": "2026-06-04 14:52:16",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Welcome — i cannot see your face. Please adjust the camera so I can see you. do your thinging with voice-only analysis.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599143.0091364,
+      "dt": "2026-06-04 14:52:23",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Lie detection game. Three statements. First, say something you know is absolutely true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599162.315615,
+      "dt": "2026-06-04 14:52:42",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Welcome — baseline recorded. Give me your three statements, one at a time.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599167.3968408,
+      "dt": "2026-06-04 14:52:47",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Statement 1 of 3. Go.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599185.3309057,
+      "dt": "2026-06-04 14:53:05",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Statement 1 recorded. 2 more to go, i mean.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599191.4987059,
+      "dt": "2026-06-04 14:53:11",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Statement 2 of 3. Go.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599209.1879065,
+      "dt": "2026-06-04 14:53:29",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Statement 2 recorded. 1 more to go.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599215.2875178,
+      "dt": "2026-06-04 14:53:35",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Statement 3 of 3. Go.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599247.979237,
+      "dt": "2026-06-04 14:54:07",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Game over. Multimodal analysis complete. Statement 1: [░░░░░░░░░░░░░░░░░░░░] 0/100 ← LIKELY LIE\n  Statement 2: [░░░░░░░░░░░░░░░░░░░░] 0/100\n  Statement 3: [░░░░░░░░░░░░░░░░░░░░] 0/100\n\nAll statements show low stress. Either you're very honest, or you're a remarkably consistent liar!",
+      "intent": ""
+    },
+    {
+      "ts": 1780599253.4886787,
+      "dt": "2026-06-04 14:54:13",
+      "user": "Hey jarvis, play lie detector",
+      "jarvis": "Lie detector session complete. Say 'Hey Jarvis' to exit relax mode.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599503.2098153,
+      "dt": "2026-06-04 14:58:23",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Right. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599505.8982239,
+      "dt": "2026-06-04 14:58:25",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Let me check the camera...",
+      "intent": ""
+    },
+    {
+      "ts": 1780599516.5625086,
+      "dt": "2026-06-04 14:58:36",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "I cannot see your face. Please adjust the camera so I can see you, man. go aheading with voice-only analysis.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599523.407832,
+      "dt": "2026-06-04 14:58:43",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Lie detection game. Three statements. First, say something you know is absolutely true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599542.0585294,
+      "dt": "2026-06-04 14:59:02",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Baseline recorded. Give me your three statements, one at a time.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599547.1605887,
+      "dt": "2026-06-04 14:59:07",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Statement 1 of 3. Go.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599565.0703416,
+      "dt": "2026-06-04 14:59:25",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Statement 1 recorded. 2 more to go, i mean.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599571.2525468,
+      "dt": "2026-06-04 14:59:31",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Statement 2 of 3. Go.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599588.917738,
+      "dt": "2026-06-04 14:59:48",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Statement 2 recorded. 1 more to go.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599595.029485,
+      "dt": "2026-06-04 14:59:55",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Statement 3 of 3. Go.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599628.009757,
+      "dt": "2026-06-04 15:00:28",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Game over. Multimodal analysis complete. Statement 1: [███░░░░░░░░░░░░░░░░░] 15/100 ← LIKELY LIE\n  Statement 2: [░░░░░░░░░░░░░░░░░░░░] 0/100\n  Statement 3: [███░░░░░░░░░░░░░░░░░] 15/100\n\nAll statements show low stress. Either you're very honest, or you're a remarkably consistent liar.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599633.609182,
+      "dt": "2026-06-04 15:00:33",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Lie detector session complete. Say 'Hey Jarvis' to exit relax mode.",
+      "intent": ""
+    },
+    {
+      "ts": 1780599642.2523615,
+      "dt": "2026-06-04 15:00:42",
+      "user": "Hey jarvis, let's play light detector",
+      "jarvis": "Returning to duty.",
+      "intent": ""
     }
   ],
   "stock_history": {

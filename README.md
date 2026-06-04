@@ -594,28 +594,34 @@ Context persists across follow-ups:
 
 ### 🆚 v1 vs v2
 
-| | v1 | v2 | v5 | v6 | v7 | **v10** |
-|---|---|---|---|---|---|---|
-| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` | `jarvis_ghost_chat_v6.py` | `jarvis_ghost_chat_v7.py` | **`jarvis_ghost_chat_v9.py`** |
-| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 | Same as v2 | Same as v2 | **Session working memory + Knowledge Graph** |
-| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 | Same as v2 | Same as v2 | **Pattern-based proactive delivery** |
-| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 | Same as v2 | Same as v2 | **Ranked by relevance, coherence, diversity** |
-| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
-| Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
-| Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 | Same as v2 | **Anaphora resolution: "Research it" → AAPL** |
-| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 | Same as v5 | **Multi-period charts, portfolio value + 10yr estimate** |
-| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS pitch-shift** | **Bark neural vocals + numpy instrumentals** | **Kokoro TTS vocals + numpy instrumentals** |
-| Self-repair | None | None | **Auto-fixes missing imports and directories** | Same as v5 | Same as v5 | Same as v5 |
-| **Intent detection** | Keyword scoring | Keyword scoring | Same | Same | Same | **Hybrid: keywords + sentence embeddings** |
-| **Knowledge graph** | None | None | None | None | None | **SQLite triple store: (subject, relation, object)** |
-| **Fact extraction** | None | None | None | None | None | **Rule-based: "I like Tesla" → (Gerald, likes, TSLA)** |
-| **Web search** | DuckDuckGo | DuckDuckGo | Same | Same | Same | **MCP server integration** |
-| **File reading** | None | None | None | None | None | **PDF, DOCX, TXT extraction + summarization** |
-| **Screen reading** | None | None | None | None | None | **Screenshot + OCR** |
-| **Proactive alerts** | None | None | None | None | None | **Stock drop >5%, volume spike >3x** |
-| **Morning briefings** | None | None | None | None | None | **Weather, stocks, calendar on first voice** |
-| **Self-improvement** | None | None | None | None | None | **Failure log, quality scoring** |
-| **Telegram remote** | None | None | None | None | None | **Text + voice messages, file sharing, /audiomode** |
+| | v1 | v2 | v5 | v6 | v7 | **v10** | **v13** |
+|---|---|---|---|---|---|---|---|
+| File | `jarvis_ghost_chat_v1.py` | `jarvis_ghost_chat_v2.py` | `jarvis_ghost_chat_v5.py` | `jarvis_ghost_chat_v6.py` | `jarvis_ghost_chat_v7.py` | `jarvis_ghost_chat_v9.py` | **`jarvis_ghost_chat_v13.py`** |
+| Memory | Stores facts | Stores facts + evaluates relevance | Same as v2 | Same as v2 | Same as v2 | **Session working memory + Knowledge Graph** | **Semantic working memory + topic stack** |
+| Autonomous thoughts | Fire randomly | Respect conversation state | Same as v2 | Same as v2 | Same as v2 | **Pattern-based proactive delivery** | Same as v10 |
+| Chat responses | Philosophical banks | Contextual, social, natural | Same as v2 | Same as v2 | Same as v2 | **Ranked by relevance, coherence, diversity** | Same as v10 |
+| Self-awareness | None | Mood, personality, goals, dreams | Same as v2 | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
+| Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
+| Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 | Same as v2 | **Anaphora resolution: "Research it" → AAPL** | **Backreference resolution: "what about that?" → last topic** |
+| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 | Same as v5 | **Multi-period charts, portfolio value + 10yr estimate** | Same as v10 |
+| Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS pitch-shift** | **Bark neural vocals + numpy instrumentals** | **Kokoro TTS vocals + numpy instrumentals** | Same as v10 |
+| Self-repair | None | None | **Auto-fixes missing imports and directories** | Same as v5 | Same as v5 | Same as v5 | Same as v5 |
+| **Intent detection** | Keyword scoring | Keyword scoring | Same | Same | Same | **Hybrid: keywords + sentence embeddings** | **Fast-path v13 intents (news, human chess) + v12 fallback** |
+| **Knowledge graph** | None | None | None | None | None | **SQLite triple store: (subject, relation, object)** | Same as v10 |
+| **Fact extraction** | None | None | None | None | None | **Rule-based: "I like Tesla" → (Gerald, likes, TSLA)** | Same as v10 |
+| **Web search** | DuckDuckGo | DuckDuckGo | Same | Same | Same | **MCP server integration** | **Data Bridge: RSS feeds, CoinGecko, Open-Meteo (no API keys)** |
+| **File reading** | None | None | None | None | None | **PDF, DOCX, TXT extraction + summarization** | Same as v10 |
+| **Screen reading** | None | None | None | None | None | **Screenshot + OCR** | Same as v10 |
+| **Proactive alerts** | None | None | None | None | None | **Stock drop >5%, volume spike >3x** | Same as v10 |
+| **Morning briefings** | None | None | None | None | None | **Weather, stocks, calendar on first voice** | **News via Google RSS + BBC RSS (no API key)** |
+| **Self-improvement** | None | None | None | None | None | **Failure log, quality scoring** | **Reflection engine: post-response validation + correction** |
+| **Telegram remote** | None | None | None | None | None | **Text + voice messages, file sharing, /audiomode** | Same as v10 |
+| **Document generation** | None | None | None | None | None | None | **PDF, HTML dashboard, spreadsheet, code, newspaper — auto-opens** |
+| **Human Chess** | None | None | None | None | None | None | **Lichess bot + Playwright + opening book learning** |
+| **Compound queries** | None | None | None | None | None | None | **"Get news and make a PDF" → fetch then render chained** |
+| **Vision** | None | None | None | None | None | None | **Webcam + Ollama moondream — fingers, eyes, clothing, appearance** |
+| **Voice analysis** | None | None | None | None | None | None | **Pitch, WPM, energy, spectral — cheeky personality responses** |
+| **Lie detection** | None | None | None | None | None | None | **Voice-stress + visual-stress — single-statement quick check + relax-mode multi-statement game** |
 
 All files are preserved. Run whichever version you prefer.
 
@@ -742,6 +748,200 @@ JARVIS analyzes his own performance:
 
 ---
 
+## 🆕 JARVIS Ghost v13 — The Cognitive OS
+
+**`jarvis_ghost_chat_v13.py`** inherits v10's full cognitive core and adds a modular orchestrator that can chain actions, generate documents, play chess autonomously, and fetch live data without API keys.
+
+### 🧭 Cognitive Orchestrator
+
+The orchestrator replaces the flat intent → handler mapping with a **mode router** that decides which cognitive module handles each query:
+
+| Mode | Module | Handles |
+|---|---|---|
+| `speak` | Ghost Manifold | Conversation, emotion, creativity |
+| `reason` | ReasoningChain | Math, logic, debugging, comparisons |
+| `render` | ResponseForge | PDF, HTML dashboard, spreadsheet, code, **newspaper** |
+| `act` | WebAgent / DataBridge | Web search, live data, email, status checks |
+| `reflect` | ReflectionEngine | Post-response validation + correction |
+| `project` | ProjectForge | Multi-step project scaffolding |
+
+Every generated file is **auto-opened** in its default application — PDFs in the browser, spreadsheets in Excel, code in your editor.
+
+### 🔗 Compound Queries
+
+JARVIS detects multi-part commands and executes them in the right order:
+
+| What you say | What happens |
+|---|---|
+| "Get the latest news and generate a PDF" | Fetches headlines → passes them to PDF forge → auto-opens |
+| "Check Apple stock and make a spreadsheet" | Looks up AAPL → builds `.xlsx` → auto-opens in Excel |
+| "What's going on in the world and create a newspaper" | Pulls RSS headlines → builds old-school newspaper HTML → auto-opens |
+
+The orchestrator splits the query, runs data-gathering parts first, accumulates the results, then feeds them into render parts.
+
+### 📰 Newspaper Generation
+
+Say *"create me a newspaper"* or *"make me a newspaper with everything going on in the world"* and JARVIS builds a **self-contained, old-school newspaper HTML file**:
+
+- **Masthead** with edition number, date, and tagline
+- **Hero headline** — top story in large two-column layout
+- **Two secondary headlines** — side-by-side below the fold
+- **3-column body** — remaining stories in classic newspaper columns
+- **Inline CSS** — no external dependencies, works offline
+- **Responsive** — collapses to 2 columns on tablets, 1 on phones
+- **Print-ready** — clean `@media print` stylesheet
+
+Headlines are fetched live from **Google News RSS** and **BBC World RSS** — no API key required.
+
+### ♟️ Human Chess
+
+JARVIS runs a **Lichess bot** (`j_a_r_v_i_s_1`) that plays real opponents using a learned opening book built from GM games:
+
+| Command | Action |
+|---|---|
+| "Start human chess" | Launches Playwright browser + Lichess bot |
+| "Stop human chess" | Gracefully shuts down both processes |
+| "Hey Jarvis" *(while chess is running)* | Exits chess mode, returns to normal assistant mode |
+
+- Opening book: `hobbies/human_chess/chessmate_openings.json`
+- Mistake database: `hobbies/human_chess/chessmate_mistakes.json`
+- Brain builder: `_build_jarvis_brain.py` ingests PGN files, filters by min rating (default 2200)
+- Merge script: `_merge_chessmate_brains.py` syncs opening books between Human Chess and ChessMate relax modes
+
+During Human Chess, JARVIS enters **quiet mode** — he only responds to wake phrases ("Hey Jarvis", "Jarvis", "Wake up", etc.) and otherwise stays silent so you can concentrate.
+
+### 📡 Data Bridge — API-Free Live Feeds
+
+No API keys needed for most data:
+
+| Feed | Source |
+|---|---|
+| News | Google News RSS + BBC World RSS fallback |
+| Crypto | CoinGecko (free, no key) |
+| Weather | Open-Meteo (free, no key) |
+| Sports | ESPN NFL |
+
+Stale cache is auto-cleared on explicit news requests, so "what's going on in the world" always returns fresh headlines.
+
+### 🗞️ News Intent Fix
+
+v13 adds a **fast-path intent detector** that intercepts news queries before v12's classifier can mislabel them as `unmute` or `chat`:
+
+- "What's going on?" → `morning_briefing`
+- "Tell me the news" → `morning_briefing`
+- "Latest headlines" → `morning_briefing`
+- "Create me a newspaper" → `newspaper` (render mode)
+
+### 👁️ Vision System
+
+JARVIS can see you through your webcam and answer questions about what he sees, powered by **Ollama moondream** (1.7B vision model, local, offline):
+
+| Command | What JARVIS does |
+|---|---|
+| "Hey Jarvis, look at me" | Captures webcam frame, describes what he sees |
+| "How many fingers am I holding up?" | Counts fingers |
+| "What color is my shirt?" | Identifies clothing color |
+| "What color are my eyes?" | Identifies eye color |
+| "Am I bald? Do I still have hair?" | Analyzes hair / head |
+| "Am I wearing a hat / glasses?" | Detects accessories |
+| "What do I look like?" | Full appearance description |
+| "What is behind me?" | Describes background |
+| "What do you see?" | General scene description |
+| "Can you see me?" | Checks if your face is visible in the frame |
+
+The camera turns on **automatically** when a vision query is detected. If JARVIS can't see your face clearly, he'll ask you to adjust the camera. The frame is sent to Ollama with an optimized prompt, and the response is spoken back.
+
+**Robust wake-word handling:** Even if Whisper hears "H.A.R.V.I.S" or garbles "play lie" into "playlight", the intent detector still routes you into the game.
+
+**Requirements:** Webcam + `ollama pull moondream`
+
+### 🎙️ Voice Analysis
+
+JARVIS analyzes the raw audio of your voice and gives cheeky, personality-driven observations:
+
+| Command | What JARVIS says |
+|---|---|
+| "How do I sound?" | Pitch, speaking rate, energy, spectral brightness analysis |
+| "Do I sound like a human or an alien?" | Cheeky verdict with features |
+| "Analyze my voice" | Full vocal signature breakdown |
+
+**Features extracted:**
+- **Pitch** — baritone, mid-range, bright, or stratospheric
+- **Speaking rate (WPM)** — measured vs. baseline (100 slow, 180 fast)
+- **Energy / volume** — loud and assertive vs. soft and conspiratorial
+- **Spectral brightness** — warm and mellow vs. sharp and crisp
+- **Dynamic range** — expressive actor vs. steady news anchor
+
+**Sample response:**
+> *"That is a commanding baritone. Very authoritative, sir. Around 142 words per minute — CEO energy. Warm timbre, like jazz on a rainy Sunday. Verdict: one hundred percent human. Probably."*
+
+### 🕵️ Lie Detector
+
+Voice-stress + visual-stress analysis that compares your vocal signature against a truthful baseline. The **multi-statement game runs as a relax-mode activity** — isolated in its own thread so nothing can interrupt it.
+
+**Indicators tracked:**
+- **Voice:** Pitch jitter, energy consistency, spectral shift, pause patterns, speaking rate
+- **Vision:** Eye contact, facial tension, hand gestures, mouth tightness (via Ollama moondream)
+
+**Single-statement quick check** *(normal conversation mode)*:
+
+| Command | What happens |
+|---|---|
+| "Establish baseline" | Records your truthful vocal signature |
+| "Am I lying?" | Compares last utterance to baseline, gives score 0-100 |
+| "Was that a lie?" | Same as above |
+
+**Multi-statement game** *(relax-mode activity — no interruptions)*:
+
+| Command | What happens |
+|---|---|
+| "Let's play Lie Detector" | Enters relax mode, starts lie detector thread |
+| "Play lie detector" | Same |
+| "Lie detector" | Same (even if Whisper garbles it as "playlight detector") |
+| "Which of the next 3 statements is false?" | Auto-starts relax-mode lie detector game |
+
+**How the game works:**
+
+1. **Vision pre-check** — camera opens, moondream verifies your face is visible
+2. **Baseline recording** — you say something true; voice + visual stress are captured
+3. **Statement loop** — each statement is recorded with simultaneous voice and visual analysis
+4. **Verdict** — ASCII bar chart comparing all statements; highest stress = lie, lowest = truth
+
+> **You:** *"Hey Jarvis, let's play Lie Detector."*
+>
+> **JARVIS:** *"Lie detector activated. I'm watching and listening. Say something true for the baseline."*
+>
+> **You:** *"My name is Gerald."*
+>
+> **JARVIS:** *"Baseline recorded. Your resting pitch is approximately 112 Hertz. I am now calibrated. Now give me your 3 statements, one at a time. Statement 1 of 3. Go."*
+>
+> **You:** *[Statement 1 — truth]*
+>
+> **JARVIS:** *"Statement 1 recorded. 2 more to go. Statement 2 of 3. Go."*
+>
+> **You:** *[Statement 2 — lie]*
+>
+> **JARVIS:** *"Statement 2 recorded. 1 more to go. Statement 3 of 3. Go."*
+>
+> **You:** *[Statement 3 — truth]*
+>
+> **JARVIS:** *"Game over. Multimodal analysis complete."*
+> *"Statement 1: [████████░░░░░░░░░░░░] 42/100"*
+> *"Statement 2: [████████████████████] 91/100 ← LIKELY LIE"*
+> *"Statement 3: [██████░░░░░░░░░░░░░░] 31/100"*
+> *"Statement 2 is the clear outlier. Voice wobble + visual tension = falsehood."*
+
+**During the game:**
+- Main recording loop is **paused** — no intent detection, no presence callbacks, no "Welcome back" interruptions
+- The lie detector thread handles its own audio capture
+- Say **"Hey Jarvis"** at any time to stop the game immediately
+- **Auto-resume:** When the game ends naturally (verdict delivered), the lie detector thread exits and main recording **automatically resumes** — no need to say anything
+- Say **"Hey Jarvis, back to work"** to fully exit relax mode
+
+No API required — pure audio signal processing with `numpy` + `scipy`, vision via Ollama moondream.
+
+---
+
 ## File Structure
 
 | File | Purpose |
@@ -785,6 +985,29 @@ JARVIS analyzes his own performance:
 | `modules/jarvis_camera_dashboard.py` | **(v10)** Proximity-aware camera dashboard — geocoding, distance sorting, auto re-layout |
 | `modules/jarvis_telegram.py` | **(v10)** Telegram Bot API bridge — text, voice, files |
 | `.jarvis_tools/telegram_config.json` | **(v10)** Bot token, chat ID, mirror mode settings |
+| `modules/jarvis_relax_mode.py` | **(v12+)** Relax mode engine — chess, chessmate, 2048, tetris, fanfiction, **lie detector** |
+| `jarvis_ghost_chat_v13.py` | **(v13)** Cognitive OS — orchestrator, compound queries, document generation, vision, voice, lie detection |
+| `modules/v13/cognitive_orchestrator.py` | **(v13)** Brain router — speak, reason, render, act, reflect, project, vision, voice modes |
+| `modules/v13/response_forge.py` | **(v13)** Multi-format output: PDF, HTML, spreadsheet, code, **newspaper** |
+| `modules/v13/formatters/newspaper_forge.py` | **(v13)** Old-school newspaper HTML generator |
+| `modules/v13/vision_analyzer.py` | **(v13)** Webcam capture + Ollama moondream vision Q&A |
+| `modules/v13/voice_analyzer.py` | **(v13)** Pitch, rate, energy, spectral analysis + cheeky responses |
+| `modules/v13/lie_detector.py` | **(v13)** Multimodal lie detection — voice stress + visual stress (face, eyes, gestures) |
+| `modules/v13/formatters/pdf_forge.py` | **(v13)** PDF document generator |
+| `modules/v13/formatters/html_dashboard.py` | **(v13)** Interactive HTML dashboard generator |
+| `modules/v13/formatters/spreadsheet_forge.py` | **(v13)** Excel spreadsheet generator |
+| `modules/v13/formatters/code_sandbox.py` | **(v13)** Python code writer + isolated executor |
+| `modules/v13/data_bridge.py` | **(v13)** Live data: news RSS, crypto, weather, sports, traffic |
+| `modules/v13/web_agent.py` | **(v13)** Web search + status check agent |
+| `modules/v13/reasoning_chain.py` | **(v13)** Sequential reasoning for analytical queries |
+| `modules/v13/reflection_engine.py` | **(v13)** Post-response validation + correction |
+| `modules/v13/semantic_memory.py` | **(v13)** Conversation thread + backreference resolution |
+| `modules/v13/human_chess.py` | **(v13)** Lichess bot manager + Playwright runner |
+| `jarvis_human_chess_bot.py` | **(v13)** Lichess bot engine — SSE stream, move posting |
+| `hobbies/human_chess/chessmate_openings.json` | **(v13)** Learned opening book (GM games ≥2200) |
+| `hobbies/human_chess/chessmate_mistakes.json` | **(v13)** Learned mistake database |
+| `hobbies/human_chess/_build_jarvis_brain.py` | **(v13)** PGN ingestion + opening book builder |
+| `hobbies/human_chess/_merge_chessmate_brains.py` | **(v13)** Syncs opening books between Human Chess and ChessMate |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
 | `jarvis_knowledge.db` | **(v10)** SQLite knowledge graph |
 | `vault/chroma_db/` | **(v10)** ChromaDB persistent document storage |
@@ -847,6 +1070,15 @@ pip install mss pytesseract
 # v10 Telegram Remote
 pip install python-telegram-bot
 
+# v13 Cognitive OS
+pip install requests feedparser openpyxl jinja2
+
+# v13 Vision (Ollama moondream required)
+ollama pull moondream
+
+# v13 Newspaper (optional — for embedded images)
+pip install Pillow
+
 # FFmpeg must be on PATH (for audio playback and Telegram voice conversion)
 # Download from https://ffmpeg.org/download.html
 ```
@@ -865,7 +1097,10 @@ Also required: **ffplay** (comes with FFmpeg) on your system PATH.
 # Clone or navigate to the project folder
 cd J.A.R.V.I.S
 
-# Run JARVIS v10 (full cognitive core)
+# Run JARVIS v13 (Cognitive OS — latest)
+python jarvis_ghost_chat_v13.py
+
+# Or run JARVIS v10 (full cognitive core)
 python jarvis_ghost_chat_v9.py
 
 # Or run JARVIS v5 (financial advisor + self-repair)

@@ -15,6 +15,7 @@ from modules.v13.formatters.pdf_forge import PDFForge
 from modules.v13.formatters.html_dashboard import DashboardForge
 from modules.v13.formatters.code_sandbox import CodeSandbox
 from modules.v13.formatters.spreadsheet_forge import SpreadsheetForge
+from modules.v13.formatters.newspaper_forge import NewspaperForge
 
 
 class OutputArtifact:
@@ -53,6 +54,7 @@ class ResponseForge:
         "make_spreadsheet": ("spreadsheet", "Create a spreadsheet for:"),
         "portfolio_advice": ("html", "Portfolio analysis:"),
         "market_overview": ("html", "Market overview dashboard:"),
+        "newspaper": ("newspaper", "Generate a newspaper on:"),
     }
 
     def __init__(self, base_output_dir: Path):
@@ -63,12 +65,14 @@ class ResponseForge:
         self.dashboard_forge = DashboardForge(self.base_dir / "dashboards")
         self.code_sandbox = CodeSandbox(self.base_dir / "code")
         self.spreadsheet_forge = SpreadsheetForge(self.base_dir / "spreadsheets")
+        self.newspaper_forge = NewspaperForge(self.base_dir / "newspapers")
 
         self._formatters = {
             "pdf": self.pdf_forge,
             "html": self.dashboard_forge,
             "code": self.code_sandbox,
             "spreadsheet": self.spreadsheet_forge,
+            "newspaper": self.newspaper_forge,
         }
 
     def forge(self, query: str, content: str, intent: str) -> OutputArtifact:
@@ -99,6 +103,8 @@ class ResponseForge:
             return self._forge_code(query, content)
         elif formatter_name == "spreadsheet":
             return self._forge_spreadsheet(query, content)
+        elif formatter_name == "newspaper":
+            return self._forge_newspaper(query, content)
 
         return OutputArtifact(spoken_summary=content)
 
@@ -180,6 +186,24 @@ class ResponseForge:
             file_path=path,
             file_format="xlsx",
             open_action="open_spreadsheet" if path else None,
+        )
+
+    def _forge_newspaper(self, query: str, content: str) -> OutputArtifact:
+        # Content is a JSON string of articles passed from the orchestrator
+        try:
+            import json
+            articles = json.loads(content) if content.strip().startswith("[") else []
+        except Exception:
+            articles = []
+        summary, path = self.newspaper_forge.generate(
+            title=query[:60].rstrip("?"),
+            articles=articles,
+        )
+        return OutputArtifact(
+            spoken_summary=summary,
+            file_path=path,
+            file_format="html",
+            open_action="open_browser" if path else None,
         )
 
     def get_status(self) -> dict[str, bool]:

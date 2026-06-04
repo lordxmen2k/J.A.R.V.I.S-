@@ -2,7 +2,7 @@
   "current": [
     {
       "name": "model building",
-      "interest": 0.5405099374395186,
+      "interest": 0.46697160607331667,
       "started": 1780450903.067626,
       "last_explored": 0.0,
       "facts": []
@@ -10,5 +10,5 @@
   ],
   "past": [],
   "exploration_cooldown": 1780450903.0666227,
-  "last_drift": 1780570746.0485373
+  "last_drift": 1780599650.1872833
 }

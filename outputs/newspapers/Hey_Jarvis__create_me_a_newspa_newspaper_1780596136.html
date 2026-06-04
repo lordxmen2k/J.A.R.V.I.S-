@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Jarvis, create me a newspaper with everything going on i — Thursday, June 04, 2026</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════════
+   THE JARVIS CHRONICLE  —  Old-School Newspaper Styles
+   Self-contained, no external fonts or images.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --paper: #f4f1ea;
+  --ink: #1a1a1a;
+  --accent: #8b0000;
+  --faint: #d4cfc5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #e8e4d9;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ── Paper sheet ── */
+.paper {
+  max-width: 1100px;
+  margin: 30px auto;
+  background: var(--paper);
+  box-shadow: 0 0 25px rgba(0,0,0,0.3);
+  padding: 40px 50px;
+  border: 1px solid #c5c0b5;
+}
+
+/* ── Masthead ── */
+.masthead {
+  text-align: center;
+  border-bottom: 4px double var(--ink);
+  padding-bottom: 15px;
+  margin-bottom: 10px;
+}
+
+.masthead-title {
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-family: "Georgia", serif;
+  line-height: 1.1;
+}
+
+.masthead-sub {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 6px;
+  color: #555;
+}
+
+.masthead-line {
+  border: none;
+  border-top: 1px solid var(--ink);
+  margin: 8px 0;
+}
+
+/* ── Edition bar ── */
+.edition-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--ink);
+  padding: 6px 0;
+  margin-bottom: 25px;
+}
+
+/* ── Main headline (first article) ── */
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 25px;
+  border-bottom: 3px double var(--ink);
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero .byline {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.hero .lede {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: justify;
+  column-count: 2;
+  column-gap: 40px;
+  column-rule: 1px solid var(--faint);
+}
+
+/* ── Secondary headlines ── */
+.sub-headlines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+  padding-bottom: 25px;
+  border-bottom: 3px double var(--ink);
+}
+
+.sub-headline {
+  text-align: center;
+}
+
+.sub-headline h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.sub-headline .byline {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.sub-headline p {
+  font-size: 0.95rem;
+  text-align: justify;
+  line-height: 1.55;
+}
+
+/* ── Column layout for remaining stories ── */
+.columns {
+  column-count: 3;
+  column-gap: 35px;
+  column-rule: 1px solid var(--faint);
+}
+
+/* ── Standard article block ── */
+.story {
+  break-inside: avoid;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--faint);
+}
+
+.story:last-child {
+  border-bottom: none;
+}
+
+.story h3 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.story .byline {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #777;
+  margin-bottom: 6px;
+}
+
+.story p {
+  font-size: 0.9rem;
+  text-align: justify;
+  line-height: 1.5;
+}
+
+.story a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent);
+}
+.story a:hover {
+  border-bottom: 1px solid var(--accent);
+}
+
+/* ── Decorative rules ── */
+.rule-double {
+  border: none;
+  border-top: 3px double var(--ink);
+  margin: 20px 0;
+}
+
+.rule-single {
+  border: none;
+  border-top: 1px solid var(--ink);
+  margin: 15px 0;
+}
+
+/* ── Weather box ── */
+.weather-box {
+  float: right;
+  width: 140px;
+  border: 2px solid var(--ink);
+  padding: 10px;
+  margin: 0 0 15px 20px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.weather-box h4 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+/* ── Print styles ── */
+@media print {
+  body { background: white; }
+  .paper {
+    box-shadow: none;
+    margin: 0;
+    max-width: 100%;
+    border: none;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .columns { column-count: 2; }
+  .sub-headlines { grid-template-columns: 1fr; }
+  .hero .lede { column-count: 1; }
+}
+
+@media (max-width: 600px) {
+  .paper { padding: 20px; }
+  .masthead-title { font-size: 2rem; }
+  .hero h1 { font-size: 1.8rem; }
+  .columns { column-count: 1; }
+  .weather-box { float: none; width: auto; margin: 15px 0; }
+}
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <header class="masthead">
+    <div class="masthead-sub">Est. 2024 &nbsp;·&nbsp; Your Personal Intelligence Chronicle</div>
+    <h1 class="masthead-title">Hey Jarvis, create me a newspaper with everything going on i</h1>
+    <hr class="masthead-line">
+    <div class="masthead-sub">"All the News That's Fit to Print"</div>
+  </header>
+
+  <div class="edition-bar">
+    <span>Vol. 61  —  No. 310</span>
+    <span>Thursday, June 04, 2026</span>
+    <span>Price: Free</span>
+  </div>
+
+  <article class="hero">
+  <h1><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQODc2a3FZVmZfdkhrbEpZc3MtZlpwWWVWRUdVemJQSi1COTh6YjlMcU8tWEtBbTUyUWVMWHNvVEJQTUVSMFYyNHJUZDRNXzBHTU5jRHJmSF90M2JnSTBENHVBNnFCU2RNYlI2b2JpbERRR2JWa1JUQVBNWHdOUTFWM0ZvcEM5VVMxSVdfSFVmcTRsNDZJZzVWNXFTTXdNUm5DclNtVExpX0pHMHZUSVEw?oc=5" target="_blank" style="color:inherit;text-decoration:none;">House votes to block Trump from ordering more strikes on Iran - The Washington Post</a></h1>
+  <div class="byline">Google News  ·  Wire Report</div>
+  <div class="lede">
+    <p>The situation remains fluid, with observers awaiting further announcements. Experts suggest the full implications may not be apparent for several days. International observers are monitoring the unfolding events with keen interest.</p>
+    <p>In developments reaching our newsroom this morning, this story continues to unfold across multiple fronts. Analysts are closely monitoring the situation as further details emerge.</p>
+  </div>
+</article>
+<hr class="rule-double">
+<article class="sub-headline">
+  <h2><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOUW9Sa2loNXFfaVNoVVhUS1BqeHFTMVRYYlg4cnhXczVTTE53Y3pMcU9hbVhZdjVtWl8zeE9QUWNNMFNyVHR2eEZrUmluUU9kZ1MzYmlJUFZ6dWhfanVZS0N2eGNCYVZVTFRnNlhLR2psLVhGUmo5RjB0WVY3SThLdWJyZzRVcXRleTZnRnlfOEdDWEVYOUU1NXQxZ0hBNG5rdUhaTjBkdjlxdWRFRlJPN2hnMU5LVnVqMURuTngzWllGTVhfa1VCc25hMXc5OWNj?oc=5" target="_blank" style="color:inherit;text-decoration:none;">Former Trump adviser John Bolton to plead guilty to retaining national security information - NBC News</a></h2>
+  <div class="byline">Google News  ·  Wire Report</div>
+  <p>Experts suggest the full implications may not be apparent for several days. The situation remains fluid, with observers awaiting further announcements.</p>
+</article>
+<article class="sub-headline">
+  <h2><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQWVJqRF9TQUpDNE8yRjNYSE03UHhoeEh5OHNWMnRXbFVVTFo3RDhPQ3JtMkVGaW92Vk03TFhHODZOUnlQVkhJSUNYQkVUNU5tYjltdWtGOW5MNGxLY1hBSnNiV2JlcGRRTHc3S2F4NGZ0NHVsc0FwdU03eW1hTlczUFFkYlJRM2xjS1I4ZnNMT1lOOWc4VGNYamlaaW4wc09KbVo1LU03d0hEZHRWRUhBeW1KNEIxRk5OaVF1WU5Iaw?oc=5" target="_blank" style="color:inherit;text-decoration:none;">Justice Department Eyes Alternative ‘Weaponization’ Payouts After Fund Pushback - WSJ</a></h2>
+  <div class="byline">Google News  ·  Wire Report</div>
+  <p>Experts suggest the full implications may not be apparent for several days. Sources close to the matter declined to comment on specific details.</p>
+</article>
+
+  <div class="columns">
+<article class="story">
+  <h3><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOeEJ1ZHRtRlo3U3ZGR2NpejNncFJkb1pZR2dUY3FYRWk2ZG9ERm9VQlFHaGFLd2N1Z2VSX0wtNDFjRE1MNTVqTkVFWDBpQnk3Z24wYUdzcFhxR2VVM21QWURYZW9VMkNTZzVsT09mOHZGVUNFblJqaVlFWVpxNnp2bw?oc=5" target="_blank" style="color:inherit;text-decoration:none;">Watch Live: Senate holds "vote-a-rama" on ICE funding ahead of final passage - CBS News</a></h3>
+  <div class="byline">Google News  ·  Wire Report</div>
+  <p>Officials confirmed today that developments in this area are progressing rapidly. International observers are monitoring the unfolding events with keen interest.</p>
+</article>
+<article class="story">
+  <h3><a href="https://news.google.com/rss/articles/CBMiowJBVV95cUxQYVB2ZHJCbXV2SzFndnBXQXlkZEJrOEFCX0N6cDNIVFZMNU1zdWhyaU9RaTluZ2ZKVHQ2ZHVIUGdYNUE3bUlzakdfNzZ2OEF0Y2ttSi1fdEVMTHp6QnA5Um5YclRoOWV1T0NNWl9hNDZTRm1ib1ZfVFRXd28yNE9jdUZZZ2xITWRzcUdmUzZobVdlaE5NM19ZVUR6V0oybnNWRWFtUmdfbWhBY05WOVdCcFlCOVE2T3psQ1dXT3RPNGtoMXoyRzNuRldIa25nMW1sOGVtSTI1LUtHeGtZeXpKaVhOSGZNN1lsc2NwVnJMLThiLVM4ZFNUSHhyMlNZbDQ2ejF2Q2d2cXhlZHFwRFVKMExrTkFwM2YzQ1IzR3dGRllhNEE?oc=5" target="_blank" style="color:inherit;text-decoration:none;">Joint Statement of the United States of America, Republic of Lebanon, and State of Israel on the Latest High-Level Trilateral Meeting - U.S. Department of State (.gov)</a></h3>
+  <div class="byline">Google News  ·  Wire Report</div>
+  <p>Officials confirmed today that developments in this area are progressing rapidly. International observers are monitoring the unfolding events with keen interest.</p>
+</article>
+</div>
+
+  <hr class="rule-double">
+  <footer style="text-align:center; font-size:0.75rem; color:#666; margin-top:10px;">
+    Generated by JARVIS &nbsp;·&nbsp; Sources: Google News RSS, BBC World News &nbsp;·&nbsp; Not for resale
+  </footer>
+
+</div>
+</body>
+</html>

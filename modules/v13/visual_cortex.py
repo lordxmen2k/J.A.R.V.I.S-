@@ -24,6 +24,13 @@ try:
 except ImportError:
     _HAS_VISION = False
 
+# Vision analyzer (webcam + Ollama moondream)
+try:
+    from modules.v13.vision_analyzer import VisionAnalyzer
+    _HAS_VISION_ANALYZER = True
+except ImportError:
+    _HAS_VISION_ANALYZER = False
+
 # Lazy cv2 import for camera intelligence
 try:
     import cv2
@@ -64,6 +71,7 @@ class VisualCortex:
         self.screenshot_dir.mkdir(parents=True, exist_ok=True)
         self._screen_reader = ScreenReader() if _HAS_VISION else None
         self.camera_intel = CameraIntelligence()
+        self.vision_analyzer = VisionAnalyzer() if _HAS_VISION_ANALYZER else None
 
     def available(self) -> bool:
         return self._screen_reader is not None
@@ -109,6 +117,26 @@ class VisualCortex:
 
         # Default: just narrate what's visible
         return self._narrate_screen(text)
+
+    def look_at_camera(self, query: str) -> str:
+        """
+        Capture the webcam and answer a question about what JARVIS sees.
+        Turns the camera on automatically when a vision query is detected.
+        """
+        if not self.vision_analyzer:
+            return "My vision system isn't available. I need a camera and Ollama with a vision model."
+
+        if not self.vision_analyzer.camera_available():
+            return "I can't access the camera, sir. Is it connected and not in use by another application?"
+
+        if not self.vision_analyzer._ollama_alive():
+            return "My vision cortex is offline. Ollama doesn't seem to be running."
+
+        if not self.vision_analyzer._model_available():
+            return f"The vision model '{self.vision_analyzer.model}' isn't loaded in Ollama. Try: ollama pull moondream"
+
+        # Capture + analyze
+        return self.vision_analyzer.look_and_answer(query)
 
     # ── Analysis methods ────────────────────────────────────────────────────────
 

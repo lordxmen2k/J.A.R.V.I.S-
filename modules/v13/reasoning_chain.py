@@ -41,7 +41,9 @@ class ReasoningChain:
     # Patterns that trigger reasoning mode
     _ANALYTICAL_TRIGGERS = [
         r"\b\d+\s*[\+\-\*/\^%]\s*\d+",           # basic arithmetic
-        r"\b(calculate|compute|solve|what is|how much|what's)\b",
+        # "what is" / "what's" ONLY when followed by a number, math word, or dollar sign
+        r"\b(what is|what's)\s+(\d+|the\s+(sum|total|average|difference)|\$|\d+\s*(percent|%|degrees|miles|km|kg|hours|minutes|days|years))",
+        r"\b(calculate|compute|solve|how much)\b",
         r"\b(percent|percentage|interest|compound|annuity|mortgage)\b",
         r"\b(if\s+.*then|compare|difference between|ratio of)\b",
         r"\$\d+(?:,\d{3})*(?:\.\d{2})?",           # dollar amounts

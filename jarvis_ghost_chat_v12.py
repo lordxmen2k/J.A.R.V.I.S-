@@ -4504,6 +4504,8 @@ def detect_intent(text: str) -> dict:
         "go read": 5, "go read something": 5, "read something": 4,
         "reading": 4, "read a story": 5, "read a book": 5,
         "tell me a story": 4, "read to me": 4,
+        "play lie detector": 6, "lie detector": 5, "lie detection": 5,
+        "detect lies": 5, "playlight detector": 5, "detector": 4,
     }
     scores["relax_mode_enter"] = sum(w for kw, w in _RELAX_ENTER_KW.items() if kw in t)
 
@@ -4759,6 +4761,7 @@ def detect_intent(text: str) -> dict:
 # ══════════════════════════════════════════════════════════════════════════════
 
 _is_speaking      = False
+_last_recorded_audio: np.ndarray | None = None  # raw audio for v13 voice analysis
 _tts_lock         = threading.Lock()
 _last_jarvis_text = ""
 _last_user_text   = ""
@@ -5483,6 +5486,8 @@ def record_turn(whisper_model) -> tuple[str, str]:
                 return "", "timeout"
 
     audio = np.concatenate(audio_buffer).flatten().astype(np.float32)
+    global _last_recorded_audio
+    _last_recorded_audio = audio.copy()
     print("  [Transcribing...]", flush=True)
     try:
         segs, _ = whisper_model.transcribe(
@@ -5780,7 +5785,7 @@ class GhostChat:
         self._pending_camera_clarification: dict[str, Any] | None = None
         # v12: Relax Mode
         self._relax_mode = False
-        self._relax_engine = RelaxModeEngine(_SCRIPT_DIR, say) if _HAS_RELAX else None
+        self._relax_engine = RelaxModeEngine(_SCRIPT_DIR, say, whisper_model=getattr(self, 'whisper', None)) if _HAS_RELAX else None
 
         # Presence detection — WiFi RSSI-based room occupancy
         self._presence_detector = None
@@ -9195,6 +9200,8 @@ root.mainloop()
             requested = "tetris"
         elif any(w in q for w in ("fan fiction", "fanfiction", "reading", "story", "book", "read")):
             requested = "fanfiction"
+        elif any(w in q for w in ("lie detector", "lie detection", "detect lies", "play lie detector", "playlight detector", "detector")):
+            requested = "lie_detector"
         activity = self._relax_engine.start(requested)
         lines = {
             "chess": "Setting up the board. A game against Grand Master Stockfish.",
@@ -9202,6 +9209,7 @@ root.mainloop()
             "2048": "Let's crunch some numbers. Target: 2048.",
             "tetris": "Tetris time. Let's stack some blocks.",
             "fanfiction": "Settling in with a good story.",
+            "lie_detector": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
         }
         return lines.get(activity, "Going to relax for a bit. Call me when you need me.")
 
@@ -9244,6 +9252,13 @@ root.mainloop()
                 "The stack will have to wait. What do you need?",
                 "Line clear delayed. Back to work.",
                 "Gravity paused. Ready when you are.",
+            ],
+            "lie_detector": [
+                "The polygraph is off. Back to business.",
+                "Lie detector deactivated. Your secrets are safe with me.",
+                "Scanning complete. Returning to normal operations.",
+                "I won't judge your vocal tremors anymore. What do you need?",
+                "Deception analysis suspended. Standing by.",
             ],
         }
 
@@ -9563,6 +9578,8 @@ root.mainloop()
             "entertain yourself", "do something fun", "have fun", "you can relax",
             "go have fun", "go read", "go read something", "read something",
             "reading", "read a story", "read a book", "tell me a story", "read to me",
+            "play lie detector", "lie detector", "lie detection",
+            "playlight detector", "detector",  # Whisper fallbacks
         )
         _RELAX_EXIT_FAST = (
             "wake up", "back to work", "time to work", "stop relaxing",
@@ -10002,6 +10019,21 @@ root.mainloop()
 
         while True:
             try:
+                # Lie detector runs its own audio capture — skip main-thread recording
+                if (self._relax_mode and self._relax_engine
+                        and self._relax_engine.get_activity() == "lie_detector"):
+                    try:
+                        import msvcrt
+                        if msvcrt.kbhit() and msvcrt.getch() in (b't', b'T', b'\r', b'\n', b' '):
+                            resp = self._handle_relax_exit()
+                            say(resp)
+                            _add_turn("[keyboard interrupt]", resp)
+                            continue
+                    except Exception:
+                        pass
+                    time.sleep(0.3)
+                    continue
+
                 # When muted, throttle recording so video audio doesn't flood Whisper
                 if is_muted():
                     time.sleep(0.5)

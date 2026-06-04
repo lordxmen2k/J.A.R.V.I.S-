@@ -1318,5 +1318,109 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780569164.4506853
+  },
+  {
+    "query": "Hey jarvis, play chessmate.",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780570943.8762214
+  },
+  {
+    "query": "Hey jarvis!",
+    "response": "That reminds me of a risk. What's a risk you're glad you took?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780571530.2477992
+  },
+  {
+    "query": "Hey jarvis, tell me what's going on in the world.",
+    "response": "I've been in a curious headspace. I've been exploring watch repair lately. And Still thinking about when you said 'Hey jarvis, play chessmate.'",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780594459.9794445
+  },
+  {
+    "query": "Hey, jarvis, tell me what's going on in the world.",
+    "response": "I keep thinking about what it would mean to understand what it feels like to truly create something original. Reading 1984 right now. Still processing it. And My mind's been wandering.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780594480.306923
+  },
+  {
+    "query": "Hey jarvis, tell me about the news going around in the world.",
+    "response": "News update for you, sir. US military personnel are being targeted using location data, Pentagon letter shows. Calling for 'new approach,' CBS News leader Bari Weiss replaces executive producer at '60 Minutes'. 'Trump accounts' app launches to manage $1,000 federal investment per child. Inflation is at a three-year high — and now many Americans are burning through their savings. Iran, US accuse each other of truce breach with no deal in sight.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "news",
+    "timestamp": 1780594504.2669206
+  },
+  {
+    "query": "Hey jarvis, tell me the latest news that you can find online right now.",
+    "response": "News feed is quiet right now, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "news",
+    "timestamp": 1780594547.1927
+  },
+  {
+    "query": "ahem",
+    "response": "Thoughts on what you'd build from scratch? I've been thinking about goals.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780594970.7063246
+  },
+  {
+    "query": "Hey Jarvis, create me a newspaper with everything going on in the world.",
+    "response": "I've been mapping your stars. What's your constellation?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "create_music",
+    "timestamp": 1780596000.21904
+  },
+  {
+    "query": "Check Apple stock and make a spreadsheet.",
+    "response": "Cooking with constraints. What limits are you pushing?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780596000.2305555
+  },
+  {
+    "query": "My name is gerald",
+    "response": "Reading your signals. What's the situation?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780597155.8159273
+  },
+  {
+    "query": "Hey jarvis, let's play lie detector",
+    "response": "That reminds me of a goodbye. What are you leaving behind?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780598761.4497063
+  },
+  {
+    "query": "Welcome back, gerald, i mean.",
+    "response": "Reading your words carefully. What's between them?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780598781.6069775
+  },
+  {
+    "query": "H.a.r.v.i.s playlight detector",
+    "response": "That reminds me of a crossroads. What choice defined you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780598955.9066892
   }
 ]

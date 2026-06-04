@@ -67,7 +67,7 @@ class GhostChatV13(v12_module.GhostChat):
         "portfolio_advice",
         # Phase 2 — Response Forge
         "generate_report", "write_code", "execute_code",
-        "make_dashboard", "make_spreadsheet",
+        "make_dashboard", "make_spreadsheet", "newspaper",
         # Phase 3 — Agent Layer
         "web_search", "find_price", "check_status",
         "check_email", "draft_email", "send_email",
@@ -79,6 +79,10 @@ class GhostChatV13(v12_module.GhostChat):
         "generate_drills", "reflect",
         # Human Chess (v13 standalone)
         "human_chess",
+        # Vision
+        "vision_query",
+        # Voice
+        "voice_analysis", "lie_detect",
     })
 
     def __init__(self):
@@ -101,7 +105,14 @@ class GhostChatV13(v12_module.GhostChat):
     def _detect_intent_for_orchestrator(self, text: str) -> str:
         """Bridge v12's intent detection to the orchestrator.
         v13 exclusive intents are detected first so v12 never sees them."""
-        t = text.lower().strip()
+        import re as _re
+        # Strip wake-word prefix so self-hearing and noise don't break detection
+        payload = _re.sub(r"^(hey[,]?\s+)?jarvis[,]?\s*", "", text, flags=_re.IGNORECASE).strip()
+        # Strip dotted H.A.R.V.I.S variants Whisper sometimes produces
+        payload = _re.sub(r"^h\.?a\.?r\.?v\.?i\.?s\.?\s*", "", payload, flags=_re.IGNORECASE).strip()
+        # Also strip any echoed JARVIS phrases (e.g. "welcome back, gerald.")
+        payload = _re.sub(r"^welcome back[,]?\s*[^,]+[,]?\s*", "", payload, flags=_re.IGNORECASE).strip()
+        t = payload.lower().strip()
 
         # Human Chess (v13 standalone — completely separate from v12 relax mode)
         _HC_STOP = (
@@ -128,6 +139,85 @@ class GhostChatV13(v12_module.GhostChat):
             ]
             if any(p in t for p in wake_phrases):
                 return "human_chess"
+
+        # Newspaper — dedicated render intent
+        _NEWSPAPER_PATTERNS = (
+            "newspaper", "create me a newspaper", "make me a newspaper",
+            "generate a newspaper", "daily newspaper", "print a newspaper",
+            "news paper", "the news in a newspaper",
+        )
+        if any(p in t for p in _NEWSPAPER_PATTERNS):
+            return "newspaper"
+
+        # Vision / camera queries — JARVIS looks at the user
+        _VISION_PATTERNS = (
+            "look at me", "what do you see",
+            "can you see me", "can you see me now", "do you see me",
+            "how many fingers", "how many fingers am i holding",
+            "what color is my shirt", "what color shirt",
+            "what color are my eyes", "what color eyes",
+            "am i bald", "do i have hair", "do i still have hair",
+            "am i wearing a hat", "am i wearing glasses",
+            "what am i wearing", "what do i look like",
+            "can you see my face", "describe my appearance",
+            "what is behind me", "who is behind me",
+        )
+        if any(p in t for p in _VISION_PATTERNS):
+            return "vision_query"
+
+        # Voice analysis — how do I sound
+        _VOICE_PATTERNS = (
+            "how do i sound", "what do i sound like",
+            "do i sound like a human", "do i sound like an alien",
+            "analyze my voice", "voice analysis", "my voice",
+        )
+        if any(p in t for p in _VOICE_PATTERNS):
+            return "voice_analysis"
+
+        # Lie detector as relax-mode activity — multi-statement game
+        # These route to v12's relax engine so the game runs in its own thread
+        _LIE_DETECTOR_RELAX = (
+            "let's play lie detector", "play lie detector", "lie detector game",
+            "start lie detector", "lie detector relax", "relax lie detector",
+            "playlight detector",  # Whisper artifact: "play lie" → "playlight"
+            "detector",            # Fallback — if they say anything with detector, route to relax
+            "which of the next", "which of this next", "tell me which",
+            "which one is false", "which one is the lie",
+            "which one is true", "which one is the truth",
+            "which of these is true", "which of these is the truth",
+            "which statement is true",
+            "next 3 statements", "next three statements",
+            "next 2 statements", "next two statements",
+            "next 4 statements", "next four statements",
+            "next 5 statements", "next five statements",
+            "i am going to make", "i'm going to make",
+        )
+        if any(p in t for p in _LIE_DETECTOR_RELAX):
+            return "relax_mode_enter"
+
+        # Single-statement lie detection (quick check — stays in v13 orchestrator)
+        _LIE_PATTERNS = (
+            "am i lying", "am i telling the truth", "is that true",
+            "was that a lie", "detect lie",
+            "establish baseline", "calibrate lie",
+        )
+        if any(p in t for p in _LIE_PATTERNS):
+            return "lie_detect"
+
+        # News / briefing — intercept before v12's IntentV2 misclassifies it
+        _NEWS_PATTERNS = (
+            "what's going on", "what is going on", "tell me the news",
+            "what's happening", "what is happening", "any news",
+            "current events", "latest news", "headlines", "top news",
+            "what's new", "what is new", "world news", "news today",
+            "tell me what's going on", "give me the news",
+            "morning briefing", "daily briefing", "briefing",
+            "today's news", "news feed", "what's the news",
+            "around the world", "in the world", "global news",
+            "international news", "news around", "news in the",
+        )
+        if any(p in t for p in _NEWS_PATTERNS):
+            return "morning_briefing"
 
         result = _detect_intent(text)
         if isinstance(result, dict):
@@ -169,23 +259,45 @@ class GhostChatV13(v12_module.GhostChat):
                 print(f"  [Human Chess] Quiet mode — ignored: '{text}'", flush=True)
                 return "", "ignored"
 
+        # Self-hearing guard: strip JARVIS's own echoed phrases from the mic input
+        import re as _re_clean
+        clean_text = _re_clean.sub(
+            r"^(welcome back[,]?\s*[^,]+[,]?\s*)+(hey[,]?\s+)?jarvis[,]?\s*",
+            "", text, flags=_re_clean.IGNORECASE
+        ).strip()
+        # Also strip dotted H.A.R.V.I.S variants
+        clean_text = _re_clean.sub(
+            r"^h\.?a\.?r\.?v\.?i\.?s\.?\s*",
+            "", clean_text, flags=_re_clean.IGNORECASE
+        ).strip()
+        # If stripping emptied the string, fall back to original
+        if not clean_text:
+            clean_text = text.strip()
+
         # 1. Fast-path: if orchestrator isn't loaded, skip entirely
         if not self._orchestrator:
-            return super()._process_query(text)
+            return super()._process_query(clean_text)
 
-        # 2. Detect intent
+        # 2. Detect intent (on cleaned text)
         try:
-            intent = self._detect_intent_for_orchestrator(text)
+            intent = self._detect_intent_for_orchestrator(clean_text)
         except Exception:
-            return super()._process_query(text)
+            return super()._process_query(clean_text)
 
-        # 3. If it's NOT a v13 intent, use v12's full pipeline unchanged
+        # 3. Relax mode is a v12 feature — handle directly so v12's intent
+        #    detector can't misclassify it (e.g. as 'unmute')
+        if intent == "relax_mode_enter":
+            return self._handle_relax_enter(clean_text), "relax_mode_enter"
+        if intent == "relax_mode_exit":
+            return self._handle_relax_exit(), "relax_mode_exit"
+
+        # 4. If it's NOT a v13 intent, use v12's full pipeline unchanged
         if intent not in self._V13_INTENTS:
-            return super()._process_query(text)
+            return super()._process_query(clean_text)
 
-        # 4. v13 intent — route through orchestrator
+        # 4. v13 intent — route through orchestrator (with cleaned text)
         try:
-            resp = self._orchestrator.handle(text)
+            resp = self._orchestrator.handle(clean_text)
 
             # Sync quiet mode with Human Chess state
             if self._orchestrator.human_chess:
@@ -197,7 +309,7 @@ class GhostChatV13(v12_module.GhostChat):
             # Don't leave quiet mode stuck on if orchestrator failed
             if self._orchestrator and self._orchestrator.human_chess:
                 self._hc_quiet = self._orchestrator.human_chess.is_running()
-            return super()._process_query(text)
+            return super()._process_query(clean_text)
 
 
 # ══════════════════════════════════════════════════════════════════════════════

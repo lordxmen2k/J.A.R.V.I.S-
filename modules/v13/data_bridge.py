@@ -131,8 +131,8 @@ class DataBridge:
 
     def news_headlines(self, query: str = "finance technology", limit: int = 5) -> list[dict]:
         """
-        Fetch news headlines via NewsAPI-compatible endpoint.
-        Falls back to DuckDuckGo RSS if no API key.
+        Fetch news headlines via NewsAPI, Google News RSS, or BBC RSS.
+        No API key required for RSS fallbacks.
         """
         api_key = self.profile.get("news_api_key", "")
         if api_key:
@@ -142,18 +142,49 @@ class DataBridge:
                     {"title": a.get("title"), "source": a.get("source", {}).get("name"), "url": a.get("url")}
                     for a in data.get("articles", [])
                 ]
-            return self.fetch("news", url, parser, poll_interval=600)
+            return self.fetch("news", url, parser, poll_interval=300)
 
-        # Fallback: DuckDuckGo news RSS (no API key needed)
-        url = f"https://html.duckduckgo.com/html/?q={query.replace(' ', '+')}+news"
-        def parser(text):
+        # Fallback 1: Google News RSS (no API key)
+        # Force refresh — don't serve stale cached headlines on explicit request
+        self._last_poll.pop("news_google", None)
+        self._last_poll.pop("news_bbc", None)
+
+        def _rss_parser(text: str) -> list[dict]:
             import re
             results = []
-            for m in re.finditer(r'<a[^>]*class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', text):
-                title = re.sub(r'<[^>]+>', '', m.group(2))
-                results.append({"title": title, "source": "DuckDuckGo", "url": m.group(1)})
-            return results
-        return self.fetch("news_fallback", url, parser, poll_interval=600)
+            for m in re.finditer(r'<item>.*?<title>(.*?)</title>.*?<link>(.*?)</link>.*?</item>', text, re.DOTALL):
+                title = re.sub(r'<!\[CDATA\[|\]\]>', '', m.group(1)).strip()
+                url = re.sub(r'<!\[CDATA\[|\]\]>', '', m.group(2)).strip()
+                if title and url:
+                    results.append({"title": title, "source": "Google News", "url": url})
+            return results[:limit]
+
+        try:
+            url = "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"
+            items = self.fetch("news_google", url, _rss_parser, poll_interval=300)
+            if items:
+                return items
+        except Exception:
+            pass
+
+        try:
+            url = "http://feeds.bbci.co.uk/news/world/rss.xml"
+            def bbc_parser(text: str) -> list[dict]:
+                import re
+                results = []
+                for m in re.finditer(r'<item>.*?<title>(.*?)</title>.*?<link>(.*?)</link>.*?</item>', text, re.DOTALL):
+                    title = re.sub(r'<!\[CDATA\[|\]\]>', '', m.group(1)).strip()
+                    url = re.sub(r'<!\[CDATA\[|\]\]>', '', m.group(2)).strip()
+                    if title and url:
+                        results.append({"title": title, "source": "BBC", "url": url})
+                return results[:limit]
+            items = self.fetch("news_bbc", url, bbc_parser, poll_interval=300)
+            if items:
+                return items
+        except Exception:
+            pass
+
+        return []
 
     def crypto_prices(self, symbols: list[str] | None = None) -> list[dict]:
         """Fetch crypto prices from CoinGecko (no API key needed)."""
@@ -564,7 +595,7 @@ class DataBridge:
             parts.append(f"Headline: '{news[0]['title']}' from {news[0]['source']}.")
 
         if not parts:
-            return "No data feeds active. Configure your profile to get personalized briefings."
+            return "I'm having trouble reaching the data feeds right now, sir. The lines seem quiet."
 
         return "Morning briefing — " + " ".join(parts)
 

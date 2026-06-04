@@ -17,7 +17,11 @@ Also maintains SemanticWorkingMemory for conversation thread tracking.
 from __future__ import annotations
 
 import json
+import os
+import platform
+import subprocess
 import time
+import webbrowser
 from pathlib import Path
 from typing import Any, Callable
 
@@ -75,6 +79,18 @@ try:
     _HAS_HUMAN_CHESS = True
 except ImportError:
     _HAS_HUMAN_CHESS = False
+
+try:
+    from modules.v13.voice_analyzer import VoiceAnalyzer
+    _HAS_VOICE_ANALYZER = True
+except ImportError:
+    _HAS_VOICE_ANALYZER = False
+
+try:
+    from modules.v13.lie_detector import LieDetector
+    _HAS_LIE_DETECTOR = True
+except ImportError:
+    _HAS_LIE_DETECTOR = False
 
 
 class SemanticWorkingMemory:
@@ -185,6 +201,7 @@ class CognitiveOrchestrator:
 
         # v13 new intents
         "generate_report": "render",
+        "newspaper": "render",
         "write_code": "render",
         "execute_code": "act",
         "web_search": "act",
@@ -203,6 +220,12 @@ class CognitiveOrchestrator:
         "screen_read": "act",
         "morning_briefing": "act",
         "check_alerts": "act",
+        # Vision — camera-based visual intelligence
+        "vision_query": "vision",
+        # Voice analysis
+        "voice_analysis": "voice",
+        "lie_detect": "voice",
+        "lie_game": "voice",
         # Phase 5 — Project + Reflection
         "create_project": "project",
         "check_in_project": "project",
@@ -239,6 +262,86 @@ class CognitiveOrchestrator:
         ) if _HAS_REFLECTION else None
         self.project_forge = ProjectForge() if _HAS_PROJECT else None
         self.human_chess = HumanChessManager(Path(".")) if _HAS_HUMAN_CHESS else None
+        self.voice_analyzer = VoiceAnalyzer() if _HAS_VOICE_ANALYZER else None
+        self.lie_detector = LieDetector(
+            vision_analyzer=self.visual.vision_analyzer if self.visual else None
+        ) if _HAS_LIE_DETECTOR else None
+
+    # ── Compound query detection ───────────────────────────────────────────────
+
+    _COMPOUND_SPLIT_PATTERNS = (" and ", " then ", ", and ", " plus ", " as well as ", " followed by ")
+
+    def _split_compound(self, text: str) -> list[str]:
+        """
+        Detect compound queries: multiple intents joined by conjunctions.
+        Returns list of sub-queries if compound, else [text].
+        Only splits when BOTH sides contain a non-chat intent.
+        """
+        t = text.lower()
+        for pattern in self._COMPOUND_SPLIT_PATTERNS:
+            if pattern in t:
+                idx = text.lower().find(pattern)
+                part_a = text[:idx].strip()
+                part_b = text[idx + len(pattern):].strip()
+                if not part_a or not part_b:
+                    continue
+                intent_a = self.detect_intent(part_a)
+                intent_b = self.detect_intent(part_b)
+                # Only split if at least one side has a non-trivial intent
+                # and both sides are actionable (not pure chat filler)
+                if (intent_a not in ("chat", "greeting") and
+                        intent_b not in ("chat", "greeting")):
+                    return [part_a, part_b]
+        return [text]
+
+    def _handle_compound(self, parts: list[str]) -> str:
+        """
+        Execute a compound query sequentially.
+        Data-gathering parts run first and accumulate text.
+        Render parts consume the accumulated text as content.
+        """
+        print(f"  [Orchestrator] Compound query detected: {len(parts)} parts", flush=True)
+
+        # Detect intents for each part
+        part_intents = [(part, self.detect_intent(part)) for part in parts]
+
+        # Separate: data-gathering first, then render
+        data_parts = [(p, i) for p, i in part_intents if self._decide_mode(p, i) != "render"]
+        render_parts = [(p, i) for p, i in part_intents if self._decide_mode(p, i) == "render"]
+
+        accumulated_content = []
+        responses = []
+
+        # 1. Execute data parts sequentially
+        for part, intent in data_parts:
+            mode = self._decide_mode(part, intent)
+            try:
+                if mode == "reason" and self.reasoning and self.reasoning.is_analytical(part):
+                    resp = self._handle_reason(part, intent)
+                elif mode == "act":
+                    resp = self._handle_act(part, intent)
+                elif mode == "project":
+                    resp = self._handle_project(part, intent)
+                else:
+                    resp = self._handle_speak(part, intent)
+            except Exception as e:
+                resp = f"[Error processing '{part}': {e}]"
+
+            accumulated_content.append(resp)
+            responses.append(resp)
+            self.semantic_memory.record(part, intent, resp)
+
+        # 2. Execute render parts with accumulated content
+        combined_content = "\n\n".join(accumulated_content)
+        for part, intent in render_parts:
+            try:
+                resp = self._handle_render(part, intent, pre_content=combined_content)
+            except Exception as e:
+                resp = f"[Error rendering '{part}': {e}]"
+            responses.append(resp)
+            self.semantic_memory.record(part, intent, resp)
+
+        return "\n".join(responses)
 
     # ── Main entry point ───────────────────────────────────────────────────────
 
@@ -247,18 +350,23 @@ class CognitiveOrchestrator:
         The central router. Returns the response string.
         May also trigger side effects (say, file generation, etc.).
         """
-        # 1. Check for backreferences
+        # 1. Compound query? Split and process sequentially
+        compound_parts = self._split_compound(user_text)
+        if len(compound_parts) > 1:
+            return self._handle_compound(compound_parts)
+
+        # 2. Check for backreferences
         resolved = self.semantic_memory.resolve_backreference(user_text)
         if resolved:
             user_text = f"{resolved}: {user_text}"
 
-        # 2. Detect intent
+        # 3. Detect intent
         intent = self.detect_intent(user_text)
 
-        # 3. Determine cognitive mode
+        # 4. Determine cognitive mode
         mode = self._decide_mode(user_text, intent)
 
-        # 4. Route to the right handler
+        # 5. Route to the right handler
         if mode == "reason" and self.reasoning and self.reasoning.is_analytical(user_text):
             response = self._handle_reason(user_text, intent)
         elif mode == "render":
@@ -267,6 +375,10 @@ class CognitiveOrchestrator:
             response = self._handle_act(user_text, intent)
         elif mode == "project":
             response = self._handle_project(user_text, intent)
+        elif mode == "vision":
+            response = self._handle_vision(user_text, intent)
+        elif mode == "voice":
+            response = self._handle_voice(user_text, intent)
         else:
             response = self._handle_speak(user_text, intent)
 
@@ -274,13 +386,13 @@ class CognitiveOrchestrator:
         if self.reflection and len(response) > 50:
             try:
                 reflection = self.reflection.reflect(response, user_text)
-                if reflection.corrected_response:
-                    response = reflection.corrected_response
-                elif reflection.flags:
+                if reflection.corrected:
+                    response = reflection.corrected
+                elif reflection.checks:
                     # Append humility note without rewriting
-                    humility = " ".join(f.flag_note for f in reflection.flags if f.flag_note)
+                    humility = " ".join(c.claim.text for c in reflection.checks if c.status == "tentative")
                     if humility:
-                        response += f" ({humility})"
+                        response += f" (Note: some claims need verification.)"
             except Exception as e:
                 print(f"  [Orchestrator] Reflection failed: {e}", flush=True)
 
@@ -294,13 +406,16 @@ class CognitiveOrchestrator:
     def _decide_mode(self, query: str, intent: str) -> str:
         """
         Decide which cognitive mode to use.
-        Priority: analytical override > intent map > default speak
+        Priority: intent map > analytical override (only for generic intents) > default speak
         """
-        # Analytical override: even if intent is 'chat', if it smells like math, reason
-        if self.reasoning and self.reasoning.is_analytical(query):
+        mapped = self._MODE_MAP.get(intent, "speak")
+
+        # Analytical override: only for generic intents that would otherwise speak
+        # Don't override act/render/project intents just because the query contains a number
+        if mapped == "speak" and self.reasoning and self.reasoning.is_analytical(query):
             return "reason"
 
-        return self._MODE_MAP.get(intent, "speak")
+        return mapped
 
     # ── Handlers ───────────────────────────────────────────────────────────────
 
@@ -325,16 +440,55 @@ class CognitiveOrchestrator:
         summary = answer[:250] + "..." if len(answer) > 250 else answer
         return f"{summary} I have the full breakdown if you want it."
 
-    def _handle_render(self, query: str, intent: str) -> str:
-        """Generate a file/format via ResponseForge."""
+    def _open_artifact(self, artifact) -> None:
+        """Open a generated file in its default application."""
+        if not artifact.file_path or not artifact.file_path.exists():
+            return
+        path = str(artifact.file_path)
+        try:
+            if artifact.open_action == "open_browser":
+                uri = path if path.startswith("http") else f"file:///{path.replace(os.sep, '/')}"
+                webbrowser.open(uri, new=2)
+            else:
+                # open_editor, open_spreadsheet, or generic open
+                if platform.system() == "Windows":
+                    os.startfile(path)
+                elif platform.system() == "Darwin":
+                    subprocess.Popen(["open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                else:
+                    subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            # Fail silently — don't crash the orchestrator if the OS can't open the file
+            pass
+
+    def _handle_render(self, query: str, intent: str, pre_content: str | None = None) -> str:
+        """Generate a file/format via ResponseForge.
+
+        pre_content: if provided (from a compound query), use this as the content
+                     instead of generating fresh ghost text.
+        """
         if not self.forge:
             return self.ghost_respond(query) + " (Output formatting unavailable.)"
 
-        # Get ghost's content first
-        content = self.ghost_respond(query)
+        # Special handling for newspaper: fetch live headlines first
+        if intent == "newspaper" and self.data_bridge:
+            try:
+                headlines = self.data_bridge.news_headlines(limit=12)
+                # Pass structured data as JSON string to the forge
+                import json
+                content = json.dumps(headlines) if headlines else "[]"
+            except Exception as e:
+                content = f"[]  # fetch failed: {e}"
+        elif pre_content:
+            content = pre_content
+        else:
+            content = self.ghost_respond(query)
 
         # Route through forge
         artifact = self.forge.forge(query, content, intent)
+
+        # Auto-open generated files
+        self._open_artifact(artifact)
 
         # If a file was generated, mention it (speech is handled by caller/run loop)
         if artifact.file_path:
@@ -458,6 +612,78 @@ class CognitiveOrchestrator:
             return self.ghost_respond(query) + " (Project tracking unavailable.)"
         # Delegate to _handle_act for specific project intents
         return self._handle_act(query, intent)
+
+    def _handle_vision(self, query: str, intent: str) -> str:
+        """Capture webcam and answer a vision query."""
+        if not self.visual or not self.visual.vision_analyzer:
+            return "My vision system isn't configured, sir. I need a camera and Ollama with moondream."
+        return self.visual.look_at_camera(query)
+
+    def _handle_voice(self, query: str, intent: str) -> str:
+        """Voice analysis and single-statement lie detection."""
+        q = query.lower()
+
+        # ── Establish baseline ──
+        if "baseline" in q or "calibrate" in q:
+            if not self.lie_detector:
+                return "Lie detection requires sounddevice and scipy."
+            return self.lie_detector.record_baseline()
+
+        # ── Single-statement lie detect ──
+        if intent == "lie_detect" or any(p in q for p in (
+            "am i lying", "am i telling the truth", "is that true",
+            "was that a lie", "detect lie",
+        )):
+            return self._run_lie_detect()
+
+        # ── Voice analysis (how do I sound) ──
+        if intent == "voice_analysis" or any(p in q for p in (
+            "how do i sound", "what do i sound like",
+            "do i sound like a human", "do i sound like an alien",
+            "analyze my voice", "voice analysis",
+        )):
+            return self._run_voice_analysis()
+
+        return self.ghost_respond(query)
+
+    def _run_lie_detect(self) -> str:
+        """Single-statement lie detection using last recorded audio."""
+        if not self.lie_detector:
+            return "My lie detection circuits are offline. I need sounddevice and scipy."
+
+        import jarvis_ghost_chat_v12 as v12
+        audio = getattr(v12, "_last_recorded_audio", None)
+        if audio is None or len(audio) < 1000:
+            return "I don't have audio to analyze. Try saying something first."
+
+        if not self.lie_detector.has_baseline():
+            return (
+                "I need a truthful baseline first. Say 'establish baseline' and tell me something true, "
+                "then ask me again after your next statement."
+            )
+
+        # Optional visual analysis
+        visual = None
+        if self.visual and self.visual.vision_analyzer:
+            try:
+                visual = self.visual.vision_analyzer.analyze_face_stress()
+            except Exception:
+                pass
+
+        return self.lie_detector.analyze_statement(audio, visual=visual)
+
+    def _run_voice_analysis(self) -> str:
+        """Analyze the user's voice from last recorded audio."""
+        if not self.voice_analyzer:
+            return "My voice analysis module is offline. I need scipy."
+
+        import jarvis_ghost_chat_v12 as v12
+        audio = getattr(v12, "_last_recorded_audio", None)
+        transcript = getattr(v12, "_last_user_text", "")
+        if audio is None or len(audio) < 1000:
+            return "I don't have audio to analyze. Try saying something first."
+
+        return self.voice_analyzer.analyze(audio, transcript)
 
     def _vault_lookup(self, query: str) -> list[dict]:
         if self.vault is None:

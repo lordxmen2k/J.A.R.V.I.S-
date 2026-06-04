@@ -19,13 +19,19 @@ import time
 import webbrowser
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable
 
 try:
     from playwright.sync_api import sync_playwright, Page, Browser, BrowserContext
     _HAS_PLAYWRIGHT = True
 except ImportError:
     _HAS_PLAYWRIGHT = False
+
+try:
+    import numpy as np
+    _HAS_NUMPY = True
+except ImportError:
+    _HAS_NUMPY = False
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -103,7 +109,7 @@ class ChessCommentaryEngine:
 # ══════════════════════════════════════════════════════════════════════════════
 
 class RelaxModeEngine:
-    ACTIVITIES = ["chess", "chessmate", "2048", "tetris", "fanfiction"]
+    ACTIVITIES = ["chess", "chessmate", "2048", "tetris", "fanfiction", "lie_detector"]
 
     BROWSER_PATHS = [
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -119,9 +125,10 @@ class RelaxModeEngine:
         "The pacing is excellent.", "A masterful reveal.",
     ]
 
-    def __init__(self, project_root: Path, speak_callback: Callable[[str], None]):
+    def __init__(self, project_root: Path, speak_callback: Callable[[str], None], whisper_model: Any = None):
         self.root = Path(project_root).resolve()
         self.speak = speak_callback
+        self._whisper = whisper_model
         self.active = False
         self.activity: str | None = None
         self._thread: threading.Thread | None = None
@@ -207,6 +214,43 @@ class RelaxModeEngine:
         if self.active and not self._stop_event.is_set():
             self.speak(text)
 
+    def _transcribe(self, audio: np.ndarray) -> str:
+        """Lightweight STT using the shared whisper model."""
+        if self._whisper is None or not _HAS_NUMPY:
+            return ""
+        try:
+            segs, _ = self._whisper.transcribe(
+                audio, language="en", beam_size=1, best_of=1,
+                temperature=0.0, vad_filter=True,
+                vad_parameters=dict(min_silence_duration_ms=500),
+                condition_on_previous_text=False,
+            )
+            return " ".join(s.text.strip() for s in segs).strip()
+        except Exception as e:
+            print(f"  [Relax] Transcribe error: {e}", flush=True)
+            return ""
+
+    def _quick_capture(self, duration: float = 2.5) -> np.ndarray | None:
+        """Quick audio capture for wake-phrase polling."""
+        try:
+            import sounddevice as sd
+            samples = int(16000 * duration)
+            audio = sd.rec(samples, samplerate=16000, channels=1, dtype="float32")
+            sd.wait()
+            return audio.flatten()
+        except Exception as e:
+            print(f"  [Relax] Quick capture error: {e}", flush=True)
+            return None
+
+    def _is_wake_phrase(self, text: str) -> bool:
+        t = text.lower().strip()
+        return any(p in t for p in (
+            "hey jarvis", "jarvis", "wake up", "back to work",
+            "i need you", "time to work", "stop relaxing",
+            "stop playing", "exit relax", "end relax",
+            "return to work",
+        ))
+
     # ── activity runners ───────────────────────────────────────────────────
 
     def _run(self, activity: str) -> None:
@@ -215,10 +259,101 @@ class RelaxModeEngine:
                 self._read_fanfiction()
             elif activity == "chessmate":
                 self._run_chessmate()
+            elif activity == "lie_detector":
+                self._run_lie_detector()
             else:
                 self._run_game_subprocess(activity)
         except Exception as e:
             print(f"  [Relax] Activity error: {e}", flush=True)
+        finally:
+            # Always clear active flag so the main loop resumes recording
+            self.active = False
+
+    def _run_lie_detector(self) -> None:
+        """
+        Lie Detector relax-mode activity.
+        Runs entirely in this thread with its own audio capture.
+        Main-thread recording is paused while this is active.
+        """
+        try:
+            from modules.v13.lie_detector import LieDetector
+            from modules.v13.vision_analyzer import VisionAnalyzer
+        except ImportError as e:
+            self._speak_safe(f"Lie detector unavailable: {e}")
+            return
+
+        lie = LieDetector()
+        vision = VisionAnalyzer() if VisionAnalyzer().camera_available() else None
+        mode = "find_lie"
+        count = 3
+
+        # Vision pre-check
+        if vision:
+            self._speak_safe("Let me check the camera...")
+            face_ok, msg = vision.can_see_face()
+            if face_ok:
+                self._speak_safe("I can see you clearly.")
+            else:
+                self._speak_safe(f"{msg} Proceeding with voice-only analysis.")
+        else:
+            self._speak_safe("Camera unavailable. Voice-only lie detection.")
+
+        # Baseline recording
+        self._speak_safe(
+            "Lie detection game. Three statements. "
+            "First, say something you know is absolutely true for the baseline."
+        )
+        baseline_audio = lie.capture_audio(duration=lie.RECORD_SECONDS)
+        if baseline_audio is None or len(baseline_audio) < 1000:
+            self._speak_safe("Recording failed. Ending session.")
+            return
+
+        visual_baseline = vision.analyze_face_stress() if vision else None
+        lie.record_baseline(baseline_audio, visual=visual_baseline)
+        self._speak_safe("Baseline recorded. Give me your three statements, one at a time.")
+
+        lie.start_multi_statement_game(count)
+        lie._game_state["mode"] = mode
+
+        # Statement loop
+        while not self._stop_event.is_set() and lie._game_state.get("active"):
+            # Poll for wake phrase with a short capture before each statement
+            try:
+                wake_audio = self._quick_capture(2.0)
+                if wake_audio is not None and len(wake_audio) > 1000:
+                    wake_text = self._transcribe(wake_audio)
+                    if self._is_wake_phrase(wake_text):
+                        self._speak_safe("Ending lie detector. Welcome back, sir.")
+                        self._stop_event.set()
+                        break
+            except Exception as e:
+                print(f"  [Relax] Lie detector wake poll error: {e}", flush=True)
+
+            if self._stop_event.is_set():
+                break
+
+            idx = lie._game_state["index"] + 1
+            total = lie._game_state["count"]
+            self._speak_safe(f"Statement {idx} of {total}. Go.")
+
+            stmt_audio = lie.capture_audio(duration=lie.RECORD_SECONDS)
+            if stmt_audio is None or len(stmt_audio) < 1000:
+                self._speak_safe("I didn't catch that. Please repeat.")
+                continue
+
+            visual = vision.analyze_face_stress() if vision else None
+            result = lie.record_game_statement(stmt_audio, visual=visual)
+            self._speak_safe(result)
+
+            if not lie._game_state.get("active"):
+                break
+
+            # Small gap before next statement so user can say wake phrase
+            self._stop_event.wait(1.0)
+
+        # Session ended — either game complete or wake phrase
+        if not self._stop_event.is_set():
+            self._speak_safe("Lie detector session complete. Say 'Hey Jarvis' to exit relax mode.")
 
     def _run_game_subprocess(self, activity: str) -> None:
         """Spawn Playwright game runner as subprocess, poll state file for commentary."""
