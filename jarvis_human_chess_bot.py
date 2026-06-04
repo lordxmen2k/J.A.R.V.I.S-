@@ -53,14 +53,10 @@ except ImportError:
 # Import JARVIS's own brain
 sys.path.insert(0, str(Path(__file__).parent / "modules"))
 try:
-    from jarvis_chessmate_engine_v2 import ChessmateEngine
+    from jarvis_chessmate_engine import ChessmateEngine
 except ImportError:
-    print("[Human Chess] Could not import jarvis_chessmate_engine_v2.py — falling back to v1.")
-    try:
-        from jarvis_chessmate_engine import ChessmateEngine
-    except ImportError:
-        print("[Human Chess] Could not import jarvis_chessmate_engine.py — make sure it's in modules/.")
-        sys.exit(1)
+    print("[Human Chess] Could not import jarvis_chessmate_engine.py — make sure it's in modules/.")
+    sys.exit(1)
 
 
 LICHESS_BASE = "https://lichess.org"
@@ -151,8 +147,6 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
     jarvis_color = None   # determined from gameFull event
     opponent_name = "Opponent"
     movetime_ms = cfg.get("movetime_ms", 1500)
-    opponent_queen_moves: list[tuple[int, int, int]] = []  # (from_sq, to_sq, move_number) history
-    last_castle_ply: int = -999  # ply number of last castling move
 
     try:
         for event in _stream_ndjson(url, headers):
@@ -198,8 +192,7 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
 
                 # Check if it's JARVIS's turn right now
                 if _is_jarvis_turn(board, jarvis_color):
-                    aggression = _detect_aggression(board, jarvis_color, opponent_queen_moves)
-                    _jarvis_move(token, game_id, board, engine, next_file, jarvis_color, opponent_name, movetime_ms, aggression)
+                    _jarvis_move(token, game_id, board, engine, next_file, jarvis_color, opponent_name, movetime_ms)
 
             # ── gameState: a move was made ───────────────────────────
             elif etype == "gameState":
@@ -234,26 +227,13 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
                         # Opponent's move — mirror it on screen
                         _send_cmd(next_file, f"opponent:{uci}")
                         print(f"[Human Chess] {opponent_name} played: {san} ({uci})", flush=True)
-                        # Track castling — reset queen shuffle window
-                        if board.is_castling(move):
-                            last_castle_ply = len(board.move_stack)
-                        # Track opponent queen movement (but not right after castling)
-                        piece = board.piece_at(move.to_square)
-                        if piece and piece.piece_type == chess.QUEEN and piece.color != (jarvis_color == "white"):
-                            current_ply = len(board.move_stack)
-                            # Ignore queen moves within 4 plies (2 full moves) of castling
-                            if current_ply - last_castle_ply >= 4:
-                                opponent_queen_moves.append((move.from_square, move.to_square, current_ply))
-                                if len(opponent_queen_moves) > 10:
-                                    opponent_queen_moves.pop(0)
 
                 if board.is_game_over():
                     break
 
                 # If it's JARVIS's turn, pick and play a move
                 if _is_jarvis_turn(board, jarvis_color):
-                    aggression = _detect_aggression(board, jarvis_color, opponent_queen_moves)
-                    _jarvis_move(token, game_id, board, engine, next_file, jarvis_color, opponent_name, movetime_ms, aggression)
+                    _jarvis_move(token, game_id, board, engine, next_file, jarvis_color, opponent_name, movetime_ms)
 
             # ── chatLine: optional ───────────────────────────────────
             elif etype == "chatLine":
@@ -272,50 +252,12 @@ def _is_jarvis_turn(board: chess.Board, jarvis_color: str | None) -> bool:
     return (board.turn == chess.WHITE) == (jarvis_color == "white")
 
 
-def _detect_aggression(board: chess.Board, jarvis_color: str,
-                        queen_history: list[tuple[int, int, int]]) -> int:
-    """
-    Determine aggression level:
-      0 = Normal
-      1 = Endgame (queens off OR low material)
-      2 = Annihilation (opponent queen is shuffling/running)
-    """
-    # Endgame: no queens
-    queens = sum(1 for sq in chess.SQUARES
-                 if board.piece_at(sq) and board.piece_at(sq).piece_type == chess.QUEEN)
-    if queens == 0:
-        return 1
-
-    # Endgame: low total material
-    total_material = sum(
-        ChessmateEngine.PIECE_VALUES.get(board.piece_at(sq).piece_type, 0)
-        for sq in chess.SQUARES
-        if board.piece_at(sq)
-    )
-    if total_material < 3000:
-        return 1
-
-    # Annihilation: opponent queen shuffling (2+ recent queen moves between same squares)
-    # Moves right after castling are ignored (filtered during tracking)
-    if len(queen_history) >= 2:
-        recent = queen_history[-4:]  # last 4 queen moves
-        to_squares = [m[1] for m in recent]
-        # If queen is bouncing between 2 or fewer squares, it's a runner
-        if len(set(to_squares)) <= 2 and len(to_squares) >= 2:
-            return 2
-
-    return 0
-
-
 def _jarvis_move(token: str, game_id: str, board: chess.Board,
                  engine: ChessmateEngine, next_file: Path,
-                 jarvis_color: str, opponent_name: str, movetime_ms: int,
-                 aggression: int = 0):
+                 jarvis_color: str, opponent_name: str, movetime_ms: int):
     """Pick JARVIS's move, post it to Lichess, and mirror it on screen."""
     try:
-        mode_names = {0: "Normal", 1: "Endgame", 2: "Annihilation"}
-        print(f"[Human Chess] Mode: {mode_names.get(aggression, 'Normal')}", flush=True)
-        san, thought = engine.decide_move(board.fen(), aggression=aggression, movetime_ms=movetime_ms)
+        san, thought = engine.decide_move(board.fen())
         if not san:
             print("[Human Chess] Engine returned empty move — skipping.", flush=True)
             return

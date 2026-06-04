@@ -1262,5 +1262,13 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1780534448.4065385
+  },
+  {
+    "query": "Hey jarvis, play he-man chess!",
+    "response": "Makes me think there's more underneath. What's the layer beneath?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780537982.7903268
   }
 ]

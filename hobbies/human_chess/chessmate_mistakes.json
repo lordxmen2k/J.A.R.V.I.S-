@@ -1,0 +1,14 @@
+[
+  {
+    "fen": "3r4/1pp1kppp/p7/4K3/5P2/2n1n3/P6r/8 b",
+    "move_uci": "d8d7",
+    "better_move": "d8d5",
+    "reason": "Blunder: lost 97924 cp vs best"
+  },
+  {
+    "fen": "8/1pprkppp/p7/4KP2/8/2n1n3/P6r/8 b",
+    "move_uci": "h2h4",
+    "better_move": "h2f2",
+    "reason": "Blunder: lost 97944 cp vs best"
+  }
+]

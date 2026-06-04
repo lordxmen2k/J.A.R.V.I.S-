@@ -15,83 +15,6 @@
   },
   "conversations": [
     {
-      "ts": 1780469873.6740253,
-      "dt": "2026-06-03 02:57:53",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played f4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469879.1188548,
-      "dt": "2026-06-03 02:57:59",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Nf3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469884.9692883,
-      "dt": "2026-06-03 02:58:04",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qg4. Developing my queen — piece activity is key!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469890.1593106,
-      "dt": "2026-06-03 02:58:10",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played d4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469895.1087434,
-      "dt": "2026-06-03 02:58:15",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Bb4. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469900.2026207,
-      "dt": "2026-06-03 02:58:20",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played e5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469905.63881,
-      "dt": "2026-06-03 02:58:25",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "fxg3. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469909.1998136,
-      "dt": "2026-06-03 02:58:29",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played e5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469914.9668834,
-      "dt": "2026-06-03 02:58:34",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played hxg3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469920.6855009,
-      "dt": "2026-06-03 02:58:40",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qd5. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469926.0134094,
-      "dt": "2026-06-03 02:58:46",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bf4.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780469932.1200416,
       "dt": "2026-06-03 02:58:52",
       "user": "Hey jarvis, play chessmate!",
@@ -14012,6 +13935,83 @@
       "dt": "2026-06-03 21:40:40",
       "user": "Hey jarvis, play human chess!",
       "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780537979.5271487,
+      "dt": "2026-06-03 21:52:59",
+      "user": "Hey jarvis, play he-man chess!",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780537984.7284932,
+      "dt": "2026-06-03 21:53:04",
+      "user": "Hey jarvis, play he-man chess!",
+      "jarvis": "Welcome back, Gerald!",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780537989.2788951,
+      "dt": "2026-06-03 21:53:09",
+      "user": "Hey jarvis, play he-man chess!",
+      "jarvis": "Makes me think there's more underneath. What's the layer beneath?",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780538005.2174041,
+      "dt": "2026-06-03 21:53:25",
+      "user": "H.a.r.v.i.s. play human chess",
+      "jarvis": "Human Chess is live on port 50175. I'm waiting for Lichess challengers.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1780539124.6848052,
+      "dt": "2026-06-03 22:12:04",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780539131.2034926,
+      "dt": "2026-06-03 22:12:11",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Human Chess is live on port 52004. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780539134.2317224,
+      "dt": "2026-06-03 22:12:14",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome back, Gerald!",
+      "intent": ""
+    },
+    {
+      "ts": 1780539332.3186445,
+      "dt": "2026-06-03 22:15:32",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome — heads up, MSTR is down 7.0 percent today, i mean. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780539339.6403072,
+      "dt": "2026-06-03 22:15:39",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Human Chess is live on port 52269. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780539342.4651496,
+      "dt": "2026-06-03 22:15:42",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780540568.412297,
+      "dt": "2026-06-03 22:36:08",
+      "user": "Hey jarvis",
+      "jarvis": "Human Chess has been shut down.",
       "intent": ""
     }
   ],
