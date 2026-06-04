@@ -8,11 +8,11 @@ chessmate_wrapper.html screen mirrors every move live.
 How it works:
   1. Authenticates with a Lichess Bot account via API token
   2. Streams incoming challenges and game events (Lichess SSE)
-  3. For each opponent move  → writes  "opponent:<uci>"  to chessmate_next.txt
+  3. For each opponent move  → writes  "opponent:<uci>"  to human_chess_next.txt
                               so the runner mirrors it on the screen
   4. For each JARVIS turn    → calls jarvis_chessmate_engine.py to pick a move
                               → POSTs it to Lichess
-                              → writes  "move:<san>"  to chessmate_next.txt
+                              → writes  "move:<san>"  to human_chess_next.txt
                               so the screen shows JARVIS playing it
   5. On game start           → writes  "setname:<username>"  and  "setcolor:<color>"
                               so the player card and board orientation update
@@ -52,11 +52,28 @@ except ImportError:
 
 # Import JARVIS's own brain
 sys.path.insert(0, str(Path(__file__).parent / "modules"))
+sys.path.insert(0, str(Path(__file__).parent))
 try:
     from jarvis_chessmate_engine import ChessmateEngine
 except ImportError:
     print("[Human Chess] Could not import jarvis_chessmate_engine.py — make sure it's in modules/.")
     sys.exit(1)
+
+# JARVIS voice narration — import v12's say() so the bot can speak independently
+try:
+    from jarvis_ghost_chat_v12 import say as _jarvis_say
+    _HAS_VOICE = True
+except ImportError:
+    _HAS_VOICE = False
+
+
+def _narrate(text: str) -> None:
+    """Speak through JARVIS's TTS if available."""
+    if _HAS_VOICE and text:
+        try:
+            _jarvis_say(text)
+        except Exception as e:
+            print(f"[Human Chess] Narration error: {e}", flush=True)
 
 
 LICHESS_BASE = "https://lichess.org"
@@ -65,7 +82,7 @@ LICHESS_BASE = "https://lichess.org"
 # ── Helpers ────────────────────────────────────────────────────────────────
 
 def _send_cmd(next_file: Path, cmd: str):
-    """Write a command to chessmate_next.txt for the runner to consume."""
+    """Write a command to human_chess_next.txt for the runner to consume."""
     try:
         next_file.write_text(cmd, encoding="utf-8")
         time.sleep(0.15)  # give runner one tick to consume it
@@ -161,14 +178,17 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
                 opponent_name = opp.get("name") or opp.get("id") or "Opponent"
 
                 print(f"[Human Chess] Game {game_id}: JARVIS={jarvis_color}, opponent={opponent_name}", flush=True)
+                _narrate(f"Playing against {opponent_name}. I'm {jarvis_color}.")
 
-                # Tell the screen who JARVIS is playing and set up board orientation
+                # Tell the screen who JARVIS is playing and set up board orientation.
+                # NOTE: setcolor must come AFTER restart — startNewGame() randomises
+                # window.jarvisColor, so any setcolor sent before restart is lost.
                 _send_cmd(next_file, f"setname:{opponent_name}")
                 time.sleep(0.2)
-                _send_cmd(next_file, f"setcolor:{jarvis_color}")
-                time.sleep(0.2)
                 _send_cmd(next_file, "restart")
-                time.sleep(1.5)  # wait for wrapper to reset
+                time.sleep(1.5)  # wait for wrapper to reset / startNewGame() to finish
+                _send_cmd(next_file, f"setcolor:{jarvis_color}")
+                time.sleep(0.4)  # give the hook one full tick to apply the colour
 
                 # Replay any moves already made (reconnect mid-game)
                 state = event.get("state", {})
@@ -201,6 +221,13 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
                     # Game ended
                     result = _parse_result(event, jarvis_color)
                     print(f"[Human Chess] Game {game_id} ended: status={status}, result={result}", flush=True)
+                    # Narrate result
+                    winner = event.get("winner")
+                    if winner:
+                        jarvis_won = (winner == "white" and jarvis_color == "white") or (winner == "black" and jarvis_color == "black")
+                        _narrate("I won!" if jarvis_won else "I lost.")
+                    else:
+                        _narrate("It's a draw.")
                     engine.learn_from_game(
                         list(board.move_stack),  # passed as Move objects; engine handles SAN
                         result,
@@ -227,6 +254,7 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
                         # Opponent's move — mirror it on screen
                         _send_cmd(next_file, f"opponent:{uci}")
                         print(f"[Human Chess] {opponent_name} played: {san} ({uci})", flush=True)
+                        _narrate(f"{opponent_name} played {san}.")
 
                 if board.is_game_over():
                     break
@@ -271,6 +299,11 @@ def _jarvis_move(token: str, game_id: str, board: chess.Board,
         if post_move(token, game_id, uci):
             # Mirror on screen
             _send_cmd(next_file, f"move:{san}")
+            # Narrate the move
+            narrated = f"I play {san}."
+            if thought:
+                narrated += f" {thought}"
+            _narrate(narrated)
             # Send thought as chat so the human opponent sees JARVIS "thinking"
             if thought:
                 post_chat(token, game_id, f"[JARVIS] {thought}")
