@@ -287,14 +287,25 @@ class RelaxModeEngine:
         mode = "find_lie"
         count = 3
 
-        # Vision pre-check
+        # Vision pre-check — 3 attempts before honest voice-only fallback
         if vision:
             self._speak_safe("Let me check the camera...")
-            face_ok, msg = vision.can_see_face()
-            if face_ok:
-                self._speak_safe("I can see you clearly.")
-            else:
-                self._speak_safe(f"{msg} Proceeding with voice-only analysis.")
+            face_ok = False
+            msg = ""
+            for attempt in range(1, 4):
+                face_ok, msg = vision.can_see_face()
+                if face_ok:
+                    self._speak_safe("Face detected. I can see you clearly.")
+                    break
+                if attempt < 3:
+                    self._speak_safe("I cannot see your face clearly. Adjusting...")
+                    self._stop_event.wait(0.8)
+            if not face_ok:
+                vision = None  # Actually disable vision so camera stays off
+                self._speak_safe(
+                    "I cannot see your face clearly after three attempts. "
+                    "Switching to voice-only analysis."
+                )
         else:
             self._speak_safe("Camera unavailable. Voice-only lie detection.")
 

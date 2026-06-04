@@ -16,6 +16,7 @@ import base64
 import io
 import json
 import time
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -69,6 +70,40 @@ class VisionAnalyzer:
         self.CAPTURE_DIR.mkdir(parents=True, exist_ok=True)
         self._cap: Any | None = None  # cv2.VideoCapture instance
         self._last_frame_path: Path | None = None
+        # Lazy-load YOLOv8-face detector
+        self._face_yolo: Any | None = None
+        # Camera index that has a face (discovered by _find_face_camera)
+        self._camera_index: int = 0
+
+    def _get_face_detector(self):
+        """Lazy-load YOLOv8-face on GPU (or CPU fallback).
+        Downloads model from GitHub if not present."""
+        if self._face_yolo is not None:
+            return self._face_yolo
+        try:
+            from ultralytics import YOLO
+            model_path = Path("yolov8n-face-lindevs.pt")
+            
+            # Download if missing
+            if not model_path.exists():
+                url = "https://github.com/lindevs/yolov8-face/releases/download/1.0.1/yolov8n-face-lindevs.pt"
+                print(f"  [VisionAnalyzer] Downloading YOLOv8-face from {url} ...", flush=True)
+                try:
+                    urllib.request.urlretrieve(url, str(model_path))
+                    print(f"  [VisionAnalyzer] Downloaded: {model_path} ({model_path.stat().st_size} bytes)", flush=True)
+                except Exception as dl_err:
+                    print(f"  [VisionAnalyzer] Download failed: {dl_err}", flush=True)
+                    return None
+            
+            yolo = YOLO(str(model_path))
+            print(f"  [VisionAnalyzer] YOLOv8-face loaded: {model_path}", flush=True)
+            self._face_yolo = yolo
+            return yolo
+        except Exception as e:
+            print(f"  [VisionAnalyzer] YOLOv8-face load failed: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+            return None
 
     # ── Availability checks ──────────────────────────────────────────────────────
 
@@ -84,6 +119,94 @@ class VisionAnalyzer:
         ok = cap.isOpened()
         cap.release()
         return ok
+
+    def _find_face_camera(self) -> tuple[int, np.ndarray | None]:
+        """Scan camera indices 0-3 and return the first one that shows a face.
+        Keeps each camera open for up to 8 seconds so the LED stays steady
+        and auto-exposure settles. Polls for faces every 0.5s.
+        Returns (camera_index, frame_with_face) or (-1, None)."""
+        if not _HAS_CV2:
+            return -1, None
+
+        yolo = self._get_face_detector()
+        import time
+
+        for idx in range(4):
+            print(f"  [VisionAnalyzer] Trying camera index {idx}...", flush=True)
+            cap = cv2.VideoCapture(idx, cv2.CAP_DSHOW)
+            if not cap.isOpened():
+                cap = cv2.VideoCapture(idx)
+            if not cap.isOpened():
+                print(f"  [VisionAnalyzer]   Camera {idx} not available.", flush=True)
+                continue
+
+            # Warmup: let auto-exposure / white-balance settle
+            print(f"  [VisionAnalyzer]   Camera {idx} warming up (LED steady)...", flush=True)
+            for _ in range(10):
+                cap.read()
+
+            # Poll for faces over 8 seconds while LED stays on
+            start = time.time()
+            found_frame = None
+            last_frame = None
+            while time.time() - start < 8.0:
+                ok, frame = cap.read()
+                if not ok or frame is None:
+                    break
+                last_frame = frame
+                h, w = frame.shape[:2]
+
+                # YOLO face check every 0.5s
+                if yolo is not None:
+                    try:
+                        results = yolo.predict(frame, verbose=False, device=0)
+                        face_count = sum(len(r.boxes) for r in results)
+                        if face_count > 0:
+                            print(f"  [VisionAnalyzer]   Camera {idx} YOLO faces: {face_count} ({w}x{h})", flush=True)
+                            found_frame = frame
+                            break
+                    except Exception as e:
+                        print(f"  [VisionAnalyzer]   Camera {idx} YOLO error: {e}", flush=True)
+
+                time.sleep(0.5)
+
+            cap.release()
+
+            if found_frame is not None:
+                # Save winning frame
+                ts = int(time.time())
+                path = self.CAPTURE_DIR / f"vision_camera_{idx}_{ts}.png"
+                cv2.imwrite(str(path), found_frame)
+                self._last_frame_path = path
+                print(f"  [VisionAnalyzer]   Camera {idx} has a face! Using it.", flush=True)
+                self._camera_index = idx
+                return idx, found_frame
+
+            # No face after 8s of YOLO — fallback to moondream on last frame
+            print(f"  [VisionAnalyzer]   Camera {idx} YOLO found nothing after 8s. Asking moondream...", flush=True)
+            if last_frame is None:
+                print(f"  [VisionAnalyzer]   Camera {idx} no frames captured.", flush=True)
+                continue
+            ok2, buf = cv2.imencode(".png", last_frame)
+            if ok2 and self._ollama_alive():
+                b64 = base64.b64encode(buf).decode("utf-8")
+                answer = self._query_ollama(
+                    "Describe what you see in this image in one short sentence.",
+                    b64,
+                )
+                desc = (answer or "").lower().strip()
+                print(f"  [VisionAnalyzer]   Camera {idx} moondream: '{desc}'", flush=True)
+                face_words = {"face", "person", "man", "woman", "human", "people", "head", "selfie"}
+                if any(w in desc for w in face_words):
+                    print(f"  [VisionAnalyzer]   Camera {idx} moondream says face! Using it.", flush=True)
+                    self._camera_index = idx
+                    return idx, last_frame
+
+            # No face after 8s + moondream — try next camera
+            print(f"  [VisionAnalyzer]   Camera {idx} no face found after 8s.", flush=True)
+
+        print(f"  [VisionAnalyzer] No face found on any camera index 0-3.", flush=True)
+        return -1, None
 
     def _ollama_alive(self) -> bool:
         try:
@@ -106,13 +229,15 @@ class VisionAnalyzer:
         """
         Open webcam, grab a frame, save to disk, return path.
         Performs warmup to let auto-exposure settle.
+        Uses self._camera_index (discovered by _find_face_camera).
         """
         if not _HAS_CV2:
             return None
 
-        cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+        idx = getattr(self, '_camera_index', 0)
+        cap = cv2.VideoCapture(idx, cv2.CAP_DSHOW)
         if not cap.isOpened():
-            cap = cv2.VideoCapture(0)  # fallback
+            cap = cv2.VideoCapture(idx)  # fallback
             if not cap.isOpened():
                 return None
 
@@ -133,13 +258,15 @@ class VisionAnalyzer:
         return path
 
     def capture_to_base64(self, warmup_frames: int = 5) -> str | None:
-        """Capture and return a base64-encoded PNG data URI."""
+        """Capture and return a base64-encoded PNG data URI.
+        Uses self._camera_index (discovered by _find_face_camera)."""
         if not _HAS_CV2:
             return None
 
-        cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+        idx = getattr(self, '_camera_index', 0)
+        cap = cv2.VideoCapture(idx, cv2.CAP_DSHOW)
         if not cap.isOpened():
-            cap = cv2.VideoCapture(0)
+            cap = cv2.VideoCapture(idx)
             if not cap.isOpened():
                 return None
 
@@ -209,46 +336,43 @@ class VisionAnalyzer:
             "stream": False,
         }
         try:
+            print(f"  [VisionAnalyzer] Ollama request: model={self.model}, prompt='{prompt[:60]}...', image={len(image_b64)} b64 chars", flush=True)
             r = requests.post(self.ollama_url, json=payload, timeout=60)
             r.raise_for_status()
             data = r.json()
-            return data.get("response", "").strip()
-        except requests.exceptions.ConnectionError:
+            print(f"  [VisionAnalyzer] Ollama raw response keys: {list(data.keys())}", flush=True)
+            raw_resp = data.get("response", "")
+            print(f"  [VisionAnalyzer] Ollama raw response: '{raw_resp}'", flush=True)
+            return raw_resp.strip() if raw_resp else ""
+        except requests.exceptions.ConnectionError as e:
+            print(f"  [VisionAnalyzer] Ollama connection error: {e}", flush=True)
             return None
         except requests.exceptions.Timeout:
+            print(f"  [VisionAnalyzer] Ollama timeout.", flush=True)
             return None
         except Exception as e:
             print(f"  [VisionAnalyzer] Ollama error: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
             return None
 
     # ── Face detection / pre-check ───────────────────────────────────────────────
 
     def can_see_face(self) -> tuple[bool, str]:
         """
-        Capture a frame and ask if a person's face is visible.
+        Find the first camera that shows a human face using YOLOv8-face.
+        Scans camera indices 0-3 automatically.
         Returns (face_visible, description).
         """
-        b64 = self.capture_to_base64()
-        if b64 is None:
-            return False, "Camera not accessible."
+        print("  [VisionAnalyzer] === can_see_face() START ===", flush=True)
 
-        prompt = (
-            "Look at this image carefully. Is there a person's face clearly visible? "
-            "Answer with EXACTLY ONE of these phrases and nothing else:\n"
-            '"YES - I can see a face clearly."\n'
-            '"NO - I cannot see a face."\n'
-            '"PARTIAL - I can see part of a face but not clearly."'
-        )
-        answer = self._query_ollama(prompt, b64)
-        if answer is None:
-            return False, "Vision model offline."
+        camera_idx, frame = self._find_face_camera()
+        if camera_idx >= 0 and frame is not None:
+            print(f"  [VisionAnalyzer] Face found on camera {camera_idx}. SUCCESS.", flush=True)
+            return True, f"Face detected on camera {camera_idx}."
 
-        a = answer.lower()
-        if "yes" in a:
-            return True, answer
-        if "partial" in a:
-            return False, "I can see part of you, but not clearly enough. Please center yourself in the frame."
-        return False, "I cannot see your face. Please adjust the camera so I can see you."
+        print("  [VisionAnalyzer] No face found on any camera.", flush=True)
+        return False, "I cannot see your face on any camera. Please check your webcam."
 
     def analyze_face_stress(self) -> dict:
         """

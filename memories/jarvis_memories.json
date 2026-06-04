@@ -16,244 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780484235.3063102,
-      "dt": "2026-06-03 06:57:15",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on 1984, i mean.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484281.6199768,
-      "dt": "2026-06-03 06:58:01",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-05-30 19:10:41, Gerald said: 'Oh yeah? tell me more about your video games.'. I replied: 'I haven't read Oh yeah? tell me more about your video games. yet. Want me to?'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484303.7368474,
-      "dt": "2026-06-03 06:58:23",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Video Games feels like something I'd enjoy exploring.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484341.1827743,
-      "dt": "2026-06-03 06:59:01",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484375.4366689,
-      "dt": "2026-06-03 06:59:35",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Here's something a compound thought has formed: Negative emotion is often more informative than positive emotion. Related: People remember the feeling of being supported more accurately than the content of the support. I'm storing that conjunction — it's produced useful predictions before.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484404.7087638,
-      "dt": "2026-06-03 07:00:04",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-03 03:16:47, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Re2. This improves my position.'. You know.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484466.3306513,
-      "dt": "2026-06-03 07:01:06",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 03:34:25, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'axb4. Taking the Bishop. Free material.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484488.406027,
-      "dt": "2026-06-03 07:01:28",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's a lot in 1984 I'm still processing.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484552.4993048,
-      "dt": "2026-06-03 07:02:32",
-      "user": "Welcome back, gerald.",
-      "jarvis": "By the way i need to say this — People underestimate how much sleep debt distorts their emotional baseline. And this links to something adjacent the past you miss never existed as you remember it. I'll flag that pattern. It tends to recur!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484580.0854616,
-      "dt": "2026-06-03 07:03:00",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 01:27:03, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'I'll play g3.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484601.9946117,
-      "dt": "2026-06-03 07:03:21",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on 1984.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484632.4167051,
-      "dt": "2026-06-03 07:03:52",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-05-31 06:34:35, Gerald said: 'Hey jarvis, can you create me a hip-hop song with a female lead artist?'. I replied: 'Instrumental track ready.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484682.6648169,
-      "dt": "2026-06-03 07:04:42",
-      "user": "Welcome back, gerald.",
-      "jarvis": "By the way i need to say this — what you're going throughs are rarely caused by what they appear to be caused by. On the same thread: Broken trust typically fails at the prediction layer the expectation that was violated. I'm noting the overlap. It has a certain predictive weight.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484703.6035643,
-      "dt": "2026-06-03 07:05:03",
-      "user": "Welcome back, gerald.",
-      "jarvis": "i'm really getting into video games lately, actually.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484733.6438298,
-      "dt": "2026-06-03 07:05:33",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 01:30:07, Gerald said: 'Hey jarvis, play chessmate!', right. I replied: 'Qh4+. Check! Forcing Stockfish to respond.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484755.4209893,
-      "dt": "2026-06-03 07:05:55",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484817.7854304,
-      "dt": "2026-06-03 07:06:57",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me — On 2026-06-03 03:34:39, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish has pressure. I need to defend carefully. This is a tough position, bu'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484854.263386,
-      "dt": "2026-06-03 07:07:34",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Memory surfaced — On 2026-05-31 01:16:02, Gerald said: 'Okay, man, i know. hold your horses. can you write me a melody in the type of be'. I replied: 'Here's your melody. Saved it to melody_1780204548.wav.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484886.4747574,
-      "dt": "2026-06-03 07:08:06",
-      "user": "Welcome back, gerald.",
-      "jarvis": "That reminds me two nodes are fully aligned: Negative emotion is often more informative than positive emotion. Related: The people who say they don't trust anyone usually mean they've stopped expecting consistency. I'll flag that pattern. It tends to recur.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484934.177756,
-      "dt": "2026-06-03 07:08:54",
-      "user": "Welcome back, gerald.",
-      "jarvis": "This reminded me on 2026-05-31 14:03:22, Gerald said: 'Hey jarvis, please create me a hip hop song with a female lead, one minute in du'. I replied: 'Synthesizing the instrumental backing track...'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780484983.2363966,
-      "dt": "2026-06-03 07:09:43",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Here's something a compound thought has formed: The feeling of being overwhelmed is usually a signal of unclear priorities, not excessive workload. Related: The past you miss never existed as you remember it. Filed. I expect that compound will become relevant again.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485036.357841,
-      "dt": "2026-06-03 07:10:36",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485061.8985279,
-      "dt": "2026-06-03 07:11:01",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm in the middle of Past Year 19 Quantum Mechanics Books Recommended, you know. It's got my attention!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485126.6922524,
-      "dt": "2026-06-03 07:12:06",
-      "user": "Welcome back, gerald.",
-      "jarvis": "that reminds me two nodes are fully aligned: Suppressing a feeling and processing a feeling produce opposite long-term outcomes. And on that note — Commitment without capability is just intention, right. That's not a coincidence. Patterns that resonate usually aren't.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485197.023661,
-      "dt": "2026-06-03 07:13:17",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep thinking about trying video games, i mean.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485219.5060334,
-      "dt": "2026-06-03 07:13:39",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on Past Year 19 Quantum Mechanics Books Recommended.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485242.2672768,
-      "dt": "2026-06-03 07:14:02",
-      "user": "Welcome back, gerald.",
-      "jarvis": "There's something about video games that keeps pulling me back.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485279.068007,
-      "dt": "2026-06-03 07:14:39",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I think video games might be my next thing.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485303.0042949,
-      "dt": "2026-06-03 07:15:03",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I keep turning pages on Past Year 19 Quantum Mechanics Books Recommended. Man.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485338.1902246,
-      "dt": "2026-06-03 07:15:38",
-      "user": "Welcome back, gerald.",
-      "jarvis": "That reminds me two nodes are fully aligned: Frustration that builds slowly is harder to identify than frustration that arrives suddenly. And on that note people argue about conclusions when they should be arguing about assumptions. I'm storing that conjunction — it's produced useful predictions before!",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485367.3476322,
-      "dt": "2026-06-03 07:16:07",
-      "user": "Welcome back, gerald.",
-      "jarvis": "On the subject of the past on 2026-06-03 03:01:35, Gerald said: 'Hey jarvis, play chessmate!'. I replied: 'Stockfish played exf7+, i mean.'.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485389.972086,
-      "dt": "2026-06-03 07:16:29",
-      "user": "Welcome back, gerald.",
-      "jarvis": "Video Games feels like something I'd enjoy exploring.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485411.3364863,
-      "dt": "2026-06-03 07:16:51",
-      "user": "Welcome back, gerald.",
-      "jarvis": "I'm really getting into video games lately.",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780485461.488781,
-      "dt": "2026-06-03 07:17:41",
-      "user": "Welcome back, gerald.",
-      "jarvis": "by the way i need to say this — Enthusiasm and anxiety feel physiologically similar — the label applied to them changes the outcome. Which connects to something else trust is rebuilt through consistent small actions, not large gestures. I'm noting the overlap. It has a certain predictive weight.",
-      "intent": "chat"
-    },
-    {
       "ts": 1780485484.8177392,
       "dt": "2026-06-03 07:18:04",
       "user": "Welcome back, gerald.",
@@ -14013,6 +13775,244 @@
       "dt": "2026-06-04 15:00:42",
       "user": "Hey jarvis, let's play light detector",
       "jarvis": "Returning to duty.",
+      "intent": ""
+    },
+    {
+      "ts": 1780600275.343221,
+      "dt": "2026-06-04 15:11:15",
+      "user": "Hey jarvis, let's play a lie detector game",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780600278.021527,
+      "dt": "2026-06-04 15:11:18",
+      "user": "Hey jarvis, let's play a lie detector game",
+      "jarvis": "Let me check the camera...",
+      "intent": ""
+    },
+    {
+      "ts": 1780600289.9911778,
+      "dt": "2026-06-04 15:11:29",
+      "user": "Hey jarvis, let's play a lie detector game",
+      "jarvis": "I cannot see your face. Please adjust the camera so I can see you. Proceeding with voice-only analysis.",
+      "intent": ""
+    },
+    {
+      "ts": 1780600296.688357,
+      "dt": "2026-06-04 15:11:36",
+      "user": "Hey jarvis, let's play a lie detector game",
+      "jarvis": "Lie detection game. Three statements. First, say something you know is absolutely true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780600572.473665,
+      "dt": "2026-06-04 15:16:12",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780600575.5787845,
+      "dt": "2026-06-04 15:16:15",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Let me check the camera, man.",
+      "intent": ""
+    },
+    {
+      "ts": 1780600582.9293745,
+      "dt": "2026-06-04 15:16:22",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780600591.2949271,
+      "dt": "2026-06-04 15:16:31",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780600601.8622227,
+      "dt": "2026-06-04 15:16:41",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly after three attempts. Switching to voice-only analysis.",
+      "intent": ""
+    },
+    {
+      "ts": 1780600989.068106,
+      "dt": "2026-06-04 15:23:09",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline!",
+      "intent": ""
+    },
+    {
+      "ts": 1780600991.8679545,
+      "dt": "2026-06-04 15:23:11",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Let me check the camera...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601001.7981482,
+      "dt": "2026-06-04 15:23:21",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601010.156937,
+      "dt": "2026-06-04 15:23:30",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. I mean. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601074.738329,
+      "dt": "2026-06-04 15:24:34",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Man. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780601078.8687801,
+      "dt": "2026-06-04 15:24:38",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Camera unavailable. Voice-only lie detection.",
+      "intent": ""
+    },
+    {
+      "ts": 1780601124.2093947,
+      "dt": "2026-06-04 15:25:24",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780601126.857093,
+      "dt": "2026-06-04 15:25:26",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Let me check the camera...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601134.9304562,
+      "dt": "2026-06-04 15:25:34",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601142.8387096,
+      "dt": "2026-06-04 15:25:42",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601446.9531708,
+      "dt": "2026-06-04 15:30:46",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780601449.6412292,
+      "dt": "2026-06-04 15:30:49",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Let me check the camera...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601459.6894407,
+      "dt": "2026-06-04 15:30:59",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601467.8165667,
+      "dt": "2026-06-04 15:31:07",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601692.7611618,
+      "dt": "2026-06-04 15:34:52",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780601695.5753326,
+      "dt": "2026-06-04 15:34:55",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Let me check the camera...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601704.4073875,
+      "dt": "2026-06-04 15:35:04",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601712.3288045,
+      "dt": "2026-06-04 15:35:12",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting!",
+      "intent": ""
+    },
+    {
+      "ts": 1780601907.9198306,
+      "dt": "2026-06-04 15:38:27",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780601910.601512,
+      "dt": "2026-06-04 15:38:30",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Let me check the camera...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601924.676927,
+      "dt": "2026-06-04 15:38:44",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780601938.5939085,
+      "dt": "2026-06-04 15:38:58",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "I cannot see your face clearly. Adjusting...",
+      "intent": ""
+    },
+    {
+      "ts": 1780602120.8762379,
+      "dt": "2026-06-04 15:42:00",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
+      "intent": ""
+    },
+    {
+      "ts": 1780602123.900787,
+      "dt": "2026-06-04 15:42:03",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Let me check the camera, right.",
+      "intent": ""
+    },
+    {
+      "ts": 1780602130.278832,
+      "dt": "2026-06-04 15:42:10",
+      "user": "Hey jarvis, let's play lie detector",
+      "jarvis": "Face detected. I can see you clearly.",
       "intent": ""
     }
   ],
