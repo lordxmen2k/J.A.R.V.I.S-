@@ -1206,5 +1206,61 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780529010.9777048
+  },
+  {
+    "query": "hate",
+    "response": "I've been thinking about picking up a new hobby.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780533072.0872886
+  },
+  {
+    "query": "Fuck, man.",
+    "response": "That reminds me of a goodbye. What are you leaving behind?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780533560.7520926
+  },
+  {
+    "query": "Playing against opponent, i'm white.",
+    "response": "I've been looking for something new to get into.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780533663.9730732
+  },
+  {
+    "query": "Can i have butterlings?",
+    "response": "I've been dreaming of learning something fresh.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780534214.855686
+  },
+  {
+    "query": "the world.",
+    "response": "I'm not distracted. I've been focused on you. What's next?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780534281.0798438
+  },
+  {
+    "query": "It's working a little bit, huh? let's see if it doesn't make any sense.",
+    "response": "I'm tuned in. I've been tracking. What's the update?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780534315.6863594
+  },
+  {
+    "query": "and then, it hurts.",
+    "response": "I've been walking your path. Where does it fork?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780534448.4065385
   }
 ]

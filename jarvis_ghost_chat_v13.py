@@ -84,6 +84,7 @@ class GhostChatV13(v12_module.GhostChat):
     def __init__(self):
         super().__init__()
         self._orchestrator = None
+        self._hc_quiet = False  # Human Chess quiet mode — suppress non-wake speech
         if _HAS_ORCHESTRATOR:
             try:
                 self._orchestrator = CognitiveOrchestrator(
@@ -147,6 +148,27 @@ class GhostChatV13(v12_module.GhostChat):
         the CognitiveOrchestrator.  All other intents fall through to v12's
         normal pipeline (games, stocks, recipes, memories, etc.).
         """
+        # Keep quiet mode in sync with Human Chess state (cheap poll check)
+        if self._orchestrator and self._orchestrator.human_chess:
+            self._hc_quiet = self._orchestrator.human_chess.is_running()
+
+        # Human Chess quiet mode: suppress all non-wake speech
+        if getattr(self, '_hc_quiet', False):
+            t = text.lower().strip()
+            _pass_through = (
+                # v12 relax-mode wake phrases
+                "hey jarvis", "jarvis", "wake up", "back to work",
+                "i need you", "time to work", "stop relaxing",
+                "stop playing", "exit relax", "end relax",
+                "return to work", "i'm back", "im back",
+                # Human Chess stop commands
+                "stop human chess", "end human chess", "quit human chess",
+                "shut down human chess", "close human chess",
+            )
+            if not any(p in t for p in _pass_through):
+                print(f"  [Human Chess] Quiet mode — ignored: '{text}'", flush=True)
+                return "", "ignored"
+
         # 1. Fast-path: if orchestrator isn't loaded, skip entirely
         if not self._orchestrator:
             return super()._process_query(text)
@@ -164,9 +186,17 @@ class GhostChatV13(v12_module.GhostChat):
         # 4. v13 intent — route through orchestrator
         try:
             resp = self._orchestrator.handle(text)
+
+            # Sync quiet mode with Human Chess state
+            if self._orchestrator.human_chess:
+                self._hc_quiet = self._orchestrator.human_chess.is_running()
+
             return resp, intent
         except Exception as e:
             print(f"  [v13] Orchestrator error, falling back to v12: {e}", flush=True)
+            # Don't leave quiet mode stuck on if orchestrator failed
+            if self._orchestrator and self._orchestrator.human_chess:
+                self._hc_quiet = self._orchestrator.human_chess.is_running()
             return super()._process_query(text)
 
 

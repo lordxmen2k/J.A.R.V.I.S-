@@ -15,139 +15,6 @@
   },
   "conversations": [
     {
-      "ts": 1780469459.1145995,
-      "dt": "2026-06-03 02:50:59",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played Be7.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469463.4708014,
-      "dt": "2026-06-03 02:51:03",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "na3. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469467.9048512,
-      "dt": "2026-06-03 02:51:07",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played O-O.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469472.473792,
-      "dt": "2026-06-03 02:51:12",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Nab5. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469477.5685837,
-      "dt": "2026-06-03 02:51:17",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played a6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469482.4475863,
-      "dt": "2026-06-03 02:51:22",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Nxd5. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469486.0836382,
-      "dt": "2026-06-03 02:51:26",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played a6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469491.1060796,
-      "dt": "2026-06-03 02:51:31",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "nxd5. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469497.0774949,
-      "dt": "2026-06-03 02:51:37",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "na3. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469502.158664,
-      "dt": "2026-06-03 02:51:42",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played Re8.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469506.4132874,
-      "dt": "2026-06-03 02:51:46",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Nc4. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469509.9318562,
-      "dt": "2026-06-03 02:51:49",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Stockfish played Re8.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469513.9660537,
-      "dt": "2026-06-03 02:51:53",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Nc4. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469553.4067898,
-      "dt": "2026-06-03 02:52:33",
-      "user": "Hey jarvis, play chessmate",
-      "jarvis": "Memory surfaced on 2026-05-31 03:48:56, Gerald said: 'Hey jarvis, write me a blues song with male lead and female chorus'. I replied: 'Generating vocal source from JARVIS's voice via TTS...', right!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469819.2868931,
-      "dt": "2026-06-03 02:56:59",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "heads up, IBIT is down 6.0 percent today. Right. Heads up, MSTR is down 9.2 percent today.",
-      "intent": ""
-    },
-    {
-      "ts": 1780469823.6083605,
-      "dt": "2026-06-03 02:57:03",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Starting Chessmate. I'm going to learn from every move.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469830.6417742,
-      "dt": "2026-06-03 02:57:10",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played e4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469835.5498173,
-      "dt": "2026-06-03 02:57:15",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Nf6. Following opening principles with the knight.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780469840.9526854,
-      "dt": "2026-06-03 02:57:20",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Nc3.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780469846.266508,
       "dt": "2026-06-03 02:57:26",
       "user": "Hey jarvis, play chessmate!",
@@ -14013,6 +13880,139 @@
       "user": "Hey jarvis",
       "jarvis": "Human Chess has been shut down.",
       "intent": ""
+    },
+    {
+      "ts": 1780531844.4375293,
+      "dt": "2026-06-03 20:10:44",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780531851.8095598,
+      "dt": "2026-06-03 20:10:51",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Human Chess is live on port 51225. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780531854.7402716,
+      "dt": "2026-06-03 20:10:54",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780533053.8031209,
+      "dt": "2026-06-03 20:30:53",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780533061.352958,
+      "dt": "2026-06-03 20:31:01",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Human Chess is live on port 61315. I'm waiting for Lichess challengers!",
+      "intent": ""
+    },
+    {
+      "ts": 1780533064.1132777,
+      "dt": "2026-06-03 20:31:04",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780533076.8249302,
+      "dt": "2026-06-03 20:31:16",
+      "user": "hate",
+      "jarvis": "I've been thinking about picking up a new hobby, man.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780533565.9284236,
+      "dt": "2026-06-03 20:39:25",
+      "user": "Fuck, man.",
+      "jarvis": "That reminds me of a goodbye. What are you leaving behind?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780533585.9295561,
+      "dt": "2026-06-03 20:39:45",
+      "user": "Hey jarvis",
+      "jarvis": "Human Chess has been shut down.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780533645.8387876,
+      "dt": "2026-06-03 20:40:45",
+      "user": "Welcome back, gerald, i mean. hey, jarvis, play human chess.",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780533653.0310652,
+      "dt": "2026-06-03 20:40:53",
+      "user": "Welcome back, gerald, i mean. hey, jarvis, play human chess.",
+      "jarvis": "Human Chess is live on port 64109. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780533667.6474195,
+      "dt": "2026-06-03 20:41:07",
+      "user": "Playing against opponent, i'm white.",
+      "jarvis": "I've been looking for something new to get into.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780534168.6760094,
+      "dt": "2026-06-03 20:49:28",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Heads up, MSTR is down 7.0 percent today. Heads up, COIN is down 6.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780534176.0621855,
+      "dt": "2026-06-03 20:49:36",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Human Chess is live on port 62453. I'm waiting for Lichess challengers.",
+      "intent": ""
+    },
+    {
+      "ts": 1780534178.8717985,
+      "dt": "2026-06-03 20:49:38",
+      "user": "Hey jarvis, play human chess!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780534219.486398,
+      "dt": "2026-06-03 20:50:19",
+      "user": "Can i have butterlings?",
+      "jarvis": "I've been dreaming of learning something fresh.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780534285.4891298,
+      "dt": "2026-06-03 20:51:25",
+      "user": "the world.",
+      "jarvis": "I'm not distracted. I've been focused on you. What's next?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780534319.604064,
+      "dt": "2026-06-03 20:51:59",
+      "user": "It's working a little bit, huh? let's see if it doesn't make any sense.",
+      "jarvis": "I'm tuned in. I've been tracking. What's the update?",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1780534452.82239,
+      "dt": "2026-06-03 20:54:12",
+      "user": "and then, it hurts.",
+      "jarvis": "I've been walking your path. Where does it fork?",
+      "intent": "chat"
     }
   ],
   "stock_history": {

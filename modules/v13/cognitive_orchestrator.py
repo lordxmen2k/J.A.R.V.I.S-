@@ -336,11 +336,9 @@ class CognitiveOrchestrator:
         # Route through forge
         artifact = self.forge.forge(query, content, intent)
 
-        # If a file was generated, mention it
+        # If a file was generated, mention it (speech is handled by caller/run loop)
         if artifact.file_path:
-            self.say(artifact.spoken_summary)
-            # Could also auto-open the file here
-            return f"File generated: {artifact.file_path.name}. Opening now..."
+            return f"{artifact.spoken_summary} File generated: {artifact.file_path.name}."
 
         return artifact.spoken_summary
 
