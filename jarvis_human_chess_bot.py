@@ -53,10 +53,14 @@ except ImportError:
 # Import JARVIS's own brain
 sys.path.insert(0, str(Path(__file__).parent / "modules"))
 try:
-    from jarvis_chessmate_engine import ChessmateEngine
+    from jarvis_chessmate_engine_v4 import ChessmateEngine
 except ImportError:
-    print("[Human Chess] Could not import jarvis_chessmate_engine.py — make sure it's in modules/.")
-    sys.exit(1)
+    print("[Human Chess] Could not import jarvis_chessmate_engine_v4.py — falling back to v1.")
+    try:
+        from jarvis_chessmate_engine import ChessmateEngine
+    except ImportError:
+        print("[Human Chess] Could not import jarvis_chessmate_engine.py — make sure it's in modules/.")
+        sys.exit(1)
 
 
 LICHESS_BASE = "https://lichess.org"
@@ -162,6 +166,9 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
 
                 print(f"[Human Chess] Game {game_id}: JARVIS={jarvis_color}, opponent={opponent_name}", flush=True)
 
+                # v2: Reset position history for shuffle detection
+                engine.reset_position_history()
+
                 # Tell the screen who JARVIS is playing and set up board orientation
                 _send_cmd(next_file, f"setname:{opponent_name}")
                 time.sleep(0.2)
@@ -177,6 +184,8 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
                     for uci in moves_str.split():
                         move = chess.Move.from_uci(uci)
                         board.push(move)
+                        # v2: record each replayed position
+                        engine.record_position(board.fen())
                     # Mirror current position to screen move by move
                     replay_board = chess.Board()
                     for uci in moves_str.split():
@@ -220,6 +229,8 @@ def play_game(token: str, game_id: str, jarvis_bot_id: str,
                     is_jarvis = _is_jarvis_turn(board, jarvis_color)
                     san = board.san(move)
                     board.push(move)
+                    # v2: record position after every half-move
+                    engine.record_position(board.fen())
                     if is_jarvis:
                         # JARVIS's own move confirmed by Lichess — mirror it
                         _send_cmd(next_file, f"move:{san}")
@@ -257,7 +268,7 @@ def _jarvis_move(token: str, game_id: str, board: chess.Board,
                  jarvis_color: str, opponent_name: str, movetime_ms: int):
     """Pick JARVIS's move, post it to Lichess, and mirror it on screen."""
     try:
-        san, thought = engine.decide_move(board.fen())
+        san, thought = engine.decide_move(board.fen(), move_time=movetime_ms/1000.0)
         if not san:
             print("[Human Chess] Engine returned empty move — skipping.", flush=True)
             return

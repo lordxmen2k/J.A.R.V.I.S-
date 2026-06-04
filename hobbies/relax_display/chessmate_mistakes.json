@@ -232,5 +232,71 @@
     "move_uci": "d7g4",
     "better_move": "g7f6",
     "reason": "Blunder: lost 280 cp vs best"
+  },
+  {
+    "fen": "2r1r1k1/4Rppp/1p6/1q1p4/1PpQ4/2B2N1P/5KP1/7R b",
+    "move_uci": "b5c5",
+    "better_move": "e8e7",
+    "reason": "Blunder: lost 970 cp vs best"
+  },
+  {
+    "fen": "2r1r1k1/4Rppp/1p6/2Pp4/2pQ4/2B2N1P/5KP1/7R b",
+    "move_uci": "g7g6",
+    "better_move": "e8e7",
+    "reason": "Blunder: lost 510 cp vs best"
+  },
+  {
+    "fen": "r1bqk2r/pppp1ppp/3b4/3Nn3/3nPP2/2Q5/PPP3PP/R1B1KBNR b",
+    "move_uci": "c7c5",
+    "better_move": "d8h4",
+    "reason": "Blunder: lost 350 cp vs best"
+  },
+  {
+    "fen": "r1bqk2r/pp1p1ppp/3b4/2pNn3/3nPP2/2Q1B3/PPP3PP/R3KBNR b",
+    "move_uci": "e5g4",
+    "better_move": "d8h4",
+    "reason": "Blunder: lost 270 cp vs best"
+  },
+  {
+    "fen": "rb3R2/p5pk/2q4p/3Np3/2p1Q3/8/PPP3PP/1K1R4 b",
+    "move_uci": "c6g6",
+    "better_move": "g7g6",
+    "reason": "Blunder: lost 340 cp vs best"
+  },
+  {
+    "fen": "rb6/p5qk/5R2/4p2p/2p1Q3/8/PPP3PP/1K1R4 b",
+    "move_uci": "g7g6",
+    "better_move": "h7h8",
+    "reason": "Blunder: lost 575 cp vs best"
+  },
+  {
+    "fen": "rb6/p2R4/5Rqk/4pQ1p/2p5/8/PPP3PP/1K6 b",
+    "move_uci": "a7a6",
+    "better_move": "g6f6",
+    "reason": "Blunder: lost 585 cp vs best"
+  },
+  {
+    "fen": "rnbqk2r/pp1p1Bpp/2p5/1n2P3/5B2/5Q2/P1P2PPP/R3K1NR b",
+    "move_uci": "e8f8",
+    "better_move": "e8f7",
+    "reason": "Blunder: lost 260 cp vs best"
+  },
+  {
+    "fen": "r1b1k2r/ppp1np1p/4p3/4P1pN/3Pp2P/2P1P1q1/PP1Q2B1/2K3RR b",
+    "move_uci": "g3h4",
+    "better_move": "g3g4",
+    "reason": "Blunder: lost 320 cp vs best"
+  },
+  {
+    "fen": "r1b1k2r/ppp1np1p/4p3/4P1pN/3PB2q/2P1P3/PP1Q4/2K3RR b",
+    "move_uci": "e8f8",
+    "better_move": "h4e4",
+    "reason": "Blunder: lost 815 cp vs best"
+  },
+  {
+    "fen": "7r/5R2/2pkp3/P6P/P4Pp1/6b1/2p3K1/2r5 w",
+    "move_uci": "f7f8",
+    "better_move": "g2g3",
+    "reason": "Blunder: lost 565 cp vs best"
   }
 ]

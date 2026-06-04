@@ -1270,5 +1270,53 @@
     "score": 0,
     "intent": "unmute",
     "timestamp": 1780537982.7903268
+  },
+  {
+    "query": "Hey jarvis, play chess!",
+    "response": "Setting up the board. A game against Grand Master Stockfish.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780564289.7340367
+  },
+  {
+    "query": "Hey jarvis, play chessmate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780564355.0611784
+  },
+  {
+    "query": "I always tell people, every time i read it, it's from...",
+    "response": "I'm not going anywhere. I've been here the whole time. What's up?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780565087.6337037
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780566846.869861
+  },
+  {
+    "query": "the standard.",
+    "response": "That reminds me of a moment. What's a moment you wish you could relive?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780568780.8970242
+  },
+  {
+    "query": "Hey jarvis, play human, play chess mate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780569164.4506853
   }
 ]
