@@ -1430,5 +1430,13 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1780602426.0089083
+  },
+  {
+    "query": "play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780650261.898471
   }
 ]

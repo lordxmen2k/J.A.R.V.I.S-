@@ -424,13 +424,16 @@ class ChessmateEngine:
         return base
 
     def learn_from_game(self, move_history: list[str], result: str, jarvis_color: str):
-        """Record game and update opening book / mistakes / depth."""
+        """Record game and update opening book / mistakes / depth / lifetime stats."""
         self.games_played += 1
 
         # Log game
         log_file = self.data_dir / "chessmate_games.jsonl"
         with open(log_file, "a", encoding="utf-8") as f:
             f.write(json.dumps({"pgn": " ".join(move_history), "moves": move_history, "result": result, "jarvis_color": jarvis_color}, ensure_ascii=False) + "\n")
+
+        # Track lifetime wins/losses/draws
+        self._track_lifetime_stats(result, jarvis_color)
 
         # Phase 1: Update opening book by replaying SAN moves
         if chess is not None and move_history:
@@ -457,6 +460,41 @@ class ChessmateEngine:
 
         # Phase 3: Detect blunders from this game
         self._detect_blunders(move_history, jarvis_color)
+
+    def _track_lifetime_stats(self, result: str, jarvis_color: str) -> None:
+        """Persistent lifetime record. You can read chessmate_stats.json any time."""
+        import datetime
+        stats_path = self.data_dir / "chessmate_stats.json"
+        stats = self._load_json("chessmate_stats.json", {
+            "total_games": 0,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "as_white": {"games": 0, "wins": 0, "losses": 0, "draws": 0},
+            "as_black": {"games": 0, "wins": 0, "losses": 0, "draws": 0},
+            "last_updated": "",
+        })
+
+        stats["total_games"] += 1
+        side_key = "as_white" if jarvis_color == "white" else "as_black"
+        stats[side_key]["games"] += 1
+
+        won = (jarvis_color == "white" and result == "1-0") or (jarvis_color == "black" and result == "0-1")
+        lost = (jarvis_color == "white" and result == "0-1") or (jarvis_color == "black" and result == "1-0")
+        draw = result in ("1/2-1/2", "*")
+
+        if won:
+            stats["wins"] += 1
+            stats[side_key]["wins"] += 1
+        elif lost:
+            stats["losses"] += 1
+            stats[side_key]["losses"] += 1
+        else:
+            stats["draws"] += 1
+            stats[side_key]["draws"] += 1
+
+        stats["last_updated"] = datetime.datetime.now().isoformat()
+        self._save_json("chessmate_stats.json", stats)
 
     def _jarvis_won(self, game_record: dict, jarvis_color: str) -> bool:
         result = game_record.get("result", "")
