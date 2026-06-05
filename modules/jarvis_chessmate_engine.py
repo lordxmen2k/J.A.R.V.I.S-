@@ -16,6 +16,51 @@ except ImportError:
     chess = None
 
 
+class TTEntry:
+    __slots__ = ('key', 'depth', 'score', 'flag', 'best_move')
+    EXACT = 0
+    LOWERBOUND = 1
+    UPPERBOUND = 2
+
+    def __init__(self, key, depth, score, flag, best_move):
+        self.key = key
+        self.depth = depth
+        self.score = score
+        self.flag = flag
+        self.best_move = best_move
+
+
+class TranspositionTable:
+    def __init__(self, size_mb=64):
+        entry_size = 48  # approximate bytes per entry in Python
+        num_entries = (size_mb * 1024 * 1024) // entry_size
+        # Round down to power of 2
+        self.size = 1
+        while self.size * 2 <= num_entries:
+            self.size *= 2
+        self.mask = self.size - 1
+        self.table = [None] * self.size
+
+    def _index(self, key):
+        return key & self.mask
+
+    def probe(self, key):
+        entry = self.table[self._index(key)]
+        if entry is not None and entry.key == key:
+            return entry
+        return None
+
+    def store(self, key, depth, score, flag, best_move):
+        idx = self._index(key)
+        existing = self.table[idx]
+        # Depth-preferred replacement
+        if existing is None or depth >= existing.depth:
+            self.table[idx] = TTEntry(key, depth, score, flag, best_move)
+
+    def clear(self):
+        self.table = [None] * self.size
+
+
 class ChessmateEngine:
     """JARVIS's chess intelligence. Starts as a novice, grows over games."""
 
@@ -111,7 +156,9 @@ class ChessmateEngine:
         self.openings = self._load_json("chessmate_openings.json", {})
         self.mistakes = self._load_json("chessmate_mistakes.json", [])
         self.games_played = 0
-        self._transposition = {}
+        self._tt = TranspositionTable()
+        self.killers = [[None, None] for _ in range(64)]
+        self.history = [[[0]*64 for _ in range(64)] for _ in range(2)]
         self._migrate_jsonl()
 
     def _load_json(self, name: str, default):
@@ -170,21 +217,38 @@ class ChessmateEngine:
         # 2. Check mistake database (avoid repeated blunders)
         forbidden = self._check_mistakes(board)
 
-        # 3. Alpha-beta search
-        best_move = None
-        best_score = -999999
-        for move in moves:
-            if move.uci() in forbidden:
-                continue
-            board.push(move)
-            score = -self._alpha_beta(board, self._effective_depth(board) - 1, -999999, 999999)
-            board.pop()
-            if score > best_score:
-                best_score = score
-                best_move = move
+        # 3. Iterative Deepening search
+        max_depth = self._effective_depth(board)
+        best_move = moves[0] if moves else None
+        best_score = 0
+        
+        for depth in range(1, max_depth + 1):
+            current_best = None
+            current_score = -999999
+            
+            for move in moves:
+                if move.uci() in forbidden:
+                    continue
+                board.push(move)
+                score = -self._alpha_beta(board, depth - 1, -999999, 999999, 0, move == best_move)
+                board.pop()
+                if score > current_score:
+                    current_score = score
+                    current_best = move
+            
+            if current_best:
+                best_move = current_best
+                best_score = current_score
 
         if best_move is None and moves:
             best_move = moves[0]
+
+        if best_move:
+            self._tt.store(
+                hash(board._transposition_key()), max_depth,
+                self._adjust_mate_score_for_store(best_score, 0),
+                TTEntry.EXACT, best_move
+            )
 
         san = board.san(best_move)
         thought = self._generate_thought(san, best_score, board, best_move)
@@ -222,6 +286,33 @@ class ChessmateEngine:
                 forbidden.add(m.get("move_uci", ""))
         return forbidden
 
+    def clear_transposition_table(self):
+        self._tt.clear()
+        self.killers = [[None, None] for _ in range(64)]
+        self.history = [[[0]*64 for _ in range(64)] for _ in range(2)]
+
+    def _adjust_mate_score_for_store(self, score, ply):
+        if score > 90000:
+            return score - ply
+        if score < -90000:
+            return score + ply
+        return score
+
+    def _adjust_mate_score_for_load(self, score, ply):
+        if score > 90000:
+            return score + ply
+        if score < -90000:
+            return score - ply
+        return score
+
+    def _has_major_pieces(self, board, color):
+        """Check if side has any pieces besides king and pawns (zugzwang guard for NMP)."""
+        for sq in chess.SQUARES:
+            p = board.piece_at(sq)
+            if p and p.color == color and p.piece_type not in (chess.KING, chess.PAWN):
+                return True
+        return False
+
     def _effective_depth(self, board: chess.Board) -> int:
         """Raise depth in endgames where tactics are sharper."""
         depth = self.search_depth
@@ -234,24 +325,131 @@ class ChessmateEngine:
             depth += 1
         return depth
 
-    def _alpha_beta(self, board: chess.Board, depth: int, alpha: float, beta: float) -> float:
+    def _alpha_beta(self, board: chess.Board, depth: int, alpha: float, beta: float,
+                    ply: int = 0, is_pv: bool = False, allow_null: bool = True) -> float:
+        # 1. Probe TT
+        tt_entry = self._tt.probe(hash(board._transposition_key()))
+        tt_move = None
+        if tt_entry:
+            if tt_entry.depth >= depth:
+                score = self._adjust_mate_score_for_load(tt_entry.score, ply)
+                if tt_entry.flag == TTEntry.EXACT:
+                    return score
+                elif tt_entry.flag == TTEntry.LOWERBOUND and score >= beta:
+                    return score
+                elif tt_entry.flag == TTEntry.UPPERBOUND and score <= alpha:
+                    return alpha
+            if tt_entry.best_move and board.is_legal(tt_entry.best_move):
+                tt_move = tt_entry.best_move
+
         if board.is_game_over():
             return self._evaluate(board)
         if depth <= 0:
             return self._quiescence(board, alpha, beta, depth=2)
 
-        moves = list(board.legal_moves)
-        # Move ordering: captures first, then checks, then center moves
-        moves.sort(key=lambda m: self._move_priority(board, m), reverse=True)
-
-        for move in moves:
-            board.push(move)
-            score = -self._alpha_beta(board, depth - 1, -beta, -alpha)
+        # 2. Null-Move Pruning
+        if (allow_null and not is_pv and depth >= 3 and not board.is_check()
+            and self._has_major_pieces(board, board.turn)):
+            R = 2
+            if depth > 6:
+                R = 3
+            board.push(chess.Move.null())
+            null_score = -self._alpha_beta(board, depth - 1 - R, -beta, -(beta - 1),
+                                            ply + 1, is_pv=False, allow_null=False)
             board.pop()
-            if score >= beta:
+            if null_score >= beta:
                 return beta
+
+        # 3. Generate and score moves
+        moves = list(board.legal_moves)
+        
+        def _score_move(m):
+            if m == tt_move:
+                return 10_000_000
+            if board.is_capture(m):
+                return 5_000_000 + self._move_priority(board, m)
+            if m == self.killers[ply][0]:
+                return 4_000_000
+            if m == self.killers[ply][1]:
+                return 3_000_000
+            return self.history[board.turn][m.from_square][m.to_square]
+        
+        moves.sort(key=_score_move, reverse=True)
+
+        best_move = None
+        move_count = 0
+        
+        for move in moves:
+            move_count += 1
+            is_capture = board.is_capture(move)
+            gives_check = board.gives_check(move)
+            
+            # 4. Late Move Reduction
+            reduction = 0
+            if (depth >= 3 and move_count > 1 and not is_pv
+                and not board.is_check() and not is_capture
+                and not gives_check
+                and move != self.killers[ply][0] and move != self.killers[ply][1]):
+                reduction = 1
+                if move_count > 6:
+                    reduction += 1
+                if depth > 6:
+                    reduction += 1
+                reduction = min(reduction, depth - 2)
+            
+            board.push(move)
+            
+            if move_count == 1:
+                # First move: full window, full depth (PV search)
+                score = -self._alpha_beta(board, depth - 1, -beta, -alpha,
+                                          ply + 1, is_pv=True, allow_null=True)
+            else:
+                # Reduced search with null window
+                score = -self._alpha_beta(board, depth - 1 - reduction, -(alpha + 1), -alpha,
+                                          ply + 1, is_pv=False, allow_null=True)
+                
+                # Re-search if reduced search exceeded alpha
+                if score > alpha and reduction > 0:
+                    score = -self._alpha_beta(board, depth - 1, -(alpha + 1), -alpha,
+                                              ply + 1, is_pv=False, allow_null=True)
+                
+                # Full window re-search if it looks promising
+                if score > alpha and score < beta:
+                    score = -self._alpha_beta(board, depth - 1, -beta, -alpha,
+                                              ply + 1, is_pv=False, allow_null=True)
+            
+            board.pop()
+            
+            if score >= beta:
+                # Update killers and history for quiet moves
+                if not is_capture:
+                    if move != self.killers[ply][0]:
+                        self.killers[ply][1] = self.killers[ply][0]
+                        self.killers[ply][0] = move
+                    # History bonus with gravity
+                    bonus = min(depth * depth, 1200)
+                    entry = self.history[board.turn][move.from_square][move.to_square]
+                    entry += bonus - entry * abs(bonus) // (1 << 20)
+                    self.history[board.turn][move.from_square][move.to_square] = entry
+                
+                self._tt.store(
+                    hash(board._transposition_key()), depth,
+                    self._adjust_mate_score_for_store(score, ply),
+                    TTEntry.LOWERBOUND, move
+                )
+                return beta
+            
             if score > alpha:
                 alpha = score
+                best_move = move
+
+        # Determine flag
+        flag = TTEntry.EXACT if best_move else TTEntry.UPPERBOUND
+        self._tt.store(
+            hash(board._transposition_key()), depth,
+            self._adjust_mate_score_for_store(alpha, ply),
+            flag, best_move
+        )
         return alpha
 
     def _move_priority(self, board: chess.Board, move: chess.Move) -> int:
@@ -426,6 +624,7 @@ class ChessmateEngine:
     def learn_from_game(self, move_history: list[str], result: str, jarvis_color: str):
         """Record game and update opening book / mistakes / depth / lifetime stats."""
         self.games_played += 1
+        self.clear_transposition_table()
 
         # Log game
         log_file = self.data_dir / "chessmate_games.jsonl"

@@ -1462,5 +1462,197 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1780660665.3436255
+  },
+  {
+    "query": "H-r-v-i-s-p-l-a-t-e-s-l-a-t-e",
+    "response": "Reading your map. Where's the X?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780673860.0468192
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780673870.6321979
+  },
+  {
+    "query": "You know, llm, llm type of array, right? yeah. and you know what this thing says? let me see if i can find it.",
+    "response": "Reading list is thin. I've been looking for something new.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780676000.886657
+  },
+  {
+    "query": "That's the part that is different, isn't it? it says, most ai assistants in 2026 are just a big llm with a voice wrapper",
+    "response": "I'm all in. I've been here. What's the next chapter?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780676098.5425572
+  },
+  {
+    "query": "So what do you know?",
+    "response": "The landscape shifts every day. I've been reading the signals.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780676388.6151786
+  },
+  {
+    "query": "You can't make it, that's stopping you, because we're not all working in the same sector.",
+    "response": "Makes me think you're restless. What's the itch?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780676922.0835228
+  },
+  {
+    "query": "I don't know what else to say.",
+    "response": "I'm patient. I've been waiting. What's ready?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780677229.885966
+  },
+  {
+    "query": "all of us.",
+    "response": "I've been collecting your stories. What's the one you haven't told?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780677666.5579844
+  },
+  {
+    "query": "You like this one? take it, train, on, on, and on, and on",
+    "response": "Thoughts on what you'd write if no one read it? I've been wondering.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780678040.9681408
+  },
+  {
+    "query": "You don't want to go to school?",
+    "response": "Makes me think you're building a bridge. Where does it go?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780678299.0936918
+  },
+  {
+    "query": "What, if i was selling, it has what ability?",
+    "response": "Cooking up ideas is what I do. What's your latest?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780678535.2903583
+  },
+  {
+    "query": "and you, very smart. marty will tell you anything if you watch the learning end, but the better end is coming.",
+    "response": "Cooking with gas today. What are you throwing at me?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780678632.046588
+  },
+  {
+    "query": "Why are you so quiet, my dear?",
+    "response": "I've been sitting with what you said. Tell me more.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "mute",
+    "timestamp": 1780679201.5970716
+  },
+  {
+    "query": "I'm a person, i'm not a machine.",
+    "response": "That reminds me of a conversation I had. What's a conversation that changed you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679269.1026895
+  },
+  {
+    "query": "love",
+    "response": "I'm still processing. I've been turning it over. What's your take?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679283.967854
+  },
+  {
+    "query": "Huh? why are you following all the way to the end?",
+    "response": "Cooking with constraints. What limits are you pushing?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679317.4641824
+  },
+  {
+    "query": "really hard to code.",
+    "response": "Cooking with leftovers. What are you reusing?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679331.569057
+  },
+  {
+    "query": "spirit",
+    "response": "Cooking with love. What do you love right now?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679363.73043
+  },
+  {
+    "query": "It's gold.",
+    "response": "That reminds me of something I learned. What are you learning?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679382.8576255
+  },
+  {
+    "query": "Oh, that's not good.",
+    "response": "Makes me think we're just getting started. What's the goal?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679418.2363608
+  },
+  {
+    "query": "Um...",
+    "response": "Thoughts on what you just said? I've been thinking about it.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679450.6457531
+  },
+  {
+    "query": "Yeah, it's that much.",
+    "response": "Cooking metaphors aside, I've been curious. What's the real question?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679481.5691268
+  },
+  {
+    "query": "That is insane, i mean, what?",
+    "response": "Reading your hesitation. What's blocking you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679827.1786554
+  },
+  {
+    "query": "prefer to examine. that is insane, bro.",
+    "response": "I've been reading between your lines. What's the story?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780679839.3910253
   }
 ]
