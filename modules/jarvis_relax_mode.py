@@ -481,7 +481,9 @@ class RelaxModeEngine:
         engine = None
         try:
             from modules.jarvis_chessmate_engine import ChessmateEngine
-            engine = ChessmateEngine(self._display_dir, search_depth=4)
+            # IMPORTANT: use human_chess/ as data dir so stats/book/mistakes
+            # are shared with Human Chess mode and persist across restarts
+            engine = ChessmateEngine(self.root / "hobbies" / "relax_display" / "chessmate_data", search_depth=4)
             print("  [Relax] Chessmate engine loaded.", flush=True)
         except Exception as e:
             print(f"  [Relax] Chessmate engine failed to load: {type(e).__name__}: {e}", flush=True)
@@ -624,7 +626,7 @@ class RelaxModeEngine:
                             # game and the DECISION_COOLDOWN guard never clears
                             # it (because lastMove is "" right after a restart).
                             last_decided_move = ""
-                            last_decide_time = 0.0
+                            last_decide_time = time.time() - DECISION_COOLDOWN - 1
                             last_spoke_fen = ""
                         game_over_handled = False
 

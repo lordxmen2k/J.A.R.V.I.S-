@@ -10052,16 +10052,20 @@ root.mainloop()
                     print("  [MUTE] Long audio detected — ignored.", flush=True)
                     continue
 
-                # v12: Relax Mode — intercept wake phrases before normal processing
+                # v12: Relax Mode — intercept exit commands before normal processing
                 if self._relax_mode:
                     t_lower = text.lower().strip()
-                    wake_phrases = [
-                        "hey jarvis", "jarvis", "wake up", "back to work",
-                        "i need you", "time to work", "stop relaxing",
-                        "stop playing", "exit relax", "end relax",
-                        "return to work",
+                    # STRICT exit commands only — saying "jarvis" in a sentence
+                    # during chessmate must NOT exit. Only explicit commands.
+                    exit_commands = [
+                        "hey jarvis stop", "hey jarvis exit", "hey jarvis quit",
+                        "jarvis stop", "jarvis exit", "jarvis quit",
+                        "wake up", "back to work", "time to work",
+                        "stop relaxing", "stop playing",
+                        "exit relax", "end relax", "return to work",
+                        "i need you",
                     ]
-                    if any(p in t_lower for p in wake_phrases):
+                    if any(p in t_lower for p in exit_commands):
                         resp = self._handle_relax_exit()
                         say(resp)
                         _add_turn(text, resp)

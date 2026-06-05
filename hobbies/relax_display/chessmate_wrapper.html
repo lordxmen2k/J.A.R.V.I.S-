@@ -226,6 +226,7 @@
   <div id="move-history"></div>
   <div id="game-result"></div>
   <div id="loading-msg">Loading chess engine...</div>
+  <button id="new-game-btn" onclick="window.startNewGame(true)" style="display:none; margin-top:8px; padding:8px 18px; font-size:0.85rem; background:#1e3a5a; color:#00d4ff; border:1px solid #00d4ff; border-radius:6px; cursor:pointer;">New Game</button>
 </div>
 
 <!-- chess.js for rules -->
@@ -244,6 +245,67 @@ window.sfColor      = 'black';// opposite
 window.moveHistory  = [];     // full SAN list
 window.gameActive   = false;
 window.waitingForAI = false;  // true when waiting for Python to send next move
+
+// ═══════════════════════════════════════════════════════════════
+//  GAME PERSISTENCE — auto-save / auto-resume
+// ═══════════════════════════════════════════════════════════════
+const SAVE_KEY = 'chessmate_saved_game';
+
+function saveGameState() {
+  if (!window.chess || !window.gameActive) return;
+  const state = {
+    fen: window.chess.fen(),
+    history: window.moveHistory,
+    jarvisColor: window.jarvisColor,
+    lastThought: window.lastThought,
+    lastMove: window.lastMove,
+    timestamp: Date.now()
+  };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+  catch(e) { console.log('[Chessmate] save failed:', e); }
+}
+
+function clearSavedGame() {
+  try { localStorage.removeItem(SAVE_KEY); }
+  catch(e) {}
+}
+
+function tryResumeGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return false;
+    const state = JSON.parse(raw);
+    if (!state || !state.fen) return false;
+    // Only resume if game was active in last 30 minutes
+    if (Date.now() - state.timestamp > 30 * 60 * 1000) {
+      clearSavedGame();
+      return false;
+    }
+    window.chess = new Chess(state.fen);
+    window.moveHistory = state.history || [];
+    window.jarvisColor = state.jarvisColor || 'white';
+    window.sfColor = (window.jarvisColor === 'white') ? 'black' : 'white';
+    window.lastThought = state.lastThought || '';
+    window.lastMove = state.lastMove || '';
+    window.gameActive = true;
+    window.waitingForAI = false;
+    sfThinking = false;
+    fromSq = null; toSq = null;
+    setupColorUI();
+    renderBoard();
+    setActiveCard(window.chess.turn());
+    setThought('Game resumed — J.A.R.V.I.S. plays ' + window.jarvisColor.toUpperCase());
+    // Rebuild move history display
+    const histEl = document.getElementById('move-history');
+    if (histEl) histEl.textContent = (state.history || []).join(' ');
+    console.log('[Chessmate] Resumed saved game:', state.fen);
+    return true;
+  } catch(e) {
+    console.log('[Chessmate] Resume failed:', e);
+    clearSavedGame();
+    return false;
+  }
+}
 
 // ═══════════════════════════════════════════════════════════════
 //  BOARD RENDERING
@@ -380,6 +442,16 @@ function showResult(text) {
   el.style.display = 'block';
   el.textContent = text;
   document.getElementById('jarvis-score').textContent = text;
+  // Show New Game button when game ends
+  const btn = document.getElementById('new-game-btn');
+  if (btn) btn.style.display = 'inline-block';
+}
+
+function hideResult() {
+  const el = document.getElementById('game-result');
+  el.style.display = 'none';
+  const btn = document.getElementById('new-game-btn');
+  if (btn) btn.style.display = 'none';
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -398,11 +470,13 @@ window.makeJarvisMove = function(san) {
       return false;
     }
     console.log('[Chessmate] JARVIS move accepted:', move.san);
+    window.moveHistory.push(move.san);
     updateMoveInfo(move.san, move.from, move.to);
     renderBoard();
     setThought('J.A.R.V.I.S. played ' + move.san);
     setActiveCard(window.chess.turn());
     window.waitingForAI = false;
+    saveGameState();
     checkGameOver();
     return true;
   } catch(e) {
@@ -499,12 +573,14 @@ function initStockfish() {
         const move = window.chess.move({ from, to, promotion: promo || 'q' });
         if (!move) { console.log('[Chessmate] Invalid move from Stockfish:', uci); checkGameOver(); return; }
 
+        window.moveHistory.push(move.san);
         updateMoveInfo(move.san, from, to);
         renderBoard();
         setThought('Stockfish played ' + move.san);
         setActiveCard(window.chess.turn());
         document.getElementById('sf-score').textContent = 'Last: ' + move.san;
         window.waitingForAI = false;
+        saveGameState();
         checkGameOver();
       } catch(e) {
         console.error('[Chessmate] Stockfish move error:', e.message);
@@ -566,6 +642,7 @@ function checkGameOver() {
   if (!window.chess || !window.chess.game_over()) return false;
   console.log('[Chessmate] Game over detected');
   window.gameActive = false;
+  clearSavedGame();
   let result = '½–½ Draw';
   if (window.chess.in_checkmate()) {
     const loser = window.chess.turn();
@@ -587,8 +664,16 @@ function checkGameOver() {
 // ═══════════════════════════════════════════════════════════════
 //  GAME INIT
 // ═══════════════════════════════════════════════════════════════
-window.startNewGame = function() {
-  console.log('[Chessmate] startNewGame() called');
+window.startNewGame = function(forceNew) {
+  console.log('[Chessmate] startNewGame() called, forceNew=' + forceNew);
+  // Try to resume a saved game first (unless user explicitly wants new)
+  if (!forceNew) {
+    if (tryResumeGame()) {
+      console.log('[Chessmate] Resumed saved game instead of starting new');
+      return;
+    }
+  }
+  clearSavedGame();
   window.chess = new Chess();
   window.lastMove = '';
   window.lastThought = '';
@@ -596,6 +681,7 @@ window.startNewGame = function() {
   fromSq = null; toSq = null;
   sfThinking = false;
   window.waitingForAI = false;
+  hideResult();
   var resultEl = document.getElementById('result-overlay');
   if (resultEl) resultEl.style.display = 'none';
   var moveHistEl = document.getElementById('move-history');
@@ -614,6 +700,7 @@ window.startNewGame = function() {
   var loadingEl = document.getElementById('loading-msg');
   if (loadingEl) loadingEl.style.display = 'none';
   console.log('[Chessmate] New game started — JARVIS is', window.jarvisColor);
+  saveGameState();
 };
 
 window.loadFromFen = function(fen, history, jColor, lThought) {
@@ -645,7 +732,7 @@ window.loadFromFen = function(fen, history, jColor, lThought) {
 // ═══════════════════════════════════════════════════════════════
 window.addEventListener('load', function() {
   initStockfish();
-  setTimeout(window.startNewGame, 1500);
+  setTimeout(function() { window.startNewGame(false); }, 1500);
 });
 </script>
 </body>

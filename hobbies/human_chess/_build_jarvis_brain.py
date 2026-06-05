@@ -269,7 +269,7 @@ def main():
     print(f"[Brain Builder] Blunder detection: {'ON' if args.blunders else 'OFF'}")
     print(f"[Brain Builder] Opening cutoff: {OPENING_CUTOFF_PLY} half-moves")
     if MIN_PLAYER_RATING > 0:
-        print(f"[Brain Builder] Rating filter: both players ≥ {MIN_PLAYER_RATING} Elo")
+        print(f"[Brain Builder] Rating filter: both players >= {MIN_PLAYER_RATING} Elo")
     else:
         print(f"[Brain Builder] Rating filter: OFF")
     print()

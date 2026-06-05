@@ -726,42 +726,49 @@ class ChessmateEngine:
         """Replay JARVIS's moves and record positions where a better move existed."""
         if chess is None or not move_history:
             return
-        # Skip opening moves — shallow search misidentifies tactical shots as blunders
         OPENING_CUTOFF = 6
-        BLUNDER_THRESHOLD = 250  # centipawns (higher = fewer false positives)
+        BLUNDER_THRESHOLD = 250
         ANALYSIS_DEPTH = 2
-        try:
-            board = chess.Board()
-            for i, san in enumerate(move_history):
-                is_jarvis_turn = (i % 2 == 0 and jarvis_color == "white") or (i % 2 == 1 and jarvis_color == "black")
-                if is_jarvis_turn and i >= OPENING_CUTOFF:
-                    # Find best move at shallow analysis depth
+        board = chess.Board()
+        blunders_found = 0
+        for i, san in enumerate(move_history):
+            if not san or not isinstance(san, str):
+                continue
+            try:
+                move = board.parse_san(san)
+            except ValueError as e:
+                print(f"  [ChessmateEngine] Blunder detection: skipping illegal move '{san}' at ply {i} (FEN: {board.fen()})", flush=True)
+                break
+            is_jarvis_turn = (i % 2 == 0 and jarvis_color == "white") or (i % 2 == 1 and jarvis_color == "black")
+            if is_jarvis_turn and i >= OPENING_CUTOFF:
+                try:
                     best_move = None
                     best_score = -999999
-                    for move in board.legal_moves:
-                        board.push(move)
+                    for lm in board.legal_moves:
+                        board.push(lm)
                         score = -self._alpha_beta(board, ANALYSIS_DEPTH - 1, -999999, 999999)
                         board.pop()
                         if score > best_score:
                             best_score = score
-                            best_move = move
+                            best_move = lm
 
-                    # Evaluate JARVIS's actual move
-                    actual_move = board.parse_san(san)
-                    board.push(actual_move)
+                    board.push(move)
                     actual_score = -self._alpha_beta(board, ANALYSIS_DEPTH - 1, -999999, 999999)
                     board.pop()
 
                     if best_move and best_score - actual_score > BLUNDER_THRESHOLD:
                         self.record_mistake(
                             fen=board.fen(),
-                            move_uci=actual_move.uci(),
+                            move_uci=move.uci(),
                             better_move=best_move.uci(),
                             reason=f"Blunder: lost {int(best_score - actual_score)} cp vs best",
                         )
-                board.push_san(san)
-        except Exception as e:
-            print(f"  [ChessmateEngine] Blunder detection error: {e}", flush=True)
+                        blunders_found += 1
+                except Exception as e:
+                    print(f"  [ChessmateEngine] Blunder detection analysis error at ply {i}: {e}", flush=True)
+            board.push(move)
+        if blunders_found:
+            print(f"  [ChessmateEngine] Blunder detection complete: {blunders_found} blunder(s) recorded.", flush=True)
 
     def record_mistake(self, fen: str, move_uci: str, better_move: str, reason: str):
         self.mistakes.append({
