@@ -286,6 +286,7 @@ class RelaxModeEngine:
         vision = VisionAnalyzer() if VisionAnalyzer().camera_available() else None
         mode = "find_lie"
         count = 3
+        persistent_cap = None
 
         # Vision pre-check — 3 attempts before honest voice-only fallback
         if vision:
@@ -306,6 +307,12 @@ class RelaxModeEngine:
                     "I cannot see your face clearly after three attempts. "
                     "Switching to voice-only analysis."
                 )
+            else:
+                # Open persistent camera — keep it open for the entire game
+                persistent_cap = vision.start_persistent_camera()
+                if persistent_cap is None:
+                    vision = None
+                    self._speak_safe("Camera opened briefly but cannot stay open. Voice-only.")
         else:
             self._speak_safe("Camera unavailable. Voice-only lie detection.")
 
@@ -317,9 +324,18 @@ class RelaxModeEngine:
         baseline_audio = lie.capture_audio(duration=lie.RECORD_SECONDS)
         if baseline_audio is None or len(baseline_audio) < 1000:
             self._speak_safe("Recording failed. Ending session.")
+            if persistent_cap:
+                vision.release_camera(persistent_cap)
             return
 
-        visual_baseline = vision.analyze_face_stress() if vision else None
+        # Baseline visual — read from already-open persistent camera
+        visual_baseline = None
+        if vision and persistent_cap:
+            frame = vision.read_frame_from_cap(persistent_cap)
+            if frame is not None:
+                visual_baseline = vision.analyze_frame(frame)
+                print(f"  [Relax] Visual baseline: {visual_baseline}", flush=True)
+
         lie.record_baseline(baseline_audio, visual=visual_baseline)
         self._speak_safe("Baseline recorded. Give me your three statements, one at a time.")
 
@@ -352,7 +368,14 @@ class RelaxModeEngine:
                 self._speak_safe("I didn't catch that. Please repeat.")
                 continue
 
-            visual = vision.analyze_face_stress() if vision else None
+            # Visual analysis — read from already-open persistent camera (no flash)
+            visual = None
+            if vision and persistent_cap:
+                frame = vision.read_frame_from_cap(persistent_cap)
+                if frame is not None:
+                    visual = vision.analyze_frame(frame)
+                    print(f"  [Relax] Visual for statement {idx}: {visual}", flush=True)
+
             result = lie.record_game_statement(stmt_audio, visual=visual)
             self._speak_safe(result)
 
@@ -362,7 +385,10 @@ class RelaxModeEngine:
             # Small gap before next statement so user can say wake phrase
             self._stop_event.wait(1.0)
 
-        # Session ended — either game complete or wake phrase
+        # Session ended — release persistent camera
+        if persistent_cap and vision:
+            vision.release_camera(persistent_cap)
+
         if not self._stop_event.is_set():
             self._speak_safe("Lie detector session complete. Say 'Hey Jarvis' to exit relax mode.")
 

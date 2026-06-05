@@ -445,6 +445,112 @@ class VisionAnalyzer:
         """Convenience: capture + can_see_face in one call."""
         return self.can_see_face()
 
+    # ── Persistent camera for lie detector game ──────────────────────────────────
+
+    def start_persistent_camera(self) -> Any | None:
+        """Open the camera once and keep it open. Returns the cap object."""
+        if not _HAS_CV2:
+            return None
+        idx = getattr(self, '_camera_index', 0)
+        cap = cv2.VideoCapture(idx, cv2.CAP_DSHOW)
+        if not cap.isOpened():
+            cap = cv2.VideoCapture(idx)
+        if not cap.isOpened():
+            print(f"  [VisionAnalyzer] Persistent camera {idx} failed to open.", flush=True)
+            return None
+        # Warmup
+        for _ in range(10):
+            cap.read()
+        print(f"  [VisionAnalyzer] Persistent camera {idx} open.", flush=True)
+        return cap
+
+    def read_frame_from_cap(self, cap: Any) -> np.ndarray | None:
+        """Read a single frame from an already-open camera."""
+        if cap is None:
+            return None
+        ok, frame = cap.read()
+        if not ok or frame is None:
+            return None
+        # Save for reference
+        ts = int(time.time())
+        path = self.CAPTURE_DIR / f"vision_capture_{ts}.png"
+        cv2.imwrite(str(path), frame)
+        self._last_frame_path = path
+        return frame
+
+    def release_camera(self, cap: Any) -> None:
+        """Release a persistent camera."""
+        if cap is not None:
+            cap.release()
+            print("  [VisionAnalyzer] Persistent camera released.", flush=True)
+
+    def analyze_frame(self, frame: np.ndarray) -> dict:
+        """Analyze facial stress from an already-captured frame (no camera open/close)."""
+        if frame is None:
+            return {"error": "No frame provided", "visual_score": 0}
+
+        ok, buf = cv2.imencode(".png", frame)
+        if not ok:
+            return {"error": "Image encoding failed", "visual_score": 0}
+        b64 = base64.b64encode(buf).decode("utf-8")
+
+        prompts = {
+            "eye_contact": (
+                "Look at this person's face. Are they looking directly at the camera, or are they looking away? "
+                "Answer in one short sentence."
+            ),
+            "expression": (
+                "Describe this person's facial expression. Do they look relaxed, tense, nervous, or neutral? "
+                "Answer in one short sentence."
+            ),
+            "gestures": (
+                "Do you see any hand gestures like touching face, neck, or hair? "
+                "Answer YES or NO and describe briefly."
+            ),
+            "mouth": (
+                "Look at their mouth. Is it natural, or does it look like a forced or tight smile? "
+                "Answer in one short sentence."
+            ),
+        }
+
+        results = {}
+        visual_score = 0
+        for key, prompt in prompts.items():
+            answer = self._query_ollama(prompt, b64)
+            results[key] = answer or "unknown"
+            a = (answer or "").lower()
+
+            if key == "eye_contact":
+                if any(w in a for w in ("away", "down", "averted", "looking down", "not looking")):
+                    visual_score += 15
+                elif any(w in a for w in ("directly", "looking at", "eye contact")):
+                    visual_score += 0
+                else:
+                    visual_score += 5
+
+            elif key == "expression":
+                if any(w in a for w in ("tense", "nervous", "stressed", "anxious", "worried", "strained")):
+                    visual_score += 20
+                elif any(w in a for w in ("relaxed", "calm", "neutral", "comfortable")):
+                    visual_score += 0
+                else:
+                    visual_score += 5
+
+            elif key == "gestures":
+                if "yes" in a and any(w in a for w in ("touching", "face", "neck", "hair", "hand")):
+                    visual_score += 15
+                else:
+                    visual_score += 0
+
+            elif key == "mouth":
+                if any(w in a for w in ("forced", "tight", "tense", "grimace", "uncomfortable")):
+                    visual_score += 10
+                else:
+                    visual_score += 0
+
+        results["visual_score"] = min(visual_score, 100)
+        return results
+
     # ── Analysis without re-capture (use last frame) ─────────────────────────────
 
     def analyze_last_frame(self, user_query: str) -> str:

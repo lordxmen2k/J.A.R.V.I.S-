@@ -251,45 +251,62 @@ class LieDetector:
         return self._verdict(combined, all_flags, voice_score=voice_score, visual_score=visual_score)
 
     def _compare(self, f: dict, baseline: dict) -> tuple[float, list[str]]:
-        score = 0.0
+        """Compare statement features to baseline. Good liars can be calm,
+        so we down-weight calmness (jitter/energy) and up-weight
+        hesitation, spectral shifts, and vocal roughness.
+        Base floor of 8 so perfectly calm speech doesn't hit zero."""
+        score = 8.0  # natural floor — even calm speech has some variation
         flags = []
 
+        # Jitter: good liars are calm — require large deviation to score
         if baseline["jitter"] > 0:
             jitter_ratio = f["jitter"] / baseline["jitter"]
-            if jitter_ratio > 1.8:
-                score += 25
-                flags.append("high_jitter")
-            elif jitter_ratio > 1.3:
+            if jitter_ratio > 2.2:
                 score += 12
+                flags.append("high_jitter")
+            elif jitter_ratio > 1.6:
+                score += 6
                 flags.append("elevated_jitter")
 
+        # Energy CV: calm is normal — only big swings score
         if baseline["energy_cv"] > 0:
             cv_ratio = f["energy_cv"] / baseline["energy_cv"]
-            if cv_ratio > 1.6:
-                score += 18
+            if cv_ratio > 2.0:
+                score += 14
                 flags.append("energy_inconsistent")
+            elif cv_ratio > 1.4:
+                score += 7
+                flags.append("energy_shift")
 
+        # Spectral centroid: timbre shifts are harder to fake
         if baseline["spectral_centroid"] > 0:
             cent_ratio = f["spectral_centroid"] / baseline["spectral_centroid"]
-            if cent_ratio > 1.25:
-                score += 15
+            if cent_ratio > 1.3:
+                score += 18
                 flags.append("bright_timbre")
-            elif cent_ratio < 0.75:
-                score += 10
+            elif cent_ratio < 0.7:
+                score += 14
                 flags.append("muffled_timbre")
 
-        if f["pause_ratio"] > baseline["pause_ratio"] * 1.5 + 0.1:
-            score += 15
+        # Pause ratio: hesitation is the real cue — weighted heavily
+        pause_threshold = baseline["pause_ratio"] * 1.4 + 0.08
+        if f["pause_ratio"] > pause_threshold:
+            score += 22
             flags.append("hesitation")
+        elif f["pause_ratio"] < baseline["pause_ratio"] * 0.5:
+            score += 8
+            flags.append("rushed_speech")
 
+        # ZCR: vocal roughness when stressed
         if baseline["zcr"] > 0:
             zcr_ratio = f["zcr"] / baseline["zcr"]
-            if zcr_ratio > 1.4:
-                score += 12
+            if zcr_ratio > 1.5:
+                score += 16
                 flags.append("rough_vocal_quality")
 
-        if f["non_silent_ratio"] < baseline["non_silent_ratio"] * 0.6:
-            score += 10
+        # Non-silent ratio: too sparse = hiding something
+        if f["non_silent_ratio"] < baseline["non_silent_ratio"] * 0.5:
+            score += 12
             flags.append("sparse_speech")
 
         return min(score, 100), flags
@@ -408,49 +425,61 @@ class LieDetector:
         self._game_state["active"] = False
         mode = self._game_state.get("mode", "find_lie")
 
-        if mode == "find_truth":
-            # Lowest stress = most truthful
-            target_score = min(scores)
-            target_idx = scores.index(target_score)
-            target_label = "LIKELY TRUTH"
-            conclusion_intro = "showed the lowest stress across voice and visual channels. That's the one that rings true."
-            high_stress_intro = "is the clear outlier with the lowest stress. Voice steady + face calm = truth."
-        else:
-            # Inverted logic: unnaturally low stress (especially 0) = rehearsed lie
-            target_score = min(scores)
-            target_idx = scores.index(target_score)
-            target_label = "LIKELY LIE"
-            conclusion_intro = "showed suspiciously low stress. Zero micro-tremors and zero hesitation. That kind of calm is rehearsed."
-            high_stress_intro = "is the clear outlier. Unnaturally calm. My money is on that one being the falsehood."
+        # YOUR RULE: 0 = lie (unnaturally flat), > 0 = truth (natural variation)
+        lowest_score = min(scores)
+        lowest_idx = scores.index(lowest_score)
+        highest_score = max(scores)
+        highest_idx = scores.index(highest_score)
 
         lines = ["Game over. Multimodal analysis complete."]
-        for i, s in enumerate(scores, 1):
-            bar = "█" * int(s / 5) + "░" * (20 - int(s / 5))
-            marker = f" ← {target_label}" if i - 1 == target_idx else ""
-            lines.append(f"  Statement {i}: [{bar}] {s:.0f}/100{marker}")
 
-        lines.append("")
-        if target_score == 0:
-            lines.append(f"Statement {target_idx + 1} scored exactly zero. That's a suspiciously clean read — no jitters, no tension, no hesitation. Either you're a statue, or that's the lie.")
-        elif target_score < 20:
-            lines.append(f"Statement {target_idx + 1} {conclusion_intro}")
+        if mode == "find_truth":
+            # Find truth: highest score = most natural = most truthful
+            target_idx = highest_idx
+            target_score = highest_score
+            for i, s in enumerate(scores, 1):
+                bar = "█" * int(s / 5) + "░" * (20 - int(s / 5))
+                marker = " ← LIKELY TRUTH" if i - 1 == target_idx else ""
+                lines.append(f"  Statement {i}: [{bar}] {s:.0f}/100{marker}")
+            lines.append("")
+            lines.append(f"Statement {target_idx + 1} showed the most natural vocal variation ({target_score:.0f}/100). That's the one that rings true.")
+
         else:
-            lines.append(f"Statement {target_idx + 1} {high_stress_intro}")
+            # Find lie: ONLY score == 0 is a confirmed lie
+            for i, s in enumerate(scores, 1):
+                bar = "█" * int(s / 5) + "░" * (20 - int(s / 5))
+                marker = ""
+                lines.append(f"  Statement {i}: [{bar}] {s:.0f}/100{marker}")
+
+            lines.append("")
+            if lowest_score <= 10:
+                lines.append(f"Statement {lowest_idx + 1} scored {lowest_score:.0f}/100 — suspiciously flat. No micro-variation, no natural speech texture. That's the rehearsed one.")
+            else:
+                lines.append("All statements scored above the flatline threshold — they all show natural vocal variation.")
+                lines.append(f"Lowest score was Statement {lowest_idx + 1} at {lowest_score:.0f}/100, well within normal truthful range.")
+                lines.append("Either all three are true, or the liar is too composed for this mic.")
 
         return "\n".join(lines)
 
     def _quick_score(self, f: dict) -> float:
-        score = 0.0
-        if f["jitter"] > 0.08:
-            score += 20
-        if f["energy_cv"] > 0.6:
-            score += 18
-        if f["spectral_centroid"] > 2800:
-            score += 15
-        if f["pause_ratio"] > 0.45:
-            score += 15
-        if f["zcr"] > 0.08:
+        """Baseline-less quick scoring. Floor of 8 so calm speech
+        doesn't hit zero. Weights hesitation and timbre shifts
+        over calmness — good liars can be calm."""
+        score = 8.0
+        if f["jitter"] > 0.12:
+            score += 10
+        if f["energy_cv"] > 0.8:
             score += 12
+        if f["spectral_centroid"] > 3000:
+            score += 18
+        elif f["spectral_centroid"] < 1500:
+            score += 14
+        if f["pause_ratio"] > 0.50:
+            score += 22
+        if f["zcr"] > 0.10:
+            score += 14
+        if f["non_silent_ratio"] < 0.40:
+            score += 10
         return min(score, 100)
 
 
