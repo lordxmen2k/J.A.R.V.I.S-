@@ -352,5 +352,17 @@
     "move_uci": "b5c6",
     "better_move": "e4e3",
     "reason": "Blunder: lost 101884 cp vs best"
+  },
+  {
+    "fen": "2rq1rk1/pp3ppp/3bpn2/1B1pn3/8/2N1P2Q/PPPB1PPP/R4RK1 w",
+    "move_uci": "b5d3",
+    "better_move": "h3g3",
+    "reason": "Blunder: lost 370 cp vs best"
+  },
+  {
+    "fen": "7k/1pp3p1/1p5p/3P4/2n2pq1/2P3P1/2r5/6K1 b",
+    "move_uci": "h8g8",
+    "better_move": "g4d1",
+    "reason": "Blunder: lost 97594 cp vs best"
   }
 ]

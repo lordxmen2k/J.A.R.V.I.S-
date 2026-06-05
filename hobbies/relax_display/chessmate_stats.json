@@ -1,19 +1,19 @@
 {
-  "total_games": 1,
-  "wins": 0,
-  "losses": 0,
-  "draws": 1,
+  "total_games": 4,
+  "wins": 1,
+  "losses": 1,
+  "draws": 2,
   "as_white": {
-    "games": 1,
+    "games": 2,
     "wins": 0,
-    "losses": 0,
+    "losses": 1,
     "draws": 1
   },
   "as_black": {
-    "games": 0,
-    "wins": 0,
+    "games": 2,
+    "wins": 1,
     "losses": 0,
-    "draws": 0
+    "draws": 1
   },
-  "last_updated": "2026-06-05T07:03:09.141766"
+  "last_updated": "2026-06-05T07:48:17.343388"
 }
