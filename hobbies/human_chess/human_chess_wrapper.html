@@ -230,8 +230,7 @@
 
 <!-- chess.js for rules -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<!-- Stockfish WASM — local first, CDN fallback -->
-<script src="stockfish.js" onerror="console.log('[Chessmate] Local stockfish.js failed, falling back to CDN'); var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js'; document.head.appendChild(s);"></script>
+<!-- Stockfish 16.1 WASM — local single-threaded build, CDN fallback to old v10 -->
 
 <script>
 // ═══════════════════════════════════════════════════════════════
@@ -468,27 +467,46 @@ let sfThinking = false;
 
 function initStockfish() {
   console.log('[Chessmate] initStockfish() starting...');
-  const localUrl = new URL('stockfish.js', window.location.href).href;
-  const cdnUrl = 'https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js';
+  // Stockfish 16 single-threaded WASM (local, offline)
+  const sf16Url = new URL('stockfish-nnue-16-single.js', window.location.href).href;
+  // CDN fallback — also SF16 so strength doesn't silently drop
+  const cdnUrl = 'https://cdn.jsdelivr.net/npm/stockfish@16.0.0/src/stockfish-nnue-16-single.js';
 
-  function tryLoad(src) {
-    console.log('[Chessmate] Trying Stockfish from:', src);
+  function tryLoadDirect(src) {
+    console.log('[Chessmate] Trying direct Worker:', src);
     try {
-      const workerSrc = 'importScripts("' + src + '");';
-      const worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'text/javascript' })));
-      console.log('[Chessmate] Worker created successfully from', src);
+      const worker = new Worker(src);
+      console.log('[Chessmate] Direct Worker created:', src);
       return worker;
     } catch(e) {
-      console.log('[Chessmate] Worker creation failed from', src, ':', e.message);
+      console.log('[Chessmate] Direct Worker failed:', src, ':', e.message);
       return null;
     }
   }
 
-  // Try local first, then CDN fallback
-  stockfish = tryLoad(localUrl);
+  function tryLoadBlob(src) {
+    console.log('[Chessmate] Trying blob Worker:', src);
+    try {
+      const workerSrc = 'importScripts("' + src + '");';
+      const worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'text/javascript' })));
+      console.log('[Chessmate] Blob Worker created:', src);
+      return worker;
+    } catch(e) {
+      console.log('[Chessmate] Blob Worker failed:', src, ':', e.message);
+      return null;
+    }
+  }
+
+  // Try SF16 direct Worker first (loads its own .wasm)
+  stockfish = tryLoadDirect(sf16Url);
+  // If direct fails (CSP, etc), try blob importScripts
   if (!stockfish) {
-    console.log('[Chessmate] Local Stockfish failed, trying CDN fallback...');
-    stockfish = tryLoad(cdnUrl);
+    stockfish = tryLoadBlob(sf16Url);
+  }
+  // Ultimate fallback: SF16 from CDN
+  if (!stockfish) {
+    console.warn('[Chessmate] WARNING: Local SF16 failed — falling back to CDN. Game will still work but needs internet.');
+    stockfish = tryLoadBlob(cdnUrl);
   }
 
   if (!stockfish) {
@@ -546,7 +564,7 @@ function initStockfish() {
 
   console.log('[Chessmate] Sending UCI init messages...');
   stockfish.postMessage('uci');
-  stockfish.postMessage('setoption name Skill Level value 10');
+  stockfish.postMessage('setoption name Skill Level value 20');
   stockfish.postMessage('isready');
   console.log('[Chessmate] initStockfish() complete');
 }
