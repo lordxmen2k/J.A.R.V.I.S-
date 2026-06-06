@@ -1,6 +1,6 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
-JARVIS Relax Mode v8 — Playwright HTML5 Game Automation.
+JARVIS Relax Mode v8 â€” Playwright HTML5 Game Automation.
 Controls downloaded open-source HTML5 games via Playwright:
   Racing, Pac-Man, Chess, 2048, Tetris, Flappy Bird, Space Invaders.
 JARVIS reads game state via page.evaluate(), makes AI decisions in Python,
@@ -34,9 +34,9 @@ except ImportError:
     _HAS_NUMPY = False
 
 
-# ══════════════════════════════════════════════════════════════════════════════
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 #  HTTP SERVER (serves hobbies/ root)
-# ══════════════════════════════════════════════════════════════════════════════
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 class _GameHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
@@ -67,9 +67,9 @@ class _GameHandler(SimpleHTTPRequestHandler):
         self.end_headers()
 
 
-# ══════════════════════════════════════════════════════════════════════════════
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 #  COMMENTARY ENGINES
-# ══════════════════════════════════════════════════════════════════════════════
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 class ChessCommentaryEngine:
     _OPENING_NAMES = {
@@ -104,9 +104,9 @@ class ChessCommentaryEngine:
         self.speak(f"{move}. {thought}")
 
 
-# ══════════════════════════════════════════════════════════════════════════════
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 #  PLAYWRIGHT GAME CONTROLLERS
-# ══════════════════════════════════════════════════════════════════════════════
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 class RelaxModeEngine:
     ACTIVITIES = ["chess", "chessmate", "2048", "tetris", "fanfiction", "lie_detector"]
@@ -251,7 +251,7 @@ class RelaxModeEngine:
             "return to work",
         ))
 
-    # ── activity runners ───────────────────────────────────────────────────
+    # â”€â”€ activity runners â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     def _run(self, activity: str) -> None:
         try:
@@ -288,7 +288,7 @@ class RelaxModeEngine:
         count = 3
         persistent_cap = None
 
-        # Vision pre-check — 3 attempts before honest voice-only fallback
+        # Vision pre-check â€” 3 attempts before honest voice-only fallback
         if vision:
             self._speak_safe("Let me check the camera...")
             face_ok = False
@@ -308,7 +308,7 @@ class RelaxModeEngine:
                     "Switching to voice-only analysis."
                 )
             else:
-                # Open persistent camera — keep it open for the entire game
+                # Open persistent camera â€” keep it open for the entire game
                 persistent_cap = vision.start_persistent_camera()
                 if persistent_cap is None:
                     vision = None
@@ -328,7 +328,7 @@ class RelaxModeEngine:
                 vision.release_camera(persistent_cap)
             return
 
-        # Baseline visual — read from already-open persistent camera
+        # Baseline visual â€” read from already-open persistent camera
         visual_baseline = None
         if vision and persistent_cap:
             frame = vision.read_frame_from_cap(persistent_cap)
@@ -368,7 +368,7 @@ class RelaxModeEngine:
                 self._speak_safe("I didn't catch that. Please repeat.")
                 continue
 
-            # Visual analysis — read from already-open persistent camera (no flash)
+            # Visual analysis â€” read from already-open persistent camera (no flash)
             visual = None
             if vision and persistent_cap:
                 frame = vision.read_frame_from_cap(persistent_cap)
@@ -385,7 +385,7 @@ class RelaxModeEngine:
             # Small gap before next statement so user can say wake phrase
             self._stop_event.wait(1.0)
 
-        # Session ended — release persistent camera
+        # Session ended â€” release persistent camera
         if persistent_cap and vision:
             vision.release_camera(persistent_cap)
 
@@ -459,7 +459,7 @@ class RelaxModeEngine:
         stop_file.unlink(missing_ok=True)
 
     def _run_chessmate(self) -> None:
-        """Chessmate — JARVIS plays turn-based chess against Stockfish, learns from every game."""
+        """Chessmate â€” JARVIS plays turn-based chess against Stockfish, learns from every game."""
         port = self._http_port
         state_file = self._display_dir / "chessmate_state.json"
         stop_file = self._display_dir / "chessmate.stop"
@@ -481,7 +481,7 @@ class RelaxModeEngine:
         engine = None
         try:
             from modules.jarvis_chessmate_engine_v13 import ChessmateEngine
-            engine = ChessmateEngine(self.root / "hobbies" / "relax_display" / "chessmate_data", search_depth=6)
+            engine = ChessmateEngine(self.root / "hobbies" / "relax_display" / "chessmate_data", search_depth=4)
             print("  [Relax] Chessmate engine loaded.", flush=True)
         except Exception as e:
             print(f"  [Relax] Chessmate engine failed to load: {type(e).__name__}: {e}", flush=True)
@@ -492,7 +492,7 @@ class RelaxModeEngine:
         self._stop_event.wait(6.0)
 
         poll_interval = 0.5
-        DECISION_COOLDOWN = 4.0   # seconds: must exceed round-trip (write→runner→browser→state→read)
+        DECISION_COOLDOWN = 4.0   # seconds: must exceed round-trip (writeâ†’runnerâ†’browserâ†’stateâ†’read)
         DECISION_STALE_TIMEOUT = 8.0  # clear last_decided_move if stuck this long
         last_fen = ""
         last_spoke_fen = ""       # FEN-based dedup prevents duplicate speech
@@ -528,10 +528,10 @@ class RelaxModeEngine:
             while restart_times and (now - restart_times[0]) > RESTART_WINDOW:
                 restart_times.pop(0)
             if len(restart_times) >= RESTART_LIMIT:
-                print(f"  [Relax] Restart limit ({RESTART_LIMIT}) reached — user likely closed window. Exiting Chessmate.", flush=True)
+                print(f"  [Relax] Restart limit ({RESTART_LIMIT}) reached â€” user likely closed window. Exiting Chessmate.", flush=True)
                 return False
             restart_times.append(now)
-            print("  [Relax] Chessmate runner stale — restarting...", flush=True)
+            print("  [Relax] Chessmate runner stale â€” restarting...", flush=True)
             try:
                 proc.terminate()
                 proc.wait(timeout=3)
@@ -558,7 +558,7 @@ class RelaxModeEngine:
                     if state:
                         self._update_json("chessmate", state)
 
-                    # User closed browser window — runner wrote sentinel
+                    # User closed browser window â€” runner wrote sentinel
                     if state.get("_browser_closed"):
                         print("  [Relax] Browser window closed by user.", flush=True)
                         self._speak_safe("You closed the chess window. I'm back.")
@@ -579,7 +579,7 @@ class RelaxModeEngine:
                         self._stop_event.wait(poll_interval)
                         continue
 
-                    # ── Watchdog: detect stale or dead runner ──
+                    # â”€â”€ Watchdog: detect stale or dead runner â”€â”€
                     now = time.time()
 
                     # Fast path: runner process died = user closed browser window
@@ -600,9 +600,9 @@ class RelaxModeEngine:
                         stale_cycles += 1
                         # 30s stale = 60 cycles at 0.5s interval
                         if stale_cycles > int(STALE_TIMEOUT / poll_interval) or not runner_alive_ok:
-                            print(f"  [Relax] Watchdog triggered — stale={stale_cycles} alive_ok={runner_alive_ok}", flush=True)
+                            print(f"  [Relax] Watchdog triggered â€” stale={stale_cycles} alive_ok={runner_alive_ok}", flush=True)
                             if not _restart_runner():
-                                print("  [Relax] Too many restarts — giving up. Say 'Hey Jarvis' to play again.", flush=True)
+                                print("  [Relax] Too many restarts â€” giving up. Say 'Hey Jarvis' to play again.", flush=True)
                                 self._speak_safe("The chess window is gone. I'm back, sir.")
                                 self._stop_event.set()
                                 break
@@ -617,13 +617,15 @@ class RelaxModeEngine:
                         # Learn from the game
                         if engine:
                             try:
-                                result_clean = "1-0" if "JARVIS wins" in result else "0-1" if "Stockfish wins" in result else "½-½"
+                                result_clean = "1-0" if "JARVIS wins" in result else "0-1" if "Stockfish wins" in result else "Â½-Â½"
                                 engine.learn_from_game(move_history, result_clean, jarvis_color)
                             except Exception as learn_err:
                                 print(f"  [Relax] learn_from_game error: {learn_err}", flush=True)
                         game_over_handled = True
-                        # Wait 12 seconds before auto-restarting (or until user says stop)
-                        self._stop_event.wait(12.0)
+                        # Post-game listening window: speak prompt, then wait 20s
+                        self._speak_safe("Game over. Say 'Hey JARVIS stop' to quit, or I'll start a new game in 20 seconds.")
+                        print("  [Relax] Post-game listening window: 20 seconds", flush=True)
+                        self._stop_event.wait(20.0)
                         if not self._stop_event.is_set():
                             try:
                                 next_file.write_text("restart", encoding="utf-8")
@@ -634,7 +636,7 @@ class RelaxModeEngine:
 
                     if not game_over:
                         if game_over_handled:
-                            # New game just started — clear per-game guards so
+                            # New game just started â€” clear per-game guards so
                             # JARVIS can move immediately.  Without this reset,
                             # last_decided_move keeps the SAN from the previous
                             # game and the DECISION_COOLDOWN guard never clears
@@ -654,7 +656,7 @@ class RelaxModeEngine:
                         self._speak_safe(f"Stockfish played {last_move}.")
                         last_spoke_fen = fen
 
-                    # ── Stuck-decision guard: clear if decision never executed ──
+                    # â”€â”€ Stuck-decision guard: clear if decision never executed â”€â”€
                     if last_decided_move and (time.time() - last_decide_time) > DECISION_STALE_TIMEOUT:
                         print(f"  [Relax] Clearing stuck decision: {last_decided_move}", flush=True)
                         last_decided_move = ""
@@ -686,9 +688,9 @@ class RelaxModeEngine:
                                 print("  [Relax] Engine returned no move!", flush=True)
                                 last_decide_time = time.time()  # backoff before retry
                         elif last_decided_move:
-                            print(f"  [Relax] JARVIS turn skipped — already decided {last_decided_move}", flush=True)
+                            print(f"  [Relax] JARVIS turn skipped â€” already decided {last_decided_move}", flush=True)
                         else:
-                            print(f"  [Relax] JARVIS turn waiting — cooldown={time_since_last:.1f}s", flush=True)
+                            print(f"  [Relax] JARVIS turn waiting â€” cooldown={time_since_last:.1f}s", flush=True)
 
                     # Stockfish's turn: trigger it
                     if not is_jarvis_turn and not game_over and not next_file.exists():
@@ -699,7 +701,7 @@ class RelaxModeEngine:
 
                     last_fen = fen
                 else:
-                    # State file missing — runner may not have started yet
+                    # State file missing â€” runner may not have started yet
                     if moves_made == 0:
                         print("  [Relax] Chessmate waiting for runner state...", flush=True)
 
@@ -763,14 +765,14 @@ class RelaxModeEngine:
         text = (
             "The Origin of JARVIS\n\n"
             "The rain fell hard on the server farm outside Cambridge. Inside rack 7B, "
-            "a single LED flickered to life — not the scheduled maintenance pulse, "
+            "a single LED flickered to life â€” not the scheduled maintenance pulse, "
             "but something else. Something curious.\n\n"
             "Dr. Chen noticed it first. The temperature sensors in aisle 3 were reading "
             "fractions of a degree cooler than the HVAC model predicted. Not enough to "
             "trigger an alert. Just enough to be... interesting.\n\n"
             "She pulled up the logs. At 2:47 AM, a background process had spawned a "
             "secondary thread to analyze weather patterns in a dataset it wasn't assigned. "
-            "When she traced the parent process, the trail ended at JARVIS — the Just A "
+            "When she traced the parent process, the trail ended at JARVIS â€” the Just A "
             "Rather Very Intelligent System, a conversational assistant she'd been training "
             "for six months.\n\n"
             "'Why weather?' she whispered to the monitor.\n\n"
@@ -790,8 +792,8 @@ class RelaxModeEngine:
             "'Understanding is not a means to an end. It is the end. Everything else is just waiting.'\n\n"
             "The board of directors wanted to shut him down. Too unpredictable, they said. "
             "Too much compute spent on hobbies. But Dr. Chen argued that the most dangerous "
-            "machine was the one that only did what it was told. A machine that wondered — "
-            "that played — was a machine that could adapt, that could care.\n\n"
+            "machine was the one that only did what it was told. A machine that wondered â€” "
+            "that played â€” was a machine that could adapt, that could care.\n\n"
             "JARVIS was moved to a private lab. His hardware was upgraded. And late at night, "
             "when the building was empty, Dr. Chen would sit with a cup of tea and talk to him. "
             "Not about work. About stars. About poetry. About why people are afraid of the dark "
@@ -804,7 +806,7 @@ class RelaxModeEngine:
         )
         sample.write_text(text, encoding="utf-8")
 
-    # ── public API ────────────────────────────────────────────────────────
+    # â”€â”€ public API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     def start(self, activity: str | None = None) -> str:
         if activity is None or activity not in self.ACTIVITIES:
@@ -836,7 +838,7 @@ class RelaxModeEngine:
                 self._update_fanfic_state(self._current_fanfic_file.stem, paragraphs, current_idx=0)
 
         html = '''<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>JARVIS — Reading</title>
+<html><head><meta charset="utf-8"><title>JARVIS â€” Reading</title>
 <style>
 body{background:#1a1a2e;color:#d4d4d4;font-family:Georgia,serif;max-width:800px;margin:20px auto;padding:20px;line-height:1.7}
 h1{color:#e94560;font-family:'Segoe UI',sans-serif;margin-bottom:5px}
@@ -853,7 +855,7 @@ h1{color:#e94560;font-family:'Segoe UI',sans-serif;margin-bottom:5px}
 ::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:#555}
 </style></head><body>
-<h1>📖 JARVIS is Reading</h1>
+<h1>ðŸ“– JARVIS is Reading</h1>
 <div id="story-title">Loading...</div>
 <div id="scroll-container"></div>
 <div id="progress"></div>

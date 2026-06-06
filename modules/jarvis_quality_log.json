@@ -1702,5 +1702,29 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780766375.9728189
+  },
+  {
+    "query": "play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780767720.8959699
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780769133.405965
+  },
+  {
+    "query": "Hey jarvis, disable alerts and play chessmate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780770766.2577052
   }
 ]

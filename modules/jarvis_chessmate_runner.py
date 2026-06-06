@@ -59,7 +59,7 @@ _CHESSMATE_HOOK = """
             window._aiDecisionConsumed = true;
             try {
                 if (d === 'restart') {
-                    if (typeof window.startNewGame === 'function') window.startNewGame();
+                    if (typeof window.startNewGame === 'function') window.startNewGame(true);
                 } else if (d.startsWith && d.startsWith('move:')) {
                     const san = d.substring(5);
                     if (typeof window.makeJarvisMove === 'function') {

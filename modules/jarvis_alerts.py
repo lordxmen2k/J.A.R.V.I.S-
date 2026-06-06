@@ -160,6 +160,10 @@ class AlertEngine:
             self._watchlist = []
         self._thresholds: dict[str, dict[str, float]] = state.get("thresholds", {})
         self._history: list[dict[str, Any]] = state.get("history", [])
+        # Master mute: disables ALL alerts regardless of category
+        self._master_muted: bool = state.get("master_muted", False)
+        # Category mutes: per-alert-type muting (e.g. "stock", "weather", "news")
+        self._category_muted: dict[str, bool] = state.get("category_muted", {})
         # Session-level dedup: alerts already spoken today are not repeated
         self._spoken_today: set[str] = set()
 
@@ -171,6 +175,8 @@ class AlertEngine:
             "watchlist": self._watchlist,
             "thresholds": self._thresholds,
             "history": self._history[-500:],  # keep last 500 alerts
+            "master_muted": self._master_muted,
+            "category_muted": self._category_muted,
         }
         _save_state(self.data_file, state)
 
@@ -343,6 +349,50 @@ class AlertEngine:
         """Mark alerts as spoken so they won't repeat today."""
         for a in alerts:
             self._spoken_today.add(self._alert_key(a))
+
+    # ── Master mute (all alerts) ────────────────────────────────────
+
+    def mute(self) -> None:
+        """Silence ALL alert announcements until unmuted. Persists across restarts."""
+        self._master_muted = True
+        self._persist()
+
+    def unmute(self) -> None:
+        """Re-enable ALL alert announcements. Persists across restarts."""
+        self._master_muted = False
+        self._persist()
+
+    def is_muted(self) -> bool:
+        """Return True if ALL alerts are globally muted."""
+        return self._master_muted
+
+    # ── Category mute (per-alert-type) ──────────────────────────────
+
+    def mute_category(self, category: str) -> None:
+        """Mute a specific alert category (e.g. 'stock', 'weather')."""
+        self._category_muted[category.lower()] = True
+        self._persist()
+
+    def unmute_category(self, category: str) -> None:
+        """Unmute a specific alert category."""
+        self._category_muted[category.lower()] = False
+        self._persist()
+
+    def is_category_muted(self, category: str) -> bool:
+        """Return True if a specific category is muted."""
+        return self._category_muted.get(category.lower(), False)
+
+    # ── Combined check ──────────────────────────────────────────────
+
+    def should_show_alerts(self, category: str = "stock") -> bool:
+        """Return True if alerts of this category should be shown.
+
+        Master mute overrides everything. If master is ON, no alerts.
+        If master is OFF, check category-specific mute.
+        """
+        if self._master_muted:
+            return False
+        return not self._category_muted.get(category.lower(), False)
 
     def format_alerts(self, alerts: list[AlertMessage] | None = None) -> str:
         """Return a human-readable CONSOLE string of alerts."""

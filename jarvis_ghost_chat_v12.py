@@ -10081,8 +10081,96 @@ root.mainloop()
                 _mark_conversation_active()
                 self.manifold.signal_input()
 
+                # ── Alert mute/unmute (two-layer: master + per-category) ──
+                t_lower = text.lower().strip()
+
+                # MASTER: "disable alerts" = ALL alerts off
+                if any(p in t_lower for p in ("disable alerts", "turn off alerts", "alerts off")):
+                    if self._alerts is not None:
+                        self._alerts.mute()
+                    say("All alerts disabled. They'll stay off until you turn them back on.")
+                    print("  [Alerts] MASTER DISABLED (all alerts off).", flush=True)
+
+                # MASTER: "enable alerts" = ALL alerts on
+                elif any(p in t_lower for p in ("enable alerts", "enable all alerts", "turn on alerts", "alerts on")):
+                    if self._alerts is not None:
+                        self._alerts.unmute()
+                        try:
+                            alerts = self._alerts.check_alerts()
+                            if alerts:
+                                speech = self._alerts.format_alerts_speech(alerts)
+                                if speech:
+                                    say(f"All alerts are back on. {speech}")
+                                    self._alerts.mark_spoken(alerts)
+                                else:
+                                    say("All alerts enabled. Nothing to report right now.")
+                            else:
+                                say("All alerts enabled. Everything looks calm.")
+                        except Exception:
+                            say("All alerts enabled. I'll keep you posted.")
+                    else:
+                        say("All alerts enabled. I'll keep you posted.")
+                    print("  [Alerts] MASTER ENABLED (all alerts on).", flush=True)
+
+                # MASTER (soft): "mute alerts" = same as disable all
+                elif any(p in t_lower for p in ("mute alerts", "shut up about alerts", "no more alerts")):
+                    if self._alerts is not None:
+                        self._alerts.mute()
+                    say("All alerts muted.")
+                    print("  [Alerts] MASTER MUTED.", flush=True)
+
+                # MASTER (soft): "resume alerts" = same as enable all
+                elif any(p in t_lower for p in ("resume alerts", "alerts back on")):
+                    if self._alerts is not None:
+                        self._alerts.unmute()
+                        try:
+                            alerts = self._alerts.check_alerts()
+                            if alerts:
+                                speech = self._alerts.format_alerts_speech(alerts)
+                                if speech:
+                                    say(f"All alerts are back on. {speech}")
+                                    self._alerts.mark_spoken(alerts)
+                                else:
+                                    say("All alerts back on. Nothing to report right now.")
+                            else:
+                                say("All alerts back on. Everything looks calm.")
+                        except Exception:
+                            say("All alerts back on.")
+                    else:
+                        say("All alerts back on.")
+                    print("  [Alerts] MASTER RESUMED.", flush=True)
+
+                # CATEGORY: "disable stock alerts" = only stock alerts off
+                elif any(p in t_lower for p in ("disable stock alerts", "turn off stock alerts", "mute stock alerts")):
+                    if self._alerts is not None:
+                        self._alerts.mute_category("stock")
+                    say("Stock alerts disabled. Other alerts still on.")
+                    print("  [Alerts] STOCK category disabled.", flush=True)
+
+                # CATEGORY: "enable stock alerts" = only stock alerts on
+                elif any(p in t_lower for p in ("enable stock alerts", "turn on stock alerts", "resume stock alerts", "unmute stock alerts")):
+                    if self._alerts is not None:
+                        self._alerts.unmute_category("stock")
+                        # Immediately report current active alerts to confirm they're back
+                        try:
+                            alerts = self._alerts.check_alerts()
+                            if alerts:
+                                speech = self._alerts.format_alerts_speech(alerts)
+                                if speech:
+                                    say(f"Stock alerts are back on. {speech}")
+                                    self._alerts.mark_spoken(alerts)
+                                else:
+                                    say("Stock alerts enabled. Nothing to report right now.")
+                            else:
+                                say("Stock alerts enabled. All clear at the moment.")
+                        except Exception:
+                            say("Stock alerts enabled.")
+                    else:
+                        say("Stock alerts enabled.")
+                    print("  [Alerts] STOCK category enabled.", flush=True)
+
                 # v10: Proactive alerts — check for anomalies before processing
-                if self._alerts is not None:
+                if self._alerts is not None and self._alerts.should_show_alerts("stock"):
                     try:
                         alerts = self._alerts.check_alerts()
                         new_alerts = self._alerts.check_new_alerts()

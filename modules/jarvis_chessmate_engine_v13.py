@@ -5,7 +5,7 @@ JARVIS Chessmate Engine v13 — World-Class Chess Intelligence
 Built to beat Stockfish 16 Skill 20 every game.
 
 Features:
-  * Weighted opening book (MIN_BOOK_GAMES = 200, penalizes low-sample moves)
+  * Weighted opening book (MIN_BOOK_GAMES = 3, penalizes low-sample moves)
   * GPU neural network evaluation (PyTorch, 4070 Super)
   * Syzygy 3-4-5 man tablebases (perfect endgames)
   * Time-based iterative deepening (5s/move, depth 1→8)
@@ -33,7 +33,7 @@ except ImportError:
 # ── Constants ──────────────────────────────────────────────────────
 MATE_SCORE = 100000
 MATE_THRESHOLD = 90000
-MIN_BOOK_GAMES = 200
+MIN_BOOK_GAMES = 3
 
 PIECE_VALUES = {
     chess.PAWN: 100, chess.KNIGHT: 320, chess.BISHOP: 330,
@@ -374,18 +374,24 @@ class ChessmateEngine:
 
         best_san = None
         best_score = -1.0
+        fallback_san = None
+        fallback_score = -1.0
         for san, stats in entry.items():
             games = stats.get("games", 0)
             wins = stats.get("wins", 0)
-            if games < MIN_BOOK_GAMES:
-                continue
             rate = wins / games if games > 0 else 0.0
             # Weighted: penalize low sample size
             weight = 1.0 - 1.0 / math.sqrt(games + 1)
             score = rate * weight
-            if score > best_score:
+            # Track best move above threshold
+            if games >= MIN_BOOK_GAMES and score > best_score:
                 best_score = score
                 best_san = san
+            # Also track best fallback regardless of threshold
+            if score > fallback_score:
+                fallback_score = score
+                fallback_san = san
+        chosen = best_san if best_san else fallback_san
 
         if best_san:
             try:
@@ -619,14 +625,17 @@ class ChessmateEngine:
         if board.is_stalemate() or board.is_insufficient_material():
             return 0
 
-        # Neural evaluation (primary)
-        if self._neural and self._neural.is_ready():
+        # Neural evaluation mode:
+        # - Depth 1-2: Neural eval is fast enough (~1-3 seconds)
+        # - Depth 3+: Switch to hand-crafted eval (PeSTO PSTs + pawn structure)
+        # This gives the best of both worlds: neural positional understanding
+        # in shallow searches, handcrafted speed in deep searches.
+        if self._neural and self._neural.is_ready() and self.search_depth <= 2:
             try:
                 return self._neural.evaluate(board)
             except Exception:
                 pass
 
-        # Hand-crafted evaluation (fallback)
         return self._handcrafted_eval(board)
 
     def _handcrafted_eval(self, board):
@@ -690,6 +699,52 @@ class ChessmateEngine:
         black_mob = len(list(board.legal_moves)) if board.turn == chess.BLACK else 0
         board.pop()
         score += (white_mob - black_mob) * 3
+
+        # Knight burial penalty (h6/a6/h3/a3 are terrible squares for knights)
+        for color in [chess.WHITE, chess.BLACK]:
+            mult = 1 if color == chess.WHITE else -1
+            for sq in chess.SQUARES:
+                p = board.piece_at(sq)
+                if p and p.piece_type == chess.KNIGHT and p.color == color:
+                    f = chess.square_file(sq)
+                    r = chess.square_rank(sq)
+                    # Corner/rim squares are awful for knights
+                    if f in (0, 7) and r in (0, 7):
+                        score -= 50 * mult  # a1, a8, h1, h8
+                    elif f in (0, 7) and r in (2, 5):
+                        score -= 35 * mult  # a3, a6, h3, h6
+                    elif f in (0, 7):
+                        score -= 20 * mult  # a2, a7, h2, h7
+                    elif r in (0, 7):
+                        score -= 15 * mult  # b1, g1, b8, g8
+
+        # Bishop pair loss penalty: having 0 bishops in open positions hurts
+        white_bishops = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.WHITE and p.piece_type == chess.BISHOP)
+        black_bishops = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.BLACK and p.piece_type == chess.BISHOP)
+        # Only penalize 0 bishops if opponent still has at least one (open position)
+        if white_bishops == 0 and black_bishops >= 1:
+            score -= 20
+        if black_bishops == 0 and white_bishops >= 1:
+            score += 20
+
+        # Trapped piece penalty: pieces with <=1 legal move are bad
+        for color in [chess.WHITE, chess.BLACK]:
+            mult = 1 if color == chess.WHITE else -1
+            # Count legal moves for each piece
+            piece_moves = {}
+            for move in board.legal_moves:
+                if board.piece_at(move.from_square).color == color:
+                    piece_moves.setdefault(move.from_square, 0)
+                    piece_moves[move.from_square] += 1
+            for sq, count in piece_moves.items():
+                p = board.piece_at(sq)
+                if p and count <= 1:
+                    if p.piece_type in (chess.KNIGHT, chess.BISHOP):
+                        score -= 15 * mult
+                    elif p.piece_type == chess.ROOK:
+                        score -= 10 * mult
+                    elif p.piece_type == chess.QUEEN:
+                        score -= 8 * mult
 
         # King safety
         score -= self._king_safety(board, chess.WHITE)
@@ -756,13 +811,16 @@ class ChessmateEngine:
             return 0
         penalty = 0
         file = chess.square_file(king_sq)
+        rank = chess.square_rank(king_sq)
         rank_dir = 1 if color == chess.WHITE else -1
+
+        # Pawn shield
         for df in [-1, 0, 1]:
             f = file + df
             if 0 <= f <= 7:
                 found_pawn = False
                 for dr in [1, 2]:
-                    r = chess.square_rank(king_sq) + dr * rank_dir
+                    r = rank + dr * rank_dir
                     if 0 <= r <= 7:
                         sq = chess.square(f, r)
                         p = board.piece_at(sq)
@@ -771,11 +829,35 @@ class ChessmateEngine:
                             break
                 if not found_pawn:
                     penalty += 20
+
+        # King on open/semi-open file = very dangerous in middlegame
+        if rank <= 1 or rank >= 6:  # king still near back rank
+            has_own_pawn = any(board.piece_at(chess.square(file, r)) == chess.Piece(chess.PAWN, color) for r in range(8))
+            has_enemy_pawn = any(board.piece_at(chess.square(file, r)) == chess.Piece(chess.PAWN, not color) for r in range(8))
+            if not has_own_pawn and not has_enemy_pawn:
+                penalty += 25  # fully open file
+            elif not has_own_pawn:
+                penalty += 15  # semi-open against
+
+        # King in center = bad
+        if 2 <= file <= 5 and 2 <= rank <= 5:
+            penalty += 30
+
         return penalty
 
     def _is_endgame(self, board):
+        # More nuanced: endgame when no queens OR both sides have <=1 minor piece + rook
         queens = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.piece_type == chess.QUEEN)
-        return queens == 0
+        if queens == 0:
+            return True
+        # Also endgame-like if total non-pawn material is low
+        white_minor = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.WHITE and p.piece_type in (chess.KNIGHT, chess.BISHOP))
+        black_minor = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.BLACK and p.piece_type in (chess.KNIGHT, chess.BISHOP))
+        white_major = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.WHITE and p.piece_type in (chess.ROOK, chess.QUEEN))
+        black_major = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.BLACK and p.piece_type in (chess.ROOK, chess.QUEEN))
+        if white_minor <= 1 and black_minor <= 1 and white_major <= 1 and black_major <= 1:
+            return True
+        return False
 
     def _sq_idx(self, square, color):
         rank = chess.square_rank(square)
