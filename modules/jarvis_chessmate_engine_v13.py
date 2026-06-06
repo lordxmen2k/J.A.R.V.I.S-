@@ -181,6 +181,7 @@ class ChessmateEngine:
         self.killers = [[None, None] for _ in range(64)]
         self.history = [[[0]*64 for _ in range(64)] for _ in range(2)]
         self.nodes_searched = 0
+        self.max_nodes = 50000
 
         # Neural evaluation
         self._neural = None
@@ -471,6 +472,8 @@ class ChessmateEngine:
 
     def _alpha_beta(self, board, depth, alpha, beta, ply, is_pv):
         self.nodes_searched += 1
+        if self.nodes_searched >= self.max_nodes:
+            return self._evaluate(board)
 
         # TT probe
         tt_entry = self._tt.probe(hash(board._transposition_key()))
@@ -618,6 +621,19 @@ class ChessmateEngine:
             return 3_000_000
         return self.history[board.turn][move.from_square][move.to_square]
 
+    def _mvv_lva_score(self, move, board):
+        """Fast MVV-LVA score for quiescence ordering (no recursive SEE)."""
+        victim = board.piece_at(move.to_square)
+        attacker = board.piece_at(move.from_square)
+        score = 0
+        if victim:
+            score += PIECE_VALUES.get(victim.piece_type, 0) * 10
+        if attacker:
+            score -= PIECE_VALUES.get(attacker.piece_type, 0)
+        if board.gives_check(move):
+            score += 500
+        return score
+
     def _has_major_pieces(self, board):
         for sq in chess.SQUARES:
             p = board.piece_at(sq)
@@ -627,8 +643,11 @@ class ChessmateEngine:
 
     # ── Quiescence ──────────────────────────────────────────────────
 
+
     def _quiescence(self, board, alpha, beta, depth):
         self.nodes_searched += 1
+        if self.nodes_searched >= self.max_nodes:
+            return self._evaluate(board)
         stand_pat = self._evaluate(board)
         if stand_pat >= beta:
             return beta
@@ -642,9 +661,10 @@ class ChessmateEngine:
         for m in board.legal_moves:
             if board.is_capture(m) or board.gives_check(m):
                 moves.append(m)
-        moves.sort(key=lambda m: self._score_move(m, board, None, 0), reverse=True)
+        # Fast MVV-LVA sort (no recursive SEE in quiescence)
+        moves.sort(key=lambda m: self._mvv_lva_score(m, board), reverse=True)
 
-        for move in moves:
+        for move in moves[:12]:
             # Delta pruning: tighter margin (150 instead of 200)
             victim = board.piece_at(move.to_square)
             max_gain = PIECE_VALUES.get(victim.piece_type, 0) if victim else 0
@@ -736,12 +756,13 @@ class ChessmateEngine:
                         bonus = 0
                     score += bonus
 
-        # Mobility
-        white_mob = len(list(board.legal_moves)) if board.turn == chess.WHITE else 0
-        board.push(chess.Move.null())
-        black_mob = len(list(board.legal_moves)) if board.turn == chess.BLACK else 0
-        board.pop()
-        score += (white_mob - black_mob) * 3
+        # Mobility (single generation, count by color)
+        mob = [0, 0]  # white, black
+        for move in board.legal_moves:
+            p = board.piece_at(move.from_square)
+            if p:
+                mob[0 if p.color == chess.WHITE else 1] += 1
+        score += (mob[0] - mob[1]) * 3
 
         # Knight burial penalty (h6/a6/h3/a3 are terrible squares for knights)
         for color in [chess.WHITE, chess.BLACK]:
@@ -769,25 +790,6 @@ class ChessmateEngine:
             score -= 20
         if black_bishops == 0 and white_bishops >= 1:
             score += 20
-
-        # Trapped piece penalty: pieces with <=1 legal move are bad
-        for color in [chess.WHITE, chess.BLACK]:
-            mult = 1 if color == chess.WHITE else -1
-            # Count legal moves for each piece
-            piece_moves = {}
-            for move in board.legal_moves:
-                if board.piece_at(move.from_square).color == color:
-                    piece_moves.setdefault(move.from_square, 0)
-                    piece_moves[move.from_square] += 1
-            for sq, count in piece_moves.items():
-                p = board.piece_at(sq)
-                if p and count <= 1:
-                    if p.piece_type in (chess.KNIGHT, chess.BISHOP):
-                        score -= 15 * mult
-                    elif p.piece_type == chess.ROOK:
-                        score -= 10 * mult
-                    elif p.piece_type == chess.QUEEN:
-                        score -= 8 * mult
 
         # King safety
         score -= self._king_safety(board, chess.WHITE)
@@ -882,23 +884,52 @@ class ChessmateEngine:
             elif not has_own_pawn:
                 penalty += 15  # semi-open against
 
-        # King in center = bad
-        if 2 <= file <= 5 and 2 <= rank <= 5:
+        # King in center = bad in middlegame
+        is_endgame = self._is_endgame(board)
+        if 2 <= file <= 5 and 2 <= rank <= 5 and not is_endgame:
             penalty += 30
+
+        # Back-rank mate awareness
+        if (color == chess.WHITE and rank == 0) or (color == chess.BLACK and rank == 7):
+            has_pawn_cover = False
+            for f2 in range(8):
+                for r2 in range(8):
+                    p2 = board.piece_at(chess.square(f2, r2))
+                    if p2 and p2.piece_type == chess.PAWN and p2.color == color:
+                        has_pawn_cover = True
+                        break
+                if has_pawn_cover:
+                    break
+            if not has_pawn_cover:
+                enemy_majors = sum(1 for sq in chess.SQUARES
+                    if (p2 := board.piece_at(sq)) and p2.color != color
+                    and p2.piece_type in (chess.QUEEN, chess.ROOK))
+                if enemy_majors >= 1:
+                    penalty += 50
 
         return penalty
 
     def _is_endgame(self, board):
-        # More nuanced: endgame when no queens OR both sides have <=1 minor piece + rook
-        queens = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.piece_type == chess.QUEEN)
+        # Fast: use piece_map() instead of scanning all 64 squares
+        pieces = board.piece_map()
+        queens = 0
+        w_minor = b_minor = w_major = b_major = 0
+        for p in pieces.values():
+            if p.piece_type == chess.QUEEN:
+                queens += 1
+            elif p.piece_type in (chess.KNIGHT, chess.BISHOP):
+                if p.color == chess.WHITE:
+                    w_minor += 1
+                else:
+                    b_minor += 1
+            elif p.piece_type in (chess.ROOK, chess.QUEEN):
+                if p.color == chess.WHITE:
+                    w_major += 1
+                else:
+                    b_major += 1
         if queens == 0:
             return True
-        # Also endgame-like if total non-pawn material is low
-        white_minor = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.WHITE and p.piece_type in (chess.KNIGHT, chess.BISHOP))
-        black_minor = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.BLACK and p.piece_type in (chess.KNIGHT, chess.BISHOP))
-        white_major = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.WHITE and p.piece_type in (chess.ROOK, chess.QUEEN))
-        black_major = sum(1 for sq in chess.SQUARES if (p := board.piece_at(sq)) and p.color == chess.BLACK and p.piece_type in (chess.ROOK, chess.QUEEN))
-        if white_minor <= 1 and black_minor <= 1 and white_major <= 1 and black_major <= 1:
+        if w_minor <= 1 and b_minor <= 1 and w_major <= 1 and b_major <= 1:
             return True
         return False
 

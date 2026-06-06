@@ -1734,5 +1734,21 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780773403.7128913
+  },
+  {
+    "query": "Hey jarvis, play chessmate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780774667.815695
+  },
+  {
+    "query": "Hey jarvis, let's play chessmate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780775830.0781536
   }
 ]

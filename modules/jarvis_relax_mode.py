@@ -622,8 +622,7 @@ class RelaxModeEngine:
                             except Exception as learn_err:
                                 print(f"  [Relax] learn_from_game error: {learn_err}", flush=True)
                         game_over_handled = True
-                        # Post-game listening window: speak prompt, then wait 20s
-                        self._speak_safe("Game over. Say 'Hey JARVIS stop' to quit, or I'll start a new game in 20 seconds.")
+                        # Post-game listening window: wait silently 20s for user command
                         print("  [Relax] Post-game listening window: 20 seconds", flush=True)
                         self._stop_event.wait(20.0)
                         if not self._stop_event.is_set():
@@ -646,8 +645,8 @@ class RelaxModeEngine:
                             last_spoke_fen = ""
                         game_over_handled = False
 
-                    # If the board moved since our last decision, clear the guard
-                    if last_move and last_move != last_decided_move:
+                    # If it's no longer JARVIS's turn, his move was executed. Clear guard immediately.
+                    if last_decided_move and not is_jarvis_turn:
                         last_decided_move = ""
 
                     # Speak about Stockfish's move when it happens
@@ -656,7 +655,7 @@ class RelaxModeEngine:
                         self._speak_safe(f"Stockfish played {last_move}.")
                         last_spoke_fen = fen
 
-                    # â”€â”€ Stuck-decision guard: clear if decision never executed â”€â”€
+                    # Backup stuck-decision guard: clear if timed out
                     if last_decided_move and (time.time() - last_decide_time) > DECISION_STALE_TIMEOUT:
                         print(f"  [Relax] Clearing stuck decision: {last_decided_move}", flush=True)
                         last_decided_move = ""
