@@ -1750,5 +1750,29 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780775830.0781536
+  },
+  {
+    "query": "Hey jarvis, play chessmate",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780778323.268814
+  },
+  {
+    "query": "I don't think i'm gonna kill you",
+    "response": "Reading the room. What's the temperature?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780779796.5996222
+  },
+  {
+    "query": "Hey jarvis, play chessmate!",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780779816.8060544
   }
 ]

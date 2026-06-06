@@ -415,7 +415,6 @@ function updateMoveInfo(san, from, to) {
   window.lastMove = san;
   fromSq = from; toSq = to;
   document.getElementById('move-text').textContent = san || '—';
-  if (san) window.moveHistory.push(san);
   const histEl = document.getElementById('move-history');
   const pairs = [];
   for (let i = 0; i < window.moveHistory.length; i += 2) {

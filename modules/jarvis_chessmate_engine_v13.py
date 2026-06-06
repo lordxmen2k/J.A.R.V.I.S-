@@ -176,12 +176,14 @@ class ChessmateEngine:
         self.search_depth = max(search_depth, config_depth)
         self.openings = self._load_json("chessmate_openings.json", {})
         self.mistakes = self._load_json("chessmate_mistakes.json", [])
+        self.mistakes_index = {}   # fen_key -> set(move_ucis) for O(1) lookup
+        self._build_mistakes_index()
         self.games_played = 0
         self._tt = TranspositionTable(size_mb=128)
         self.killers = [[None, None] for _ in range(64)]
         self.history = [[[0]*64 for _ in range(64)] for _ in range(2)]
         self.nodes_searched = 0
-        self.max_nodes = 50000
+        self.search_deadline = 0.0
 
         # Neural evaluation
         self._neural = None
@@ -254,6 +256,18 @@ class ChessmateEngine:
         if not moves:
             return "", "No legal moves."
 
+        # Dynamic depth: extend in endgames and promotion situations
+        piece_count = len(board.piece_map())
+        is_endgame = self._is_endgame(board)
+        has_promo = self._has_promoting_pawn(board)
+        base_depth = self.search_depth
+        extra_depth = 0
+        if piece_count <= 10 or is_endgame:
+            extra_depth += 1
+        if has_promo:
+            extra_depth += 1
+        effective_depth = min(base_depth + extra_depth, 6)
+
         # 1. Opening book
         opening_move = self._check_opening_book(board)
         if opening_move:
@@ -264,71 +278,42 @@ class ChessmateEngine:
         forbidden = self._check_mistakes(board)
 
         # 3. Syzygy probe (root, <= 5 pieces)
-        if self._syzygy and len(board.piece_map()) <= 5:
+        if self._syzygy and piece_count <= 5:
             tb_move = self._probe_syzygy_root(board)
             if tb_move:
                 san = board.san(tb_move)
                 return san, f"{san}. Perfect endgame play from tablebase."
 
-        # 4. Iterative Deepening to max depth
+        # 4. Iterative Deepening — simple full-window search
         self.nodes_searched = 0
-        max_depth = self.search_depth
+        max_depth = effective_depth
 
         best_move = moves[0]
         best_score = 0
-        depth = 0
-        aspiration_window = 50
 
         # Sort moves initially for better move ordering
         moves.sort(key=lambda m: self._score_move_for_root(board, m), reverse=True)
 
-        while depth < max_depth:
-            depth += 1
-
+        for depth in range(1, max_depth + 1):
             current_best = None
             current_score = -999999
-            alpha = best_score - aspiration_window if depth > 1 else -999999
-            beta = best_score + aspiration_window if depth > 1 else 999999
-            aspiration_failed = False
 
-            for i, move in enumerate(moves):
+            for move in moves:
                 if move.uci() in forbidden:
                     continue
 
                 board.push(move)
-                # PVS: first move gets full window, others get null window
-                if i == 0:
-                    score = -self._alpha_beta(board, depth - 1, -beta, -alpha, 1, True)
-                else:
-                    score = -self._alpha_beta(board, depth - 1, -(alpha + 1), -alpha, 1, False)
-                    if score > alpha and score < beta:
-                        score = -self._alpha_beta(board, depth - 1, -beta, -alpha, 1, False)
+                score = -self._alpha_beta(board, depth - 1, -999999, 999999, 1)
                 board.pop()
 
                 if score > current_score:
                     current_score = score
                     current_best = move
 
-                # Aspiration window failure
-                if current_score <= alpha:
-                    aspiration_failed = True
-                    alpha = -999999
-                    break
-                if current_score >= beta:
-                    aspiration_failed = True
-                    beta = 999999
-                    break
-
-            if aspiration_failed:
-                depth -= 1
-                aspiration_window *= 2
-                continue
-
             if current_best:
                 best_move = current_best
                 best_score = current_score
 
-            aspiration_window = max(25, aspiration_window // 2)
             print(f"  [ChessmateEngine] Depth {depth}/{max_depth} complete: {board.san(best_move)} score={best_score:.0f} nodes={self.nodes_searched}", flush=True)
 
         if best_move:
@@ -354,14 +339,25 @@ class ChessmateEngine:
         self._update_opening_book(move_history, result, jarvis_color)
         self._adjust_depth(jarvis_color)
         self._detect_blunders(move_history, jarvis_color)
+        self._build_mistakes_index()
+
+    def _build_mistakes_index(self):
+        """Rebuild the O(1) mistakes index from self.mistakes list."""
+        self.mistakes_index = {}
+        for m in self.mistakes:
+            key = m.get("fen", "")
+            if key:
+                self.mistakes_index.setdefault(key, set()).add(m.get("move_uci", ""))
 
     def record_mistake(self, fen: str, move_uci: str, better_move: str, reason: str):
+        key = " ".join(fen.split(" ")[:2])
         self.mistakes.append({
-            "fen": " ".join(fen.split(" ")[:2]),
+            "fen": key,
             "move_uci": move_uci,
             "better_move": better_move,
             "reason": reason,
         })
+        self.mistakes_index.setdefault(key, set()).add(move_uci)
         self._save_json("chessmate_mistakes.json", self.mistakes)
 
     # ── Opening Book ────────────────────────────────────────────────
@@ -402,12 +398,8 @@ class ChessmateEngine:
         return None
 
     def _check_mistakes(self, board: chess.Board):
-        forbidden = set()
         fen_key = " ".join(board.fen().split(" ")[:2])
-        for m in self.mistakes:
-            if m.get("fen") == fen_key:
-                forbidden.add(m.get("move_uci", ""))
-        return forbidden
+        return self.mistakes_index.get(fen_key, set())
 
     # ── Syzygy ──────────────────────────────────────────────────────
 
@@ -470,10 +462,8 @@ class ChessmateEngine:
         score += self.history[board.turn][move.from_square][move.to_square]
         return score
 
-    def _alpha_beta(self, board, depth, alpha, beta, ply, is_pv):
+    def _alpha_beta(self, board, depth, alpha, beta, ply):
         self.nodes_searched += 1
-        if self.nodes_searched >= self.max_nodes:
-            return self._evaluate(board)
 
         # TT probe
         tt_entry = self._tt.probe(hash(board._transposition_key()))
@@ -493,7 +483,7 @@ class ChessmateEngine:
         if board.is_game_over():
             return self._evaluate(board)
         if depth <= 0:
-            return self._quiescence(board, alpha, beta, 4)
+            return self._quiescence(board, alpha, beta, 2)
 
         # Syzygy probe in search (<= 5 pieces)
         if len(board.piece_map()) <= 5 and self._syzygy:
@@ -502,11 +492,11 @@ class ChessmateEngine:
                 return score
 
         # Null-move pruning
-        if (not is_pv and depth >= 3 and not board.is_check()
+        if (depth >= 3 and not board.is_check()
             and self._has_major_pieces(board)):
             R = 3 if depth > 6 else 2
             board.push(chess.Move.null())
-            null_score = -self._alpha_beta(board, depth - 1 - R, -beta, -(beta - 1), ply + 1, False)
+            null_score = -self._alpha_beta(board, depth - 1 - R, -beta, -(beta - 1), ply + 1)
             board.pop()
             if null_score >= beta:
                 return beta
@@ -516,35 +506,12 @@ class ChessmateEngine:
         moves.sort(key=lambda m: self._score_move(m, board, tt_move, ply), reverse=True)
 
         best_move = None
-        move_count = 0
 
         for move in moves:
-            move_count += 1
             is_capture = board.is_capture(move)
-            gives_check = board.gives_check(move)
-
-            # Late Move Reduction
-            reduction = 0
-            if (depth >= 3 and move_count > 1 and not is_pv
-                and not board.is_check() and not is_capture
-                and not gives_check and move != self.killers[ply][0]
-                and move != self.killers[ply][1]):
-                reduction = 1
-                if move_count > 6:
-                    reduction += 1
-                if depth > 6:
-                    reduction += 1
-                reduction = min(reduction, depth - 2)
 
             board.push(move)
-            if move_count == 1:
-                score = -self._alpha_beta(board, depth - 1, -beta, -alpha, ply + 1, is_pv)
-            else:
-                score = -self._alpha_beta(board, depth - 1 - reduction, -(alpha + 1), -alpha, ply + 1, False)
-                if score > alpha and reduction > 0:
-                    score = -self._alpha_beta(board, depth - 1, -(alpha + 1), -alpha, ply + 1, False)
-                if score > alpha and score < beta:
-                    score = -self._alpha_beta(board, depth - 1, -beta, -alpha, ply + 1, False)
+            score = -self._alpha_beta(board, depth - 1, -beta, -alpha, ply + 1)
             board.pop()
 
             if score >= beta:
@@ -646,7 +613,7 @@ class ChessmateEngine:
 
     def _quiescence(self, board, alpha, beta, depth):
         self.nodes_searched += 1
-        if self.nodes_searched >= self.max_nodes:
+        if self.search_deadline and time.time() >= self.search_deadline:
             return self._evaluate(board)
         stand_pat = self._evaluate(board)
         if stand_pat >= beta:
@@ -656,12 +623,12 @@ class ChessmateEngine:
         if depth <= 0:
             return stand_pat
 
-        # Search captures AND check evasions
+        # Search captures AND check evasions (full tactical safety)
         moves = []
         for m in board.legal_moves:
             if board.is_capture(m) or board.gives_check(m):
                 moves.append(m)
-        # Fast MVV-LVA sort (no recursive SEE in quiescence)
+        # Fast MVV-LVA sort
         moves.sort(key=lambda m: self._mvv_lva_score(m, board), reverse=True)
 
         for move in moves[:12]:
@@ -756,14 +723,6 @@ class ChessmateEngine:
                         bonus = 0
                     score += bonus
 
-        # Mobility (single generation, count by color)
-        mob = [0, 0]  # white, black
-        for move in board.legal_moves:
-            p = board.piece_at(move.from_square)
-            if p:
-                mob[0 if p.color == chess.WHITE else 1] += 1
-        score += (mob[0] - mob[1]) * 3
-
         # Knight burial penalty (h6/a6/h3/a3 are terrible squares for knights)
         for color in [chess.WHITE, chess.BLACK]:
             mult = 1 if color == chess.WHITE else -1
@@ -805,19 +764,26 @@ class ChessmateEngine:
             files = [chess.square_file(sq) for sq in pawns]
             ranks = [chess.square_rank(sq) for sq in pawns]
 
+            # File-level penalties (applied once per file, not per pawn)
+            seen_files = set()
+            for sq in pawns:
+                f = chess.square_file(sq)
+                if f in seen_files:
+                    continue
+                seen_files.add(f)
+                file_pawns = sum(1 for ff in files if ff == f)
+                if file_pawns > 1:
+                    # Each extra pawn on a file is a major weakness
+                    score -= 25 * (file_pawns - 1) * mult
+
             for sq in pawns:
                 f = chess.square_file(sq)
                 r = chess.square_rank(sq)
 
-                # Doubled pawns
-                file_pawns = sum(1 for ff, rr in zip(files, ranks) if ff == f)
-                if file_pawns > 1:
-                    score -= 10 * mult
-
-                # Isolated pawn
+                # Isolated pawn (no friendly pawns on adjacent files)
                 has_neighbor = any(abs(ff - f) == 1 for ff in files)
                 if not has_neighbor:
-                    score -= 15 * mult
+                    score -= 20 * mult
 
                 # Passed pawn
                 enemy_pawns_ahead = False
@@ -834,7 +800,6 @@ class ChessmateEngine:
                                 enemy_pawns_ahead = True
                                 break
                 if not enemy_pawns_ahead:
-                    # Bonus by rank
                     progress = r if color == chess.BLACK else (7 - r)
                     score += (20 + progress * 15) * mult
 
@@ -842,11 +807,21 @@ class ChessmateEngine:
                 if color == chess.WHITE and r < 6:
                     has_support = any(chess.square_file(ps) == f and chess.square_rank(ps) == r - 1 for ps in pawns)
                     if not has_support:
-                        score -= 8 * mult
+                        score -= 12 * mult
                 elif color == chess.BLACK and r > 1:
                     has_support = any(chess.square_file(ps) == f and chess.square_rank(ps) == r + 1 for ps in pawns)
                     if not has_support:
-                        score -= 8 * mult
+                        score -= 12 * mult
+
+            # Pawn islands: disconnected groups of pawns are weak
+            if files:
+                sorted_files = sorted(set(files))
+                islands = 1
+                for i in range(1, len(sorted_files)):
+                    if sorted_files[i] - sorted_files[i-1] > 1:
+                        islands += 1
+                if islands > 1:
+                    score -= 10 * (islands - 1) * mult
 
         return score
 
@@ -931,6 +906,15 @@ class ChessmateEngine:
             return True
         if w_minor <= 1 and b_minor <= 1 and w_major <= 1 and b_major <= 1:
             return True
+        return False
+
+    def _has_promoting_pawn(self, board):
+        """True if either side has a pawn on the 7th/2nd rank."""
+        for sq, p in board.piece_map().items():
+            if p.piece_type == chess.PAWN:
+                r = chess.square_rank(sq)
+                if (p.color == chess.WHITE and r == 6) or (p.color == chess.BLACK and r == 1):
+                    return True
         return False
 
     def _sq_idx(self, square, color):

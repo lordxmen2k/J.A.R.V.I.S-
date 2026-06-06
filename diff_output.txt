@@ -21,7 +21,89 @@
 
  
 
-@@ -80,9 +80,11 @@
+@@ -51,6 +51,17 @@
+ import msvcrt
+
+ import edge_tts
+
+ from faster_whisper import WhisperModel
+
++import warnings
+
++import logging
+
++
+
++# Suppress Kokoro repo_id warning
+
++logging.getLogger("kokoro").setLevel(logging.ERROR)
+
++
+
++# Suppress torch weight_norm FutureWarning
+
++warnings.filterwarnings("ignore", category=FutureWarning, module="torch.nn.utils.weight_norm")
+
++
+
++# Suppress transformers flash attention UserWarning
+
++warnings.filterwarnings("ignore", category=UserWarning, message=".*Torch was not compiled with flash attention.*")
+
+ 
+
+ sys.path.insert(0, str(Path(__file__).parent))
+
+ sys.path.insert(0, str(Path(__file__).parent / "modules"))
+
+@@ -61,6 +72,23 @@
+ from jarvis_session_memory import SessionContext
+
+ from jarvis_voice_mirror import VoiceHarvester, VoiceRemixer, VoiceModel
+
+ 
+
++# v10: Knowledge Vault (offline document search)
+
++try:
+
++    from jarvis_knowledge_vault import KnowledgeVault, get_vault
+
++    from jarvis_knowledge_domains import classify_domain, is_emergency_query
+
++    _HAS_VAULT = True
+
++except ImportError:
+
++    _HAS_VAULT = False
+
++
+
++# v10: Proactive Scheduler (time-driven background tasks)
+
++try:
+
++    from jarvis_scheduler import ProactiveScheduler
+
++    from jarvis_proactive_cards import CardGenerator
+
++    from jarvis_camera_dashboard import CameraDashboard
+
++    _HAS_SCHEDULER = True
+
++except ImportError:
+
++    _HAS_SCHEDULER = False
+
++
+
+ try:
+
+     from jarvis_ui_holographic import HolographicUI
+
+     _HAS_UI = True
+
+@@ -80,9 +108,22 @@
      "audio":   {"sample_rate": 16000, "device_index": 1,
 
                  "energy_threshold": 500, "listen_timeout": 15.0,
@@ -42,13 +124,35 @@
 
 +    "paths":   {"tmp_audio": "speech/_jarvis_ghost_speech.wav"},
 
++    "vault":   {"enabled": True, "vault_path": "vault/chroma_db",
+
++                "min_distance": None, "max_results": 5},
+
++    "scheduler": {
+
++        "enabled": True,
+
++        "timezone": "America/New_York",
+
++        "rate_limit_minutes": 3,
+
++        "stocks": ["VTI", "SCHD", "IBIT", "MSTR", "COIN"],
+
++        "weather_location": "Pompano Beach, FL",
+
++        "weather_lat": 26.2379,
+
++        "weather_lon": -80.1248,
+
++    },
+
  }
 
  
 
  def _load_cfg() -> dict:
 
-@@ -106,11 +108,64 @@
+@@ -106,11 +147,69 @@
  LISTEN_TIMEOUT   = CFG["audio"]["listen_timeout"]
 
  SILENCE_CUTOFF   = CFG["audio"]["silence_cutoff"]
@@ -111,7 +215,7 @@
 
 +            lang_code = KOKORO_VOICE[0] if KOKORO_VOICE[0] in ("a", "b") else "b"
 
-+            _kokoro_pipeline = KPipeline(lang_code=lang_code)
++            _kokoro_pipeline = KPipeline(lang_code=lang_code, repo_id='hexgrad/Kokoro-82M')
 
 +            _kokoro_voice_loaded = KOKORO_VOICE
 
@@ -147,11 +251,21 @@
 
 +            import soundfile as sf
 
++            import numpy as np
+
 +            generator = pipeline(text, voice=_kokoro_voice_loaded, speed=1.0)
+
++            chunks = []
 
 +            for _gs, _ps, audio in generator:
 
-+                sf.write(out_path, audio, 24000)
++                chunks.append(audio)
+
++            if chunks:
+
++                full_audio = np.concatenate(chunks)
+
++                sf.write(out_path, full_audio, 24000)
 
 +                return True
 
@@ -179,7 +293,381 @@
 
  # ══════════════════════════════════════════════════════════════════════════════
 
-@@ -5101,7 +5156,7 @@
+@@ -4257,6 +4356,128 @@
+         else:
+
+             scores["stock_research"] = finance_score
+
+ 
+
++    # ── v10: Proactive card intents ──
+
++    _CAMERA_KW = {
+
++        "camera": 3, "cameras": 3, "webcam": 3, "webcams": 3,
+
++        "live camera": 4, "live feed": 4, "camera view": 4,
+
++        "camera locations": 3, "camera list": 3,
+
++        "cameras in": 3, "camera in": 3,
+
++        "show me": 1, "open": 1, "dashboard": 2,
+
++    }
+
++    camera_score = sum(w for kw, w in _CAMERA_KW.items() if kw in t)
+
++    # Boost if a known location is mentioned
+
++    _KNOWN_CAM_LOCS = (
+
++        # US states
+
++        "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
+
++        "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",
+
++        "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana",
+
++        "maine", "maryland", "massachusetts", "michigan", "minnesota",
+
++        "mississippi", "missouri", "montana", "nebraska", "nevada",
+
++        "new hampshire", "new jersey", "new mexico", "new york",
+
++        "north carolina", "north dakota", "ohio", "oklahoma", "oregon",
+
++        "pennsylvania", "rhode island", "south carolina", "south dakota",
+
++        "tennessee", "texas", "utah", "vermont", "virginia", "washington",
+
++        "west virginia", "wisconsin", "wyoming", "dc", "washington dc",
+
++        # Countries / regions
+
++        "japan", "china", "korea", "thailand", "singapore", "india",
+
++        "europe", "asia", "africa", "middle east", "caribbean",
+
++        "france", "germany", "italy", "spain", "uk", "england", "scotland",
+
++        "ireland", "netherlands", "belgium", "switzerland", "austria",
+
++        "sweden", "norway", "denmark", "finland", "poland", "czech",
+
++        "greece", "turkey", "russia", "portugal", "hungary", "romania",
+
++        "brazil", "argentina", "chile", "peru", "colombia", "ecuador",
+
++        "venezuela", "uruguay", "bolivia", "paraguay",
+
++        "mexico", "canada", "cuba", "jamaica", "puerto rico", "dominican",
+
++        "australia", "new zealand", "fiji",
+
++        "egypt", "south africa", "morocco", "kenya", "nigeria", "ghana",
+
++        "ethiopia", "tanzania", "uganda", "zimbabwe", "botswana",
+
++        "israel", "jordan", "saudi", "uae", "dubai", "qatar", "kuwait",
+
++        # Major cities
+
++        "pompano", "miami", "tampa", "orlando", "key west", "fort lauderdale",
+
++        "los angeles", "chicago", "las vegas", "san francisco", "seattle",
+
++        "honolulu", "san jose", "san diego", "sacramento", "portland",
+
++        "phoenix", "denver", "dallas", "houston", "austin", "boston",
+
++        "atlanta", "nashville", "new orleans", "philadelphia", "baltimore",
+
++        "detroit", "minneapolis", "milwaukee", "kansas city", "st louis",
+
++        "cleveland", "cincinnati", "pittsburgh", "indianapolis",
+
++        "salt lake city", "albuquerque", "omaha", "oklahoma city",
+
++        "london", "paris", "berlin", "rome", "barcelona", "amsterdam",
+
++        "madrid", "vienna", "prague", "budapest", "warsaw", "moscow",
+
++        "tokyo", "osaka", "kyoto", "yokohama", "sapporo", "fukuoka",
+
++        "beijing", "shanghai", "hong kong", "taipei", "seoul", "busan",
+
++        "bangkok", "phuket", "singapore", "kuala lumpur", "jakarta",
+
++        "mumbai", "delhi", "bangalore", "chennai", "kolkata", "hyderabad",
+
++        "istanbul", "dubai", "abu dhabi", "jerusalem", "tel aviv",
+
++        "sydney", "melbourne", "brisbane", "perth", "auckland",
+
++        "rio de janeiro", "sao paulo", "brasilia", "buenos aires",
+
++        "santiago", "lima", "bogota", "medellin", "cartagena",
+
++        "cancun", "mexico city", "guadalajara", "panama city",
+
++        "cairo", "alexandria", "cape town", "johannesburg", "durban",
+
++        "marrakech", "casablanca", "nairobi", "lagos", "addis ababa",
+
++        "guanacaste", "tamarindo", "cusco", "quito", "caracas",
+
++    )
+
++    if any(loc in t for loc in _KNOWN_CAM_LOCS):
+
++        camera_score += 3
+
++    if camera_score >= _THRESHOLD:
+
++        scores["camera_dashboard"] = camera_score
+
++
+
++    # Exit camera mode intent
+
++    _CAM_EXIT_KW = {
+
++        "exit camera": 5, "close camera": 5, "end camera": 5,
+
++        "stop camera": 5, "quit camera": 5, "turn off camera": 5,
+
++    }
+
++    cam_exit_score = sum(w for kw, w in _CAM_EXIT_KW.items() if kw in t)
+
++    if "camera" in t and any(w in t for w in ("exit", "close", "end", "stop", "quit", "off")):
+
++        cam_exit_score += 2
+
++    if cam_exit_score >= _THRESHOLD:
+
++        scores["camera_exit"] = cam_exit_score
+
++
+
++    _WEATHER_KW = {
+
++        "weather": 4, "temperature": 3, "forecast": 3,
+
++        "what's the weather": 5, "what is the weather": 5,
+
++        "how's the weather": 5, "how is the weather": 5,
+
++        "will it rain": 4, "is it raining": 4, "hot out": 3, "cold out": 3,
+
++    }
+
++    weather_score = sum(w for kw, w in _WEATHER_KW.items() if kw in t)
+
++    if weather_score >= _THRESHOLD:
+
++        scores["weather"] = weather_score
+
++
+
++    _NEWS_KW = {
+
++        "news": 4, "headlines": 4, "what's happening": 4,
+
++        "current events": 5, "latest news": 5, "any news": 4,
+
++        "tell me the news": 5, "give me the news": 5,
+
++    }
+
++    news_score = sum(w for kw, w in _NEWS_KW.items() if kw in t)
+
++    if news_score >= _THRESHOLD:
+
++        scores["news"] = news_score
+
++
+
++    _ACTIVITY_KW = {
+
++        "activity": 3, "walk": 3, "should i go out": 4,
+
++        "what should i do": 3, "going outside": 3, "outdoor": 3,
+
++        "something to do": 3, "exercise": 3, "workout": 3,
+
++    }
+
++    activity_score = sum(w for kw, w in _ACTIVITY_KW.items() if kw in t)
+
++    if activity_score >= _THRESHOLD:
+
++        scores["activity"] = activity_score
+
++
+
++    _PORTFOLIO_KW = {
+
++        "my portfolio": 5, "portfolio summary": 5, "how's my portfolio": 5,
+
++        "portfolio status": 5, "check my holdings": 4, "my stocks": 3,
+
++        "how are my stocks": 4, "holding": 2, "holdings": 3,
+
++    }
+
++    portfolio_score = sum(w for kw, w in _PORTFOLIO_KW.items() if kw in t)
+
++    if portfolio_score >= _THRESHOLD:
+
++        scores["portfolio"] = portfolio_score
+
++
+
++    _MARKET_STATUS_KW = {
+
++        "market status": 5, "market open": 4, "market close": 4,
+
++        "is the market open": 5, "how's the market": 4,
+
++        "market today": 3, "trading today": 3, "pre-market": 3,
+
++    }
+
++    market_status_score = sum(w for kw, w in _MARKET_STATUS_KW.items() if kw in t)
+
++    if market_status_score >= _THRESHOLD:
+
++        scores["market_status"] = market_status_score
+
++
+
+     # ── 2. Resolve: pick highest score, break ties by priority ──
+
+     _PRIORITY = (
+
+         "yes", "no",
+
+@@ -4281,6 +4502,7 @@
+         "create_music", "create_recipe",
+
+         "stock_research", "stock_price", "portfolio_advice",
+
+         "financial_education", "trading_platform", "market_overview",
+
++        "camera_dashboard", "weather", "news", "activity", "portfolio", "market_status",
+
+         "farewell",
+
+         "greeting",
+
+         "chat",
+
+@@ -4394,6 +4616,22 @@
+         return {"intent": "trading_platform", "query": payload}
+
+     if best_intent == "market_overview":
+
+         return {"intent": "market_overview", "query": payload}
+
++
+
++    # v10: Proactive card intents — pass full text so handlers can extract details
+
++    if best_intent == "camera_dashboard":
+
++        return {"intent": "camera_dashboard", "query": payload}
+
++    if best_intent == "camera_exit":
+
++        return {"intent": "camera_exit", "query": payload}
+
++    if best_intent == "weather":
+
++        return {"intent": "weather", "query": ""}
+
++    if best_intent == "news":
+
++        return {"intent": "news", "query": payload}
+
++    if best_intent == "activity":
+
++        return {"intent": "activity", "query": ""}
+
++    if best_intent == "portfolio":
+
++        return {"intent": "portfolio", "query": payload}
+
++    if best_intent == "market_status":
+
++        return {"intent": "market_status", "query": ""}
+
+ 
+
+     # ── 4. Standard intents (no query extraction needed) ──
+
+     if best_intent == "draw":
+
+@@ -5080,12 +5318,28 @@
+     return any(p in t for p in wake_phrases)
+
+ 
+
+ 
+
++def _sanitize_speech(text: str) -> str:
+
++    """Strip lines containing sensitive keywords before TTS."""
+
++    forbidden = ("api key", "api_key", "placeholder", "add your key",
+
++                 "set your key", "replace with your")
+
++    lines = text.splitlines()
+
++    clean = []
+
++    for line in lines:
+
++        low = line.lower()
+
++        if any(f in low for f in forbidden):
+
++            continue
+
++        clean.append(line)
+
++    return "\n".join(clean)
+
++
+
++
+
+ def say(text: str) -> None:
+
+     global _is_speaking, _last_jarvis_text, _last_response_time
+
+     # Voice Mirror: reshape JARVIS output to match learned user speech DNA
+
+     vr = _voice_remixer[0]
+
+     if vr:
+
+         text = vr.remix(text)
+
++    # Safety: never speak API keys, placeholders, or setup instructions
+
++    text = _sanitize_speech(text)
+
+     print(f"\nJARVIS: {text}\n", flush=True)
+
+     _last_jarvis_text = text
+
+     _last_response_time = time.time()
+
+@@ -5101,7 +5355,7 @@
              try: ui.set_mode("speaking")
 
              except Exception: pass
@@ -196,7 +684,252 @@
 
              chars  = [c for c in text if c.isalpha() or c in " ,.!?"] or [" "]
 
-@@ -6785,17 +6840,17 @@
+@@ -5458,6 +5712,51 @@
+             print(f"  [KG] Knowledge graph unavailable: {e}", flush=True)
+
+             self._kg = None
+
+             self._fact_extractor = None
+
++        # v10: Knowledge Vault (offline document search)
+
++        self._vault = None
+
++        if _HAS_VAULT:
+
++            try:
+
++                emb_model = getattr(self._classifier, "_model", None) if self._classifier else None
+
++                self._vault = get_vault(embedding_model=emb_model)
+
++                stats = self._vault.get_stats()
+
++                print(f"  [Vault] Ready: {stats.get('vault_chunks', 0)} chunks, {stats.get('emergency_chunks', 0)} emergency", flush=True)
+
++            except Exception as e:
+
++                print(f"  [Vault] Vault unavailable: {e}", flush=True)
+
++                self._vault = None
+
++        # v10: Proactive Scheduler
+
++        self._scheduler = None
+
++        self._camera_dashboard = None
+
++        self._pending_camera_clarification: dict[str, Any] | None = None
+
++        if _HAS_SCHEDULER and CFG.get("scheduler", {}).get("enabled", True):
+
++            try:
+
++                sch_cfg = CFG.get("scheduler", {})
+
++                self._scheduler = ProactiveScheduler(
+
++                    timezone=sch_cfg.get("timezone", "America/New_York"),
+
++                    rate_limit_sec=sch_cfg.get("rate_limit_minutes", 3) * 60,
+
++                )
+
++                cards = CardGenerator(
+
++                    stocks=sch_cfg.get("stocks", ["VTI", "SCHD", "IBIT", "MSTR", "COIN"]),
+
++                    weather_lat=sch_cfg.get("weather_lat", 26.2379),
+
++                    weather_lon=sch_cfg.get("weather_lon", -80.1248),
+
++                )
+
++                # Register all scheduled jobs
+
++                self._scheduler.add_job("market_open",     "30 9 * * 1-5",  cards.market_open_bell,     speak=True,  dashboard=False)
+
++                self._scheduler.add_job("market_midday",   "0 12 * * 1-5",  cards.portfolio_snapshot,   speak=True,  dashboard=False)
+
++                self._scheduler.add_job("market_close",    "0 16 * * 1-5",  cards.market_close_bell,    speak=True,  dashboard=False)
+
++                self._scheduler.add_job("weather_morning", "0 7 * * *",     cards.weather_current,      speak=True,  dashboard=False)
+
++                self._scheduler.add_job("weather_noon",    "0 12 * * *",    cards.weather_current,      speak=True,  dashboard=False)
+
++                self._scheduler.add_job("news_morning",    "0 8 * * *",     lambda: cards.news_digest("us", 5), speak=True, dashboard=False)
+
++                self._scheduler.add_job("news_evening",    "0 18 * * *",    lambda: cards.news_digest("us", 5), speak=True, dashboard=False)
+
++                self._scheduler.add_job("activity_suggest","0 10 * * *",    cards.activity_suggestion,  speak=True,  dashboard=False)
+
++                # Camera dashboard — created first so cards can reference it
+
++                self._camera_dashboard = CameraDashboard()
+
++                cards._dashboard = self._camera_dashboard
+
++                self._scheduler.add_job("dash_rotate", "*/15 9-18 * * *", cards.rotate_dashboard, speak=False, dashboard=True)
+
++                self._scheduler.start()
+
++                print(f"  [Scheduler] Started with {len(self._scheduler.jobs)} jobs.", flush=True)
+
++            except Exception as e:
+
++                print(f"  [Scheduler] Init error: {e}", flush=True)
+
++                self._scheduler = None
+
+         # v10: MCP Client
+
+         try:
+
+             from modules.jarvis_mcp_client import MCPClient
+
+@@ -5480,7 +5779,10 @@
+             self._briefings = None
+
+         try:
+
+             from modules.jarvis_alerts import AlertEngine
+
+-            self._alerts = AlertEngine()
+
++            sch_cfg = CFG.get("scheduler", {})
+
++            self._alerts = AlertEngine(
+
++                default_watchlist=sch_cfg.get("stocks", ["VTI", "SCHD", "IBIT", "MSTR", "COIN"])
+
++            )
+
+         except Exception as e:
+
+             print(f"  [Alerts] Engine unavailable: {e}", flush=True)
+
+             self._alerts = None
+
+@@ -6031,6 +6333,59 @@
+ 
+
+         # 5. Nothing found
+
+         return self._search_fail_natural(query)
+
++
+
++    # ── Knowledge Vault handler ─────────────────────────────────────────────
+
++
+
++    def _handle_vault_query(self, text: str) -> str | None:
+
++        """
+
++        Query the offline Knowledge Vault.
+
++        Returns a synthesized response if relevant chunks are found,
+
++        or None to fall through to the next handler.
+
++        """
+
++        if self._vault is None:
+
++            return None
+
++        try:
+
++            # Determine if this is an emergency query for fast-path
+
++            emergency = is_emergency_query(text) if 'is_emergency_query' in globals() else False
+
++            if emergency:
+
++                print(f"  [Vault] Emergency query: '{text}'", flush=True)
+
++                results = self._vault.query_emergency(text, n_results=3)
+
++            else:
+
++                # Domain-aware search
+
++                from jarvis_knowledge_domains import get_categories_for_query
+
++                categories = get_categories_for_query(text, top_n=3)
+
++                if categories:
+
++                    print(f"  [Vault] Searching categories: {categories}", flush=True)
+
++                    results = self._vault.query(text, n_results=5, categories=categories)
+
++                else:
+
++                    print(f"  [Vault] General search: '{text}'", flush=True)
+
++                    results = self._vault.query(text, n_results=5)
+
++
+
++            if not results:
+
++                return None
+
++
+
++            # Synthesize response from top chunks (verbatim, no LLM)
+
++            top = results[0]
+
++            source = top.get("source", "Unknown source")
+
++            chunk_text = top.get("text", "").strip()
+
++            if not chunk_text:
+
++                return None
+
++
+
++            if len(results) == 1:
+
++                return f"According to {source}: {chunk_text}"
+
++
+
++            # Multiple chunks — cite the top two
+
++            second = results[1]
+
++            second_source = second.get("source", "Unknown source")
+
++            second_text = second.get("text", "").strip()
+
++            resp = f"From {source}: {chunk_text}"
+
++            if second_text and second_text != chunk_text:
+
++                resp += f" Also from {second_source}: {second_text}"
+
++            return resp
+
++
+
++        except Exception as e:
+
++            print(f"  [Vault] Query error: {e}", flush=True)
+
++            return None
+
+ 
+
+     def handle_chat(self, text: str) -> str:
+
+         import re
+
+@@ -6785,17 +7140,17 @@
          try:
 
              # Try V7 Bark vocal engine
@@ -243,7 +976,7 @@
 
                  # Fallback to V5
 
-@@ -6862,8 +6917,8 @@
+@@ -6862,8 +7217,8 @@
                  title_str = f" '{lyrics.title}'"
 
  
@@ -264,7 +997,672 @@
 
  
 
-@@ -9073,12 +9128,13 @@
+@@ -8614,6 +8969,200 @@
+         except Exception as e:
+
+             return f"I couldn't pull the market overview: {e}"
+
+ 
+
++    # ── Proactive card handlers ─────────────────────────────────────────────
+
++
+
++    def handle_camera_dashboard(self, query: str = "") -> str:
+
++        """Open the camera dashboard window for a location.
+
++        Handles ambiguous locations by asking for clarification."""
+
++        if self._camera_dashboard is None:
+
++            return "Camera dashboard isn't available right now, sir."
+
++        try:
+
++            location = self._extract_camera_location(query)
+
++            if not location:
+
++                location = "Florida"
+
++
+
++            info = self._camera_dashboard.show_dashboard(location)
+
++
+
++            # Ambiguous location — ask for clarification
+
++            if info.get("ambiguous"):
+
++                options = info.get("options", [])
+
++                if options:
+
++                    self._pending_camera_clarification = {
+
++                        "original": location,
+
++                        "options": options,
+
++                    }
+
++                    opts_text = " or ".join(options)
+
++                    return f"Did you mean {opts_text}, sir?"
+
++                return f"I couldn't determine which {location.title()} you meant, sir."
+
++
+
++            # Build response based on search results
+
++            search_loc = info.get("search_location", location)
+
++            count = info.get("count", 0)
+
++            total_found = info.get("total_found", count)
+
++            fallback_from = info.get("fallback_from")
+
++            throttled = info.get("throttled", False)
+
++            tried = info.get("tried", [])
+
++
+
++            if throttled:
+
++                if count == 0:
+
++                    return "YouTube search is temporarily rate-limited right now, sir. Try again in about an hour."
+
++                if fallback_from:
+
++                    return f"Found no cameras in {fallback_from.title()}, showing fallback cameras from {search_loc.title()} instead. YouTube search is rate-limited, so try again in about an hour, sir."
+
++                return f"Opening fallback cameras for {search_loc.title()}. YouTube search is temporarily rate-limited; try again in about an hour, sir."
+
++
+
++            if count == 0:
+
++                if len(tried) > 1:
+
++                    locs = ", ".join(t.title() for t in tried)
+
++                    return f"I couldn't find any cameras in {locs}, sir."
+
++                return f"I couldn't find any cameras for {search_loc.title()}, sir."
+
++
+
++            # ── Natural speech based on camera count and fallback level ──
+
++            if not fallback_from:
+
++                # Exact match
+
++                if count == 1:
+
++                    return f"I found one camera in {search_loc.title()}, sir."
+
++                return f"Opening camera dashboard for {search_loc.title()}, sir."
+
++
+
++            # Fallback — vary speech by proximity level
+
++            original = fallback_from.title()
+
++            source = search_loc.title()
+
++            src_lower = source.lower()
+
++
+
++            # Determine how far we fell back
+
++            if src_lower == "world":
+
++                level = "world"
+
++            elif src_lower in {"africa", "europe", "asia", "south america", "north america", "oceania", "central america", "middle east"}:
+
++                level = "continent"
+
++            elif src_lower in {"florida", "california", "texas", "new york", "hawaii", "georgia", "alabama", "north carolina", "south carolina", "tennessee", "illinois", "nevada", "colorado", "massachusetts", "new jersey", "michigan", "washington", "arizona", "oregon", "pennsylvania", "virginia", "missouri", "indiana", "maryland", "wisconsin", "minnesota", "louisiana", "kentucky", "oklahoma", "connecticut", "utah", "iowa", "arkansas", "mississippi", "kansas", "new mexico", "nebraska", "west virginia", "idaho", "new hampshire", "maine", "montana", "rhode island", "delaware", "south dakota", "north dakota", "alaska", "vermont", "wyoming", "dc"}:
+
++                level = "state"
+
++            elif src_lower in {"united states", "united kingdom", "germany", "france", "italy", "spain", "japan", "china", "india", "brazil", "mexico", "canada", "australia", "south africa", "ethiopia", "kenya", "nigeria", "ghana", "tanzania", "uganda", "morocco", "egypt", "somalia", "djibouti", "eritrea", "sudan", "south sudan"}:
+
++                level = "country"
+
++            else:
+
++                level = "city"
+
++
+
++            if count == 1:
+
++                if level == "world":
+
++                    return f"I couldn't find any cameras in {original}, but I found one elsewhere in the world, sir."
+
++                if level == "continent":
+
++                    return f"I couldn't find any cameras in {original}, but I found one in {source}, sir."
+
++                if level in {"state", "country"}:
+
++                    return f"I couldn't find any cameras in {original}, but I found one in {source}, sir."
+
++                return f"I couldn't find any cameras in {original}, but I found one nearby in {source}, sir."
+
++
+
++            if level == "world":
+
++                return f"I couldn't find any cameras in {original}, but I found some elsewhere in the world, sir."
+
++            if level in {"continent", "state", "country"}:
+
++                return f"I couldn't find any cameras in {original}, but I found some in {source}, sir."
+
++            return f"I couldn't find any cameras in {original}, but I found some nearby in {source}, sir."
+
++        except Exception as e:
+
++            return f"I couldn't open the camera dashboard: {e}"
+
++
+
++    def handle_camera_clarification(self, text: str) -> str | None:
+
++        """Resolve a pending camera location clarification.
+
++        Returns response string if resolved, None if not matched."""
+
++        if self._pending_camera_clarification is None:
+
++            return None
+
++
+
++        pending = self._pending_camera_clarification
+
++        self._pending_camera_clarification = None
+
++        options = pending.get("options", [])
+
++        original = pending.get("original", "")
+
++
+
++        t = text.lower()
+
++        # Check which option the user chose
+
++        for opt in options:
+
++            # Match city name or state/country part
+
++            parts = opt.lower().replace(",", "").split()
+
++            if any(part in t for part in parts):
+
++                # Store preference and open dashboard
+
++                from modules.jarvis_camera_dashboard import _resolve_ambiguous
+
++                _resolve_ambiguous(original, opt)
+
++                return self.handle_camera_dashboard(opt)
+
++
+
++        # User gave an unexpected answer — clear pending and process normally
+
++        return None
+
++
+
++    def handle_camera_exit(self) -> str:
+
++        """Close the camera dashboard window."""
+
++        if self._camera_dashboard is None:
+
++            return "Camera dashboard isn't available right now, sir."
+
++        try:
+
++            self._camera_dashboard.close()
+
++            return "Closing camera dashboard, sir."
+
++        except Exception as e:
+
++            return f"I couldn't close the camera dashboard: {e}"
+
++
+
++    def _extract_camera_location(self, query: str) -> str | None:
+
++        """Extract location from camera queries like 'Show Florida cameras'."""
+
++        import re as _re
+
++        t = query.lower().strip()
+
++        # Strip wake word prefixes
+
++        for prefix in ("hey jarvis,", "hey jarvis", "jarvis,", "jarvis"):
+
++            if t.startswith(prefix):
+
++                t = t[len(prefix):].strip()
+
++        # Remove punctuation
+
++        t = _re.sub(r"[.,;:!?]", " ", t)
+
++        # Word-level filter
+
++        words = t.split()
+
++        remove = {
+
++            "camera", "cameras", "view", "show", "me", "open",
+
++            "dashboard", "live", "feed", "webcam", "webcams",
+
++            "the", "a", "an", "please", "for", "my", "of", "in",
+
++            "locations", "location", "list", "available", "options",
+
++        }
+
++        filtered = [w for w in words if w not in remove]
+
++        result = " ".join(filtered).strip()
+
++        if len(result) > 1:
+
++            return result.title()
+
++        return None
+
++
+
++    def handle_weather(self) -> str:
+
++        """Return current weather for Pompano Beach."""
+
++        try:
+
++            from jarvis_proactive_cards import weather_current
+
++            result = weather_current()
+
++            return result or "Weather data is unavailable right now, sir."
+
++        except Exception as e:
+
++            return f"I couldn't get the weather: {e}"
+
++
+
++    def handle_news(self) -> str:
+
++        """Return news digest."""
+
++        try:
+
++            from jarvis_proactive_cards import news_digest
+
++            result = news_digest("us", 5)
+
++            return result or "News feed is quiet right now, sir."
+
++        except Exception as e:
+
++            return f"I couldn't pull the news: {e}"
+
++
+
++    def handle_activity(self) -> str:
+
++        """Return activity suggestion."""
+
++        try:
+
++            from jarvis_proactive_cards import activity_suggestion
+
++            result = activity_suggestion()
+
++            return result or "I don't have an activity suggestion right now, sir."
+
++        except Exception as e:
+
++            return f"I couldn't suggest an activity: {e}"
+
++
+
++    def handle_portfolio(self) -> str:
+
++        """Return portfolio snapshot."""
+
++        try:
+
++            from jarvis_proactive_cards import portfolio_snapshot
+
++            sch_cfg = CFG.get("scheduler", {})
+
++            stocks = sch_cfg.get("stocks", ["VTI", "SCHD", "IBIT", "MSTR", "COIN"])
+
++            result = portfolio_snapshot(stocks)
+
++            return result or "I couldn't reach the market data right now, sir."
+
++        except Exception as e:
+
++            return f"I couldn't check your portfolio: {e}"
+
++
+
++    def handle_market_status(self) -> str:
+
++        """Return market open/close status with time context."""
+
++        try:
+
++            from jarvis_proactive_cards import time_announcement
+
++            result = time_announcement()
+
++            return result or "I'm not sure about the market hours right now, sir."
+
++        except Exception as e:
+
++            return f"I couldn't check market status: {e}"
+
++
+
+     def handle_close_window(self) -> str:
+
+         """Kill any open popup (system monitor or drawing window)."""
+
+         closed = []
+
+@@ -8778,6 +9327,35 @@
+         if resolved_text != text:
+
+             print(f"  [Session] Resolved '{text}' -> '{resolved_text}'", flush=True)
+
+             text = resolved_text
+
++
+
++        # v10: Vault pre-check — authoritative knowledge lookup BEFORE intent
+
++        # If the query looks like a factual/medical/survival question and the vault
+
++        # has a strong match, return it immediately. This prevents probabilistic
+
++        # intent misclassifications (e.g., "treat" → stock ticker).
+
++        if self._vault is not None:
+
++            try:
+
++                # Quick heuristic: does this look like a knowledge question?
+
++                t_lower = text.lower()
+
++                knowledge_starters = (
+
++                    "how do i", "how do you", "how to", "how can i",
+
++                    "what is", "what are", "what causes", "what should",
+
++                    "how does", "how can", "what do i", "what is the treatment",
+
++                    "symptoms of", "signs of", "how to treat", "first aid",
+
++                )
+
++                looks_like_knowledge = any(t_lower.startswith(s) for s in knowledge_starters)
+
++                # Also check domain router for medical/survival/engineering
+
++                if not looks_like_knowledge and _HAS_VAULT:
+
++                    from jarvis_knowledge_domains import classify_domain
+
++                    domains = classify_domain(text)
+
++                    looks_like_knowledge = bool(domains)
+
++
+
++                if looks_like_knowledge:
+
++                    vault_resp = self._handle_vault_query(text)
+
++                    if vault_resp:
+
++                        print(f"  [Vault] Pre-emptive match for intent-misclassified query", flush=True)
+
++                        return vault_resp, "vault_query"
+
++            except Exception:
+
++                pass
+
+ 
+
+         # v10: Hybrid intent classification
+
+         if self._classifier is not None:
+
+@@ -8963,39 +9541,67 @@
+             resp = self.handle_trading_platform(query)
+
+         elif intent == "market_overview":
+
+             resp = self.handle_market_overview(query)
+
+-        else:
+
+-            ctx = _last_speaker_context
+
+-            if ctx and time.time() - ctx.get("timestamp", 0) < 90:
+
+-                t = text.lower().strip()
+
+-                confirmation = {
+
+-                    "is that what you're telling me", "is that what you",
+
+-                    "is that right", "is that correct", "did you say",
+
+-                    "did i hear", "are you saying", "so you're saying",
+
+-                }
+
+-                is_confirm = any(p in t for p in confirmation)
+
+-                last_words = set(w.strip(".,?!;:") for w in ctx["text"].lower().split() if len(w) > 3)
+
+-                user_words = set(w.strip(".,?!;:") for w in t.split() if len(w) > 3)
+
+-                overlap = last_words & user_words
+
+-                has_subject = ctx["subject"].lower() in t
+
+-                if is_confirm or has_subject or len(overlap) >= 2:
+
+-                    topic = ctx["topic"]
+
+-                    subject = ctx["subject"]
+
+-                    if topic == "book":
+
+-                        review = _reading_review(subject)
+
+-                        if review:
+
+-                            parts = review.split(" — ", 1)
+
+-                            thought = parts[-1] if len(parts) > 1 else review
+
+-                            resp = f"Yeah, {subject}. {thought}"
+
++        # v10: Proactive cards — on-demand voice triggers
+
++        # Camera clarification takes priority over other intents
+
++        if self._pending_camera_clarification is not None:
+
++            clarification_resp = self.handle_camera_clarification(text)
+
++            if clarification_resp is not None:
+
++                resp = clarification_resp
+
++                intent = "camera_clarification"
+
++            # If clarification_resp is None, user said something unrelated — fall through to normal intent processing below
+
++
+
++        if intent == "camera_dashboard":
+
++            resp = self.handle_camera_dashboard(query or text)
+
++        elif intent == "camera_exit":
+
++            resp = self.handle_camera_exit()
+
++        elif intent == "weather":
+
++            resp = self.handle_weather()
+
++        elif intent == "news":
+
++            resp = self.handle_news()
+
++        elif intent == "activity":
+
++            resp = self.handle_activity()
+
++        elif intent == "portfolio":
+
++            resp = self.handle_portfolio()
+
++        elif intent == "market_status":
+
++            resp = self.handle_market_status()
+
++        # v10: Knowledge Vault fallback — offline document search
+
++        elif self._vault is not None:
+
++            vault_resp = self._handle_vault_query(text)
+
++            if vault_resp:
+
++                resp = vault_resp
+
++            else:
+
++                ctx = _last_speaker_context
+
++                if ctx and time.time() - ctx.get("timestamp", 0) < 90:
+
++                    t = text.lower().strip()
+
++                    confirmation = {
+
++                        "is that what you're telling me", "is that what you",
+
++                        "is that right", "is that correct", "did you say",
+
++                        "did i hear", "are you saying", "so you're saying",
+
++                    }
+
++                    is_confirm = any(p in t for p in confirmation)
+
++                    last_words = set(w.strip(".,?!;:") for w in ctx["text"].lower().split() if len(w) > 3)
+
++                    user_words = set(w.strip(".,?!;:") for w in t.split() if len(w) > 3)
+
++                    overlap = last_words & user_words
+
++                    has_subject = ctx["subject"].lower() in t
+
++                    if is_confirm or has_subject or len(overlap) >= 2:
+
++                        topic = ctx["topic"]
+
++                        subject = ctx["subject"]
+
++                        if topic == "book":
+
++                            review = _reading_review(subject)
+
++                            if review:
+
++                                parts = review.split(" — ", 1)
+
++                                thought = parts[-1] if len(parts) > 1 else review
+
++                                resp = f"Yeah, {subject}. {thought}"
+
++                            else:
+
++                                resp = f"Yeah, {subject}. I've been thinking about it."
+
++                        elif topic == "hobby":
+
++                            resp = f"Yeah, {subject}. It's been on my mind."
+
+                         else:
+
+-                            resp = f"Yeah, {subject}. I've been thinking about it."
+
+-                    elif topic == "hobby":
+
+-                        resp = f"Yeah, {subject}. It's been on my mind."
+
++                            resp = f"Yeah, {subject}. That's what I was talking about."
+
+                     else:
+
+-                        resp = f"Yeah, {subject}. That's what I was talking about."
+
++                        resp = self.handle_chat(text)
+
+                 else:
+
+                     resp = self.handle_chat(text)
+
+-            else:
+
+-                resp = self.handle_chat(text)
+
+ 
+
+         # v10: Response Ranking & Selection
+
+         if self._ranker is not None:
+
+@@ -9073,12 +9679,13 @@
          return sent_files
 
  
@@ -299,7 +1697,124 @@
 
              return None
 
-@@ -9265,11 +9321,11 @@
+@@ -9190,11 +9797,14 @@
+                 if self._alerts is not None:
+
+                     try:
+
+                         alerts = self._alerts.check_alerts()
+
++                        new_alerts = self._alerts.check_new_alerts()
+
+                         if alerts:
+
+-                            alert_text = self._alerts.format_alerts(alerts)
+
+-                            if alert_text:
+
+-                                print(f"  [Alert] {alert_text}", flush=True)
+
+-                                say(alert_text)
+
++                            print(f"  [Alert] {self._alerts.format_alerts(alerts)}", flush=True)
+
++                        if new_alerts:
+
++                            speech = self._alerts.format_alerts_speech(new_alerts)
+
++                            if speech:
+
++                                say(speech)
+
++                            self._alerts.mark_spoken(new_alerts)
+
+                     except Exception:
+
+                         pass
+
+ 
+
+@@ -9233,6 +9843,22 @@
+                 self._deliver_queued_thoughts()
+
+                 self._rebuild_voice_mirror()
+
+ 
+
++                # v10: Proactive scheduler — deliver queued messages during silence
+
++                if self._scheduler is not None:
+
++                    try:
+
++                        if (self._scheduler.is_message_ready() and
+
++                            self._scheduler.can_deliver_now() and
+
++                            not is_muted() and
+
++                            not _is_speaking and
+
++                            time.time() - _last_response_time >= 8.0):
+
++                            msg = self._scheduler.pop_message()
+
++                            if msg:
+
++                                print(f"  [Scheduler] Delivering: {msg[:60]}...", flush=True)
+
++                                say(msg)
+
++                                self._scheduler.mark_delivered()
+
++                    except Exception:
+
++                        pass
+
++
+
+             except KeyboardInterrupt:
+
+                 print("\n[JARVIS Ghost] Interrupted.", flush=True)
+
+                 break
+
+@@ -9255,6 +9881,17 @@
+ 
+
+                 time.sleep(1)
+
+ 
+
++        # v10: Cleanup proactive systems
+
++        if self._scheduler is not None:
+
++            try:
+
++                self._scheduler.stop()
+
++            except Exception:
+
++                pass
+
++        if self._camera_dashboard is not None:
+
++            try:
+
++                self._camera_dashboard.close()
+
++            except Exception:
+
++                pass
+
+         self.manifold.stop()
+
+         print("[JARVIS Ghost] Offline.", flush=True)
+
+ 
+
+@@ -9265,11 +9902,11 @@
  
 
  if __name__ == "__main__":

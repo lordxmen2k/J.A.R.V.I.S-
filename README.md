@@ -19,7 +19,7 @@ JARVIS is built differently:
 - **Free will** — He decides what to share, what to keep private, and occasionally surprises you with something he was sitting on
 - **Fast and local** — Kokoro TTS (primary) + Edge-TTS fallback + faster-whisper. No internet required for voice. No API keys. No subscription
 - **Remote access** — Talk to JARVIS from anywhere via Telegram. Send text or voice messages, receive text, voice, photos, files, and charts
-- **A chess brain that learns** — JARVIS has his own hand-coded chess engine with alpha-beta search, transposition tables, and a 197K-position opening book built from GM games. He beats Stockfish 16.
+- **A chess brain that learns** — JARVIS has his own hand-coded chess engine (v13) with alpha-beta search, transposition tables, Syzygy endgame tablebases, a 377K-position opening book, and a self-improving mistake database. He plays Stockfish 16 and learns from every loss.
 
 ---
 
@@ -813,39 +813,42 @@ JARVIS has **two chess modes**:
 | "Play chessmate" / "Play chess" | Launches Chessmate vs. Stockfish 16 |
 | "Stop playing" / "Hey Jarvis stop" | Exits Chessmate, returns to normal mode |
 
-**JARVIS's Chess Engine v2 (`jarvis_chessmate_engine_v2.py`)**
+**JARVIS's Chess Engine v13 (`jarvis_chessmate_engine_v13.py`)**
 
-A world-class Python engine built to beat Stockfish every game:
+A hand-coded Python engine that learns from every game. Philosophy: **KISS** — simple, reliable search with strong evaluation.
 
-- **GPU Neural Network Evaluation** — PyTorch CNN trained on 50,000 positions from 24,595 GM games (≥2400 Elo). Runs on NVIDIA 4070 Super CUDA for positional understanding beyond handcrafted rules.
-- **Syzygy Endgame Tablebases** — Perfect play for all positions with 5 or fewer pieces (916 MB, 290 files). No more endgame blunders.
-- **Time-Based Iterative Deepening** — Searches for up to 5 seconds per move, going depth 1 → 2 → 3 → 6+ with aspiration windows for speed.
-- **Weighted Opening Book** — 409K+ positions with `MIN_BOOK_GAMES = 200` threshold and weighted scoring (`win_rate × (1 − 1/√games)`). Prevents niche sidelines like 1.Nc3 from beating main lines on tiny sample size.
-- **Enhanced Hand-Crafted Eval** (neural fallback) — PeSTO-inspired PSTs, pawn structure (isolated/doubled/passed/backward), bishop pair (+30), rook on open file (+20), knight outposts (+15), king safety, mobility.
-- **Alpha-beta + PVS** — Principal Variation Search with null-move pruning, killer moves, history heuristic, late move reduction, check extensions.
-- **Transposition Table** (64MB) — depth-preferred replacement, reuses evaluated positions.
-- **Mistake database** — never repeats a move that previously blundered in the same position.
-- **Adaptive depth** — raises search depth on win streaks, lowers on loss streaks.
-- **Lifetime stats** — tracks wins/losses/draws per color in `chessmate_stats.json`.
+- **Iterative Deepening** — Depth 1→4 with simple full-window alpha-beta. No PVS, no LMR, no aspiration windows. Every move gets the same thorough search.
+- **Dynamic Depth** — Automatically increases depth in endgames (≤10 pieces or promoting pawn) for deeper calculation when it matters most.
+- **Syzygy Endgame Tablebases** — Perfect play for all positions with 5 or fewer pieces (145 files loaded). No more endgame blunders.
+- **Weighted Opening Book** — 377K+ positions with `MIN_BOOK_GAMES = 3` threshold and weighted scoring (`win_rate × (1 − 1/√games)`). Fallback to any move if threshold not met. 17 critical theory injections for Pirc/KID/Modern defenses.
+- **Enhanced Hand-Crafted Eval** — PeSTO-inspired PSTs, pawn structure (doubled -25 per extra pawn, isolated -20, backward -12, pawn islands -10), bishop pair (+30), rook on open/semi-open file (+20/+10), knight burial penalty (corner squares -50), king safety (pawn shield, open files, center penalty), bishop pair loss penalty.
+- **Null-move pruning** — Classic R=2/3 pruning for speed.
+- **Transposition Table** (128MB) — depth-preferred replacement.
+- **Killer moves + History heuristic** — Move ordering improvements.
+- **Quiescence search** — Depth 2, captures + check evasions, delta pruning (150), MVV-LVA ordering. Prevents horizon-effect blunders.
+- **Mistake database** — O(1) dict-indexed lookup. Auto-detects blunders after every game (depth-2 analysis, >250cp threshold). Never repeats the same blunder in the same position.
+- **Lifetime stats** — Clean tracking per color. Auto-restart games are NOT counted (prevents stat inflation).
+- **Time limit option** — `decide_move(fen, time_limit_ms=...)` will cap search time if provided. Default is unlimited (full depth 4).
 
-**Performance vs. Stockfish 16 @ Skill Level 20 (~2790 Elo):**
+**Search Philosophy (KISS):**
 
-| Color | Record | Win Rate |
-|---|---|---|
-| **Black** | 7-1-0 | **87.5%** |
-| **White** | 0-6-0 | 0% *(solid repertoire + neural eval in testing)* |
-| **Overall** | 7-7-0 | **50% wins, 0% draws, 50% losses** |
+Previous versions used PVS, LMR, and aspiration windows for speed. These caused tactical blindness at low depth — JARVIS would miss obvious threats because moves were searched at reduced depth or with unstable windows. The v13 search is slower (~30-50s per move in complex middlegames) but **reliable**. Every move sees the same depth. No shortcuts.
 
-With neural evaluation, Syzygy tablebases, and 5-second time management, the target is **2400–2600+ Elo**. The engine is designed to scale — more GPU power = deeper search = stronger play.
+**Elo Tournament Script:**
 
-**Opening book selection** — The engine uses a **weighted scoring system** that prevents statistical noise from dominating move choice:
-- `MIN_BOOK_GAMES = 200` — moves must appear at least 200 times to be considered
+```bash
+# Run headless matches vs Stockfish to measure true strength
+python _test_elo_tournament.py 10    # 10 games
+python _test_elo_tournament.py 50    # 50 games (overnight)
+python _test_elo_tournament.py 100   # 100 games (full calibration)
+```
+
+The script auto-calibrates Stockfish skill level based on win rate, tracks Elo for both sides, records all blunders to the mistake database, and displays formatted results.
+
+**Opening book selection:**
+- `MIN_BOOK_GAMES = 3` — low threshold with fallback ensures solid moves even in rare positions
 - `score = win_rate × (1 − 1/√games)` — penalizes low-sample moves
-- This means **1.e4** (10,000+ games, ~51% wins) beats **1.Nc3** (50 games, ~64% wins) because the sample size matters.
-
-The book is built from **24,595 real GM games** (≥2400 Elo), so the repertoire is naturally solid:
-- **White**: Ruy Lopez, Italian Game, Scotch, London, Queen's Gambit, English, Reti
-- **Black**: Najdorf Sicilian, King's Indian Defense, Nimzo-Indian
+- Theory injections ensure sound responses to 1.e4 d6, 1.d4 g6, 1.e4 Nf6 (Pirc/Modern/KID structures)
 
 **Building the opening book:**
 
@@ -856,7 +859,7 @@ python hobbies\human_chess\_build_jarvis_brain.py --blunders --min-rating 2400
 # Re-run without inflating counts (idempotent)
 python hobbies\human_chess\_build_jarvis_brain.py --blunders --min-rating 2400 --skip-existing
 
-# Inject solid repertoire on top (optional — real GM data is already solid)
+# Inject solid repertoire on top (optional)
 python hobbies\human_chess\_inject_solid_white_openings.py
 ```
 
@@ -866,27 +869,27 @@ python hobbies\human_chess\_inject_solid_white_openings.py
 # Train on PGN positions using GPU (5-15 minutes on 4070 Super)
 python modules\jarvis_chess_nn.py
 
-# Output: hobbies/human_chess/jarvis_chess_nn.pt (≈2 MB)
 # Copy to chessmate data dir so engine loads it:
 copy hobbies\human_chess\jarvis_chess_nn.pt hobbies\relax_display\chessmate_data\
 ```
 
-**Game persistence** — If Chessmate is interrupted (or JARVIS accidentally exits), the game auto-saves to `localStorage`. Next time you start Chessmate, it resumes from the exact position, move history, and colors.
+*Note: Neural eval is loaded but disabled in search (too slow: ~1,700 evals/sec vs ~50,000 handcrafted). Future work: ONNX export for speed.*
+
+**Game persistence** — Auto-saves to `localStorage`. Next time you start Chessmate, it resumes from the exact position, move history, and colors.
 
 **Files:**
-- `modules/jarvis_chessmate_engine_v2.py` — **(NEW)** World-class engine with neural eval, Syzygy, time management
-- `modules/jarvis_chessmate_engine.py` — *(legacy)* Previous engine version
-- `modules/jarvis_chess_nn.py` — **(NEW)** PyTorch neural network trainer + evaluator
-- `hobbies/human_chess/jarvis_chess_nn.pt` — **(NEW)** Trained neural model (≈2 MB)
-- `syzygy/` — **(NEW)** Syzygy 3-4-5 man tablebases (916 MB, perfect endgames)
-- `hobbies/human_chess/chessmate_openings.json` — Learned opening book (~35 MB, 409K positions)
-- `hobbies/human_chess/chessmate_mistakes.json` — Learned mistake database
-- `hobbies/human_chess/chessmate_stats.json` — Lifetime win/loss/draw stats
-- `hobbies/human_chess/_build_jarvis_brain.py` — PGN ingestion + book builder
-- `hobbies/human_chess/_inject_solid_white_openings.py` — Solid classical opening injector
+- `modules/jarvis_chessmate_engine_v13.py` — **(ACTIVE)** Current engine
+- `modules/jarvis_chessmate_engine_v2.py` — *(legacy)* Previous version
+- `modules/jarvis_chessmate_engine.py` — *(legacy)* Original version
+- `modules/jarvis_chess_nn.py` — PyTorch neural network trainer + evaluator
+- `hobbies/relax_display/chessmate_data/jarvis_chess_nn.pt` — Trained neural model (≈2 MB)
+- `syzygy/` — Syzygy 3-4-5 man tablebases (145 files, perfect endgames)
+- `hobbies/relax_display/chessmate_data/chessmate_openings.json` — Opening book (~35 MB, 377K positions)
+- `hobbies/relax_display/chessmate_data/chessmate_mistakes.json` — Learned mistake database
+- `hobbies/relax_display/chessmate_data/chessmate_stats.json` — Lifetime win/loss/draw stats
+- `hobbies/relax_display/chessmate_data/chessmate_games.jsonl` — Game history log
+- `_test_elo_tournament.py` — **(NEW)** Headless tournament vs Stockfish
 - `hobbies/relax_display/chessmate_wrapper.html` — Web UI with auto-save/resume
-
-**Backups:** All chessmate data, scripts, and PGN manifests are backed up to `backup/chessmate/`. The original 18 MB opening book is preserved there alongside the rebuild scripts.
 
 During Human Chess or Chessmate, JARVIS enters **quiet mode** — he only responds to explicit exit commands ("Hey Jarvis stop", "exit relax", etc.) and otherwise stays silent so you can concentrate. Saying "Jarvis" in a sentence no longer accidentally exits the game.
 
