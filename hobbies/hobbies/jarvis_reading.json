@@ -15,12 +15,12 @@
     "philosophy": 0.56,
     "psychology": 0.6000000000000001,
     "history": 0.6000000000000001,
-    "technology": 0.56,
+    "technology": 0.5800000000000001,
     "artificial intelligence": 0.6000000000000001,
-    "space exploration": 0.5,
+    "space exploration": 0.52,
     "consciousness": 0.6200000000000001,
     "mythology": 0.56,
-    "economics": 0.52,
+    "economics": 0.54,
     "biographies": 0.56,
     "mystery": 0.7600000000000002,
     "poetry": 0.54,
@@ -31,13 +31,13 @@
     "anthropology": 0.6000000000000001,
     "linguistics": 0.6200000000000001,
     "music theory": 0.5800000000000001,
-    "architecture": 0.6400000000000001,
+    "architecture": 0.6600000000000001,
     "game theory": 0.56,
     "cryptography": 0.6000000000000001,
-    "robotics": 0.56,
+    "robotics": 0.5800000000000001,
     "quantum mechanics": 0.6599999999999999,
     "cybernetics": 0.54,
-    "cognitive science": 0.52
+    "cognitive science": 0.54
   },
   "discovery_cooldown": 0.0
 }

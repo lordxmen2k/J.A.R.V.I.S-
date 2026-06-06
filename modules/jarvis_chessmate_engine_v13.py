@@ -490,7 +490,7 @@ class ChessmateEngine:
         if board.is_game_over():
             return self._evaluate(board)
         if depth <= 0:
-            return self._quiescence(board, alpha, beta, 2)
+            return self._quiescence(board, alpha, beta, 4)
 
         # Syzygy probe in search (<= 5 pieces)
         if len(board.piece_map()) <= 5 and self._syzygy:
@@ -564,6 +564,44 @@ class ChessmateEngine:
             self._adjust_mate_score_for_store(alpha, ply), flag, best_move)
         return alpha
 
+
+    # ── SEE (Static Exchange Evaluation) ────────────────────────────
+
+    def _see(self, board, square):
+        """Compute SEE value for capturing on `square`. Returns net gain/loss."""
+        # Find the least valuable attacker
+        attackers = board.attackers(board.turn, square)
+        if not attackers:
+            return 0
+        # Pick least valuable attacker
+        best_attacker_sq = min(attackers,
+            key=lambda sq: PIECE_VALUES.get(board.piece_at(sq).piece_type, 9999))
+        attacker = board.piece_at(best_attacker_sq)
+        victim = board.piece_at(square)
+        if not attacker:
+            return 0
+        # Make capture
+        move = chess.Move(best_attacker_sq, square)
+        if not board.is_legal(move):
+            return 0
+        board.push(move)
+        value = PIECE_VALUES.get(victim.piece_type if victim else chess.PAWN, 100)
+        value -= self._see(board, square)
+        board.pop()
+        return max(0, value)
+
+    def _see_score(self, board, move):
+        """Quick SEE score for move ordering."""
+        if not board.is_capture(move):
+            return 0
+        victim = board.piece_at(move.to_square)
+        attacker = board.piece_at(move.from_square)
+        if not victim or not attacker:
+            return 0
+        # Quick estimate: MVV-LVA minus rough SEE
+        return (PIECE_VALUES.get(victim.piece_type, 0) * 10
+                - PIECE_VALUES.get(attacker.piece_type, 0))
+
     def _score_move(self, move, board, tt_move, ply):
         if move == tt_move:
             return 10_000_000
@@ -590,6 +628,7 @@ class ChessmateEngine:
     # ── Quiescence ──────────────────────────────────────────────────
 
     def _quiescence(self, board, alpha, beta, depth):
+        self.nodes_searched += 1
         stand_pat = self._evaluate(board)
         if stand_pat >= beta:
             return beta
@@ -598,14 +637,18 @@ class ChessmateEngine:
         if depth <= 0:
             return stand_pat
 
-        captures = [m for m in board.legal_moves if board.is_capture(m)]
-        captures.sort(key=lambda m: self._score_move(m, board, None, 0), reverse=True)
+        # Search captures AND check evasions
+        moves = []
+        for m in board.legal_moves:
+            if board.is_capture(m) or board.gives_check(m):
+                moves.append(m)
+        moves.sort(key=lambda m: self._score_move(m, board, None, 0), reverse=True)
 
-        for move in captures:
-            # Delta pruning: if stand_pat + max_gain < alpha, skip
+        for move in moves:
+            # Delta pruning: tighter margin (150 instead of 200)
             victim = board.piece_at(move.to_square)
             max_gain = PIECE_VALUES.get(victim.piece_type, 0) if victim else 0
-            if stand_pat + max_gain + 200 < alpha:
+            if stand_pat + max_gain + 150 < alpha:
                 continue
 
             board.push(move)
@@ -965,30 +1008,8 @@ class ChessmateEngine:
             pass
 
     def _adjust_depth(self, jarvis_color):
-        log_file = self.data_dir / "chessmate_games.jsonl"
-        if not log_file.exists():
-            return
-        try:
-            lines = log_file.read_text(encoding="utf-8").strip().split("\n")
-            recent = [json.loads(line) for line in lines[-5:] if line.strip()]
-            wins = sum(1 for g in recent if g.get("result") in ("1-0", "0-1") and
-                       ((jarvis_color == "white" and g.get("result") == "1-0") or
-                        (jarvis_color == "black" and g.get("result") == "0-1")))
-            losses = sum(1 for g in recent if g.get("result") in ("1-0", "0-1") and
-                        ((jarvis_color == "white" and g.get("result") == "0-1") or
-                         (jarvis_color == "black" and g.get("result") == "1-0")))
-
-            old_depth = self.search_depth
-            if wins >= 3 and self.search_depth < 6:
-                self.search_depth += 1
-            elif losses >= 2 and self.search_depth > 2:
-                self.search_depth -= 1
-
-            if self.search_depth != old_depth:
-                self.config["search_depth"] = self.search_depth
-                self._save_json("chessmate_config.json", self.config)
-        except Exception:
-            pass
+        # Depth fixed for consistency - adaptive adjustment disabled
+        pass
 
     def _detect_blunders(self, move_history, jarvis_color):
         if chess is None or not move_history:
