@@ -10054,7 +10054,10 @@ root.mainloop()
 
                 # v12: Relax Mode — intercept exit commands before normal processing
                 if self._relax_mode:
-                    t_lower = text.lower().strip()
+                    # Normalize: lowercase, strip leading/trailing punctuation so
+                    # "Hey, Jarvis!" matches "hey jarvis"
+                    import re
+                    t_norm = re.sub(r"[^\w\s]", "", text.lower().strip())
                     # STRICT exit commands only — saying "jarvis" in a sentence
                     # during chessmate must NOT exit. Only explicit commands.
                     exit_commands = [
@@ -10065,7 +10068,7 @@ root.mainloop()
                         "exit relax", "end relax", "return to work",
                         "i need you",
                     ]
-                    if any(p in t_lower for p in exit_commands):
+                    if any(p in t_norm for p in exit_commands):
                         resp = self._handle_relax_exit()
                         say(resp)
                         _add_turn(text, resp)

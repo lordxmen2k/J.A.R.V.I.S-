@@ -494,14 +494,14 @@ class RelaxModeEngine:
         self._stop_event.wait(6.0)
 
         poll_interval = 0.5
+        DECISION_COOLDOWN = 4.0   # seconds: must exceed round-trip (write→runner→browser→state→read)
+        DECISION_STALE_TIMEOUT = 8.0  # clear last_decided_move if stuck this long
         last_fen = ""
         last_spoke_fen = ""       # FEN-based dedup prevents duplicate speech
         game_over_handled = False
         moves_made = 0
         last_decide_time = time.time() - DECISION_COOLDOWN - 1  # ready to move immediately
         last_decided_move = ""    # the SAN we last sent
-        DECISION_COOLDOWN = 4.0   # seconds: must exceed round-trip (write→runner→browser→state→read)
-        DECISION_STALE_TIMEOUT = 8.0  # clear last_decided_move if stuck this long
 
         # Watchdog: if state file is stale for 30s, kill and restart runner
         last_state_mtime = 0.0
@@ -559,6 +559,13 @@ class RelaxModeEngine:
                     state = _read_state_safe(state_file)
                     if state:
                         self._update_json("chessmate", state)
+
+                    # User closed browser window — runner wrote sentinel
+                    if state.get("_browser_closed"):
+                        print("  [Relax] Browser window closed by user.", flush=True)
+                        self._speak_safe("You closed the chess window. I'm back.")
+                        self._stop_event.set()
+                        break
 
                     fen = state.get("fen", "")
                     turn = state.get("turn", "w")

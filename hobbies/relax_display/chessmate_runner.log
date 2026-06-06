@@ -1,127 +1,60 @@
-  [Chessmate Runner] Starting — port=51256, root=G:\Python Projects\J.A.R.V.I.S
-  [Chessmate Runner] Command received: Nc3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: e3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=e5 fen=rnbqkbnr/ppp2ppp/8/3pp3/8/2N1P...
-  [Chessmate Runner] Command received: d4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qh5
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bd2
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=b last=fxe4 fen=rnbqkb1r/pp3ppp/5n2/2pp4/3PP3/...
-  [Chessmate Runner] Command received: fxe4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Nge2
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=b last=Nge2 fen=r1bqkb1r/pp3ppp/2n2n2/1Bp5/3Pp...
-  [Chessmate Runner] Command received: Nge2
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: O-O
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=O-O fen=r1bq1rk1/pp2bppp/2n2n2/1Bp5/3P...
-  [Chessmate Runner] Command received: Bxc6
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Be1
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qd2
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=b last=Qd2 fen=r1bq1rk1/p3bppp/2p5/2p5/3Pp1n1...
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: exd4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Rf4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=e3 fen=r1bq1rk1/p4ppp/2p5/6b1/3P1Rn1/...
-  [Chessmate Runner] Command received: Qd1
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Nxf4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Re8 fen=r1bqr1k1/p4ppp/2p5/8/3P1Nn1/2N...
-  [Chessmate Runner] Command received: Qd3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qc4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Rb8 fen=1rbqr1k1/p4ppp/2p5/8/2QP1N2/2N...
-  [Chessmate Runner] Command received: Na4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Nd3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Be6 fen=1r2r1k1/p4ppp/2p1b3/6q1/N1QP4/...
-  [Chessmate Runner] Command received: Qc3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Nf4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Kh1
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Qxf4 fen=1r2r1k1/p4ppp/2p5/3b4/N2P1q2/2...
-  [Chessmate Runner] Command received: Qd3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qe2
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Qxe2 fen=1r2r1k1/p4ppp/2p5/3b4/N2P4/4p2...
-  [Chessmate Runner] Command received: Nb6
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: restart
+  [Chessmate Runner] Starting — port=63552, root=G:\Python Projects\J.A.R.V.I.S
+  [Chessmate Runner] Alive — turn=w last= fen=rnbqkbnr/pppppppp/8/8/8/8/PPPP...
   [Chessmate Runner] Tick error (1/5): Page.evaluate: Target page, context or browser has been closed
   [Chessmate Runner] Tick error (2/5): Page.evaluate: Target page, context or browser has been closed
   [Chessmate Runner] Tick error (3/5): Page.evaluate: Target page, context or browser has been closed
   [Chessmate Runner] Tick error (4/5): Page.evaluate: Target page, context or browser has been closed
   [Chessmate Runner] Tick error (5/5): Page.evaluate: Target page, context or browser has been closed
   [Chessmate Runner] Page appears dead — relaunching browser...
-  [Chessmate Runner] Interrupted — shutting down.
-  [Chessmate Runner] Cleanup started.
-  [Chessmate Runner] Cleanup complete.
+Hook injection failed: Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Restore failed: Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Browser relaunched and game restored.
+  [Chessmate Runner] Tick error (1/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Tick error (2/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Tick error (3/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Tick error (4/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Tick error (5/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Page appears dead — relaunching browser...
+  [Chessmate Runner] Game restored from state.
+  [Chessmate Runner] Browser relaunched and game restored.
+  [Chessmate Runner] Alive — turn=w last= fen=rnbqkbnr/pppppppp/8/8/8/8/PPPP...
+  [Chessmate Runner] Tick error (1/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Tick error (2/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Tick error (3/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Tick error (4/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Tick error (5/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Page appears dead — relaunching browser...
+  [Chessmate Runner] Relaunch failed: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:63552/relax_display/chessmate_wrapper.html
+Call log:
+  - navigating to "http://127.0.0.1:63552/relax_display/chessmate_wrapper.html", waiting until "load"
+
+  [Chessmate Runner] Tick error (6/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Page appears dead — relaunching browser...
+  [Chessmate Runner] Relaunch failed: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:63552/relax_display/chessmate_wrapper.html
+Call log:
+  - navigating to "http://127.0.0.1:63552/relax_display/chessmate_wrapper.html", waiting until "load"
+
+  [Chessmate Runner] Tick error (7/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Page appears dead — relaunching browser...
+  [Chessmate Runner] Relaunch failed: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:63552/relax_display/chessmate_wrapper.html
+Call log:
+  - navigating to "http://127.0.0.1:63552/relax_display/chessmate_wrapper.html", waiting until "load"
+
+  [Chessmate Runner] Tick error (8/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Page appears dead — relaunching browser...
+  [Chessmate Runner] Relaunch failed: Page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+  - navigating to "http://127.0.0.1:63552/relax_display/chessmate_wrapper.html", waiting until "load"
+
+  [Chessmate Runner] Tick error (9/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Page appears dead — relaunching browser...
+  [Chessmate Runner] Relaunch failed: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:63552/relax_display/chessmate_wrapper.html
+Call log:
+  - navigating to "http://127.0.0.1:63552/relax_display/chessmate_wrapper.html", waiting until "load"
+
+  [Chessmate Runner] Tick error (10/5): Page.evaluate: Target page, context or browser has been closed
+  [Chessmate Runner] Page appears dead — relaunching browser...
+  [Chessmate Runner] Relaunch failed: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:63552/relax_display/chessmate_wrapper.html
+Call log:
+  - navigating to "http://127.0.0.1:63552/relax_display/chessmate_wrapper.html", waiting until "load"
+

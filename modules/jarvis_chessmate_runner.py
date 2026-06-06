@@ -202,22 +202,14 @@ def main():
                 )
 
             if not tick_ok and consecutive_failures >= MAX_FAILURES:
-                print("  [Chessmate Runner] Page appears dead — relaunching browser...", flush=True)
+                # Page is dead — user likely closed the window. Write sentinel
+                # so relax_mode.py knows to exit gracefully.
+                print("  [Chessmate Runner] Page appears dead — user likely closed window. Exiting.", flush=True)
                 try:
-                    context.close()
-                    browser.close()
-                except Exception as close_err:
-                    print(f"  [Chessmate Runner] Close error: {close_err}", flush=True)
-                try:
-                    browser, context, page = _launch_page(pw, url)
-                    _restore_game(page, state_file)
-                    consecutive_failures = 0
-                    tick_count = 0
-                    last_status_print = time.time()
-                    print("  [Chessmate Runner] Browser relaunched and game restored.", flush=True)
-                except Exception as relaunch_err:
-                    print(f"  [Chessmate Runner] Relaunch failed: {relaunch_err}", flush=True)
-                    time.sleep(2.0)
+                    _write_state_safe(state_file, {"_browser_closed": True, "_runner_alive": time.time()})
+                except Exception:
+                    pass
+                break
 
             # Process commands even if tick failed (may be recoverable)
             if next_file.exists():

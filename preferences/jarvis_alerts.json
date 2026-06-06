@@ -19,84 +19,6 @@
         "change_pct": -6.03,
         "threshold_pct": 5.0
       },
-      "timestamp": "2026-06-02T17:18:22.862163"
-    },
-    {
-      "ticker": "MSTR",
-      "alert_type": "price_drop",
-      "headline": "MSTR dropped 9.15% (threshold 5.0%)",
-      "severity": "warning",
-      "details": {
-        "price": 136.0800018310547,
-        "prev_close": 149.77999877929688,
-        "change_pct": -9.15,
-        "threshold_pct": 5.0
-      },
-      "timestamp": "2026-06-02T17:18:22.881164"
-    },
-    {
-      "ticker": "IBIT",
-      "alert_type": "price_drop",
-      "headline": "IBIT dropped 6.03% (threshold 5.0%)",
-      "severity": "warning",
-      "details": {
-        "price": 38.04999923706055,
-        "prev_close": 40.4900016784668,
-        "change_pct": -6.03,
-        "threshold_pct": 5.0
-      },
-      "timestamp": "2026-06-02T17:32:37.432064"
-    },
-    {
-      "ticker": "MSTR",
-      "alert_type": "price_drop",
-      "headline": "MSTR dropped 9.15% (threshold 5.0%)",
-      "severity": "warning",
-      "details": {
-        "price": 136.0800018310547,
-        "prev_close": 149.77999877929688,
-        "change_pct": -9.15,
-        "threshold_pct": 5.0
-      },
-      "timestamp": "2026-06-02T17:32:37.507097"
-    },
-    {
-      "ticker": "IBIT",
-      "alert_type": "price_drop",
-      "headline": "IBIT dropped 6.03% (threshold 5.0%)",
-      "severity": "warning",
-      "details": {
-        "price": 38.04999923706055,
-        "prev_close": 40.4900016784668,
-        "change_pct": -6.03,
-        "threshold_pct": 5.0
-      },
-      "timestamp": "2026-06-02T17:32:37.659116"
-    },
-    {
-      "ticker": "MSTR",
-      "alert_type": "price_drop",
-      "headline": "MSTR dropped 9.15% (threshold 5.0%)",
-      "severity": "warning",
-      "details": {
-        "price": 136.0800018310547,
-        "prev_close": 149.77999877929688,
-        "change_pct": -9.15,
-        "threshold_pct": 5.0
-      },
-      "timestamp": "2026-06-02T17:32:37.681114"
-    },
-    {
-      "ticker": "IBIT",
-      "alert_type": "price_drop",
-      "headline": "IBIT dropped 6.03% (threshold 5.0%)",
-      "severity": "warning",
-      "details": {
-        "price": 38.04999923706055,
-        "prev_close": 40.4900016784668,
-        "change_pct": -6.03,
-        "threshold_pct": 5.0
-      },
       "timestamp": "2026-06-02T17:37:00.482294"
     },
     {
@@ -6507,6 +6429,84 @@
         "threshold_pct": 5.0
       },
       "timestamp": "2026-06-06T11:10:37.888383"
+    },
+    {
+      "ticker": "IBIT",
+      "alert_type": "price_drop",
+      "headline": "IBIT dropped 5.22% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 34.13999938964844,
+        "prev_close": 36.02000045776367,
+        "change_pct": -5.22,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-06T11:29:18.841504"
+    },
+    {
+      "ticker": "MSTR",
+      "alert_type": "price_drop",
+      "headline": "MSTR dropped 6.90% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 120.44000244140625,
+        "prev_close": 129.3699951171875,
+        "change_pct": -6.9,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-06T11:29:18.912229"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 7.15% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 152.39999389648438,
+        "prev_close": 164.1300048828125,
+        "change_pct": -7.15,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-06T11:29:18.993395"
+    },
+    {
+      "ticker": "IBIT",
+      "alert_type": "price_drop",
+      "headline": "IBIT dropped 5.22% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 34.13999938964844,
+        "prev_close": 36.02000045776367,
+        "change_pct": -5.22,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-06T11:29:19.062302"
+    },
+    {
+      "ticker": "MSTR",
+      "alert_type": "price_drop",
+      "headline": "MSTR dropped 6.90% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 120.44000244140625,
+        "prev_close": 129.3699951171875,
+        "change_pct": -6.9,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-06T11:29:19.079715"
+    },
+    {
+      "ticker": "COIN",
+      "alert_type": "price_drop",
+      "headline": "COIN dropped 7.15% (threshold 5.0%)",
+      "severity": "warning",
+      "details": {
+        "price": 152.39999389648438,
+        "prev_close": 164.1300048828125,
+        "change_pct": -7.15,
+        "threshold_pct": 5.0
+      },
+      "timestamp": "2026-06-06T11:29:19.092229"
     }
   ]
 }

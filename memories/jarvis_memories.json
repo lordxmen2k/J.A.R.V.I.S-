@@ -16,34 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780659384.910975,
-      "dt": "2026-06-05 07:36:24",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Ne5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659396.8834858,
-      "dt": "2026-06-05 07:36:36",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qxd5. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659402.3016183,
-      "dt": "2026-06-05 07:36:42",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Nc3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659415.6111348,
-      "dt": "2026-06-05 07:36:55",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qe6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780659420.8410492,
       "dt": "2026-06-05 07:37:00",
       "user": "Hey jarvis, play chessmate!",
@@ -14013,6 +13985,34 @@
       "dt": "2026-06-06 11:17:08",
       "user": "Hey jarvis, play chessmate.",
       "jarvis": "Nc3. I recognize this position from a previous game.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780759770.019579,
+      "dt": "2026-06-06 11:29:30",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Heads up, IBIT is down 5.2 percent today. Heads up, MSTR is down 6.9 percent today. Heads up, COIN is down 7.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780759773.3359046,
+      "dt": "2026-06-06 11:29:33",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Welcome back, Gerald. I mean.",
+      "intent": ""
+    },
+    {
+      "ts": 1780759786.1017935,
+      "dt": "2026-06-06 11:29:46",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Good morning, sir. It is Saturday, June 06, 11:29 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Markets are currently closed, like. You have no pending reminders!",
+      "intent": ""
+    },
+    {
+      "ts": 1780759790.9867954,
+      "dt": "2026-06-06 11:29:50",
+      "user": "Hey jarvis, play chessmate.",
+      "jarvis": "Starting Chessmate. I'm going to learn from every move.",
       "intent": "relax_mode_enter"
     }
   ],
