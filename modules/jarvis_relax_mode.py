@@ -480,7 +480,7 @@ class RelaxModeEngine:
         # Import engine lazily
         engine = None
         try:
-            from modules.jarvis_chessmate_engine_v2 import ChessmateEngine
+            from modules.jarvis_chessmate_engine_v13 import ChessmateEngine
             engine = ChessmateEngine(self.root / "hobbies" / "relax_display" / "chessmate_data", search_depth=6)
             print("  [Relax] Chessmate engine loaded.", flush=True)
         except Exception as e:

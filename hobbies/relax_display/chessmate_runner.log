@@ -1,182 +1,46 @@
-  [Chessmate Runner] Starting — port=55918, root=G:\Python Projects\J.A.R.V.I.S
+  [Chessmate Runner] Starting — port=60609, root=G:\Python Projects\J.A.R.V.I.S
+  [Chessmate Runner] Command received: c4
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: e5
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Nc6
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=b last=Bb5 fen=r1bqkbnr/pppp1ppp/2n5/1B2p3/4P...
-  [Chessmate Runner] Command received: a6
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: dxc6
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Nf6
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=b last=Nxe5 fen=r1bqkb1r/1pp2ppp/p1p2n2/4N3/4P...
-  [Chessmate Runner] Command received: Qd4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qb4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qa5
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=b last=e5 fen=r1b1kb1r/1pp2ppp/p1p2n2/q3P3/8...
-  [Chessmate Runner] Command received: Nd5
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Nb6
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Bf5 fen=r3kb1r/1pp2ppp/pnp5/q3Pb2/2P5/...
-  [Chessmate Runner] Command received: Bg4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bb4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bf8
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Be7 fen=r3k2r/1pp1bppp/p1p5/q3Pb2/2PP4...
-  [Chessmate Runner] Command received: Be7
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bg4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bg4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=O-O fen=3r1rk1/1pp1bppp/p1p5/q3Pb2/2PP...
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bb4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bg4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=b last=h3 fen=3r1rk1/1pp2ppp/p1p5/q3P3/PbPPN...
-  [Chessmate Runner] Command received: Bf5
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Be6
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Rfe8
-  [Chessmate Runner] Alive — turn=w last=Rfe8 fen=3rr1k1/1pp2ppp/p1p1b3/q3P1N1/P...
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bf8
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: restart
-  [Chessmate Runner] Alive — turn=w last= fen=rnbqkbnr/pppppppp/8/8/8/8/PPPP...
   [Chessmate Runner] Command received: Nc3
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: e3
+  [Chessmate Runner] Alive — turn=b last=e3 fen=r1bqkbnr/pppp1ppp/2n5/4p3/2P5/...
+  [Chessmate Runner] Command received: Nb5
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=e5 fen=rnbqkbnr/ppp2ppp/8/3pp3/8/2N1P...
-  [Chessmate Runner] Command received: d4
+  [Chessmate Runner] Command received: Nd5
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qh5
+  [Chessmate Runner] Alive — turn=w last=b6 fen=r1bqkb1r/p1pp1ppp/1pn2n2/3Np3/...
+  [Chessmate Runner] Command received: Nxc7+
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qg5
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=b last=Qg5 fen=rnbqkb1r/ppp2ppp/5n2/3p2Q1/3Pp...
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Bb5
+  [Chessmate Runner] Command received: Qg4
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Nb4 fen=r1bqkb1r/ppp2ppp/5n2/3p2Q1/1n1...
-  [Chessmate Runner] Command received: Bb5+
+  [Chessmate Runner] Alive — turn=w last=Bb7 fen=r3kb1r/pbqp1ppp/1pn2n2/4p3/2P5...
+  [Chessmate Runner] Command received: Qc2
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Ba4
+  [Chessmate Runner] Alive — turn=w last=e4 fen=r3kb1r/pbqp1ppp/1pn2n2/8/2P1p3...
+  [Chessmate Runner] Command received: Qxe4+
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Be7 fen=r1bqk2r/pp2bppp/2p2n2/3p2Q1/Bn...
-  [Chessmate Runner] Command received: a3
+  [Chessmate Runner] Command received: Nh3
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: axb4
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Ng4 fen=r1bq1rk1/pp2bppp/2p5/3p2Q1/BP1...
-  [Chessmate Runner] Command received: Qh5
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Qh3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Nf2 fen=r1bq1rk1/pp2bp1p/2p3p1/3p4/BP1...
-  [Chessmate Runner] Command received: Kxf2
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Nxh3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Ke2
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=exf3+ fen=r2q1rk1/pp3p1p/2p3p1/3p4/Bb1P4...
-  [Chessmate Runner] Command received: Kf1
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: gxf3
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Ba5 fen=r2q1rk1/pp3p1p/2p3p1/b2p4/B2P4...
-  [Chessmate Runner] Command received: Bb3
+  [Chessmate Runner] Alive — turn=w last=Nc5 fen=r3kb1r/pbqp1ppp/1pn5/2n5/2P5/P...
+  [Chessmate Runner] Command received: d3
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
@@ -184,38 +48,28 @@
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Ng2
+  [Chessmate Runner] Alive — turn=w last=Nb3 fen=r3kb1r/pbqp1ppp/1p6/4n3/2P2N2/...
+  [Chessmate Runner] Command received: c5
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Qh3 fen=r4rk1/ppb2p1p/2p3p1/3p4/3P4/1B...
-  [Chessmate Runner] Command received: f4
+  [Chessmate Runner] Command received: Rg1
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Kg1
+  [Chessmate Runner] Alive — turn=w last=Qa5+ fen=r3kb1r/pb1p1ppp/1p6/q3n3/5N2/P...
+  [Chessmate Runner] Command received: Kd1
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Qd1+ fen=r4rk1/ppb2p1p/2p3p1/3p4/3P1P2/...
-  [Chessmate Runner] Command received: Ne1
+  [Chessmate Runner] Alive — turn=w last=Rc8 fen=2r1kb1r/pb1p1ppp/1p6/q3n3/5N2/...
+  [Chessmate Runner] Command received: Ke2
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Kg2
+  [Chessmate Runner] Command received: Rxc1
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Kg1
   [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Alive — turn=w last=Qe1+ fen=r4rk1/ppb2p1p/2p3p1/3p4/3P1P2/...
-  [Chessmate Runner] Command received: Kg2
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: Kg1
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
-  [Chessmate Runner] Command received: stockfish
+  [Chessmate Runner] Alive — turn=w last=Qd2# fen=4kb1r/pb1p1ppp/1p6/4n3/5N2/Pn1...

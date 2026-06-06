@@ -159,6 +159,36 @@ class ChessmateEngine:
         self._tt = TranspositionTable()
         self.killers = [[None, None] for _ in range(64)]
         self.history = [[[0]*64 for _ in range(64)] for _ in range(2)]
+        # Neural evaluation
+        self._neural = None
+        try:
+            import sys
+            sys.path.insert(0, str(Path(__file__).parent))
+            from jarvis_chess_nn import NeuralEvaluator
+            # Try multiple paths for the model
+            model_paths = [
+                self.data_dir / "jarvis_chess_nn.pt",
+                Path("hobbies/human_chess/jarvis_chess_nn.pt"),
+                Path(__file__).parent.parent / "hobbies" / "human_chess" / "jarvis_chess_nn.pt",
+            ]
+            for mp in model_paths:
+                if mp.exists():
+                    self._neural = NeuralEvaluator(mp, device="cuda" if self._has_cuda() else "cpu")
+                    print(f"  [ChessmateEngine] Neural eval loaded from {mp}", flush=True)
+                    break
+            if self._neural is None:
+                print("  [ChessmateEngine] Neural model not found.", flush=True)
+        except Exception as e:
+            print(f"  [ChessmateEngine] Neural eval disabled: {e}", flush=True)
+        # Syzygy tablebases
+        self._syzygy = None
+        try:
+            syzygy_path = Path(__file__).parent.parent / "syzygy"
+            if syzygy_path.exists():
+                self._syzygy = chess.syzygy.open_tablebase(str(syzygy_path))
+                print(f"  [ChessmateEngine] Syzygy tablebases loaded ({len(list(syzygy_path.glob('*.rtbw')))} files)", flush=True)
+        except Exception as e:
+            print(f"  [ChessmateEngine] Syzygy disabled: {e}", flush=True)
         self._migrate_jsonl()
 
     def _load_json(self, name: str, default):
@@ -197,8 +227,38 @@ class ChessmateEngine:
         p = self.data_dir / name
         p.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    def decide_move(self, fen: str) -> tuple[str, str]:
-        """Returns (san_move, thought_text)."""
+    def _has_cuda(self) -> bool:
+        try:
+            import torch
+            return torch.cuda.is_available()
+        except Exception:
+            return False
+
+    def _syzygy_eval(self, board: chess.Board) -> tuple[bool, float]:
+        """Probe Syzygy tablebases. Returns (found, score)."""
+        if self._syzygy is None or chess is None:
+            return False, 0.0
+        try:
+            # Only probe when <= 5 pieces (Syzygy 3-4-5 man)
+            piece_count = len(board.piece_map())
+            if piece_count > 5:
+                return False, 0.0
+            dtz = self._syzygy.probe_dtz(board)
+            wdl = self._syzygy.probe_wdl(board)
+            if wdl is not None:
+                # WDL: 2=win, 1=curious win, 0=draw, -1=curious loss, -2=loss
+                if wdl > 0:
+                    return True, 20000 - abs(dtz) * 10  # Winning, closer = better
+                elif wdl < 0:
+                    return True, -20000 + abs(dtz) * 10  # Losing, closer = worse
+                else:
+                    return True, 0.0  # Draw
+        except Exception:
+            pass
+        return False, 0.0
+
+    def decide_move(self, fen: str, time_limit_ms: int = 5000) -> tuple[str, str]:
+        """Returns (san_move, thought_text). Uses time-based iterative deepening."""
         if chess is None:
             return "e4", "python-chess not available. Defaulting to e4."
 
@@ -217,20 +277,29 @@ class ChessmateEngine:
         # 2. Check mistake database (avoid repeated blunders)
         forbidden = self._check_mistakes(board)
 
-        # 3. Iterative Deepening search
-        max_depth = self._effective_depth(board)
+        # 3. Time-based Iterative Deepening
+        start_time = time.time()
+        time_limit = time_limit_ms / 1000.0
+        soft_limit = time_limit * 0.85  # Stop at 85% to guarantee completion
+        
         best_move = moves[0] if moves else None
         best_score = 0
+        depth = 0
         
-        for depth in range(1, max_depth + 1):
+        while True:
+            depth += 1
             current_best = None
             current_score = -999999
+            
+            # Check time before starting this depth
+            if time.time() - start_time > soft_limit:
+                break
             
             for move in moves:
                 if move.uci() in forbidden:
                     continue
                 board.push(move)
-                score = -self._alpha_beta(board, depth - 1, -999999, 999999, 0, move == best_move)
+                score = -self._alpha_beta(board, depth - 1, -999999, 999999, 0)
                 board.pop()
                 if score > current_score:
                     current_score = score
@@ -239,13 +308,21 @@ class ChessmateEngine:
             if current_best:
                 best_move = current_best
                 best_score = current_score
+            
+            # Stop if we've exceeded soft time limit
+            if time.time() - start_time > soft_limit:
+                break
+            
+            # Cap at reasonable depth
+            if depth >= 8:
+                break
 
         if best_move is None and moves:
             best_move = moves[0]
 
         if best_move:
             self._tt.store(
-                hash(board._transposition_key()), max_depth,
+                hash(board._transposition_key()), depth,
                 self._adjust_mate_score_for_store(best_score, 0),
                 TTEntry.EXACT, best_move
             )
@@ -255,20 +332,27 @@ class ChessmateEngine:
         return san, thought
 
     def _check_opening_book(self, board: chess.Board):
-        """Return a book move if we know this position."""
-        fen_key = " ".join(board.fen().split(" ")[:2])  # position + side to move
+        """Return a book move if we know this position.
+        Uses weighted scoring to prevent niche sidelines from beating main lines.
+        """
+        MIN_BOOK_GAMES = 200
+        fen_key = " ".join(board.fen().split(" ")[:2])
         entry = self.openings.get(fen_key)
         if not entry:
             return None
-        # Pick the move with best win rate
         best_san = None
-        best_rate = -1
+        best_score = -1
         for san, stats in entry.items():
             games = stats.get("games", 0)
             wins = stats.get("wins", 0)
+            if games < MIN_BOOK_GAMES:
+                continue
             rate = wins / games if games > 0 else 0
-            if rate > best_rate:
-                best_rate = rate
+            # Weighted score: win rate penalized by low sample size
+            weight = 1.0 - 1.0 / math.sqrt(games + 1)
+            score = rate * weight
+            if score > best_score:
+                best_score = score
                 best_san = san
         if best_san:
             try:

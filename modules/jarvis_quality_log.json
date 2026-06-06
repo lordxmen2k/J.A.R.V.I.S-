@@ -1694,5 +1694,13 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780761841.6176782
+  },
+  {
+    "query": "Hey jarvis, please play checkmate. play chessmate, sorry.",
+    "response": "Starting Chessmate. I'm going to learn from every move.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "relax_mode_enter",
+    "timestamp": 1780766375.9728189
   }
 ]
