@@ -1,8 +1,14 @@
 {
   "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w": {
     "Nc3": {
-      "games": 1,
+      "games": 2,
       "wins": 0
+    }
+  },
+  "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b": {
+    "e4": {
+      "games": 1,
+      "wins": 1
     }
   }
 }

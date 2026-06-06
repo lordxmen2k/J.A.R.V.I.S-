@@ -16,734 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780659420.8410492,
-      "dt": "2026-06-05 07:37:00",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played e4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659437.8793375,
-      "dt": "2026-06-05 07:37:17",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Nxe4. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659443.8540592,
-      "dt": "2026-06-05 07:37:23",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bc4, man.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659457.4805558,
-      "dt": "2026-06-05 07:37:37",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Nxc3. Taking the Knight. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659463.0821853,
-      "dt": "2026-06-05 07:37:43",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played bxc3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659472.6464407,
-      "dt": "2026-06-05 07:37:52",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qf6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659478.570461,
-      "dt": "2026-06-05 07:37:58",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Qb3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659492.050383,
-      "dt": "2026-06-05 07:38:12",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qb6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659495.700343,
-      "dt": "2026-06-05 07:38:15",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Qb6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659515.5332673,
-      "dt": "2026-06-05 07:38:35",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659520.7590666,
-      "dt": "2026-06-05 07:38:40",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played O-O.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659540.701171,
-      "dt": "2026-06-05 07:39:00",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming. I'm feeling confident about this line, man.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659546.3614867,
-      "dt": "2026-06-05 07:39:06",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Re1, right!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659568.6312814,
-      "dt": "2026-06-05 07:39:28",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "O-O. This improves my position. I'm feeling confident about this line.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659574.406598,
-      "dt": "2026-06-05 07:39:34",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bf4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659591.6201952,
-      "dt": "2026-06-05 07:39:51",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Re8. This improves my position, right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659597.382113,
-      "dt": "2026-06-05 07:39:57",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bg3, i mean.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659616.061297,
-      "dt": "2026-06-05 07:40:16",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Rd8. This improves my position. I'm feeling confident about this line.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659621.9124374,
-      "dt": "2026-06-05 07:40:21",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played h3. I mean.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659639.0099251,
-      "dt": "2026-06-05 07:40:39",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659644.0922887,
-      "dt": "2026-06-05 07:40:44",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Re3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659662.2219965,
-      "dt": "2026-06-05 07:41:02",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659668.1702175,
-      "dt": "2026-06-05 07:41:08",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Rf3. Right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659680.5119534,
-      "dt": "2026-06-05 07:41:20",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qe7. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659685.7810926,
-      "dt": "2026-06-05 07:41:25",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Re1.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659699.652576,
-      "dt": "2026-06-05 07:41:39",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Ra5. This improves my position. I'm feeling confident about this line.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659704.6719394,
-      "dt": "2026-06-05 07:41:44",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Re2.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659716.4613557,
-      "dt": "2026-06-05 07:41:56",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming, man.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659722.2921805,
-      "dt": "2026-06-05 07:42:02",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Rxe5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659735.8292003,
-      "dt": "2026-06-05 07:42:15",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming. I'm feeling confident about this line.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659741.7305048,
-      "dt": "2026-06-05 07:42:21",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bxe5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659754.4112134,
-      "dt": "2026-06-05 07:42:34",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Nc6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659759.5612094,
-      "dt": "2026-06-05 07:42:39",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bf4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659774.8612802,
-      "dt": "2026-06-05 07:42:54",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Be4. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659780.081686,
-      "dt": "2026-06-05 07:43:00",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Rg3!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659792.6398437,
-      "dt": "2026-06-05 07:43:12",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Kh8. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659797.753717,
-      "dt": "2026-06-05 07:43:17",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Re3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659810.4197452,
-      "dt": "2026-06-05 07:43:30",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Na5. This improves my position. Right!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659816.316818,
-      "dt": "2026-06-05 07:43:36",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Rxe4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659826.9724927,
-      "dt": "2026-06-05 07:43:46",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659832.2030861,
-      "dt": "2026-06-05 07:43:52",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bg3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659841.8603337,
-      "dt": "2026-06-05 07:44:01",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qd7. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659847.0038729,
-      "dt": "2026-06-05 07:44:07",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Kh2.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659862.4719877,
-      "dt": "2026-06-05 07:44:22",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qa4. This improves my position. I'm feeling confident about this line.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659867.7203834,
-      "dt": "2026-06-05 07:44:27",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played a4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659879.3892596,
-      "dt": "2026-06-05 07:44:39",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659884.610977,
-      "dt": "2026-06-05 07:44:44",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Rh4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659893.8709247,
-      "dt": "2026-06-05 07:44:53",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Kg8. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659899.5782173,
-      "dt": "2026-06-05 07:44:59",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bf4. Right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659910.3993206,
-      "dt": "2026-06-05 07:45:10",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Ra2. This improves my position. I'm feeling confident about this line, man.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659915.872743,
-      "dt": "2026-06-05 07:45:15",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Rg4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659927.1426656,
-      "dt": "2026-06-05 07:45:27",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659932.5108194,
-      "dt": "2026-06-05 07:45:32",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bc1.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659949.173355,
-      "dt": "2026-06-05 07:45:49",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Rxf2. Taking the Pawn. Free material. I'm feeling confident about this line.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659954.6400645,
-      "dt": "2026-06-05 07:45:54",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played h4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659966.5364735,
-      "dt": "2026-06-05 07:46:06",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659971.7724786,
-      "dt": "2026-06-05 07:46:11",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Rg3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659985.8115768,
-      "dt": "2026-06-05 07:46:25",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming. I mean.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780659991.4685879,
-      "dt": "2026-06-05 07:46:31",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bg5!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660002.5135453,
-      "dt": "2026-06-05 07:46:42",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming. I'm feeling confident about this line.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660008.1592717,
-      "dt": "2026-06-05 07:46:48",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bxf4. Right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660016.5267105,
-      "dt": "2026-06-05 07:46:56",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "exf4. Taking the Bishop. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660022.2243004,
-      "dt": "2026-06-05 07:47:02",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Rg6!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660034.7588592,
-      "dt": "2026-06-05 07:47:14",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qf5. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660039.7459881,
-      "dt": "2026-06-05 07:47:19",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played h5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660049.0676427,
-      "dt": "2026-06-05 07:47:29",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qxh5+. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660054.7652493,
-      "dt": "2026-06-05 07:47:34",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Kg1.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660061.3147671,
-      "dt": "2026-06-05 07:47:41",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qxg6. Taking the Rook. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660066.5651634,
-      "dt": "2026-06-05 07:47:46",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played g3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660071.5690558,
-      "dt": "2026-06-05 07:47:51",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qg4. This improves my position!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660077.9523206,
-      "dt": "2026-06-05 07:47:57",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played d5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660082.175136,
-      "dt": "2026-06-05 07:48:02",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660089.0862324,
-      "dt": "2026-06-05 07:48:09",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played d6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660093.423883,
-      "dt": "2026-06-05 07:48:13",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "I see a clear advantage forming.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660097.3331606,
-      "dt": "2026-06-05 07:48:17",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "J.A.R.V.I.S. wins by checkmate!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660109.0339944,
-      "dt": "2026-06-05 07:48:29",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Chessmate paused. That position needed more thought.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780660669.580076,
-      "dt": "2026-06-05 07:57:49",
-      "user": "That is insane, man. insane.",
-      "jarvis": "That reminds me — I've been meaning to check in. How are you?",
-      "intent": "chat"
-    },
-    {
-      "ts": 1780673821.9668581,
-      "dt": "2026-06-05 11:37:01",
-      "user": "H-r-v-i-s-p-l-a-t-e-s-l-a-t-e",
-      "jarvis": "Heads up, IBIT is down 5.0 percent today. Heads up, MSTR is down 9.5 percent today. Heads up, COIN is down 8.0 percent today.",
-      "intent": ""
-    },
-    {
-      "ts": 1780673824.931043,
-      "dt": "2026-06-05 11:37:04",
-      "user": "H-r-v-i-s-p-l-a-t-e-s-l-a-t-e",
-      "jarvis": "Welcome back, Gerald.",
-      "intent": ""
-    },
-    {
-      "ts": 1780673858.373212,
-      "dt": "2026-06-05 11:37:38",
-      "user": "H-r-v-i-s-p-l-a-t-e-s-l-a-t-e",
-      "jarvis": "Good morning, sir. It is Friday, June 05, 11:37 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Market is open. Here is your watchlist:\n  VTI at 368.39, down 1.34 percent. SCHD at 32.55, down 0.12 percent, i mean. IBIT at 34.22, down 5.01 percent. MSTR at 117.08, down 9.5 percent. COIN at 150.79, down 8.13 percent. You have no pending reminders.",
-      "intent": ""
-    },
-    {
-      "ts": 1780673863.1881127,
-      "dt": "2026-06-05 11:37:43",
-      "user": "H-r-v-i-s-p-l-a-t-e-s-l-a-t-e",
-      "jarvis": "Reading your map. Where's the X?",
-      "intent": "stock_price"
-    },
-    {
-      "ts": 1780673874.8577337,
-      "dt": "2026-06-05 11:37:54",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Starting Chessmate. I'm going to learn from every move.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673881.4456582,
-      "dt": "2026-06-05 11:38:01",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Nf3. I recognize this position from a previous game.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673886.237445,
-      "dt": "2026-06-05 11:38:06",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played d5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673890.646926,
-      "dt": "2026-06-05 11:38:10",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Nc3. This is a known line in my opening book.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673895.9534278,
-      "dt": "2026-06-05 11:38:15",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played e6, i mean.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673900.068974,
-      "dt": "2026-06-05 11:38:20",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "e4. This is a known line in my opening book.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673905.222175,
-      "dt": "2026-06-05 11:38:25",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Nf6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673910.531151,
-      "dt": "2026-06-05 11:38:30",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Bb5+. I recognize this position from a previous game.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673915.8329542,
-      "dt": "2026-06-05 11:38:35",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played exd5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673929.8094947,
-      "dt": "2026-06-05 11:38:49",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Bb5+. Check! Forcing Stockfish to respond.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673935.1713505,
-      "dt": "2026-06-05 11:38:55",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played c6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673948.2998848,
-      "dt": "2026-06-05 11:39:08",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Bd3. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673953.973205,
-      "dt": "2026-06-05 11:39:13",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bd6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673979.8303342,
-      "dt": "2026-06-05 11:39:39",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qe2+. Check! Forcing Stockfish to respond.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780673985.2689784,
-      "dt": "2026-06-05 11:39:45",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Be7.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780674015.2948844,
-      "dt": "2026-06-05 11:40:15",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Nd4. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780674019.5007708,
-      "dt": "2026-06-05 11:40:19",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played O-O.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780674041.4658191,
-      "dt": "2026-06-05 11:40:41",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Qe3. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780674046.6274462,
-      "dt": "2026-06-05 11:40:46",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Bd6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780674070.4676888,
-      "dt": "2026-06-05 11:41:10",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "h3. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780674075.9171927,
-      "dt": "2026-06-05 11:41:15",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Nbd7.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780674102.4637687,
-      "dt": "2026-06-05 11:41:42",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Nd4. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780674108.2067947,
-      "dt": "2026-06-05 11:41:48",
-      "user": "Hey jarvis, play chessmate!",
-      "jarvis": "Stockfish played Re8.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780674122.866721,
       "dt": "2026-06-05 11:42:02",
       "user": "Hey jarvis, play chessmate!",
@@ -14013,6 +13285,734 @@
       "dt": "2026-06-06 11:29:50",
       "user": "Hey jarvis, play chessmate.",
       "jarvis": "Starting Chessmate. I'm going to learn from every move.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761841.5879745,
+      "dt": "2026-06-06 12:04:01",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Heads up, IBIT is down 5.2 percent today. Heads up, MSTR is down 6.9 percent today. Heads up, COIN is down 7.2 percent today.",
+      "intent": ""
+    },
+    {
+      "ts": 1780761844.948842,
+      "dt": "2026-06-06 12:04:04",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761849.1322565,
+      "dt": "2026-06-06 12:04:09",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Starting Chessmate. I'm going to learn from every move.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761852.387545,
+      "dt": "2026-06-06 12:04:12",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played e4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761857.3148277,
+      "dt": "2026-06-06 12:04:17",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "e5. Seizing the center. Classic and strong. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761862.59001,
+      "dt": "2026-06-06 12:04:22",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Nf3, like.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761867.4395926,
+      "dt": "2026-06-06 12:04:27",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "nc6. Getting my knight into the game early.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761872.5040443,
+      "dt": "2026-06-06 12:04:32",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Bb5.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761878.2854304,
+      "dt": "2026-06-06 12:04:38",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "a6. A solid developing move for the piece.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761884.4010618,
+      "dt": "2026-06-06 12:04:44",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Bxc6.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761889.6238427,
+      "dt": "2026-06-06 12:04:49",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "dxc6. Taking the Bishop. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761894.014328,
+      "dt": "2026-06-06 12:04:54",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played O-O.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761899.6278763,
+      "dt": "2026-06-06 12:04:59",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Nf6. Following opening principles with the knight.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761905.6506133,
+      "dt": "2026-06-06 12:05:05",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Nxe5. I mean.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761911.9151652,
+      "dt": "2026-06-06 12:05:11",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Qd4. Seizing the center. Classic and strong.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761917.7514844,
+      "dt": "2026-06-06 12:05:17",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Nf3, you know.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761922.8532734,
+      "dt": "2026-06-06 12:05:22",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Qb4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761928.3443232,
+      "dt": "2026-06-06 12:05:28",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played a3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761933.382834,
+      "dt": "2026-06-06 12:05:33",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Qa5. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761938.3017373,
+      "dt": "2026-06-06 12:05:38",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played e5!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761944.8153145,
+      "dt": "2026-06-06 12:05:44",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "nd5. Seizing the center. Classic and strong.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761949.7623138,
+      "dt": "2026-06-06 12:05:49",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played c4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761955.5690625,
+      "dt": "2026-06-06 12:05:55",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "nb6. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761960.5730968,
+      "dt": "2026-06-06 12:06:00",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played b3!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761967.970168,
+      "dt": "2026-06-06 12:06:07",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "bg4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761972.827818,
+      "dt": "2026-06-06 12:06:12",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played d4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761980.4120574,
+      "dt": "2026-06-06 12:06:20",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Bb4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761985.9616296,
+      "dt": "2026-06-06 12:06:25",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Bb2. Right.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761991.3326285,
+      "dt": "2026-06-06 12:06:31",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "bf8. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780761996.5491018,
+      "dt": "2026-06-06 12:06:36",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played bxc4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762001.7008393,
+      "dt": "2026-06-06 12:06:41",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Be7. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762006.559912,
+      "dt": "2026-06-06 12:06:46",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qe2.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762013.219507,
+      "dt": "2026-06-06 12:06:53",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Bg4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762018.4385295,
+      "dt": "2026-06-06 12:06:58",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Nc3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762025.761001,
+      "dt": "2026-06-06 12:07:05",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Bg4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762030.7502704,
+      "dt": "2026-06-06 12:07:10",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played a4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762037.5576534,
+      "dt": "2026-06-06 12:07:17",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Bb4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762042.4568088,
+      "dt": "2026-06-06 12:07:22",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Ne4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762048.8942206,
+      "dt": "2026-06-06 12:07:28",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Bg4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762053.9634972,
+      "dt": "2026-06-06 12:07:33",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played h3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762059.9259837,
+      "dt": "2026-06-06 12:07:39",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Bf5. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762065.6908014,
+      "dt": "2026-06-06 12:07:45",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Ng3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762071.3691063,
+      "dt": "2026-06-06 12:07:51",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Be6. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762076.5927231,
+      "dt": "2026-06-06 12:07:56",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Ng5.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762086.1977115,
+      "dt": "2026-06-06 12:08:06",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Rfe8. This improves my position. This is a tough position, but I have a plan.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762091.200313,
+      "dt": "2026-06-06 12:08:11",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qe4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762097.3297153,
+      "dt": "2026-06-06 12:08:17",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Bf8. This improves my position!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762102.5998068,
+      "dt": "2026-06-06 12:08:22",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish wins by checkmate!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762118.3539653,
+      "dt": "2026-06-06 12:08:38",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qxh7#.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762123.7770996,
+      "dt": "2026-06-06 12:08:43",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Nc3. I recognize this position from a previous game.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762129.1155133,
+      "dt": "2026-06-06 12:08:49",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played d5, like.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762134.7098422,
+      "dt": "2026-06-06 12:08:54",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "e3. Bringing out my piece to an active square.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762139.7059872,
+      "dt": "2026-06-06 12:08:59",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played e5.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762147.4231033,
+      "dt": "2026-06-06 12:09:07",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "d4. Seizing the center. Classic and strong.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762152.5596464,
+      "dt": "2026-06-06 12:09:12",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played e4, man.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762161.0981178,
+      "dt": "2026-06-06 12:09:21",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Qh5. Following opening principles with the queen.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762166.4540584,
+      "dt": "2026-06-06 12:09:26",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Nf6.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762174.945413,
+      "dt": "2026-06-06 12:09:34",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Qg5. Following opening principles with the queen.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762181.2051296,
+      "dt": "2026-06-06 12:09:41",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Nc6, you know.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762192.3142304,
+      "dt": "2026-06-06 12:09:52",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "bb5. This improves my position, right.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762197.5976593,
+      "dt": "2026-06-06 12:09:57",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Nb4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762207.4724884,
+      "dt": "2026-06-06 12:10:07",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "bb5+. Check! Forcing Stockfish to respond.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762212.3969226,
+      "dt": "2026-06-06 12:10:12",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played c6.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762223.7911882,
+      "dt": "2026-06-06 12:10:23",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Ba4. This improves my position!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762229.763121,
+      "dt": "2026-06-06 12:10:29",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Be7.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762240.410378,
+      "dt": "2026-06-06 12:10:40",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "a3. This improves my position!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762245.5151117,
+      "dt": "2026-06-06 12:10:45",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played O-O.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762256.8039129,
+      "dt": "2026-06-06 12:10:56",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "axb4. Taking the Knight. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762262.6304085,
+      "dt": "2026-06-06 12:11:02",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Ng4!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762270.6248975,
+      "dt": "2026-06-06 12:11:10",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Qh5. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762275.5365443,
+      "dt": "2026-06-06 12:11:15",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played g6.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762283.2799385,
+      "dt": "2026-06-06 12:11:23",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Qh3. This improves my position!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762288.4205425,
+      "dt": "2026-06-06 12:11:28",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Nf2.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762297.5104866,
+      "dt": "2026-06-06 12:11:37",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Kxf2. Taking the Knight. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762302.6993544,
+      "dt": "2026-06-06 12:11:42",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Bxh3!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762310.5000908,
+      "dt": "2026-06-06 12:11:50",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Nxh3. Taking the Bishop. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762316.0965054,
+      "dt": "2026-06-06 12:11:56",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Bxb4. Right.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762323.158149,
+      "dt": "2026-06-06 12:12:03",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Ke2. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762329.0303388,
+      "dt": "2026-06-06 12:12:09",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played exf3+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762336.188686,
+      "dt": "2026-06-06 12:12:16",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Kf1. This improves my position. This is a tough position, but I have a plan.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762342.3297849,
+      "dt": "2026-06-06 12:12:22",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Bxc3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762347.8734396,
+      "dt": "2026-06-06 12:12:27",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "gxf3. Taking the Pawn. Free material.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762353.0094593,
+      "dt": "2026-06-06 12:12:33",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Ba5.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762358.9899528,
+      "dt": "2026-06-06 12:12:38",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Bb3. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762364.1539598,
+      "dt": "2026-06-06 12:12:44",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qh4.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762369.9801278,
+      "dt": "2026-06-06 12:12:49",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Nf4. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762375.0594695,
+      "dt": "2026-06-06 12:12:55",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Bc7!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762383.3410425,
+      "dt": "2026-06-06 12:13:03",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Ng2. This improves my position.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762388.408862,
+      "dt": "2026-06-06 12:13:08",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qh3.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762395.6165884,
+      "dt": "2026-06-06 12:13:15",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "f4. This improves my position. I mean!",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762401.5837796,
+      "dt": "2026-06-06 12:13:21",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qf3+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762408.3537674,
+      "dt": "2026-06-06 12:13:28",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "kg1. This improves my position. This is a tough position, but I have a plan.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762414.2491314,
+      "dt": "2026-06-06 12:13:34",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qd1+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762420.2645133,
+      "dt": "2026-06-06 12:13:40",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Ne1. This improves my position. This is a tough position, but I have a plan.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762426.006341,
+      "dt": "2026-06-06 12:13:46",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qxe1+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762430.4638524,
+      "dt": "2026-06-06 12:13:50",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Kg2. This improves my position. Like.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762436.2008479,
+      "dt": "2026-06-06 12:13:56",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qe2+. Like.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762443.8108244,
+      "dt": "2026-06-06 12:14:03",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish has pressure. Right. I need to defend carefully. This is a tough position, but I have a plan.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762449.2663326,
+      "dt": "2026-06-06 12:14:09",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qe1+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762453.6383736,
+      "dt": "2026-06-06 12:14:13",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish has pressure. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762459.421831,
+      "dt": "2026-06-06 12:14:19",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish played Qe2+.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762463.6136856,
+      "dt": "2026-06-06 12:14:23",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Stockfish has pressure. I need to defend carefully.",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762469.2690573,
+      "dt": "2026-06-06 12:14:29",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Draw — Threefold Repetition",
+      "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780762480.0598738,
+      "dt": "2026-06-06 12:14:40",
+      "user": "Hey jarvis, play chessmate!",
+      "jarvis": "Board saved. What do you need, sir?",
       "intent": "relax_mode_enter"
     }
   ],

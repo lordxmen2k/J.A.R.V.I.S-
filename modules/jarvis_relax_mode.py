@@ -480,10 +480,8 @@ class RelaxModeEngine:
         # Import engine lazily
         engine = None
         try:
-            from modules.jarvis_chessmate_engine import ChessmateEngine
-            # IMPORTANT: use human_chess/ as data dir so stats/book/mistakes
-            # are shared with Human Chess mode and persist across restarts
-            engine = ChessmateEngine(self.root / "hobbies" / "relax_display" / "chessmate_data", search_depth=4)
+            from modules.jarvis_chessmate_engine_v2 import ChessmateEngine
+            engine = ChessmateEngine(self.root / "hobbies" / "relax_display" / "chessmate_data", search_depth=6)
             print("  [Relax] Chessmate engine loaded.", flush=True)
         except Exception as e:
             print(f"  [Relax] Chessmate engine failed to load: {type(e).__name__}: {e}", flush=True)
