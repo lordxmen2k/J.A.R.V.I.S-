@@ -10058,7 +10058,7 @@ root.mainloop()
                     # STRICT exit commands only — saying "jarvis" in a sentence
                     # during chessmate must NOT exit. Only explicit commands.
                     exit_commands = [
-                        "hey jarvis stop", "hey jarvis exit", "hey jarvis quit",
+                        "hey jarvis", "hey jarvis stop", "hey jarvis exit", "hey jarvis quit",
                         "jarvis stop", "jarvis exit", "jarvis quit",
                         "wake up", "back to work", "time to work",
                         "stop relaxing", "stop playing",

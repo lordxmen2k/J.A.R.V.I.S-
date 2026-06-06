@@ -140,7 +140,8 @@ def _game_meets_rating(game: chess.pgn.Game, min_rating: int) -> bool:
 
 def process_pgn_file(pgn_path: Path, openings: dict, mistakes: list,
                      detect_blunders: bool = False,
-                     min_rating: int = 0) -> tuple[int, int, int]:
+                     min_rating: int = 0,
+                     skip_existing: bool = False) -> tuple[int, int, int]:
     """
     Parse a PGN file and update openings + mistakes.
     Returns (games_processed, games_skipped_low_rating, blunders_found).
@@ -176,14 +177,18 @@ def process_pgn_file(pgn_path: Path, openings: dict, mistakes: list,
                 # ── Opening book (first N plies) ─────────────────────────
                 if ply < OPENING_CUTOFF_PLY:
                     san = board.san(move)
-                    if fen_key not in openings:
-                        openings[fen_key] = {}
-                    if san not in openings[fen_key]:
-                        openings[fen_key][san] = {"games": 0, "wins": 0}
-                    openings[fen_key][san]["games"] += 1
-                    won = _result_for_side(result, side)
-                    if won is True:
-                        openings[fen_key][san]["wins"] += 1
+                    if skip_existing and fen_key in openings and san in openings[fen_key]:
+                        # Already recorded — skip to avoid inflating counts on re-runs
+                        pass
+                    else:
+                        if fen_key not in openings:
+                            openings[fen_key] = {}
+                        if san not in openings[fen_key]:
+                            openings[fen_key][san] = {"games": 0, "wins": 0}
+                        openings[fen_key][san]["games"] += 1
+                        won = _result_for_side(result, side)
+                        if won is True:
+                            openings[fen_key][san]["wins"] += 1
 
                 # ── Blunder detection (expensive, optional) ─────────────
                 if detect_blunders and ply >= OPENING_CUTOFF_PLY:
@@ -240,6 +245,8 @@ def main():
     parser.add_argument("--max-games", type=int, default=None, help="Max games per PGN file")
     parser.add_argument("--min-rating", type=int, default=MIN_PLAYER_RATING,
                         help="Minimum rating for both players (default: 2200, 0 = no filter)")
+    parser.add_argument("--skip-existing", action="store_true",
+                        help="Skip (fen, move) pairs already in the book (idempotent re-runs)")
     args = parser.parse_args()
 
     OPENING_CUTOFF_PLY = args.cutoff
@@ -267,6 +274,7 @@ def main():
 
     print(f"[Brain Builder] Found {len(pgn_files)} PGN file(s)")
     print(f"[Brain Builder] Blunder detection: {'ON' if args.blunders else 'OFF'}")
+    print(f"[Brain Builder] Skip existing: {'ON' if args.skip_existing else 'OFF'}")
     print(f"[Brain Builder] Opening cutoff: {OPENING_CUTOFF_PLY} half-moves")
     if MIN_PLAYER_RATING > 0:
         print(f"[Brain Builder] Rating filter: both players >= {MIN_PLAYER_RATING} Elo")
@@ -282,7 +290,8 @@ def main():
         print(f"[Brain Builder] Processing: {pgn_file.name}...", flush=True)
         g, skipped, b = process_pgn_file(pgn_file, openings, mistakes,
                                           detect_blunders=args.blunders,
-                                          min_rating=MIN_PLAYER_RATING)
+                                          min_rating=MIN_PLAYER_RATING,
+                                          skip_existing=args.skip_existing)
         total_games += g
         total_blunders += b
         skip_str = f" | {skipped} skipped (low rating)" if skipped else ""

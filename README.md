@@ -823,7 +823,7 @@ A hand-coded Python engine that punches far above its weight:
 - **Killer Moves + History Heuristic** — remembers which quiet moves caused cutoffs
 - **Late Move Reduction** — searches unlikely moves at reduced depth, re-searches if they surprise him
 - **Piece-square tables** — handcrafted evaluation for material, king safety, mobility, and center control
-- **Opening book** — 197K+ positions from GM PGNs (≥2200 Elo), weighted by JARVIS's own win rates
+- **Opening book** — 409K+ positions from 24,595 GM games (≥2400 Elo), weighted by JARVIS's own win rates
 - **Mistake database** — never repeats a move that previously blundered in the same position
 - **Adaptive depth** — raises search depth on win streaks, lowers on loss streaks
 - **Lifetime stats** — tracks wins/losses/draws per color in `chessmate_stats.json`
@@ -832,13 +832,36 @@ A hand-coded Python engine that punches far above its weight:
 
 | Color | Record | Win Rate |
 |---|---|---|
-| **Black** | 5-0-1 | **83%** |
-| **White** | 0-3-1 | 0% *(improving with anti-computer gambits)* |
-| **Overall** | 5-3-2 | **50% wins, 20% draws, 30% losses** |
+| **Black** | 7-0-0 | **100%** |
+| **White** | 0-6-0 | 0% *(switched to solid classical repertoire)* |
+| **Overall** | 7-6-0 | **54% wins, 0% draws, 46% losses** |
 
 For a Python engine with 2–4 ply nominal depth and zero neural nets, that's **genuinely remarkable**. Most engines rated 1800–2200 would win ~1–3% of games against a 1000-point Elo gap.
 
-**Anti-computer openings** — JARVIS now plays sharp gambits as White (Evans Gambit, Scotch Gambit, Fried Liver, King's Gambit, Danish Gambit) specifically chosen to exploit reduced-depth engines' materialism. These lines are injected into his opening book with artificially high win rates to bias selection.
+**Solid classical repertoire** — JARVIS plays solid, engine-resistant openings as White:
+- **Ruy Lopez (Spanish)** — closed + exchange variations
+- **Italian Game** — solid c3/d3 lines (no Evans Gambit)
+- **Scotch Game** — solid, not gambit lines
+- **London System** — hyper-solid, plays itself
+- **Queen's Gambit / Catalan**
+- **English Opening / Reti**
+
+Black repertoire (unchanged): Najdorf Sicilian, King's Indian Defense, Nimzo-Indian — 7-0 perfect record.
+
+These lines are injected into his opening book with artificially high win rates to bias selection away from the sharp gambits that Stockfish refutes.
+
+**Building the opening book from PGNs:**
+
+```bash
+# Build fresh from all PGNs (2400+ rated games) + blunder detection
+python hobbies\human_chess\_build_jarvis_brain.py --blunders --min-rating 2400
+
+# Re-run without inflating counts (idempotent)
+python hobbies\human_chess\_build_jarvis_brain.py --blunders --min-rating 2400 --skip-existing
+
+# Inject solid White repertoire on top
+python hobbies\human_chess\_inject_solid_white_openings.py
+```
 
 **Game persistence** — If Chessmate is interrupted (or JARVIS accidentally exits), the game auto-saves to `localStorage`. Next time you start Chessmate, it resumes from the exact position, move history, and colors.
 
@@ -848,8 +871,11 @@ For a Python engine with 2–4 ply nominal depth and zero neural nets, that's **
 - `hobbies/human_chess/chessmate_mistakes.json` — Learned mistake database
 - `hobbies/human_chess/chessmate_stats.json` — Lifetime win/loss/draw stats
 - `hobbies/human_chess/_build_jarvis_brain.py` — PGN ingestion + book builder
-- `hobbies/human_chess/_inject_anti_computer_openings.py` — Anti-computer gambit injector
+- `hobbies/human_chess/_inject_anti_computer_openings.py` — *(legacy)* Sharp gambit injector — replaced by solid repertoire
+- `hobbies/human_chess/_inject_solid_white_openings.py` — Solid classical opening injector
 - `hobbies/relax_display/chessmate_wrapper.html` — Web UI with auto-save/resume
+
+**Backups:** All chessmate data, scripts, and PGN manifests are backed up to `backup/chessmate/`. The original 18 MB opening book is preserved there alongside the rebuild scripts.
 
 During Human Chess or Chessmate, JARVIS enters **quiet mode** — he only responds to explicit exit commands ("Hey Jarvis stop", "exit relax", etc.) and otherwise stays silent so you can concentrate. Saying "Jarvis" in a sentence no longer accidentally exits the game.
 
@@ -1050,7 +1076,8 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 | `hobbies/human_chess/chessmate_openings.json` | **(v13)** Learned opening book (GM games ≥2200) |
 | `hobbies/human_chess/chessmate_mistakes.json` | **(v13)** Learned mistake database |
 | `hobbies/human_chess/_build_jarvis_brain.py` | **(v13)** PGN ingestion + opening book builder |
-| `hobbies/human_chess/_inject_anti_computer_openings.py` | **(v13)** Injects sharp anti-computer gambits into opening book |
+| `hobbies/human_chess/_inject_anti_computer_openings.py` | **(v13)** *(legacy)* Sharp gambit injector — replaced by solid repertoire |
+| `hobbies/human_chess/_inject_solid_white_openings.py` | **(v13)** Solid classical opening injector (Ruy Lopez, London, QG, etc.) |
 | `hobbies/human_chess/_merge_chessmate_brains.py` | **(v13)** Syncs opening books between Human Chess and ChessMate |
 | `jarvis_memories.json` | Persistent conversation log, user profile, known facts |
 | `jarvis_knowledge.db` | **(v10)** SQLite knowledge graph |

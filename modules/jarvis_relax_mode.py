@@ -498,7 +498,7 @@ class RelaxModeEngine:
         last_spoke_fen = ""       # FEN-based dedup prevents duplicate speech
         game_over_handled = False
         moves_made = 0
-        last_decide_time = 0.0    # timestamp when we last decided a move
+        last_decide_time = time.time() - DECISION_COOLDOWN - 1  # ready to move immediately
         last_decided_move = ""    # the SAN we last sent
         DECISION_COOLDOWN = 4.0   # seconds: must exceed round-trip (write→runner→browser→state→read)
         DECISION_STALE_TIMEOUT = 8.0  # clear last_decided_move if stuck this long
@@ -576,6 +576,15 @@ class RelaxModeEngine:
 
                     # ── Watchdog: detect stale or dead runner ──
                     now = time.time()
+
+                    # Fast path: runner process died = user closed browser window
+                    if proc.poll() is not None:
+                        exit_code = proc.returncode
+                        print(f"  [Relax] Runner process exited (code={exit_code}). Window closed by user.", flush=True)
+                        self._speak_safe("You closed the chess window. I'm back.")
+                        self._stop_event.set()
+                        break
+
                     state_changed = (mtime != last_state_mtime)
                     runner_alive_ok = (now - runner_alive) < STALE_TIMEOUT if runner_alive else True
 
@@ -589,7 +598,7 @@ class RelaxModeEngine:
                             print(f"  [Relax] Watchdog triggered — stale={stale_cycles} alive_ok={runner_alive_ok}", flush=True)
                             if not _restart_runner():
                                 print("  [Relax] Too many restarts — giving up. Say 'Hey Jarvis' to play again.", flush=True)
-                                self._speak_safe("Chessmate keeps crashing. I'm stepping back.")
+                                self._speak_safe("The chess window is gone. I'm back, sir.")
                                 self._stop_event.set()
                                 break
                             self._stop_event.wait(6.0)  # let runner initialize
