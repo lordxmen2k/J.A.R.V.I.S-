@@ -9202,7 +9202,7 @@ root.mainloop()
             requested = "fanfiction"
         elif any(w in q for w in ("lie detector", "lie detection", "detect lies", "play lie detector", "playlight detector", "detector")):
             requested = "lie_detector"
-        elif any(w in q for w in ("virtual environment", "virtual env", "basketball", "basket ball", "shoot hoops", "play hoops", "hoops", "practice", "drill", "show me some moves")):
+        elif any(w in q for w in ("play basketball", "basketball")):
             requested = "basketball"
         activity = self._relax_engine.start(requested)
         lines = {
@@ -9212,7 +9212,7 @@ root.mainloop()
             "tetris": "Tetris time. Let's stack some blocks.",
             "fanfiction": "Settling in with a good story.",
             "lie_detector": "Lie detector activated. I'm watching and listening. Say something true for the baseline.",
-            "basketball": "Loading virtual basketball environment. What do you want me to do? Say practice, free throw, layup, auto, or manual.",
+            "basketball": "Loading JARVIS Shooting Hoops.",
         }
         return lines.get(activity, "Going to relax for a bit. Call me when you need me.")
 
@@ -10069,12 +10069,21 @@ root.mainloop()
                         "wake up", "back to work", "time to work",
                         "stop relaxing", "stop playing",
                         "exit relax", "end relax", "return to work",
-                        "i need you",
+                        "i need you", "close window",
                     ]
                     if any(p in t_norm for p in exit_commands):
                         resp = self._handle_relax_exit()
                         say(resp)
                         _add_turn(text, resp)
+                    elif (self._relax_engine
+                          and self._relax_engine.get_activity() == "basketball"):
+                        # Route voice commands to basketball subprocess
+                        try:
+                            cmd_file = _SCRIPT_DIR / "hobbies" / "relax_display" / "basketball_cmd.txt"
+                            cmd_file.write_text(text, encoding="utf-8")
+                            print(f"  [Relax] Basketball cmd: '{text}'", flush=True)
+                        except Exception as e:
+                            print(f"  [Relax] Basketball cmd write error: {e}", flush=True)
                     else:
                         print(f"  [Relax] Ignored: '{text}'", flush=True)
                     continue

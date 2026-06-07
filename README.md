@@ -1034,14 +1034,9 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 **Step 1 — Launch the virtual environment:**
 | Command | What happens |
 |---|---|
-| "Hey JARVIS, Virtual Environment" | Loads basketball sim, opens 3D court + wrapper HUD |
-| "Hey JARVIS, Load Virtual Environment" | Same |
-| "Hey JARVIS, Play Basketball" | Same |
-| "Hey JARVIS, Basketball" | Same |
-| "Hey JARVIS, Practice" | Same — shorthand for launching basketball |
-| "Hey JARVIS, Show me some moves" | Same |
+| "Hey JARVIS, play basketball" | Loads basketball sim, opens 3D court + wrapper HUD |
 
-> ⚠️ **"shoot" by itself does NOTHING.** You must enter the virtual environment first. "Practice" DOES work as a launch command. If JARVIS replies with chat instead of loading the court, you didn't trigger the relax mode routing.
+> ⚠️ **Only "play basketball" launches the game.** "Practice", "shoot", "free throw" etc. do NOTHING from the main JARVIS chat. You must be inside the basketball relax mode for game commands to work.
 
 **Step 2 — Give game commands (only after launch):**
 | Command | What JARVIS does |
@@ -1065,6 +1060,7 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 | "Hey JARVIS, exit game" | Same |
 | "Hey JARVIS, end play" | Same |
 | "Hey JARVIS, stop game" | Same |
+| "Hey JARVIS, close window" | Same |
 
 ### How It Works
 
@@ -1077,11 +1073,11 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 
 ### Example Session
 
-> **You:** *"Hey JARVIS, virtual environment."*
+> **You:** *"Hey JARVIS, play basketball."*
 >
 > **JARVIS:** *"Loading virtual basketball environment. What do you want me to do? Say practice, free throw, layup, auto, or manual."*
 >
-> **You:** *"Practice. Show me some moves."*
+> **You:** *"practice"*
 >
 > **JARVIS:** *"Practice mode. Working every spot on the court. Setting up at the free throw line."*
 >
