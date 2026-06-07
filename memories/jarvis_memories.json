@@ -16,34 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690334.1719708,
-      "dt": "2026-06-05 16:12:14",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bf6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690337.734655,
-      "dt": "2026-06-05 16:12:17",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "h6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690342.907738,
-      "dt": "2026-06-05 16:12:22",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Rb1.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690346.749064,
-      "dt": "2026-06-05 16:12:26",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qc5. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690352.1673262,
       "dt": "2026-06-05 16:12:32",
       "user": "Hey jarvis, play chessmate.",
@@ -14014,6 +13986,34 @@
       "user": "H.a.r.v.i.s. play chessmate!",
       "jarvis": "Stockfish wins by checkmate!",
       "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780836118.0890617,
+      "dt": "2026-06-07 08:41:58",
+      "user": "Jarvis play basketball!",
+      "jarvis": "Good morning, sir. It is Sunday, June 07, 08:41 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Markets are right now closed. You have no pending reminders.",
+      "intent": ""
+    },
+    {
+      "ts": 1780836126.4412222,
+      "dt": "2026-06-07 08:42:06",
+      "user": "Jarvis play basketball!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780836130.1004212,
+      "dt": "2026-06-07 08:42:10",
+      "user": "Jarvis play basketball!",
+      "jarvis": "Loading JARVIS Shooting Hoops.",
+      "intent": ""
+    },
+    {
+      "ts": 1780836135.763052,
+      "dt": "2026-06-07 08:42:15",
+      "user": "Jarvis play basketball!",
+      "jarvis": "What do you want me to do? Say practice, free throw, layup, auto, or manual.",
+      "intent": ""
     }
   ],
   "stock_history": {

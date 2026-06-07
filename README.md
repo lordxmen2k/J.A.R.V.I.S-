@@ -1044,6 +1044,7 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 | "practice" / "show me some moves" | Works every court spot in order |
 | "free throw" / "from the line" / "free troll" / "troll" | Stays at free throw line and grinds shots |
 | "layup" / "drive" / "lay up" | Repeatedly drives to the basket for layups |
+| "three point" / "three" / "3 point" / "downtown" / "from deep" | Stays behind the 3-point arc and shoots from different angles |
 | "auto" / "resume" / "your turn" | Smart weighted random — favors spots he shoots well from |
 | "shoot" / "fire" / "take a shot" / "shoe" | Fires immediately from wherever he is |
 | "manual" / "my turn" / "let me play" | **You take control** — W/S walk, A/D turn, SPACE shoot, Q quit |
@@ -1052,6 +1053,11 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 | "status" / "where are you" | Position, mode, current state, score |
 | "reset ball" / "new ball" | Resets ball to his position |
 | "face hoop" / "turn around" | Turns to face the basket |
+
+**Switching modes mid-routine:**
+Just say the new mode name anytime — JARVIS immediately abandons his current spot and starts the new routine.
+> **You:** *"layup"* → JARVIS is at the free throw line, immediately turns and runs to the rim for a layup.
+> **You:** *"downtown"* → JARVIS leaves the rim and spots up behind the 3-point arc.
 
 **Step 3 — Exit when done:**
 | Command | What happens |
@@ -1074,17 +1080,18 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 |---|---|
 | **Autonomous Player** | State machine: pick spot → walk → face hoop → announce → windup → shoot → watch → react → reset → repeat |
 | **Shot Accuracy** | Gaussian error per spot difficulty: easy (σ=0.03m) to legendary half-court (σ=0.25m) |
+| **Per-Mode Physics** | Each mode has tuned position and arc: free throw (behind line, high arc), layup (at rim, soft toss), 3-point (behind arc, rainbow arc) |
 | **Score Detector** | Plane-crossing detection — catches every ball that goes through the rim |
 | **Shot Chart** | Tracks makes/attempts per spot; auto-favors hot spots in auto mode |
-| **Anti-Echo** | 2-second cooldown + phrase matching prevents voice feedback loops |
+| **Anti-Echo** | 1-second cooldown + phrase matching prevents voice feedback loops |
 | **Idempotent Modes** | "free throw" while already in free throw mode = "Already there", no restart |
-| **Live HUD** | Score top-left, mode top-right, title top-center |
+| **Live HUD** | Mode and score stacked on the right side, title top-center — always visible from any angle |
 
 ### Example Session
 
 > **You:** *"Hey JARVIS, play basketball."*
 >
-> **JARVIS:** *"Loading virtual basketball environment. What do you want me to do? Say practice, free throw, layup, auto, or manual."*
+> **JARVIS:** *"Loading virtual basketball environment. What do you want me to do? Say practice, free throw, layup, three point, auto, or manual."*
 >
 > **You:** *"practice"*
 >
@@ -1096,9 +1103,21 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 >
 > *[Moves to next spot, shoots again...]*
 >
+> **You:** *"downtown"*
+>
+> **JARVIS:** *"Three point mode. Spotting up at the corner."*
+>
+> *[JARVIS runs to the 3-point arc, sets, shoots a rainbow...]*
+>
+> **You:** *"layup"*
+>
+> **JARVIS:** *"Layup mode. Setting up at the layup."*
+>
+> *[JARVIS drives to the rim for a soft layup...]*
+>
 > **You:** *"Hey JARVIS, shot chart."*
 >
-> **JARVIS:** *"Shot chart: free throw line: 4/5 (80%), close range: 3/3 (100%), mid range: 1/3 (33%)."*
+> **JARVIS:** *"Shot chart: free throw line: 4/5 (80%), close range: 3/3 (100%), three point wing: 1/2 (50%)."*
 >
 > **You:** *"Hey JARVIS, exit virtual environment."*
 >

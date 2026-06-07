@@ -768,7 +768,7 @@ class JARVISBasketballSim:
 
         # Anti-echo cooldown
         self._last_command_time = 0
-        self._command_cooldown = 2.0
+        self._command_cooldown = 1.0
 
         # HUD: title top-center, score top-left, mode top-right
         self._title_text = p.addUserDebugText(
