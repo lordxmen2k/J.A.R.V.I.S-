@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS — Basketball Virtual Environment</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a1a;
+    color: #e0f0ff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .arena {
+    position: relative;
+    width: 90vw;
+    max-width: 800px;
+    aspect-ratio: 16/9;
+    background: radial-gradient(ellipse at center, #1a1a3a 0%, #0a0a1a 70%);
+    border: 2px solid #00d4ff;
+    border-radius: 16px;
+    box-shadow: 0 0 60px rgba(0, 212, 255, 0.15), inset 0 0 40px rgba(0, 212, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .hud {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .score-box {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #00d4ff;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .score-box .value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffd700;
+  }
+  .mode-badge {
+    background: rgba(0, 212, 255, 0.15);
+    border: 1px solid #00d4ff;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .mode-badge.manual {
+    border-color: #ff8800;
+    background: rgba(255, 136, 0, 0.15);
+    color: #ff8800;
+  }
+  .court-visual {
+    position: relative;
+    width: 70%;
+    aspect-ratio: 2/1;
+    background: linear-gradient(180deg, #1e3a5f 0%, #162d4a 100%);
+    border: 2px solid #ff6600;
+    border-radius: 4px 4px 50% 50% / 4px 4px 20% 20%;
+    margin-top: 20px;
+  }
+  .hoop {
+    position: absolute;
+    top: 10%;
+    right: 8%;
+    width: 40px;
+    height: 30px;
+    border: 3px solid #ff3300;
+    border-radius: 0 0 50% 50%;
+    background: transparent;
+  }
+  .hoop::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 40px;
+    background: #888;
+  }
+  .player-dot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #00d4ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00d4ff;
+    transition: all 0.5s ease;
+  }
+  .ball-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff8800;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ff8800;
+    transition: all 0.3s ease;
+  }
+  .status-msg {
+    margin-top: 24px;
+    font-size: 16px;
+    color: #88ccff;
+    min-height: 24px;
+    text-align: center;
+  }
+  .commands {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cmd-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #aaa;
+  }
+  .pulse {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #00d4ff;
+    border-radius: 50%;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); opacity: 0; }
+    50% { transform: translateY(-20px); opacity: 0.8; }
+  }
+</style>
+</head>
+<body>
+
+<div class="arena">
+  <div class="hud">
+    <div class="score-box">
+      SCORE<br><span class="value" id="score">0 / 0</span>
+    </div>
+    <div class="mode-badge" id="mode">AUTO</div>
+    <div class="score-box">
+      %<br><span class="value" id="pct">0%</span>
+    </div>
+  </div>
+
+  <div class="court-visual" id="court">
+    <div class="hoop"></div>
+    <div class="player-dot" id="player" style="left: 20%; top: 50%;"></div>
+    <div class="ball-dot" id="ball" style="left: 22%; top: 48%;"></div>
+  </div>
+
+  <div class="status-msg pulse" id="status">JARVIS is warming up...</div>
+
+  <div class="commands">
+    <span class="cmd-chip">"practice"</span>
+    <span class="cmd-chip">"free throw"</span>
+    <span class="cmd-chip">"layup"</span>
+    <span class="cmd-chip">"auto"</span>
+    <span class="cmd-chip">"shoot"</span>
+    <span class="cmd-chip">"manual"</span>
+    <span class="cmd-chip">"score"</span>
+    <span class="cmd-chip">"shot chart"</span>
+    <span class="cmd-chip">"status"</span>
+    <span class="cmd-chip">"quit"</span>
+  </div>
+</div>
+
+<script>
+  // Sparkle particles
+  const arena = document.querySelector('.arena');
+  for (let i = 0; i < 15; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    arena.appendChild(s);
+  }
+
+  // Poll state
+  async function pollState() {
+    try {
+      const res = await fetch('basketball_state.json?r=' + Date.now());
+      if (!res.ok) return;
+      const state = await res.json();
+
+      document.getElementById('score').textContent = state.scores + ' / ' + state.attempts;
+      document.getElementById('pct').textContent = state.percentage + '%';
+
+      const modeEl = document.getElementById('mode');
+      modeEl.textContent = state.mode.toUpperCase();
+      modeEl.className = 'mode-badge' + (state.mode === 'manual' ? ' manual' : '');
+
+      const statusEl = document.getElementById('status');
+      if (state.state === 'shoot') {
+        statusEl.textContent = '🔥 Shooting!';
+      } else if (state.state === 'walk_to_spot') {
+        statusEl.textContent = '🏃 Moving to position...';
+      } else if (state.state === 'react') {
+        statusEl.textContent = state.scores > (state.attempts - state.scores) ? '✅ Score!' : '❌ Miss';
+      } else if (state.state === 'manual') {
+        statusEl.textContent = '🎮 Manual mode — use keyboard';
+      } else {
+        statusEl.textContent = '🤖 JARVIS — ' + state.state.replace(/_/g, ' ');
+      }
+
+      // Animate player position (mock based on state)
+      const player = document.getElementById('player');
+      const ball = document.getElementById('ball');
+
+      if (state.state === 'walk_to_spot' || state.state === 'face_hoop') {
+        player.style.left = (30 + Math.random() * 20) + '%';
+        player.style.top = (40 + Math.random() * 20) + '%';
+      } else if (state.state === 'shoot') {
+        ball.style.left = '75%';
+        ball.style.top = '15%';
+      } else {
+        ball.style.left = (parseFloat(player.style.left) + 2) + '%';
+        ball.style.top = (parseFloat(player.style.top) - 2) + '%';
+      }
+
+    } catch (e) {}
+  }
+
+  setInterval(pollState, 500);
+  pollState();
+</script>
+
+</body>
+</html>

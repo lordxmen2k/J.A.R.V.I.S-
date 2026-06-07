@@ -9,7 +9,7 @@ text = f.read_text(encoding="utf-8")
 # 1. Update ACTIVITIES
 text = text.replace(
     'ACTIVITIES = ["racing", "pacman", "chess", "2048", "tetris", "flappybird", "spaceinvaders", "fanfiction"]',
-    'ACTIVITIES = ["chess", "2048", "tetris", "fanfiction"]')
+    'ACTIVITIES = ["chess", "2048", "tetris", "fanfiction", "basketball"]')
 
 # 2. Remove F1CommentaryEngine class
 pattern = r'class F1CommentaryEngine:.*?class PacManCommentaryEngine:'

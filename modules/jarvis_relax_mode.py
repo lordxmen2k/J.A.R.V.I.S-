@@ -109,7 +109,7 @@ class ChessCommentaryEngine:
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 class RelaxModeEngine:
-    ACTIVITIES = ["chess", "chessmate", "2048", "tetris", "fanfiction", "lie_detector"]
+    ACTIVITIES = ["chess", "chessmate", "2048", "tetris", "fanfiction", "lie_detector", "basketball"]
 
     BROWSER_PATHS = [
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -261,6 +261,8 @@ class RelaxModeEngine:
                 self._run_chessmate()
             elif activity == "lie_detector":
                 self._run_lie_detector()
+            elif activity == "basketball":
+                self._run_basketball()
             else:
                 self._run_game_subprocess(activity)
         except Exception as e:
@@ -391,6 +393,121 @@ class RelaxModeEngine:
 
         if not self._stop_event.is_set():
             self._speak_safe("Lie detector session complete. Say 'Hey Jarvis' to exit relax mode.")
+
+    def _run_basketball(self) -> None:
+        """Basketball — PyBullet 3D sim with voice command routing.
+        
+        Voice flow:
+          - "Hey Jarvis, practice" → sends "practice" to game
+          - "Hey Jarvis, shoot" → sends "shoot" to game  
+          - "Hey Jarvis, manual" → sends "manual" to game
+          - "Hey Jarvis, exit virtual environment" → ENDS game
+          - "Hey Jarvis, exit game" → ENDS game
+          - "Hey Jarvis, end play" → ENDS game
+          - "Hey Jarvis" alone → "I'm here. What do you want me to do?"
+        """
+        display_dir = self._display_dir
+        state_file  = display_dir / "basketball_state.json"
+        cmd_file    = display_dir / "basketball_cmd.txt"
+        stop_file   = display_dir / "basketball.stop"
+        sim_script  = display_dir / "jarvis_basketball_sim.py"
+
+        # Clean up
+        stop_file.unlink(missing_ok=True)
+        state_file.unlink(missing_ok=True)
+        cmd_file.unlink(missing_ok=True)
+
+        # Launch basketball sim subprocess
+        cmd = [sys.executable, str(sim_script), str(display_dir), str(cmd_file), str(state_file)]
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+        # Open wrapper in browser
+        port = self._http_port
+        url = f"http://127.0.0.1:{port}/relax_display/basketball_wrapper.html"
+        webbrowser.open(url, new=2)
+
+        # Welcome + ask what to do
+        self._speak_safe("Virtual basketball environment loaded. What do you want me to do? Say practice, free throw, layup, auto, or manual.")
+
+        # Command matchers — any phrase containing the key phrase triggers the command
+        GAME_COMMANDS = {
+            "practice":     ["practice", "drill", "work on shots", "shooting drill", "show me some moves"],
+            "free throw":   ["free throw", "from the line", "free throw line"],
+            "layup":        ["layup", "drive", "drive to basket"],
+            "auto":         ["auto", "resume", "play on your own", "your turn"],
+            "shoot":        ["shoot", "take a shot", "fire", "pull up"],
+            "manual":       ["manual", "my turn", "let me play", "pause"],
+            "score":        ["score", "points", "how many points", "what's the score"],
+            "shot chart":   ["shot chart", "hot spots", "shoot best", "where do you shoot"],
+            "status":       ["status", "where are you", "what are you doing"],
+            "reset ball":   ["reset ball", "new ball", "reset"],
+            "face hoop":    ["face hoop", "turn around", "face basket"],
+        }
+        EXIT_COMMANDS = ["exit virtual environment", "exit game", "end play", "exit basketball", "end game", "stop game"]
+
+        last_spoken = ""
+        poll_interval = 0.3
+
+        while not self._stop_event.is_set():
+            try:
+                # Read sim stdout for speech lines
+                import select
+                if proc.stdout and select.select([proc.stdout], [], [], 0)[0]:
+                    line = proc.stdout.readline().strip()
+                    if line.startswith("[JARVIS]"):
+                        msg = line.replace("[JARVIS]", "").strip()
+                        if msg and msg != last_spoken:
+                            last_spoken = msg
+                            self._speak_safe(msg)
+
+                # Check voice transcription for commands
+                if self._transcript_queue and not self._transcript_queue.empty():
+                    voice_text = self._transcript_queue.get_nowait().lower().strip()
+                    
+                    # Check EXIT first
+                    if any(exit_phrase in voice_text for exit_phrase in EXIT_COMMANDS):
+                        self._speak_safe("Ending basketball session.")
+                        break
+                    
+                    # Check game commands — strip "hey jarvis" prefix if present
+                    clean_text = voice_text
+                    for prefix in ["hey jarvis", "jarvis"]:
+                        if clean_text.startswith(prefix):
+                            clean_text = clean_text[len(prefix):].strip(",. ")
+                    
+                    matched = False
+                    for cmd_key, phrases in GAME_COMMANDS.items():
+                        if any(p in clean_text for p in phrases):
+                            cmd_file.write_text(cmd_key, encoding="utf-8")
+                            matched = True
+                            break
+                    
+                    if not matched and clean_text:
+                        # Just said "Hey Jarvis" with no recognized command
+                        self._speak_safe("I'm here. What do you want me to do? Say practice, free throw, layup, auto, manual, shoot, or exit game.")
+
+                # Check for stop signal
+                if stop_file.exists():
+                    break
+
+                self._stop_event.wait(poll_interval)
+            except Exception as e:
+                print(f"  [Relax] Basketball error: {e}", flush=True)
+                self._stop_event.wait(1.0)
+
+        # Cleanup
+        try:
+            stop_file.write_text("stop", encoding="utf-8")
+            proc.terminate()
+            proc.wait(timeout=3)
+        except Exception:
+            try:
+                proc.kill()
+                proc.wait(timeout=2)
+            except Exception:
+                pass
+        stop_file.unlink(missing_ok=True)
+        cmd_file.unlink(missing_ok=True)
 
     def _run_game_subprocess(self, activity: str) -> None:
         """Spawn Playwright game runner as subprocess, poll state file for commentary."""

@@ -256,17 +256,10 @@ class ChessmateEngine:
         if not moves:
             return "", "No legal moves."
 
-        # Dynamic depth: extend in endgames and promotion situations
-        piece_count = len(board.piece_map())
-        is_endgame = self._is_endgame(board)
-        has_promo = self._has_promoting_pawn(board)
-        base_depth = self.search_depth
-        extra_depth = 0
-        if piece_count <= 10 or is_endgame:
-            extra_depth += 1
-        if has_promo:
-            extra_depth += 1
-        effective_depth = min(base_depth + extra_depth, 6)
+        # Fixed depth — no dynamic extensions.
+        # Aggressive extensions cause search instability and mirages.
+        # The original 89-move engine survived with fixed depth 4.
+        effective_depth = self.search_depth
 
         # 1. Opening book
         opening_move = self._check_opening_book(board)
@@ -278,6 +271,7 @@ class ChessmateEngine:
         forbidden = self._check_mistakes(board)
 
         # 3. Syzygy probe (root, <= 5 pieces)
+        piece_count = len(board.piece_map())
         if self._syzygy and piece_count <= 5:
             tb_move = self._probe_syzygy_root(board)
             if tb_move:
@@ -457,8 +451,6 @@ class ChessmateEngine:
                 score += PIECE_VALUES.get(victim.piece_type, 0) * 10
                 if attacker:
                     score -= PIECE_VALUES.get(attacker.piece_type, 0)
-        if board.gives_check(move):
-            score += 500
         score += self.history[board.turn][move.from_square][move.to_square]
         return score
 
@@ -506,10 +498,13 @@ class ChessmateEngine:
         moves.sort(key=lambda m: self._score_move(m, board, tt_move, ply), reverse=True)
 
         best_move = None
+        move_count = 0
 
         for move in moves:
+            move_count += 1
             is_capture = board.is_capture(move)
 
+            # Full-window search for every move (reliable, no pruning)
             board.push(move)
             score = -self._alpha_beta(board, depth - 1, -beta, -alpha, ply + 1)
             board.pop()
@@ -582,6 +577,7 @@ class ChessmateEngine:
             if victim and attacker:
                 score += PIECE_VALUES.get(victim.piece_type, 0) * 10 - PIECE_VALUES.get(attacker.piece_type, 0)
             return score
+
         if move == self.killers[ply][0]:
             return 4_000_000
         if move == self.killers[ply][1]:
@@ -597,8 +593,6 @@ class ChessmateEngine:
             score += PIECE_VALUES.get(victim.piece_type, 0) * 10
         if attacker:
             score -= PIECE_VALUES.get(attacker.piece_type, 0)
-        if board.gives_check(move):
-            score += 500
         return score
 
     def _has_major_pieces(self, board):
@@ -623,15 +617,13 @@ class ChessmateEngine:
         if depth <= 0:
             return stand_pat
 
-        # Search captures AND check evasions (full tactical safety)
-        moves = []
-        for m in board.legal_moves:
-            if board.is_capture(m) or board.gives_check(m):
-                moves.append(m)
+        # Phase 1: Captures only — the original engine's formula.
+        # Stable, predictable, no check-chasing that creates search noise.
+        captures = [m for m in board.legal_moves if board.is_capture(m)]
         # Fast MVV-LVA sort
-        moves.sort(key=lambda m: self._mvv_lva_score(m, board), reverse=True)
+        captures.sort(key=lambda m: self._mvv_lva_score(m, board), reverse=True)
 
-        for move in moves[:12]:
+        for move in captures[:12]:
             # Delta pruning: tighter margin (150 instead of 200)
             victim = board.piece_at(move.to_square)
             max_gain = PIECE_VALUES.get(victim.piece_type, 0) if victim else 0
@@ -645,6 +637,21 @@ class ChessmateEngine:
                 return beta
             if score > alpha:
                 alpha = score
+
+        # Phase 2: If no captures, search checks to avoid walking into forced mate.
+        # This is lightweight — only fires when there are zero captures,
+        # and limits to 6 checks max to prevent search explosion.
+        if not captures:
+            checks = [m for m in board.legal_moves if board.gives_check(m)]
+            for move in checks[:6]:
+                board.push(move)
+                score = -self._quiescence(board, -beta, -alpha, depth - 1)
+                board.pop()
+                if score >= beta:
+                    return beta
+                if score > alpha:
+                    alpha = score
+
         return alpha
 
     # ── Evaluation ──────────────────────────────────────────────────
@@ -754,6 +761,44 @@ class ChessmateEngine:
         score -= self._king_safety(board, chess.WHITE)
         score += self._king_safety(board, chess.BLACK)
 
+        # Endgame-specific scoring
+        if is_endgame:
+            # King centralization: in endgames, the king is a fighting piece
+            for color in [chess.WHITE, chess.BLACK]:
+                mult = 1 if color == chess.WHITE else -1
+                king_sq = board.king(color)
+                if king_sq is not None:
+                    f = chess.square_file(king_sq)
+                    r = chess.square_rank(king_sq)
+                    # Distance from center (3.5, 3.5)
+                    center_dist = abs(f - 3.5) + abs(r - 3.5)
+                    # Closer to center = bigger bonus
+                    score += int((4.5 - center_dist) * 15) * mult
+
+            # Passed pawns are MUCH more valuable in endgames
+            for sq, p in board.piece_map().items():
+                if p.piece_type == chess.PAWN:
+                    mult = 1 if p.color == chess.WHITE else -1
+                    r = chess.square_rank(sq)
+                    progress = r if p.color == chess.BLACK else (7 - r)
+                    # Check if passed (no enemy pawns on adjacent files ahead)
+                    is_passed = True
+                    ef = chess.square_file(sq)
+                    for esq, ep in board.piece_map().items():
+                        if ep.piece_type == chess.PAWN and ep.color != p.color:
+                            eer = chess.square_rank(esq)
+                            eef = chess.square_file(esq)
+                            if abs(eef - ef) <= 1:
+                                if p.color == chess.WHITE and eer > r:
+                                    is_passed = False
+                                    break
+                                if p.color == chess.BLACK and eer < r:
+                                    is_passed = False
+                                    break
+                    if is_passed:
+                        # Conservative passed pawn bonus — reward progress but don't rush
+                        score += (15 + progress * 10) * mult
+
         return score if board.turn == chess.WHITE else -score
 
     def _pawn_structure_eval(self, board):
@@ -829,12 +874,18 @@ class ChessmateEngine:
         king_sq = board.king(color)
         if king_sq is None:
             return 0
-        penalty = 0
         file = chess.square_file(king_sq)
         rank = chess.square_rank(king_sq)
+        is_endgame = self._is_endgame(board)
+
+        # King centralization removed: caused king to march into mating nets.
+        # The original 89-move engine survived WITHOUT this bonus.
+        # King safety = pawn shield + open files + back-rank awareness only.
+
+        penalty = 0
         rank_dir = 1 if color == chess.WHITE else -1
 
-        # Pawn shield
+        # Pawn shield (middlegame only)
         for df in [-1, 0, 1]:
             f = file + df
             if 0 <= f <= 7:
@@ -851,17 +902,16 @@ class ChessmateEngine:
                     penalty += 20
 
         # King on open/semi-open file = very dangerous in middlegame
-        if rank <= 1 or rank >= 6:  # king still near back rank
+        if rank <= 1 or rank >= 6:
             has_own_pawn = any(board.piece_at(chess.square(file, r)) == chess.Piece(chess.PAWN, color) for r in range(8))
             has_enemy_pawn = any(board.piece_at(chess.square(file, r)) == chess.Piece(chess.PAWN, not color) for r in range(8))
             if not has_own_pawn and not has_enemy_pawn:
-                penalty += 25  # fully open file
+                penalty += 25
             elif not has_own_pawn:
-                penalty += 15  # semi-open against
+                penalty += 15
 
         # King in center = bad in middlegame
-        is_endgame = self._is_endgame(board)
-        if 2 <= file <= 5 and 2 <= rank <= 5 and not is_endgame:
+        if 2 <= file <= 5 and 2 <= rank <= 5:
             penalty += 30
 
         # Back-rank mate awareness
@@ -1048,14 +1098,14 @@ class ChessmateEngine:
                     best_score = -999999
                     for lm in board.legal_moves:
                         board.push(lm)
-                        s = -self._alpha_beta(board, ANALYSIS_DEPTH - 1, -999999, 999999, 0, False)
+                        s = -self._alpha_beta(board, ANALYSIS_DEPTH - 1, -999999, 999999, 0)
                         board.pop()
                         if s > best_score:
                             best_score = s
                             best_move = lm
 
                     board.push(move)
-                    actual_score = -self._alpha_beta(board, ANALYSIS_DEPTH - 1, -999999, 999999, 0, False)
+                    actual_score = -self._alpha_beta(board, ANALYSIS_DEPTH - 1, -999999, 999999, 0)
                     board.pop()
 
                     if best_move and best_score - actual_score > BLUNDER_THRESHOLD:

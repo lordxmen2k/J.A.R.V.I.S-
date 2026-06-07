@@ -10,5 +10,77 @@
     "move_uci": "f7f6",
     "better_move": "e7g5",
     "reason": "Blunder: lost 327 cp vs best"
+  },
+  {
+    "fen": "8/1p6/5k2/2p2b2/6K1/8/1r6/q7 w",
+    "move_uci": "g4h5",
+    "better_move": "g4f4",
+    "reason": "Blunder: lost 97366 cp vs best"
+  },
+  {
+    "fen": "2r1k2r/pb3ppp/n3p3/q5B1/1b6/1Q3N2/PP2PnPP/R1K2BR1 w",
+    "move_uci": "b3c2",
+    "better_move": "c1b1",
+    "reason": "Blunder: lost 532 cp vs best"
+  },
+  {
+    "fen": "2r1k2r/pb3ppp/n3p3/2q3B1/1b6/5N2/PPQ1PnPP/R1K2BR1 w",
+    "move_uci": "c2c3",
+    "better_move": "c2c5",
+    "reason": "Blunder: lost 704 cp vs best"
+  },
+  {
+    "fen": "2r1k2r/pb3ppp/n3p3/2q3B1/8/2b2N2/PP2PnPP/R1K2BR1 w",
+    "move_uci": "g5e7",
+    "better_move": "b2c3",
+    "reason": "Blunder: lost 384 cp vs best"
+  },
+  {
+    "fen": "r2k4/p2b1p2/Qppn1q2/8/2Bb4/8/PP1P1P1p/1RBKR1r1 w",
+    "move_uci": "b2b4",
+    "better_move": "c4d5",
+    "reason": "Blunder: lost 302 cp vs best"
+  },
+  {
+    "fen": "r2k4/p4p2/Qppn1q2/8/1P1b2b1/8/P2PBP1p/1RBKr3 w",
+    "move_uci": "d1c2",
+    "better_move": "d1e1",
+    "reason": "Blunder: lost 509 cp vs best"
+  },
+  {
+    "fen": "r2k4/pQ3p2/1pp3q1/1n6/1P1b2B1/3K4/P4P2/1RB1r3 w",
+    "move_uci": "d3c4",
+    "better_move": "g4f5",
+    "reason": "Blunder: lost 98983 cp vs best"
+  },
+  {
+    "fen": "r2k4/pQ3p2/1ppn2q1/8/1PKb2B1/8/P4P2/1RB1r3 w",
+    "move_uci": "c4b3",
+    "better_move": "c4d4",
+    "reason": "Blunder: lost 289 cp vs best"
+  },
+  {
+    "fen": "r2k4/p7/3n1b2/Kp6/1P4B1/8/P1q2P2/4r3 w",
+    "move_uci": "a5a6",
+    "better_move": "g4d1",
+    "reason": "Blunder: lost 97564 cp vs best"
+  },
+  {
+    "fen": "r3r1k1/p1Qq1pp1/3p3p/2bN4/1nP2Pb1/3BP1P1/PP3K1P/R1B3R1 w",
+    "move_uci": "d3e2",
+    "better_move": "c7d7",
+    "reason": "Blunder: lost 415 cp vs best"
+  },
+  {
+    "fen": "r5k1/p1Qq1pp1/3p3p/3N4/1nP2Pb1/4b1P1/PP2BK1P/R5R1 w",
+    "move_uci": "f2f1",
+    "better_move": "f2e3",
+    "reason": "Blunder: lost 432 cp vs best"
+  },
+  {
+    "fen": "6k1/p4pp1/3Q3p/3P4/3KrP2/6P1/PP2q2P/R5R1 w",
+    "move_uci": "d4c5",
+    "better_move": "d4c3",
+    "reason": "Blunder: lost 100560 cp vs best"
   }
 ]
