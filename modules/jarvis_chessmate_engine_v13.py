@@ -166,7 +166,7 @@ class TranspositionTable:
 class ChessmateEngine:
     """JARVIS's world-class chess intelligence."""
 
-    def __init__(self, data_dir: Path, search_depth: int = 4):
+    def __init__(self, data_dir: Path, search_depth: int = 5):
         self.data_dir = Path(data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.config = self._load_json("chessmate_config.json", {"search_depth": search_depth})
@@ -638,12 +638,17 @@ class ChessmateEngine:
             if score > alpha:
                 alpha = score
 
-        # Phase 2: If no captures, search checks to avoid walking into forced mate.
-        # This is lightweight — only fires when there are zero captures,
-        # and limits to 6 checks max to prevent search explosion.
-        if not captures:
-            checks = [m for m in board.legal_moves if board.gives_check(m)]
-            for move in checks[:6]:
+        # Phase 2: Search non-capture checks to avoid walking into forced mate.
+        # Only fire when the position is relatively quiet (<= 2 captures) or
+        # when our king is already under attack — otherwise the search explodes
+        # in sharp tactical positions where captures are already handling the action.
+        if len(captures) <= 2:
+            checks = [m for m in board.legal_moves
+                      if board.gives_check(m) and not board.is_capture(m)]
+            # Prioritize checks by attacking piece value (queen/rook checks first)
+            checks.sort(key=lambda m: PIECE_VALUES.get(
+                board.piece_at(m.from_square).piece_type if board.piece_at(m.from_square) else 0, 0), reverse=True)
+            for move in checks[:3]:
                 board.push(move)
                 score = -self._quiescence(board, -beta, -alpha, depth - 1)
                 board.pop()
@@ -878,14 +883,17 @@ class ChessmateEngine:
         rank = chess.square_rank(king_sq)
         is_endgame = self._is_endgame(board)
 
-        # King centralization removed: caused king to march into mating nets.
-        # The original 89-move engine survived WITHOUT this bonus.
-        # King safety = pawn shield + open files + back-rank awareness only.
+        # Scale safety penalties by enemy firepower.
+        # No enemy queen/rooks = king is basically safe regardless of pawn shield.
+        enemy_majors = sum(1 for sq in chess.SQUARES
+            if (p2 := board.piece_at(sq)) and p2.color != color
+            and p2.piece_type in (chess.QUEEN, chess.ROOK))
+        danger_scale = 0.3 if enemy_majors == 0 else (1.0 if enemy_majors == 1 else 1.5)
 
         penalty = 0
         rank_dir = 1 if color == chess.WHITE else -1
 
-        # Pawn shield (middlegame only)
+        # Pawn shield (middlegame only) — doubled penalty
         for df in [-1, 0, 1]:
             f = file + df
             if 0 <= f <= 7:
@@ -899,20 +907,20 @@ class ChessmateEngine:
                             found_pawn = True
                             break
                 if not found_pawn:
-                    penalty += 20
+                    penalty += 40
 
         # King on open/semi-open file = very dangerous in middlegame
         if rank <= 1 or rank >= 6:
             has_own_pawn = any(board.piece_at(chess.square(file, r)) == chess.Piece(chess.PAWN, color) for r in range(8))
             has_enemy_pawn = any(board.piece_at(chess.square(file, r)) == chess.Piece(chess.PAWN, not color) for r in range(8))
             if not has_own_pawn and not has_enemy_pawn:
-                penalty += 25
+                penalty += 50
             elif not has_own_pawn:
-                penalty += 15
+                penalty += 30
 
         # King in center = bad in middlegame
         if 2 <= file <= 5 and 2 <= rank <= 5:
-            penalty += 30
+            penalty += 50
 
         # Back-rank mate awareness
         if (color == chess.WHITE and rank == 0) or (color == chess.BLACK and rank == 7):
@@ -926,13 +934,64 @@ class ChessmateEngine:
                 if has_pawn_cover:
                     break
             if not has_pawn_cover:
-                enemy_majors = sum(1 for sq in chess.SQUARES
-                    if (p2 := board.piece_at(sq)) and p2.color != color
-                    and p2.piece_type in (chess.QUEEN, chess.ROOK))
                 if enemy_majors >= 1:
-                    penalty += 50
+                    penalty += 100
 
-        return penalty
+        # --- Attack zone penalty ---
+        # Enemy pieces attacking squares within one king-step of our king
+        if not is_endgame and enemy_majors >= 1:
+            king_zone = [king_sq]
+            for df in [-1, 0, 1]:
+                for dr in [-1, 0, 1]:
+                    if df == 0 and dr == 0:
+                        continue
+                    f = file + df
+                    r = rank + dr
+                    if 0 <= f <= 7 and 0 <= r <= 7:
+                        king_zone.append(chess.square(f, r))
+            for sq in king_zone:
+                for attacker_sq in board.attackers(not color, sq):
+                    p = board.piece_at(attacker_sq)
+                    if p:
+                        if p.piece_type == chess.QUEEN:
+                            penalty += 80
+                        elif p.piece_type == chess.ROOK:
+                            penalty += 50
+                        elif p.piece_type in (chess.BISHOP, chess.KNIGHT):
+                            penalty += 30
+
+        # --- Queen tropism ---
+        # Enemy queen near our king is terrifying
+        if not is_endgame:
+            for sq in chess.SQUARES:
+                p = board.piece_at(sq)
+                if p and p.color != color and p.piece_type == chess.QUEEN:
+                    qf = chess.square_file(sq)
+                    qr = chess.square_rank(sq)
+                    dist = max(abs(qf - file), abs(qr - rank))  # Chebyshev
+                    if dist <= 2:
+                        penalty += 100
+                    elif dist <= 4:
+                        penalty += 50
+                    break
+
+        # --- Rook tropism ---
+        # Enemy rook on same file as king, or on open adjacent file
+        if not is_endgame:
+            for sq in chess.SQUARES:
+                p = board.piece_at(sq)
+                if p and p.color != color and p.piece_type == chess.ROOK:
+                    rf = chess.square_file(sq)
+                    rr = chess.square_rank(sq)
+                    if rf == file:
+                        penalty += 60
+                    elif abs(rf - file) == 1:
+                        # Only dangerous if the rook is on an open/semi-open file
+                        has_own = any(board.piece_at(chess.square(rf, r)) == chess.Piece(chess.PAWN, color) for r in range(8))
+                        if not has_own:
+                            penalty += 30
+
+        return int(penalty * danger_scale)
 
     def _is_endgame(self, board):
         # Fast: use piece_map() instead of scanning all 64 squares

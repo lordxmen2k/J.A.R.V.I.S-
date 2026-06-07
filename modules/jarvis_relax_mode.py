@@ -561,7 +561,7 @@ class RelaxModeEngine:
         engine = None
         try:
             from modules.jarvis_chessmate_engine_v13 import ChessmateEngine
-            engine = ChessmateEngine(self.root / "hobbies" / "relax_display" / "chessmate_data", search_depth=4)
+            engine = ChessmateEngine(self.root / "hobbies" / "relax_display" / "chessmate_data", search_depth=5)
             print("  [Relax] Chessmate engine loaded.", flush=True)
         except Exception as e:
             print(f"  [Relax] Chessmate engine failed to load: {type(e).__name__}: {e}", flush=True)

@@ -155,7 +155,15 @@ class AutonomousPlayer:
             error = {"easy": 0.03, "medium": 0.08,
                      "hard": 0.15, "legendary": 0.25}.get(self._target_diff, 0.1)
             aim_y = random.gauss(0, error)
-            sim.ball.shoot(rpos, aim_offset_y=aim_y)
+            if self.mode == "free throw":
+                arc = 3.5
+            elif self.mode == "layup":
+                arc = 0.9
+            elif self.mode == "3 point":
+                arc = 4.5
+            else:
+                arc = 1.5
+            sim.ball.shoot(rpos, aim_offset_y=aim_y, arc_boost=arc)
             sim.detector.register_shot()
             sl = self._target_label
             makes, attempts = self._spot_stats.get(sl, (0, 0))
@@ -202,9 +210,20 @@ class AutonomousPlayer:
             self._spot_idx += 1
             return spot
         elif self.mode == "free throw":
-            return next(s for s in COURT_SPOTS if s[2] == "free throw line")
+            base = next(s for s in COURT_SPOTS if s[2] == "free throw line")
+            return (1.3, base[1], base[2], base[3])
         elif self.mode == "layup":
-            return next(s for s in COURT_SPOTS if s[2] == "layup")
+            base = next(s for s in COURT_SPOTS if s[2] == "layup")
+            return (4.8, base[1], base[2], base[3])
+        elif self.mode == "3 point":
+            # Behind the free throw line, on the purple arc ~5.5-6m from rim
+            return random.choice([
+                (0.0,  0.0,  "three point top",   "hard"),
+                (0.3,  3.0,  "three point wing",  "hard"),
+                (0.3, -3.0,  "three point wing",  "hard"),
+                (0.5,  4.0,  "corner three",      "hard"),
+                (0.5, -4.0,  "corner three",      "hard"),
+            ])
         else:
             weights = []
             for spot in COURT_SPOTS:
@@ -427,7 +446,7 @@ class Basketball:
             self.body, [0,0,0], [0,0,0],
             physicsClientId=self.client)
 
-    def shoot(self, from_pos, aim_offset_y=0.0):
+    def shoot(self, from_pos, aim_offset_y=0.0, arc_boost=1.5):
         dx = RIM_X - from_pos[0]
         dy = 0 - from_pos[1] + aim_offset_y
         dz = RIM_HEIGHT + 0.1 - from_pos[2]
@@ -435,7 +454,7 @@ class Basketball:
         speed = 7.5 + dist * 0.15
         vx = dx / dist * speed
         vy = dy / dist * speed
-        vz = dz / dist * speed + 1.5
+        vz = dz / dist * speed + arc_boost
         p.resetBasePositionAndOrientation(
             self.body,
             [from_pos[0]+0.2, from_pos[1], from_pos[2]+0.8],
@@ -888,6 +907,8 @@ class JARVISBasketballSim:
             target_mode = "free throw"
         elif any(w in cmd for w in ["layup", "lay up", "drive"]):
             target_mode = "layup"
+        elif any(w in cmd for w in ["three point", "three", "3 point", "downtown", "from deep"]):
+            target_mode = "3 point"
         elif any(w in cmd for w in ["auto", "resume", "play on your own"]):
             target_mode = "auto"
 
@@ -909,6 +930,11 @@ class JARVISBasketballSim:
             self.auto.enable("layup")
             self._manual = False
             speak("Layup mode.")
+            return "ok"
+        if target_mode == "3 point":
+            self.auto.enable("3 point")
+            self._manual = False
+            speak("Three point mode.")
             return "ok"
         if target_mode == "auto":
             self.auto.enable(self.auto.mode if self.auto.mode != "idle" else "auto")
@@ -1048,14 +1074,6 @@ class JARVISBasketballSim:
         s, a = self.detector.scores, self.detector.attempts
         pct = s / max(1, a) * 100
 
-        # Score: left of player
-        p.addUserDebugText(
-            f"SCORE: {s} / {a}  ({pct:.0f}%)",
-            [px - 3.0, py, pz + 3.5],
-            textColorRGB=[1,1,0], textSize=2,
-            replaceItemUniqueId=self._score_text,
-            physicsClientId=self.client,
-        )
         # Mode: right of player
         mode_str = "MANUAL" if self._manual else f"AUTO — {self.auto.mode.upper()} — {self.auto.state}"
         p.addUserDebugText(
@@ -1063,6 +1081,14 @@ class JARVISBasketballSim:
             textColorRGB=[0.5, 1, 0.5] if not self._manual else [1, 0.6, 0.2],
             textSize=1.5,
             replaceItemUniqueId=self._mode_text,
+            physicsClientId=self.client,
+        )
+        # Score: directly below mode text so it's always visible
+        p.addUserDebugText(
+            f"SCORE: {s} / {a}  ({pct:.0f}%)",
+            [px + 3.0, py, pz + 2.7],
+            textColorRGB=[1,1,0], textSize=2,
+            replaceItemUniqueId=self._score_text,
             physicsClientId=self.client,
         )
         # Title: centered above player
