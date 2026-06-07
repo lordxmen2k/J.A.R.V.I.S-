@@ -1029,8 +1029,9 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 
 **PyBullet-powered 3D basketball simulation** — JARVIS plays basketball autonomously or you can take manual control.
 
-### How to Launch
+### ⚡ Important: Two-Step Voice Flow
 
+**Step 1 — Launch the virtual environment:**
 | Command | What happens |
 |---|---|
 | "Hey JARVIS, Virtual Environment" | Loads basketball sim, opens 3D court + wrapper HUD |
@@ -1038,8 +1039,9 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 | "Hey JARVIS, Play Basketball" | Same |
 | "Hey JARVIS, Basketball" | Same |
 
-### Game Commands (say anytime)
+> ⚠️ **"practice" or "shoot" by themselves do NOTHING.** You must enter the virtual environment first. Otherwise JARVIS just treats them as chat and replies "What's the title?"
 
+**Step 2 — Give game commands (only after launch):**
 | Command | What JARVIS does |
 |---|---|
 | "practice" / "show me some moves" | Works every court spot in order (free throw → close range → layup → mid range → three pointers → half court) |
@@ -1054,8 +1056,7 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 | "reset ball" / "new ball" | Resets ball to his position |
 | "face hoop" / "turn around" | Turns to face the basket |
 
-### Exit Commands
-
+**Step 3 — Exit when done:**
 | Command | What happens |
 |---|---|
 | "Hey JARVIS, exit virtual environment" | Ends basketball, closes window, returns to normal mode |
@@ -1070,11 +1071,13 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 3. **Shot Accuracy** — Gaussian error based on spot difficulty: easy (σ=0.03m), legendary half-court (σ=0.25m)
 4. **Live HUD** — Score, percentage, mode, and state displayed in the PyBullet window
 5. **Shot Chart** — Tracks makes/attempts per spot, auto-favors hot spots in auto mode
-6. **Voice Routing** — "Hey JARVIS, practice" sends command to game (does NOT exit relax mode)
+6. **Voice Routing** — Once inside the virtual environment, all voice commands route to the game (does NOT exit relax mode)
+
+### Example Session
 
 > **You:** *"Hey JARVIS, virtual environment."*
 >
-> **JARVIS:** *"Virtual basketball environment loaded. What do you want me to do? Say practice, free throw, layup, auto, or manual."*
+> **JARVIS:** *"Loading virtual basketball environment. What do you want me to do? Say practice, free throw, layup, auto, or manual."*
 >
 > **You:** *"Practice. Show me some moves."*
 >
@@ -1093,6 +1096,16 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 > **You:** *"Hey JARVIS, exit virtual environment."*
 >
 > **JARVIS:** *"Ending basketball session."*
+
+### Files
+
+| File | Purpose |
+|---|---|
+| `hobbies/relax_display/jarvis_basketball_sim.py` | PyBullet 3D sim + autonomous player + command interface |
+| `hobbies/relax_display/basketball_wrapper.html` | Browser HUD overlay (score, mode, status) |
+| `modules/jarvis_relax_mode.py` | Relax mode engine — voice routing, subprocess launcher |
+| `jarvis_ghost_chat_v13.py` | Intent routing — `"virtual environment"` → `relax_mode_enter` |
+| `jarvis_ghost_chat_v12.py` | Relax handler — parses `"basketball"` and starts activity |
 
 ### Files
 

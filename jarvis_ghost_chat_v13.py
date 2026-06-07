@@ -195,6 +195,15 @@ class GhostChatV13(v12_module.GhostChat):
         if any(p in t for p in _LIE_DETECTOR_RELAX):
             return "relax_mode_enter"
 
+        # Virtual Environment (Basketball) — relax-mode activity
+        _BASKETBALL_RELAX = (
+            "virtual environment", "load virtual environment", "virtual env",
+            "basketball", "play basketball", "basket ball",
+            "shoot hoops", "hoops", "play hoops",
+        )
+        if any(p in t for p in _BASKETBALL_RELAX):
+            return "relax_mode_enter"
+
         # Single-statement lie detection (quick check — stays in v13 orchestrator)
         _LIE_PATTERNS = (
             "am i lying", "am i telling the truth", "is that true",

@@ -16,34 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780688803.7183182,
-      "dt": "2026-06-05 15:46:43",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780688809.2495499,
-      "dt": "2026-06-05 15:46:49",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Rc3. Right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780688819.8314617,
-      "dt": "2026-06-05 15:46:59",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Rdb2. This improves my position. This is a tough position, but I have a plan.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780688825.5113428,
-      "dt": "2026-06-05 15:47:05",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Rxf3+.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780688832.3045597,
       "dt": "2026-06-05 15:47:12",
       "user": "Hey jarvis, play chessmate.",
@@ -14014,6 +13986,34 @@
       "user": "Hey jarvis, play chessmate!",
       "jarvis": "Ah, back to work. I was just about to checkmate anyway!",
       "intent": "relax_mode_enter"
+    },
+    {
+      "ts": 1780809550.1848643,
+      "dt": "2026-06-07 01:19:10",
+      "user": "Hey jarvis, practice!",
+      "jarvis": "Makes me think you're writing something. What's the title?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780809557.4904747,
+      "dt": "2026-06-07 01:19:17",
+      "user": "Hey jarvis, practice!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780809565.8856478,
+      "dt": "2026-06-07 01:19:25",
+      "user": "Welcome back, gerald.",
+      "jarvis": "That reminds me — I've been meaning to ask. What's your dream?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780809731.6845665,
+      "dt": "2026-06-07 01:22:11",
+      "user": "That is crazy. imagine, man, i wouldn't be like, less than 1% to 1%. totally nerdy as shit.",
+      "jarvis": "Makes me think you're searching for something. What is it?",
+      "intent": "stock_price"
     }
   ],
   "stock_history": {

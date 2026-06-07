@@ -1774,5 +1774,29 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780779816.8060544
+  },
+  {
+    "query": "Hey jarvis, practice!",
+    "response": "Makes me think you're writing something. What's the title?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780809546.1518338
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "That reminds me — I've been meaning to ask. What's your dream?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780809561.397976
+  },
+  {
+    "query": "That is crazy. imagine, man, i wouldn't be like, less than 1% to 1%. totally nerdy as shit.",
+    "response": "Makes me think you're searching for something. What is it?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1780809727.6458664
   }
 ]
