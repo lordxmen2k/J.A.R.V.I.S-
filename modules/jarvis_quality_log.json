@@ -1798,5 +1798,21 @@
     "score": 0,
     "intent": "stock_price",
     "timestamp": 1780809727.6458664
+  },
+  {
+    "query": "Hey jarvis, practice!",
+    "response": "That reminds me — I've been meaning to ask. What's your dream?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780809939.6308062
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "Reading between the lines again. What's the hard part?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780809955.7021499
   }
 ]

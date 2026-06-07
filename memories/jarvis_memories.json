@@ -16,27 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780688832.3045597,
-      "dt": "2026-06-05 15:47:12",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully. This is a tough position, but I have a plan.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780688837.34032,
-      "dt": "2026-06-05 15:47:17",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Ne4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780688842.9702034,
-      "dt": "2026-06-05 15:47:22",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780688848.411308,
       "dt": "2026-06-05 15:47:28",
       "user": "Hey jarvis, play chessmate.",
@@ -14014,6 +13993,27 @@
       "user": "That is crazy. imagine, man, i wouldn't be like, less than 1% to 1%. totally nerdy as shit.",
       "jarvis": "Makes me think you're searching for something. What is it?",
       "intent": "stock_price"
+    },
+    {
+      "ts": 1780809944.2374904,
+      "dt": "2026-06-07 01:25:44",
+      "user": "Hey jarvis, practice!",
+      "jarvis": "That reminds me — I've been meaning to ask, like. What's your dream?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780809951.2716227,
+      "dt": "2026-06-07 01:25:51",
+      "user": "Hey jarvis, practice!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780809959.7115924,
+      "dt": "2026-06-07 01:25:59",
+      "user": "Welcome back, gerald.",
+      "jarvis": "Reading between the lines again. What's the hard part?",
+      "intent": "chat"
     }
   ],
   "stock_history": {

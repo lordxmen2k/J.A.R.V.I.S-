@@ -9202,7 +9202,7 @@ root.mainloop()
             requested = "fanfiction"
         elif any(w in q for w in ("lie detector", "lie detection", "detect lies", "play lie detector", "playlight detector", "detector")):
             requested = "lie_detector"
-        elif any(w in q for w in ("virtual environment", "virtual env", "basketball", "basket ball", "shoot hoops", "play hoops", "hoops")):
+        elif any(w in q for w in ("virtual environment", "virtual env", "basketball", "basket ball", "shoot hoops", "play hoops", "hoops", "practice", "drill", "show me some moves")):
             requested = "basketball"
         activity = self._relax_engine.start(requested)
         lines = {

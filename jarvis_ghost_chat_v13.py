@@ -200,6 +200,7 @@ class GhostChatV13(v12_module.GhostChat):
             "virtual environment", "load virtual environment", "virtual env",
             "basketball", "play basketball", "basket ball",
             "shoot hoops", "hoops", "play hoops",
+            "practice", "drill", "show me some moves",
         )
         if any(p in t for p in _BASKETBALL_RELAX):
             return "relax_mode_enter"
