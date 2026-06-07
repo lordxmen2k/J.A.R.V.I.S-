@@ -16,62 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780689972.5304725,
-      "dt": "2026-06-05 16:06:12",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Rxb2.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780689976.6498165,
-      "dt": "2026-06-05 16:06:16",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qg4. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780689982.1793485,
-      "dt": "2026-06-05 16:06:22",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Nf2+!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780689986.3704107,
-      "dt": "2026-06-05 16:06:26",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780689991.8905864,
-      "dt": "2026-06-05 16:06:31",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qc1+.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780689996.2208896,
-      "dt": "2026-06-05 16:06:36",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully, man.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690001.7691777,
-      "dt": "2026-06-05 16:06:41",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qxd1+.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690005.956165,
-      "dt": "2026-06-05 16:06:45",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690011.1709337,
       "dt": "2026-06-05 16:06:51",
       "user": "Hey jarvis, play chessmate.",
@@ -14013,6 +13957,62 @@
       "dt": "2026-06-07 04:34:00",
       "user": "just play basketball.",
       "jarvis": "what do you want me to do? Say practice, free throw, layup, auto, or manual.",
+      "intent": ""
+    },
+    {
+      "ts": 1780823600.0848439,
+      "dt": "2026-06-07 05:13:20",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "Loading JARVIS Shooting Hoops.",
+      "intent": ""
+    },
+    {
+      "ts": 1780823605.6003923,
+      "dt": "2026-06-07 05:13:25",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "What do you want me to do? Say practice, free throw, layup, auto, or manual.",
+      "intent": ""
+    },
+    {
+      "ts": 1780823763.0529623,
+      "dt": "2026-06-07 05:16:03",
+      "user": "H-r-v-i-s, play basketball.",
+      "jarvis": "Welcome back, Gerald, man.",
+      "intent": ""
+    },
+    {
+      "ts": 1780823770.2062566,
+      "dt": "2026-06-07 05:16:10",
+      "user": "H-r-v-i-s, play basketball.",
+      "jarvis": "Loading JARVIS Shooting Hoops.",
+      "intent": ""
+    },
+    {
+      "ts": 1780823775.6069965,
+      "dt": "2026-06-07 05:16:15",
+      "user": "H-r-v-i-s, play basketball.",
+      "jarvis": "What do you want me to do? Say practice, free throw, layup, auto, or manual.",
+      "intent": ""
+    },
+    {
+      "ts": 1780824267.38005,
+      "dt": "2026-06-07 05:24:27",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "Loading JARVIS Shooting Hoops.",
+      "intent": ""
+    },
+    {
+      "ts": 1780824273.0639582,
+      "dt": "2026-06-07 05:24:33",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "what do you want me to do? Say practice, free throw, layup, auto, or manual.",
+      "intent": ""
+    },
+    {
+      "ts": 1780824515.1835465,
+      "dt": "2026-06-07 05:28:35",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "I'm here, sir. Relax time is over.",
       "intent": ""
     }
   ],

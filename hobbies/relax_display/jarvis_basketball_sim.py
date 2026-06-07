@@ -70,7 +70,7 @@ class AutonomousPlayer:
         self._streak = 0
         self._last_result = None
         self._spot_stats = {}
-        self._enabled = True
+        self._enabled = False
 
     def enable(self, mode="auto"):
         self.mode = mode
@@ -1041,26 +1041,34 @@ class JARVISBasketballSim:
         )
 
     def _update_hud(self):
+        """HUD follows player — always visible from any camera angle."""
+        rpos, _ = self.robot.get_position()
+        px, py, pz = rpos
+
         s, a = self.detector.scores, self.detector.attempts
         pct = s / max(1, a) * 100
+
+        # Score: left of player
         p.addUserDebugText(
             f"SCORE: {s} / {a}  ({pct:.0f}%)",
-            [-5, 0, 5.5],
+            [px - 3.0, py, pz + 3.5],
             textColorRGB=[1,1,0], textSize=2,
             replaceItemUniqueId=self._score_text,
             physicsClientId=self.client,
         )
+        # Mode: right of player
         mode_str = "MANUAL" if self._manual else f"AUTO — {self.auto.mode.upper()} — {self.auto.state}"
         p.addUserDebugText(
-            mode_str, [7, 0, 5.5],
+            mode_str, [px + 3.0, py, pz + 3.5],
             textColorRGB=[0.5, 1, 0.5] if not self._manual else [1, 0.6, 0.2],
             textSize=1.5,
             replaceItemUniqueId=self._mode_text,
             physicsClientId=self.client,
         )
+        # Title: centered above player
         p.addUserDebugText(
             "JARVIS SHOOTING HOOPS",
-            [2, 0, 6.5],
+            [px, py, pz + 4.5],
             textColorRGB=[0, 0.8, 1], textSize=3,
             replaceItemUniqueId=self._title_text,
             physicsClientId=self.client,

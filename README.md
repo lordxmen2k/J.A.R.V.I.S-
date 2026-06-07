@@ -1027,26 +1027,26 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 
 ## 🏀 Virtual Environment (Basketball)
 
-**PyBullet-powered 3D basketball simulation** — JARVIS plays basketball autonomously or you can take manual control.
+**PyBullet-powered 3D basketball simulation** — JARVIS plays basketball autonomously or you can take manual control. Full humanoid robot, futuristic court, over-the-shoulder camera.
 
 ### ⚡ Important: Two-Step Voice Flow
 
 **Step 1 — Launch the virtual environment:**
 | Command | What happens |
 |---|---|
-| "Hey JARVIS, play basketball" | Loads basketball sim, opens 3D court + wrapper HUD |
+| "Hey JARVIS, play basketball" | Loads basketball sim, opens 3D court |
 
-> ⚠️ **Only "play basketball" launches the game.** "Practice", "shoot", "free throw" etc. do NOTHING from the main JARVIS chat. You must be inside the basketball relax mode for game commands to work.
+> ⚠️ **Only "play basketball" launches the game.** Game commands like "practice" or "free throw" only work *inside* the basketball relax mode.
 
 **Step 2 — Give game commands (only after launch):**
 | Command | What JARVIS does |
 |---|---|
-| "practice" / "show me some moves" | Works every court spot in order (free throw → close range → layup → mid range → three pointers → half court) |
-| "free throw" / "from the line" | Stays at free throw line and grinds shots |
-| "layup" / "drive" | Repeatedly drives to the basket for layups |
+| "practice" / "show me some moves" | Works every court spot in order |
+| "free throw" / "from the line" / "free troll" / "troll" | Stays at free throw line and grinds shots |
+| "layup" / "drive" / "lay up" | Repeatedly drives to the basket for layups |
 | "auto" / "resume" / "your turn" | Smart weighted random — favors spots he shoots well from |
-| "shoot" / "fire" / "take a shot" | Fires immediately from wherever he is, then resumes auto |
-| "manual" / "my turn" / "let me play" | **You take control** — keyboard: W/S walk, A/D turn, SPACE shoot, Q quit |
+| "shoot" / "fire" / "take a shot" / "shoe" | Fires immediately from wherever he is |
+| "manual" / "my turn" / "let me play" | **You take control** — W/S walk, A/D turn, SPACE shoot, Q quit |
 | "score" / "what's the score" | Reads out makes, attempts, and field goal percentage |
 | "shot chart" / "hot spots" | Reads his best shooting spots ranked by percentage |
 | "status" / "where are you" | Position, mode, current state, score |
@@ -1056,20 +1056,29 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 **Step 3 — Exit when done:**
 | Command | What happens |
 |---|---|
-| "Hey JARVIS, exit virtual environment" | Ends basketball, closes window, returns to normal mode |
-| "Hey JARVIS, exit game" | Same |
-| "Hey JARVIS, end play" | Same |
-| "Hey JARVIS, stop game" | Same |
-| "Hey JARVIS, close window" | Same |
+| "Hey JARVIS, exit virtual environment" | Ends basketball, closes window |
+| "Hey JARVIS, exit game" / "end play" / "stop game" / "close window" | Same |
 
-### How It Works
+### Court Features
 
-1. **3D Court** — PyBullet physics with hoop, backboard, rim, and basketball
-2. **Autonomous Player** — State machine: pick spot → walk → face hoop → announce → windup → shoot → watch → react → reset → repeat
-3. **Shot Accuracy** — Gaussian error based on spot difficulty: easy (σ=0.03m), legendary half-court (σ=0.25m)
-4. **Live HUD** — Score, percentage, mode, and state displayed in the PyBullet window
-5. **Shot Chart** — Tracks makes/attempts per spot, auto-favors hot spots in auto mode
-6. **Voice Routing** — Once inside the virtual environment, all voice commands route to the game (does NOT exit relax mode)
+- **Futuristic Court** — Deep navy floor, electric cyan sidelines, neon violet 3-point arc, holographic grid, teal key/lane
+- **Humanoid JARVIS** — Full biped with torso, arms, legs, revolute joints. Stays upright, no more capsule barrel
+- **Segmented Rim** — 24 box segments with genuine hole — ball passes through cleanly
+- **Holographic Net** — Translucent cyan rings hanging below the rim
+- **Over-the-Shoulder Camera** — Third-person shooter view, follows JARVIS from behind
+- **Clean UI** — No PyBullet panels, no Z-fighting, full window
+
+### Game Systems
+
+| System | Description |
+|---|---|
+| **Autonomous Player** | State machine: pick spot → walk → face hoop → announce → windup → shoot → watch → react → reset → repeat |
+| **Shot Accuracy** | Gaussian error per spot difficulty: easy (σ=0.03m) to legendary half-court (σ=0.25m) |
+| **Score Detector** | Plane-crossing detection — catches every ball that goes through the rim |
+| **Shot Chart** | Tracks makes/attempts per spot; auto-favors hot spots in auto mode |
+| **Anti-Echo** | 2-second cooldown + phrase matching prevents voice feedback loops |
+| **Idempotent Modes** | "free throw" while already in free throw mode = "Already there", no restart |
+| **Live HUD** | Score top-left, mode top-right, title top-center |
 
 ### Example Session
 
@@ -1099,11 +1108,17 @@ No API required — pure audio signal processing with `numpy` + `scipy`, vision 
 
 | File | Purpose |
 |---|---|
-| `hobbies/relax_display/jarvis_basketball_sim.py` | PyBullet 3D sim + autonomous player + command interface |
-| `hobbies/relax_display/basketball_wrapper.html` | Browser HUD overlay (score, mode, status) |
-| `modules/jarvis_relax_mode.py` | Relax mode engine — voice routing, subprocess launcher |
-| `jarvis_ghost_chat_v13.py` | Intent routing — `"virtual environment"` → `relax_mode_enter` |
+| `hobbies/relax_display/jarvis_basketball_sim.py` | PyBullet 3D sim + humanoid robot + court + command interface |
+| `modules/jarvis_relax_mode.py` | Relax mode engine — voice routing, file-based command pipe |
+| `jarvis_ghost_chat_v13.py` | Intent routing — `"play basketball"` → relax mode |
 | `jarvis_ghost_chat_v12.py` | Relax handler — parses `"basketball"` and starts activity |
+
+### Backup
+
+A known-good backup is saved after each major milestone:
+```
+backup/jarvis_basketball_sim_WORKING_YYYYMMDD_HHMMSS.py
+```
 
 ### Files
 
