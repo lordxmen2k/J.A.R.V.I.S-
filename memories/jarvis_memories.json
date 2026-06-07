@@ -16,34 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780689951.0190322,
-      "dt": "2026-06-05 16:05:51",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Rxb4!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780689957.810972,
-      "dt": "2026-06-05 16:05:57",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully. This is a tough position, but I have a plan.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780689963.2307198,
-      "dt": "2026-06-05 16:06:03",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qxc5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780689967.1429656,
-      "dt": "2026-06-05 16:06:07",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Kh1. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780689972.5304725,
       "dt": "2026-06-05 16:06:12",
       "user": "Hey jarvis, play chessmate.",
@@ -14013,6 +13985,34 @@
       "dt": "2026-06-07 03:52:44",
       "user": "Hey jarvis, play basketball.",
       "jarvis": "Back in the game, sir. Man.",
+      "intent": ""
+    },
+    {
+      "ts": 1780820915.1944587,
+      "dt": "2026-06-07 04:28:35",
+      "user": "Hey jarvis, play basketball.",
+      "jarvis": "Loading JARVIS Shooting Hoops.",
+      "intent": ""
+    },
+    {
+      "ts": 1780820920.7120407,
+      "dt": "2026-06-07 04:28:40",
+      "user": "Hey jarvis, play basketball.",
+      "jarvis": "what do you want me to do? Say practice, free throw, layup, auto, or manual.",
+      "intent": ""
+    },
+    {
+      "ts": 1780821234.8605897,
+      "dt": "2026-06-07 04:33:54",
+      "user": "just play basketball.",
+      "jarvis": "Loading JARVIS Shooting Hoops.",
+      "intent": ""
+    },
+    {
+      "ts": 1780821240.354584,
+      "dt": "2026-06-07 04:34:00",
+      "user": "just play basketball.",
+      "jarvis": "what do you want me to do? Say practice, free throw, layup, auto, or manual.",
       "intent": ""
     }
   ],

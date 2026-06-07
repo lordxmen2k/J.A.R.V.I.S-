@@ -621,7 +621,8 @@ class BasketballRobot:
         )
         p.changeDynamics(self.robot, -1, lateralFriction=1.0,
                          physicsClientId=self.client)
-        self._add_glow_accents(pos)
+        # Glow accents disabled — were creating floating objects at spawn point
+        # self._add_glow_accents(pos)
 
     def _add_glow_accents(self, pos):
         """Decorative glow spheres: chest arc-reactor, visor, shoulder & knee dots."""
@@ -685,11 +686,19 @@ class BasketballRobot:
         dt = 1/60
         rpos, orn = self.get_position()
         yaw = p.getEulerFromQuaternion(orn)[2]
+        # Force upright: zero roll/pitch, keep current yaw
+        upright = p.getQuaternionFromEuler([0, 0, yaw])
+
+        # Lock all joints — prevents limb flailing
+        n_joints = p.getNumJoints(self.robot, physicsClientId=self.client)
+        for j in range(n_joints):
+            p.resetJointState(self.robot, j, 0, physicsClientId=self.client)
+
         if self.state == "walk_forward":
             nx = rpos[0] + math.cos(yaw) * self.WALK_SPEED * dt
             ny = rpos[1] + math.sin(yaw) * self.WALK_SPEED * dt
             p.resetBasePositionAndOrientation(
-                self.robot, [nx, ny, rpos[2]], orn, physicsClientId=self.client)
+                self.robot, [nx, ny, rpos[2]], upright, physicsClientId=self.client)
         elif self.state == "turn_left":
             new_yaw = yaw + self.TURN_SPEED * dt
             quat = p.getQuaternionFromEuler([0, 0, new_yaw])
@@ -701,7 +710,8 @@ class BasketballRobot:
             p.resetBasePositionAndOrientation(
                 self.robot, rpos, quat, physicsClientId=self.client)
         elif self.state == "idle":
-            pass
+            p.resetBasePositionAndOrientation(
+                self.robot, rpos, upright, physicsClientId=self.client)
 
 # ── Main sim ─────────────────────────────────────────────────────────────────
 class JARVISBasketballSim:
@@ -811,8 +821,8 @@ class JARVISBasketballSim:
         box([0, 0, Z], [0.03, 4.57, 0.005], C_LINE)
 
         # ── Center circles ────────────────────────────────────────────────────
-        circle_dots(0, 0, Z, 1.8, n=48, color=C_LINE)
-        circle_dots(0, 0, Z, 0.6, n=20, color=C_LINE)
+        # circle_dots(0, 0, Z, 1.8, n=48, color=C_LINE)
+        # circle_dots(0, 0, Z, 0.6, n=20, color=C_LINE)
 
         # ── Key / lane ────────────────────────────────────────────────────────
         bx = RIM_X + 0.5     # baseline
@@ -821,8 +831,8 @@ class JARVISBasketballSim:
         for ys in [-2.44, 2.44]:
             box([(bx+lx)/2, ys, Z], [abs(bx-lx)/2, hw, 0.005], C_KEY)
         box([lx, 0, Z], [hw, 2.44, 0.005], C_KEY)
-        # Free-throw semicircle
-        arc_dots(lx, 0, Z, 1.8, math.pi/2, 3*math.pi/2, n=24, color=C_KEY)
+        # Free-throw semicircle (disabled)
+        # arc_dots(lx, 0, Z, 1.8, math.pi/2, 3*math.pi/2, n=24, color=C_KEY)
 
         # ── Three-point arc ───────────────────────────────────────────────────
         cx3 = RIM_X + 0.5
@@ -994,30 +1004,38 @@ class JARVISBasketballSim:
         self._update_camera()
 
     def _update_camera(self):
-        """Wide broadcast drone camera: follows JARVIS, shows entire court.
-        Like a TV camera on a crane — far back, high up, looking down.
-        """
-        rpos, _ = self.robot.get_position()
+        """Over-the-shoulder camera: sits just behind and above JARVIS,
+        always pointing toward the rim — like a third-person shooter."""
+        rpos, orn = self.robot.get_position()
         px, py, pz = rpos
 
-        # Vector from player to hoop
+        # Direction JARVIS is facing (his yaw)
+        robot_yaw = p.getEulerFromQuaternion(orn)[2]
+
+        # If the robot has no meaningful yaw yet, point toward the hoop
         dx = RIM_X - px
-        dy = 0 - py
+        dy = 0.0 - py
+        hoop_yaw = math.atan2(dy, dx)
+
+        # Blend: prefer robot facing direction but snap to hoop when very close
         dist_to_hoop = math.sqrt(dx*dx + dy*dy)
-        if dist_to_hoop < 0.1:
-            dist_to_hoop = 0.1
+        t = max(0.0, min(1.0, (dist_to_hoop - 1.0) / 4.0))
+        yaw = robot_yaw * t + hoop_yaw * (1.0 - t)
 
-        # Yaw: camera stays behind player, looking toward the hoop
-        yaw = math.degrees(math.atan2(dy, dx))
+        # Camera sits BEHIND the player (opposite of where he's facing)
+        # and slightly above his shoulder height
+        cam_yaw_deg   = math.degrees(yaw) + 180   # behind = flip 180°
+        cam_pitch_deg = -18                        # slight downward look — eye level feel
+        cam_distance  = 3.2                        # tight — over the shoulder
 
-        # Target: player's ground position — camera follows him
-        target = [px, py, 0.5]
+        # Target: player's upper-body / head height so the rim is in frame
+        shoulder_z = pz + 0.45
+        target = [px, py, shoulder_z]
 
-        # Wide shot: very far back, steep look-down, shows entire court
         p.resetDebugVisualizerCamera(
-            cameraDistance=10.0,      # very wide — whole court visible
-            cameraYaw=yaw,
-            cameraPitch=-40,          # steep look-down from above
+            cameraDistance=cam_distance,
+            cameraYaw=cam_yaw_deg,
+            cameraPitch=cam_pitch_deg,
             cameraTargetPosition=target,
             physicsClientId=self.client,
         )
