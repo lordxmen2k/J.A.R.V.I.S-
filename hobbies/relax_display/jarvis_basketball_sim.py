@@ -160,7 +160,7 @@ class AutonomousPlayer:
             elif self.mode == "layup":
                 arc = 0.9
             elif self.mode == "3 point":
-                arc = 4.5
+                arc = 3.7
             else:
                 arc = 1.5
             sim.ball.shoot(rpos, aim_offset_y=aim_y, arc_boost=arc)
@@ -216,13 +216,13 @@ class AutonomousPlayer:
             base = next(s for s in COURT_SPOTS if s[2] == "layup")
             return (4.8, base[1], base[2], base[3])
         elif self.mode == "3 point":
-            # Behind the free throw line, on the purple arc ~5.5-6m from rim
+            # Behind the 3-point line (purple arc), ~0.1m back so it's legal
             return random.choice([
-                (0.0,  0.0,  "three point top",   "hard"),
-                (0.3,  3.0,  "three point wing",  "hard"),
-                (0.3, -3.0,  "three point wing",  "hard"),
-                (0.5,  4.0,  "corner three",      "hard"),
-                (0.5, -4.0,  "corner three",      "hard"),
+                (-0.1,  0.0,  "three point top",   "hard"),
+                ( 0.2,  3.0,  "three point wing",  "hard"),
+                ( 0.2, -3.0,  "three point wing",  "hard"),
+                ( 0.4,  4.0,  "corner three",      "hard"),
+                ( 0.4, -4.0,  "corner three",      "hard"),
             ])
         else:
             weights = []
