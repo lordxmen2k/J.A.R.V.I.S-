@@ -1084,6 +1084,7 @@ Just say the new mode name anytime — JARVIS immediately abandons his current s
 | **Score Detector** | Plane-crossing detection — catches every ball that goes through the rim |
 | **Shot Chart** | Tracks makes/attempts per spot; auto-favors hot spots in auto mode |
 | **Anti-Echo** | 1-second cooldown + phrase matching prevents voice feedback loops |
+| **Smart Parser** | Handles hyphens, punctuation, and spoken digits — "3-point" → "three point", "free-throw" → "free throw" |
 | **Idempotent Modes** | "free throw" while already in free throw mode = "Already there", no restart |
 | **Live HUD** | Mode and score stacked on the right side, title top-center — always visible from any angle |
 

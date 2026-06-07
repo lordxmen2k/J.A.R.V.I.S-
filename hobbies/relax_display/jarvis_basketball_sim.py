@@ -158,7 +158,7 @@ class AutonomousPlayer:
             if self.mode == "free throw":
                 arc = 3.5
             elif self.mode == "layup":
-                arc = 0.9
+                arc = 1.1
             elif self.mode == "3 point":
                 arc = 3.7
             else:
@@ -214,7 +214,7 @@ class AutonomousPlayer:
             return (1.3, base[1], base[2], base[3])
         elif self.mode == "layup":
             base = next(s for s in COURT_SPOTS if s[2] == "layup")
-            return (4.8, base[1], base[2], base[3])
+            return (4.5, 0.0, base[2], base[3])
         elif self.mode == "3 point":
             # Behind the 3-point line (purple arc), ~0.1m back so it's legal
             return random.choice([

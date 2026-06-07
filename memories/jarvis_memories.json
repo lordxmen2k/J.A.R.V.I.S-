@@ -16,41 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690352.1673262,
-      "dt": "2026-06-05 16:12:32",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Rb5!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690356.05048,
-      "dt": "2026-06-05 16:12:36",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qc6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690361.3789015,
-      "dt": "2026-06-05 16:12:41",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Be4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690365.7067413,
-      "dt": "2026-06-05 16:12:45",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "d5. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690370.609198,
-      "dt": "2026-06-05 16:12:50",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Ne5.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690374.1378636,
       "dt": "2026-06-05 16:12:54",
       "user": "Hey jarvis, play chessmate.",
@@ -14013,6 +13978,41 @@
       "dt": "2026-06-07 08:42:15",
       "user": "Jarvis play basketball!",
       "jarvis": "What do you want me to do? Say practice, free throw, layup, auto, or manual.",
+      "intent": ""
+    },
+    {
+      "ts": 1780844282.417122,
+      "dt": "2026-06-07 10:58:02",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "Good morning, sir. It is Sunday, June 07, 10:57 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Markets are at the moment closed. You have no pending reminders.",
+      "intent": ""
+    },
+    {
+      "ts": 1780844291.31993,
+      "dt": "2026-06-07 10:58:11",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780844295.08408,
+      "dt": "2026-06-07 10:58:15",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "Loading JARVIS Shooting Hoops!",
+      "intent": ""
+    },
+    {
+      "ts": 1780844300.8786178,
+      "dt": "2026-06-07 10:58:20",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "What do you want me to do? Say practice, free throw, layup, auto, or manual. Like.",
+      "intent": ""
+    },
+    {
+      "ts": 1780844700.4791949,
+      "dt": "2026-06-07 11:05:00",
+      "user": "Hey jarvis, play basketball!",
+      "jarvis": "back in the game, sir.",
       "intent": ""
     }
   ],
