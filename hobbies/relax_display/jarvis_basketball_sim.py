@@ -888,8 +888,13 @@ class JARVISBasketballSim:
     def command(self, cmd: str) -> str:
         import re
         cmd = cmd.lower().strip()
-        cmd = re.sub(r"[,.!?;:]", "", cmd)
+        cmd = re.sub(r"[^a-z0-9]", " ", cmd)
         cmd = re.sub(r"\s+", " ", cmd).strip()
+        # Convert spoken digits to words so "3 point" matches "three point"
+        _num2word = {"0":"zero","1":"one","2":"two","3":"three","4":"four",
+                     "5":"five","6":"six","7":"seven","8":"eight","9":"nine"}
+        words = cmd.split()
+        cmd = " ".join(_num2word.get(w, w) for w in words)
         if not cmd:
             return ""
 
