@@ -1838,5 +1838,13 @@
     "score": 0,
     "intent": "relax_mode_enter",
     "timestamp": 1780825263.0203228
+  },
+  {
+    "query": "Jarvis!",
+    "response": "I've been wandering through ideas. What's the one that stuck with you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1780846334.6426253
   }
 ]
