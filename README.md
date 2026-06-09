@@ -432,14 +432,14 @@ JARVIS is your hands-on financial analyst. No API keys. No subscriptions. Real d
 
 ### 💹 Options Trading *(v13+)* — Credit Spread Specialist
 
-JARVIS analyzes SPX and VIX in real time, recommends credit spread strategies, and opens a live-updating dashboard. Everything explained in plain English — no Greek letters unless you ask.
+JARVIS analyzes **SPX, NDX, RUT, VIX, XSP** (and any stock you search for) in real time, recommends credit spread strategies, and opens a live-updating tabbed dashboard. Everything explained in plain English — no Greek letters unless you ask.
 
 **Voice commands:**
 
 | What you say | What happens |
 |---|---|
-| "Options dashboard" | Opens PyQt6 window with VIX traffic light, market numbers, trade setup steps, and Fidelity workflow. Zen mode auto-starts in the background. |
-| "Options zen mode" | Background monitor — JARVIS watches the market and speaks ONLY when a signal changes (VIX crosses thresholds, trend shifts) |
+| "Options dashboard" | Opens PyQt6 window with 5 index tabs + search bar. Zen mode auto-starts in the background. |
+| "Options zen mode" | Background monitor — JARVIS watches every tab and speaks ONLY when a signal changes |
 | "Close window" | Closes dashboard + stops zen mode |
 | "Wake up" / "Back to work" | Stops zen mode, returns to normal |
 | "Stop zen mode" | Ends background monitoring |
@@ -447,29 +447,50 @@ JARVIS analyzes SPX and VIX in real time, recommends credit spread strategies, a
 | "Credit spread" or "Iron condor" | Market snapshot + strategy brief with exact strike recommendations |
 
 **Dashboard features:**
+- **5 Fixed Index Tabs** — SPX (^GSPC), NDX (^NDX), RUT (^RUT), VIX (^VIX), XSP (^XSP)
+- **Dynamic Stock Search** — Type any ticker (AAPL, NVDA, TSLA...) in the search bar → validated via yfinance → new **closable tab** with full analysis
 - **VIX Traffic Light** — RED (VIX < 18): market too calm, don't trade. YELLOW (18–25): normal. GREEN (VIX >= 25): fear is high, premiums are fat — good time to sell spreads
-- **Live market numbers** — SPX price, VIX, trend direction, support/resistance levels
-- **Chart analogies** — explains what's happening in plain English ("The market is a rocket that ran out of fuel...")
-- **Trade setup steps** — exact strikes, width, credit estimate, max risk, profit target, stop loss
-- **Fidelity workflow** — both desktop (Active Trader Pro) and mobile app step-by-step instructions
-- **Auto-refresh** — updates every 2 minutes with fresh market data
-- **Launches in separate process** — dashboard lives in its own process so the voice loop never blocks
+- **Market Status** — Top-right label shows OPEN / CLOSED with 9:30 AM – 4:00 PM ET hours on every tab
+- **Live market numbers** — Price, VIX, trend direction, support/resistance, IV rank
+- **Intelligent Trader** — Pattern recognition engine with 3-tier confidence scoring:
+  - 🎯 **Sniper (80%+)** — High-conviction trade with exact ACTION, credit, risk, expiration, close target, and stop loss
+  - ⚡ **Active (75–79%)** — Good setup, proceed with standard sizing
+  - 🎲 **Aggressive (70–74%)** — Marginal setup, reduce size or wait
+- **Chart analogies** — 12 spread strategies explained in plain English ("The market is a rocket that ran out of fuel...")
+- **Trade setup steps** — Exact strikes, width, credit estimate, max risk, profit target, stop loss for every strategy
+- **Straight Call & Put** — 6 directional strategies with real-time price substitution
+- **Fidelity workflow** — Both desktop (Active Trader Pro) and mobile app step-by-step instructions, with **stock-specific warnings** (early assignment risk, physical settlement)
+- **Zen Mode Log** — Per-ticker scrollable log showing last 30 observations, refreshed every 60 seconds
+- **Auto-refresh** — Updates every 2 minutes with fresh market data
+- **Launches in separate process** — Dashboard lives in its own subprocess with its own QApplication — no Qt conflicts with the main voice loop
+
+**Index vs Stock Options — JARVIS knows the difference:**
+
+| | Index Options (SPX/NDX/RUT/XSP) | Stock Options (AAPL, NVDA, etc.) |
+|---|---|---|
+| **Style** | European — can only exercise at expiration | American — **can be exercised early** (especially before ex-dividend) |
+| **Settlement** | Cash settled — no shares move | Physical delivery — if assigned, you buy/sell **100 shares per contract** |
+| **Contract size** | $100 per index point | 100 shares |
+| **Tax treatment** | Section 1256 — 60% long-term, 40% short-term | Standard capital gains (short-term unless held >1 year) |
+| **Fidelity note** | "Cash settled" language | Assignment risk warning, no "cash settled" language |
 
 **Zen mode:**
 - Auto-starts when you open the options dashboard
-- Runs in a background thread
+- Runs in a background thread, monitors **all tabs** (indices + your searched stocks)
+- Writes per-ticker logs to `outputs/zen_logs/zen_{ticker}.txt`
 - Speaks ONLY when something meaningful changes — not on a timer
 - Tracks VIX regime crossings, trend shifts, and cooldown periods
 - No spam. No repetitive announcements. Signal changes only.
 - Auto-stops when you close the dashboard, say "close window", or say "wake up" / "back to work"
 
 **How it works:**
-1. Fetches SPX and VIX via yfinance
+1. Fetches price and VIX data via yfinance for every tab
 2. Classifies volatility regime (low / normal / elevated / extreme)
-3. Calculates support and resistance from recent price action
+3. Calculates support and resistance from recent 5-day price action
 4. Recommends: Bull Put Spread (uptrend), Bear Call Spread (downtrend), or Iron Condor (sideways)
 5. Computes exact strike prices, spread width, and estimated credit
-6. Dashboard opens in a subprocess with its own QApplication — no Qt conflicts with the main voice loop
+6. Intelligent Trader scores setups using SMA, RSI, MACD, Bollinger Bands, ADX, volume ratio, and candlestick patterns
+7. Dashboard opens in a subprocess with its own QApplication — no Qt conflicts with the main voice loop
 
 **Data lives in:** `modules/jarvis_options_trading.py`
 
@@ -647,7 +668,7 @@ Context persists across follow-ups:
 | Self-awareness | None | Mood, personality, goals, dreams | Same as v2 | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
 | Privacy | None | Encrypted private thoughts | Same as v2 | Same as v2 | Same as v2 | Same as v2 | Same as v2 |
 | Follow-ups | Often miss context | Track last 20 turns | Same as v2 | Same as v2 | Same as v2 | **Anaphora resolution: "Research it" → AAPL** | **Backreference resolution: "what about that?" → last topic** |
-| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 | Same as v5 | **Multi-period charts, portfolio value + 10yr estimate** | Same as v10 |
+| Financial advisor | Basic price lookup | Basic price lookup | **Full dashboards, charts, technicals, portfolio builder, market overview** | Same as v5 | Same as v5 | **Multi-period charts, portfolio value + 10yr estimate** | **Options Trading Dashboard** — 5 index tabs, dynamic stock search, Intelligent Trader 3-tier scoring, per-ticker zen logs, 12 spread + 6 straight strategies |
 | Music composer | Basic random melody | Basic random melody | **Genre-aware, lyrics, phoneme synthesis vocals** | **PyWORLD + Edge TTS pitch-shift** | **Bark neural vocals + numpy instrumentals** | **Kokoro TTS vocals + numpy instrumentals** | Same as v10 |
 | Self-repair | None | None | **Auto-fixes missing imports and directories** | Same as v5 | Same as v5 | Same as v5 | Same as v5 |
 | **Intent detection** | Keyword scoring | Keyword scoring | Same | Same | Same | **Hybrid: keywords + sentence embeddings** | **Fast-path v13 intents (news, human chess) + v12 fallback** |
@@ -1207,6 +1228,7 @@ backup/jarvis_basketball_sim_WORKING_YYYYMMDD_HHMMSS.py
 | `jarvis_ui_holographic.py` | OpenGL holographic visualization |
 | `modules/jarvis_finance.py` | **(v5+)** Stock data, technicals, portfolio builder, market overview, news |
 | `modules/jarvis_finance_ui.py` | **(v5+)** Dashboard generators — charts, tables, dark-themed tkinter windows |
+| `modules/jarvis_options_trading.py` | **(v13+)** Options Trading Dashboard — PyQt6 tabbed interface, credit spread engine, Intelligent Trader, zen mode |
 | `modules/jarvis_music.py` | **(v5+)** Music composition engine — lyrics, instrumental, phoneme synthesis |
 | `modules/jarvis_music_v6.py` | **(v6)** PyWORLD + Edge TTS vocal pipeline |
 | `modules/jarvis_music_v7.py` | **(v7)** Bark neural vocals + numpy instrumentals + pydub mixing |
@@ -1276,6 +1298,7 @@ backup/jarvis_basketball_sim_WORKING_YYYYMMDD_HHMMSS.py
 | `hobbies/jarvis_reading.json` | JARVIS's reading list, thoughts, and genre taste |
 | `hobbies/jarvis_self.json` | **(v2+)** JARVIS's mood, personality, opinions, goals, dreams, private thoughts |
 | `drawings/` | Saved drawings from the draw command |
+| `outputs/zen_logs/` | **(v13+)** Per-ticker zen mode observation logs |
 | `.jarvis_tools/backups/` | **(v5)** Auto-created code backups from self-repair |
 | `.jarvis_tools/repairs/` | **(v5)** Timestamped diagnosis reports |
 | `.jarvis_tools/intent_cache/` | **(v10)** Pre-computed intent embeddings |
@@ -1329,6 +1352,9 @@ pip install python-telegram-bot
 
 # v13 Cognitive OS
 pip install requests feedparser openpyxl jinja2
+
+# v13 Options Trading Dashboard (PyQt6)
+pip install PyQt6
 
 # v13 Vision (Ollama moondream required)
 ollama pull moondream

@@ -1,9 +1,9 @@
 {
   "current": [
     {
-      "name": "watch repair",
-      "interest": 0.37795834912767,
-      "started": 1780491143.8646743,
+      "name": "astronomy",
+      "interest": 0.518255926112996,
+      "started": 1781012773.3142245,
       "last_explored": 0.0,
       "facts": []
     }
@@ -16,8 +16,16 @@
       "last_explored": 1780165861.4441621,
       "facts": [],
       "ended": 1780491004.5068083
+    },
+    {
+      "name": "watch repair",
+      "interest": 0.24407352409859012,
+      "started": 1780491143.8646743,
+      "last_explored": 0.0,
+      "facts": [],
+      "ended": 1781012773.3061357
     }
   ],
-  "exploration_cooldown": 1780165861.4441621,
-  "last_drift": 1780994737.8812795
+  "exploration_cooldown": 1781012773.313224,
+  "last_drift": 1781012773.3061357
 }

@@ -16,69 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690589.0487838,
-      "dt": "2026-06-05 16:16:29",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Be6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690595.1295452,
-      "dt": "2026-06-05 16:16:35",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qh6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690598.8993156,
-      "dt": "2026-06-05 16:16:38",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Rfe8. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690604.0994594,
-      "dt": "2026-06-05 16:16:44",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish wins by checkmate!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690619.6397536,
-      "dt": "2026-06-05 16:16:59",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qg7#.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690624.3946633,
-      "dt": "2026-06-05 16:17:04",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "nf3. This is a known line in my opening book.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690629.4700806,
-      "dt": "2026-06-05 16:17:09",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played c5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690634.2185721,
-      "dt": "2026-06-05 16:17:14",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Nc3. A solid developing move for the knight. You know.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690639.6408658,
-      "dt": "2026-06-05 16:17:19",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played d5.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690643.7423959,
       "dt": "2026-06-05 16:17:23",
       "user": "Hey jarvis, play chessmate.",
@@ -14013,6 +13950,69 @@
       "dt": "2026-06-09 05:27:23",
       "user": "always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always,",
       "jarvis": "Reading your energy right now. What's cooking in your head?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780997649.371949,
+      "dt": "2026-06-09 05:34:09",
+      "user": "Openoptions dashboard",
+      "jarvis": "Options dashboard is open and zen mode is active. I'll watch the market and tell you when something changes.",
+      "intent": ""
+    },
+    {
+      "ts": 1780997655.319264,
+      "dt": "2026-06-09 05:34:15",
+      "user": "Openoptions dashboard",
+      "jarvis": "Welcome back, Gerald, like.",
+      "intent": ""
+    },
+    {
+      "ts": 1780997661.6095047,
+      "dt": "2026-06-09 05:34:21",
+      "user": "Search apple",
+      "jarvis": "Pulling up AAPL!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780997664.7326274,
+      "dt": "2026-06-09 05:34:24",
+      "user": "Search apple",
+      "jarvis": "Generating charts...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780997673.9490428,
+      "dt": "2026-06-09 05:34:33",
+      "user": "Search apple",
+      "jarvis": "Reading your source code. Like. What's the bug?",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781000557.8422427,
+      "dt": "2026-06-09 06:22:37",
+      "user": "Search apple",
+      "jarvis": "VIX just crossed 18. Fear is entering the market. Good time to scout credit spreads. NOW — conditions are good!",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781001294.5503838,
+      "dt": "2026-06-09 06:34:54",
+      "user": "Alexa, turn off all lights.",
+      "jarvis": "Good morning, sir. It is Tuesday, June 09, 06:34 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Markets are currently closed. You have no pending reminders.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781001297.960881,
+      "dt": "2026-06-09 06:34:57",
+      "user": "Alexa, turn off all lights.",
+      "jarvis": "Did you mean to ask about farewell?",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781014782.258687,
+      "dt": "2026-06-09 10:19:42",
+      "user": "Oh yeah, that one too.",
+      "jarvis": "Thoughts on where you see yourself? I've been wondering about goals.",
       "intent": "chat"
     }
   ],

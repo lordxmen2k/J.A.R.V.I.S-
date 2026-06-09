@@ -1998,5 +1998,21 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1780997239.5110755
+  },
+  {
+    "query": "Search apple",
+    "response": "Reading your source code. What's the bug?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780997670.1630707
+  },
+  {
+    "query": "Oh yeah, that one too.",
+    "response": "Thoughts on where you see yourself? I've been wondering about goals.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781014777.278464
   }
 ]

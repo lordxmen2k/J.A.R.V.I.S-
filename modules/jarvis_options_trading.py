@@ -332,20 +332,43 @@ class OptionsEngine:
         """Backward-compatible wrapper for SPX."""
         return self._fetch_snapshot_for_ticker("SPX", "^GSPC")
 
+    def _fetch_hist_live(self, ticker: str, min_rows: int = 5):
+        """Fetch the most recent live data. Tries 5m → 1h → 1d fallback."""
+        t = yf.Ticker(ticker)
+        # Try 5-minute first (updates every 5 min during market hours)
+        try:
+            hist = t.history(period="1d", interval="5m")
+            if len(hist) >= min_rows:
+                return hist, "5m"
+        except Exception:
+            pass
+        # Try 1-hour next (updates every hour)
+        try:
+            hist = t.history(period="5d", interval="1h")
+            if len(hist) >= min_rows:
+                return hist, "1h"
+        except Exception:
+            pass
+        # Fall back to daily (yesterday's close — stale during hours)
+        hist = t.history(period="5d", interval="1d")
+        return hist, "1d"
+
     def _fetch_snapshot_for_ticker(self, name: str, ticker: str) -> MarketSnapshot | None:
         if not _HAS_YFINANCE:
             return None
         try:
-            t = yf.Ticker(ticker)
-            vix = yf.Ticker(VIX_TICKER)
-            t_hist = t.history(period="5d", interval="1d")
-            vix_hist = vix.history(period="5d", interval="1d")
+            t_hist, t_interval = self._fetch_hist_live(ticker)
+            vix_hist, vix_interval = self._fetch_hist_live(VIX_TICKER)
 
             if t_hist.empty or vix_hist.empty:
                 return None
 
             price = float(t_hist["Close"].iloc[-1])
             prev = float(t_hist["Close"].iloc[-2]) if len(t_hist) > 1 else price
+            # For intraday, compute session change (open → current) for trend
+            session_open = float(t_hist["Open"].iloc[0])
+            session_change = (price - session_open) / session_open * 100
+            # Also keep the interval change for display
             change = (price - prev) / prev * 100
 
             vix_val = float(vix_hist["Close"].iloc[-1])
@@ -370,13 +393,15 @@ class OptionsEngine:
                 else:
                     trend = "neutral"
             else:
-                if change > 0.3:
+                # Use session change for trend — more meaningful than 5m tick change
+                if session_change > 0.2:
                     trend = "bullish"
-                elif change < -0.3:
+                elif session_change < -0.2:
                     trend = "bearish"
                 else:
                     trend = "neutral"
 
+            # Intraday support/resistance = today's actual range
             recent_low = float(t_hist["Low"].min())
             recent_high = float(t_hist["High"].max())
             sup = self._nearest_level(price, recent_low, "down")
@@ -394,7 +419,9 @@ class OptionsEngine:
             else:
                 rec = "DO NOT TRADE. Wait for VIX to spike."
 
-            vix_20d = vix_hist["Close"].tail(20) if len(vix_hist) >= 20 else vix_hist["Close"]
+            # IV rank from VIX history (always use daily-ish for rank)
+            vix_daily = yf.Ticker(VIX_TICKER).history(period="1mo", interval="1d")
+            vix_20d = vix_daily["Close"].tail(20) if len(vix_daily) >= 20 else vix_daily["Close"]
             iv_rank = int(min(100, max(0, (vix_val - vix_20d.min()) / (vix_20d.max() - vix_20d.min() + 0.01) * 100)))
 
             tte = self._time_to_entry(vix_val, vix_trend)
@@ -402,7 +429,7 @@ class OptionsEngine:
             return MarketSnapshot(
                 timestamp=time.time(),
                 spx_price=price,
-                spx_change_pct=change,
+                spx_change_pct=session_change,
                 vix=vix_val,
                 vix_regime=regime,
                 iv_rank=iv_rank,
@@ -927,16 +954,18 @@ if _HAS_QT:
             if not _HAS_YFINANCE:
                 return None
             try:
-                t = yf.Ticker(ticker)
-                vix = yf.Ticker("^VIX")
-                t_hist = t.history(period="5d", interval="1d")
-                vix_hist = vix.history(period="5d", interval="1d")
+                t_hist, t_interval = self.engine._fetch_hist_live(ticker)
+                vix_hist, vix_interval = self.engine._fetch_hist_live("^VIX")
 
                 if t_hist.empty or vix_hist.empty:
                     return None
 
                 price = float(t_hist["Close"].iloc[-1])
                 prev = float(t_hist["Close"].iloc[-2]) if len(t_hist) > 1 else price
+                # Session change for trend (open → current)
+                session_open = float(t_hist["Open"].iloc[0])
+                session_change = (price - session_open) / session_open * 100
+                # Raw tick change for display
                 change = (price - prev) / prev * 100
 
                 vix_val = float(vix_hist["Close"].iloc[-1])
@@ -960,19 +989,23 @@ if _HAS_QT:
                     else:
                         trend = "neutral"
                 else:
-                    if change > 0.3:
+                    # Use session change for trend — more meaningful than 5m tick
+                    if session_change > 0.2:
                         trend = "bullish"
-                    elif change < -0.3:
+                    elif session_change < -0.2:
                         trend = "bearish"
                     else:
                         trend = "neutral"
 
+                # Intraday support/resistance = today's actual range
                 recent_low = float(t_hist["Low"].min())
                 recent_high = float(t_hist["High"].max())
                 support = math.floor(recent_low / 5) * 5
                 resistance = math.ceil(recent_high / 5) * 5
 
-                vix_20d = vix_hist["Close"].tail(20) if len(vix_hist) >= 20 else vix_hist["Close"]
+                # IV rank from daily VIX history for consistency
+                vix_daily = yf.Ticker("^VIX").history(period="1mo", interval="1d")
+                vix_20d = vix_daily["Close"].tail(20) if len(vix_daily) >= 20 else vix_daily["Close"]
                 iv_rank = int(min(100, max(0, (vix_val - vix_20d.min()) / (vix_20d.max() - vix_20d.min() + 0.01) * 100)))
 
                 if vix_val >= 18.0:
@@ -986,7 +1019,7 @@ if _HAS_QT:
 
                 return {
                     "price": price,
-                    "change_pct": change,
+                    "change_pct": session_change,
                     "vix": vix_val,
                     "trend": trend,
                     "support": support,
@@ -1243,15 +1276,17 @@ if _HAS_QT:
             def _tier_label(conf):
                 if conf >= 80:
                     return ("🟢 SNIPER", "#00ff88")
-                if conf >= 75:
+                if conf >= 70:
                     return ("🟡 ACTIVE TRADER", "#ffaa00")
-                return ("🔴 AGGRESSIVE", "#ff4444")
+                if conf >= 55:
+                    return ("🟠 AGGRESSIVE", "#ff8800")
+                return ("🔴 WATCH", "#ff4444")
 
-            # ── Build ALL Trade Candidates (threshold = 70) ──
+            # ── Build ALL Trade Candidates (threshold = 55) ──
             candidates = []
 
             # 1. Credit spreads (directional)
-            if confidence >= 70 and vix >= 18:
+            if confidence >= 55 and vix >= 15:
                 if price > sma20 and macd > 0:
                     short_strike = strike(-width * 2)
                     long_strike = strike(-width * 3)
@@ -1284,7 +1319,7 @@ if _HAS_QT:
                         "close_rule": f"Buy back at 50% of credit = ~${credit * 50:.0f} profit. Or let expire if {name} stays below {short_strike:,.0f}.",
                         "stop_rule": f"If {name} breaks above {long_strike:,.0f}, exit immediately. Max loss capped at ${max_risk:.0f}.",
                     })
-                elif abs(sma5 - sma20) / price < 0.008:
+                elif abs(sma5 - sma20) / price < 0.015:
                     sp = strike(-width * 2)
                     lp = strike(-width * 3)
                     sc = strike(width * 2)
@@ -1298,13 +1333,13 @@ if _HAS_QT:
                         "credit": f"${credit * 100:.0f}",
                         "risk": f"${max_risk:.0f}",
                         "expires": "~35 days",
-                        "why": f"Market range-bound (SMA5 within 0.8% of SMA20), VIX {vix:.1f} = collecting premium both sides. Close at 50% profit.",
+                        "why": f"Market range-bound (SMA5 within 1.5% of SMA20), VIX {vix:.1f} = collecting premium both sides. Close at 50% profit.",
                         "close_rule": f"Buy back entire position at 50% of total credit = ~${credit * 50:.0f} profit. Or let expire if {name} stays between {sp:,.0f} and {sc:,.0f}.",
                         "stop_rule": f"If {name} breaks below {lp:,.0f} OR above {lc:,.0f}, exit immediately. Max loss capped at ${max_risk:.0f}.",
                     })
 
-            # 2. Straight directional (70+)
-            if confidence >= 70:
+            # 2. Straight directional (55+)
+            if confidence >= 55:
                 if rsi < 30 and price > sma50:
                     debit = width * 0.25
                     candidates.append({
@@ -1346,8 +1381,8 @@ if _HAS_QT:
                             "stop_rule": f"Cut at 50% loss = ${debit * 50:.0f}. If volatility collapses, exit.",
                         })
 
-            # 3. Income / theta play (70+)
-            if vix >= 18 and adx < 25 and confidence >= 70:
+            # 3. Income / theta play (55+)
+            if vix >= 15 and adx < 30 and confidence >= 55:
                 debit = width * 0.05
                 candidates.append({
                     "strategy": f"CALENDAR SPREAD on {name}",
@@ -1379,7 +1414,7 @@ if _HAS_QT:
                 return (
                     f"🧠  INTELLIGENT TRADER — Pattern Analysis\n"
                     f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
-                    f"No trades meet the 70% confidence threshold right now.{mkt_status}\n"
+                    f"No trades meet the 55% confidence threshold right now.{mkt_status}\n"
                     f"Current signals for {name}:\n"
                     f"  • RSI: {rsi:.1f} {'(oversold)' if rsi < 30 else '(overbought)' if rsi > 70 else '(neutral)'}\n"
                     f"  • MACD: {macd:+.2f}\n"
@@ -1390,8 +1425,8 @@ if _HAS_QT:
                     f"  • VIX Score: {vix_score}/15\n"
                     f"  • Total Confidence: {confidence}%\n\n"
                     f"Patterns detected: {', '.join(patterns) if patterns else 'None'}\n\n"
-                    f"70% requires 3+ signals to align (trend + pattern + S/R). "
-                    f"During market hours with live volume, scores typically jump 20-40 points."
+                    f"55% requires 2+ signals to align. "
+                    f"During active market hours with live volume, scores typically jump 15-30 points."
                 )
 
             lines = [

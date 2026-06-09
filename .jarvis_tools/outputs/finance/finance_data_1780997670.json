@@ -1,0 +1,46 @@
+{
+  "mode": "stock",
+  "stock": {
+    "source": "yfinance",
+    "symbol": "AAPL",
+    "price": 301.54,
+    "change": -5.8,
+    "change_pct": -1.89,
+    "prev_close": 307.34,
+    "volume": 77731000,
+    "avg_volume_20d": 49063480,
+    "volume_spike": true,
+    "52_week_high": 317.4,
+    "52_week_low": 194.3,
+    "sma_20": 304.66,
+    "sma_50": 282.06,
+    "sma_200": 265.14,
+    "rsi_14": 53.99,
+    "market_cap": 4428825362432,
+    "pe_ratio": 36.506054,
+    "dividend_yield": 0.36,
+    "beta": 1.086,
+    "eps": 8.26,
+    "sector": "Technology",
+    "industry": "Consumer Electronics",
+    "company": "Apple Inc.",
+    "currency": "USD",
+    "analysis": "down 1.9% today \u2014 relatively flat. Price is above the 50-day but below the 20-day \u2014 possible short-term pullback within a medium-term uptrend. RSI is 54.0 \u2014 neutral zone. Volume is spiking above the 20-day average \u2014 institutions may be active."
+  },
+  "news": [
+    "What&#x27;s going on at Apple (NASDAQ:AAPL)? Read today&#x27;s AAPL news from trusted media outlets at MarketBeat.",
+    "Complete Apple Inc. stock information by Barron&#x27;s. View real-time AAPL stock price and news , along with industry-best analysis.",
+    "Get the latest Apple Inc. ( AAPL ) stock news and headlines to help you in your trading and investing decisions.",
+    "Apple Inc. is an American multinational technology company headquartered in Cupertino, California, in Silicon Valley, and known for consumer electronics, software and online services. Founded in ...",
+    "Stock forecasts and analyst price target predictions for Apple Inc. ( AAPL ) stock , with detailed revenue and earnings estimates."
+  ],
+  "charts": {
+    "1D": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_1D.png",
+    "1W": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_1W.png",
+    "1M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_1M.png",
+    "3M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_3M.png",
+    "6M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_6M.png",
+    "1Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_1Y.png",
+    "5Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\AAPL_chart_5Y.png"
+  }
+}
