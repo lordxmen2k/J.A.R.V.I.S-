@@ -568,6 +568,17 @@ if _HAS_QT:
             search_row.addWidget(search_label)
             search_row.addWidget(self.search_box)
             search_row.addWidget(search_btn)
+
+            # Market Overview button — opens the classic market dashboard
+            market_btn = QPushButton("📊 Market Overview")
+            market_btn.setStyleSheet(
+                "background: #1a1a3a; color: #ffaa00; border: 1px solid #1a1a3a; "
+                "padding: 6px 14px; font-family: Consolas; font-size: 12px;"
+            )
+            market_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            market_btn.clicked.connect(self._on_market_overview)
+            search_row.addWidget(market_btn)
+
             search_row.addStretch()
 
             outer = QVBoxLayout()
@@ -584,6 +595,30 @@ if _HAS_QT:
             # Tab close handler — only stock tabs can be closed
             self.tabs.setTabsClosable(True)
             self.tabs.tabCloseRequested.connect(self._on_tab_close_requested)
+
+        def _on_market_overview(self):
+            """Open the classic Market Overview window (SPY, QQQ, DIA, VIX)."""
+            try:
+                from modules.jarvis_finance import fetch_market_overview, format_market_overview
+                from modules.jarvis_finance_ui import build_market_overview_window
+                from pathlib import Path
+                import sys, subprocess
+
+                market = fetch_market_overview()
+                if not market:
+                    return
+                summary = format_market_overview(market)
+                market["_summary"] = summary
+
+                out_dir = Path("outputs") / "finance"
+                scripts_dir = Path(".jarvis_tools")
+                out_dir.mkdir(parents=True, exist_ok=True)
+                scripts_dir.mkdir(parents=True, exist_ok=True)
+
+                script_path = build_market_overview_window(market, out_dir, scripts_dir)
+                subprocess.Popen([sys.executable, str(script_path)])
+            except Exception as e:
+                print(f"  [OptionsDashboard] Market Overview error: {e}", flush=True)
 
         def _on_tab_close_requested(self, index: int):
             name = self.tabs.tabText(index)
@@ -2056,11 +2091,28 @@ if _HAS_QT:
             self.timer.stop()
             event.accept()
 
+    _DASHBOARD_LOCK_FILE = ZEN_LOG_DIR / ".dashboard_lock"
+
     def show_dashboard(engine: OptionsEngine, parent=None):
         """Launch the options dashboard in a separate subprocess with its own QApplication."""
         import subprocess, sys, tempfile
 
-        # If already running, reuse
+        # ── Process-level lock: prevents double launch across all callers ──
+        lock_file = OptionsEngine._DASHBOARD_LOCK_FILE
+        try:
+            if lock_file.exists():
+                # Check if the locked PID is still alive
+                pid = int(lock_file.read_text().strip())
+                import psutil
+                if psutil.pid_exists(pid):
+                    print(f"  [Options] Dashboard already running (pid {pid}).", flush=True)
+                    return None
+                else:
+                    lock_file.unlink()
+        except Exception:
+            pass
+
+        # Also check the engine instance (same-process callers)
         if engine._dashboard_proc is not None and engine._dashboard_proc.poll() is None:
             print("  [Options] Dashboard already running.", flush=True)
             return engine._dashboard_proc
@@ -2084,6 +2136,11 @@ app.exec()
         launcher.close()
 
         engine._dashboard_proc = subprocess.Popen([sys.executable, launcher.name])
+        # Write PID to lock file for cross-process detection
+        try:
+            lock_file.write_text(str(engine._dashboard_proc.pid))
+        except Exception:
+            pass
         print(f"  [Options] Dashboard launched (pid {engine._dashboard_proc.pid}).", flush=True)
         return engine._dashboard_proc
 

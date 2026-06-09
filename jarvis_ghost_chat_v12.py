@@ -9081,11 +9081,10 @@ root.mainloop()
     def handle_options_trading(self, query: str) -> str:
         """Route options trading queries to the options engine."""
         try:
-            from modules.jarvis_options_trading import OptionsEngine
-            engine = OptionsEngine()
+            from modules.jarvis_options_trading import get_engine as _get_options_engine, show_dashboard
+            engine = _get_options_engine()
             q = query.lower().strip()
             if any(p in q for p in ("dashboard", "open dashboard", "show dashboard", "options window")):
-                from modules.jarvis_options_trading import show_dashboard
                 show_dashboard(engine)
                 engine.activate_zen_mode()
                 return "Opening Options Dashboard, sir. Zen mode is active — I'll watch the market in the background."
@@ -9886,8 +9885,6 @@ root.mainloop()
             resp = self._handle_relax_enter(query or text)
         elif intent == "relax_mode_exit":
             resp = self._handle_relax_exit()
-        elif intent == "options_trading":
-            resp = self.handle_options_trading(query or text)
         # v10: Knowledge Vault fallback — offline document search
         elif self._vault is not None:
             vault_resp = self._handle_vault_query(text)

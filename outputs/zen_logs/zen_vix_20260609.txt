@@ -1,0 +1,10 @@
+[13:36:15] OBSERVATION — 21 | VIX 21.1 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:36:15] OBSERVATION — 21 | VIX 21.1 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:37:16] OBSERVATION — 21 | VIX 20.9 | Trend: bearish | Regime: elevated | Support: 15 | Resistance: 25
+[13:37:16] OBSERVATION — 21 | VIX 20.9 | Trend: bearish | Regime: elevated | Support: 15 | Resistance: 25
+[13:38:17] OBSERVATION — 21 | VIX 21.1 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:38:17] OBSERVATION — 21 | VIX 21.1 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:39:18] OBSERVATION — 21 | VIX 21.2 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:39:18] OBSERVATION — 21 | VIX 21.2 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:40:19] OBSERVATION — 21 | VIX 21.0 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:40:19] OBSERVATION — 21 | VIX 21.0 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25

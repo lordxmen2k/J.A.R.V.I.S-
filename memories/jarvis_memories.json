@@ -17,27 +17,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690871.1421247,
-      "dt": "2026-06-05 16:21:11",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played e3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690875.8595114,
-      "dt": "2026-06-05 16:21:15",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qd4. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690880.7677999,
-      "dt": "2026-06-05 16:21:20",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qe2.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690885.479904,
       "dt": "2026-06-05 16:21:25",
       "user": "Hey jarvis, play chessmate.",
@@ -14015,6 +13994,27 @@
       "user": "I don't know.",
       "jarvis": "Makes me think you're onto something. What is it?",
       "intent": "stock_price"
+    },
+    {
+      "ts": 1781026553.9906874,
+      "dt": "2026-06-09 13:35:53",
+      "user": "H.r.b.s, open training dashboard",
+      "jarvis": "I couldn't find any cameras in H R B S Training i found some elsewhere in the world, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1781026556.8170207,
+      "dt": "2026-06-09 13:35:56",
+      "user": "H.r.b.s, open training dashboard",
+      "jarvis": "Welcome back, Gerald!",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1781026581.6036086,
+      "dt": "2026-06-09 13:36:21",
+      "user": "Jarvis short trading dashboard",
+      "jarvis": "Opening Options Dashboard, sir. Zen mode is active — I'll watch the market in the background. Man.",
+      "intent": "options_trading"
     }
   ],
   "stock_history": {

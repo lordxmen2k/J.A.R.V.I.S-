@@ -2198,5 +2198,21 @@
     "score": 0,
     "intent": "stock_price",
     "timestamp": 1781025662.1853862
+  },
+  {
+    "query": "H.r.b.s, open training dashboard",
+    "response": "I couldn't find any cameras in H R B S Training, but I found some elsewhere in the world, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1781026547.6804981
+  },
+  {
+    "query": "Jarvis short trading dashboard",
+    "response": "Opening Options Dashboard, sir. Zen mode is active — I'll watch the market in the background.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "options_trading",
+    "timestamp": 1781026574.9848976
   }
 ]
