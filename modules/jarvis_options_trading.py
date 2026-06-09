@@ -45,8 +45,15 @@ VIX_TICKER = "^VIX"
 ZEN_LOG_DIR = Path(__file__).parent.parent / "outputs" / "zen_logs"
 ZEN_LOG_DIR.mkdir(parents=True, exist_ok=True)
 
-def _zen_log_path(name: str) -> Path:
-    return ZEN_LOG_DIR / f"zen_{name.lower()}.txt"
+def _zen_log_path(name: str, date_str: str | None = None) -> Path:
+    """Per-ticker, per-day zen log file."""
+    if date_str is None:
+        date_str = datetime.now().strftime("%Y%m%d")
+    return ZEN_LOG_DIR / f"zen_{name.lower()}_{date_str}.txt"
+
+
+# Shared file for dashboard subprocess → voice process stock ticker sync
+_STOCK_SYNC_FILE = ZEN_LOG_DIR / "dashboard_stocks.json"
 
 
 @dataclass
@@ -250,6 +257,17 @@ class OptionsEngine:
                     if self.say:
                         self.say("Dashboard closed. Zen mode deactivated.")
                     return
+            # Sync searched stocks from dashboard subprocess
+            try:
+                if _STOCK_SYNC_FILE.exists():
+                    with open(_STOCK_SYNC_FILE, "r", encoding="utf-8") as f:
+                        synced = json.load(f)
+                    if isinstance(synced, dict):
+                        for k, v in synced.items():
+                            if k not in self._stock_tickers:
+                                self._stock_tickers[k] = v
+            except Exception:
+                pass
             try:
                 all_tickers = {**base_tickers, **self._stock_tickers}
                 for name, ticker in all_tickers.items():
@@ -264,7 +282,7 @@ class OptionsEngine:
             self._stop_event.wait(60.0)
 
     def _zen_log(self, name: str, entry: str):
-            """Write a timestamped entry to the per-ticker zen log file."""
+            """Write a timestamped entry to the per-ticker, per-day zen log file."""
             try:
                 path = _zen_log_path(name)
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -575,6 +593,15 @@ if _HAS_QT:
             self._stock_tickers.pop(name, None)
             self.tab_widgets.pop(name, None)
             self.engine.remove_stock_ticker(name)
+            self._write_stock_sync()
+
+        def _write_stock_sync(self):
+            """Write searched stocks to shared file so voice-process zen loop can monitor them."""
+            try:
+                with open(_STOCK_SYNC_FILE, "w", encoding="utf-8") as f:
+                    json.dump(self._stock_tickers, f)
+            except Exception:
+                pass
 
         def _on_search_stock(self):
             ticker = self.search_box.text().strip().upper()
@@ -598,6 +625,7 @@ if _HAS_QT:
                 return
             self._stock_tickers[ticker] = ticker
             self.engine.add_stock_ticker(ticker, ticker)
+            self._write_stock_sync()
             tab_widget = self._build_tab(ticker, is_stock=True)
             idx = self.tabs.addTab(tab_widget, ticker)
             self.tabs.setCurrentIndex(idx)
@@ -1141,7 +1169,7 @@ if _HAS_QT:
             w["lbl_zen"].setText(self._read_zen_log(name))
 
         def _read_zen_log(self, name: str) -> str:
-            """Read the per-ticker zen-mode log file."""
+            """Read today's per-ticker zen-mode log file. Previous days are ignored."""
             try:
                 path = _zen_log_path(name)
                 if not path.exists():
@@ -1151,8 +1179,9 @@ if _HAS_QT:
                 if not lines:
                     return f"Zen mode active for {name} — no observations yet."
                 recent = lines[-30:]
+                today = datetime.now().strftime("%B %d, %Y")
                 return (
-                    f"📜  ZEN MODE LOG — {name}  —  Last {len(recent)} entry(ies)\n"
+                    f"📜  ZEN MODE LOG — {name}  —  {today}  —  Last {len(recent)} entry(ies)\n"
                     f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
                     + "".join(recent)
                 )

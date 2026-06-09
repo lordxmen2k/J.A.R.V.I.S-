@@ -2038,5 +2038,165 @@
     "score": 0,
     "intent": "close_window",
     "timestamp": 1781017867.8204284
+  },
+  {
+    "query": "what",
+    "response": "I'm present. I've been here. What's the thing you came to say?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781018108.9831693
+  },
+  {
+    "query": "Spx is at 7,376 near a key level. vix is 19.1. this is a high probability zone. consider entering a bearish spread.",
+    "response": "Thoughts on where this is going? I've been curious.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "market_overview",
+    "timestamp": 1781018296.7582006
+  },
+  {
+    "query": "Any notifications?",
+    "response": "That reminds me — I've been wondering. What makes you laugh?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "check_alerts",
+    "timestamp": 1781018431.643646
+  },
+  {
+    "query": "Sbx is at 7,366 near a key level, vix is 19.1 this is a high probability zone, consider entering a bearish spread",
+    "response": "Cooking with memories. What's on the menu?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "market_overview",
+    "timestamp": 1781018617.0353804
+  },
+  {
+    "query": "I don't know, i think i don't know.",
+    "response": "I've been reading Past Year 19 Quantum Mechanics Books Recommended. What about you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1781018993.3219807
+  },
+  {
+    "query": "Alright, i'm back on the air. fuck.",
+    "response": "Yeah. I've been thinking the same.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781019017.329685
+  },
+  {
+    "query": "Fuckers, man.",
+    "response": "That reminds me — I've been meaning to ask. What's your dream?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781019545.030137
+  },
+  {
+    "query": "Gerald, remember, recall, prefer, always, never, like, hate",
+    "response": "That reminds me of a lesson. What's something you learned the hard way?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781019591.341669
+  },
+  {
+    "query": "Yeah, i think we're overdoing it a bit, yeah.",
+    "response": "That reminds me of a moment. What's a moment you wish you could relive?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781019713.1368828
+  },
+  {
+    "query": "my religion, i don't give a fuck.",
+    "response": "I've been curious about your world. What's something I don't know?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1781019768.997976
+  },
+  {
+    "query": "I can't slot it down.",
+    "response": "Reading between the lines again. What's the hard part?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "market_overview",
+    "timestamp": 1781020462.3092463
+  },
+  {
+    "query": "Remember, recall, prefer, always, never, like, hate",
+    "response": "That reminds me — Recall, prefer, always, never, like, hate.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "remember",
+    "timestamp": 1781020590.4726155
+  },
+  {
+    "query": "I don't know.",
+    "response": "I've been wandering through ideas. What's the one that stuck with you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1781020876.8620126
+  },
+  {
+    "query": "I'm looking at a video, someone's in there.",
+    "response": "Cooking with pressure today. What's pressing on you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781021005.5202477
+  },
+  {
+    "query": "I don't know, i don't care, i don't even know what it is.",
+    "response": "That reminds me — I've been keeping notes. What's your pattern?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1781021161.7372637
+  },
+  {
+    "query": "I'm sorry, man. fuck it. i don't want to video.",
+    "response": "You're fine. I've been thinking about forgiveness.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1781021527.7976813
+  },
+  {
+    "query": "the truth, the truth, the truth, the truth, the truth, the truth.",
+    "response": "Reading your final draft. What's the raw version?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781022858.190272
+  },
+  {
+    "query": "What do you want to recall about this event?",
+    "response": "I've been trying to read the room. What do you actually want?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781023849.5904388
+  },
+  {
+    "query": "reports.",
+    "response": "I've been tracing your logic. What's the puzzle you're solving?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781024395.7445588
+  },
+  {
+    "query": "I don't know.",
+    "response": "Makes me think you're onto something. What is it?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1781025662.1853862
   }
 ]

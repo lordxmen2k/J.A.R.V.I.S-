@@ -21,6 +21,14 @@
       "outcome": null,
       "cluster": null,
       "parameters": {}
+    },
+    {
+      "timestamp": 1781020590.4294326,
+      "topic": "recall, prefer, always, never, like, hate",
+      "decision": "user stated fact",
+      "outcome": null,
+      "cluster": null,
+      "parameters": {}
     }
   ],
   "vocabulary": {
@@ -58,7 +66,7 @@
     "EXPRESSION": 1.0,
     "AMBITION": 1.0
   },
-  "total_interactions": 2,
+  "total_interactions": 3,
   "first_seen": 1780156403.3029473,
-  "last_updated": 1780268554.308188
+  "last_updated": 1781020590.4294326
 }

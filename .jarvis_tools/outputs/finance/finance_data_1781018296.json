@@ -1,0 +1,30 @@
+{
+  "mode": "market",
+  "market": {
+    "SPY": {
+      "name": "S&P 500",
+      "price": 736.73,
+      "change_pct": -0.34,
+      "volume": 19192150
+    },
+    "QQQ": {
+      "name": "Nasdaq-100",
+      "price": 709.74,
+      "change_pct": -0.88,
+      "volume": 22227493
+    },
+    "DIA": {
+      "name": "Dow Jones",
+      "price": 509.33,
+      "change_pct": 0.08,
+      "volume": 2291107
+    },
+    "IWM": {
+      "name": "Russell 2000",
+      "price": 284.96,
+      "change_pct": 0.3,
+      "volume": 13860133
+    },
+    "_summary": "Market Overview\n==================================================\n\n  \ud83d\udd34 S&P 500 (SPY): $736.73  (-0.34%)\n  \ud83d\udd34 Nasdaq-100 (QQQ): $709.74  (-0.88%)\n  \ud83d\udfe2 Dow Jones (DIA): $509.33  (+0.08%)\n  \ud83d\udfe2 Russell 2000 (IWM): $284.96  (+0.30%)\n\nSentiment: Mixed. Some sectors moving, others flat."
+  }
+}
