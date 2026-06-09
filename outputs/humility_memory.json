@@ -57,5 +57,47 @@
       }
     ],
     "action": "self_corrected"
+  },
+  {
+    "timestamp": 1781017075.8770258,
+    "query": "Hey jarvis, options trading",
+    "bad_claims": [
+      {
+        "text": "SPX is at 7,381",
+        "status": "tentative",
+        "confidence": 0.0
+      },
+      {
+        "text": "VIX is 18",
+        "status": "tentative",
+        "confidence": 0.0
+      },
+      {
+        "text": "Premiums is okay",
+        "status": "tentative",
+        "confidence": 0.0
+      },
+      {
+        "text": "conditions is good",
+        "status": "tentative",
+        "confidence": 0.0
+      },
+      {
+        "text": "45 days",
+        "status": "tentative",
+        "confidence": 0.0
+      },
+      {
+        "text": "21 days",
+        "status": "tentative",
+        "confidence": 0.0
+      },
+      {
+        "text": "MODERATE FEAR",
+        "status": "tentative",
+        "confidence": 0.0
+      }
+    ],
+    "action": "self_corrected"
   }
 ]

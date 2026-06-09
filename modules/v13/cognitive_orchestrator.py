@@ -663,35 +663,36 @@ class CognitiveOrchestrator:
         engine = _get_options_engine(say_func=self.say)
         q = query.lower().strip()
 
-        # ── Zen mode activation ──
+        # ── Zen mode activation (without dashboard) ──
         if any(p in q for p in ("zen mode", "zenmode", "monitor mode", "watch mode", "alert mode")):
             if "stop" in q or "end" in q or "deactivate" in q or "off" in q:
                 return engine.deactivate_zen_mode()
+            # Zen-only request: just activate zen, no dashboard
             return engine.activate_zen_mode()
 
-        # ── Open dashboard window ──
-        if any(p in q for p in ("dashboard", "show window", "open window", "trading screen", "display", "visual", "chart window")):
-            from modules.jarvis_options_trading import show_dashboard
-            show_dashboard(engine)
-            # Auto-start zen mode so JARVIS monitors in the background while you watch
-            engine.activate_zen_mode()
-            return "Options dashboard is open and zen mode is active. I'll watch the market and tell you when something changes."
-
-        # ── Fidelity workflow ──
+        # ── Fidelity workflow (spoken only) ──
         if any(p in q for p in ("fidelity", "how to place", "how do i enter", "order entry", "active trader")):
             return engine.get_fidelity_steps()
 
-        # ── Market update ──
+        # ── Market update (spoken only) ──
         if any(p in q for p in ("market update", "what's the market", "spx now", "vix now", "current levels")):
             return engine.get_market_update()
 
-        # ── Default: strategy brief ──
-        ticker = "SPX"
-        for t in ("spx", "spy", "qqq", "ndx", "iwm", "tlt", "gld"):
-            if t in q:
-                ticker = t.upper()
-                break
-        return engine.get_strategy_brief(ticker)
+        # ── Strategy brief (spoken only — must explicitly ask for a ticker strategy) ──
+        if any(p in q for p in ("strategy", "brief", "explain", "what's the play", "what is the play", "setup for")):
+            ticker = "SPX"
+            for t in ("spx", "spy", "qqq", "ndx", "iwm", "tlt", "gld"):
+                if t in q:
+                    ticker = t.upper()
+                    break
+            return engine.get_strategy_brief(ticker)
+
+        # ── DEFAULT: open dashboard + zen mode ──
+        # "options trading", "options dashboard", "show me options", etc. → open the window
+        from modules.jarvis_options_trading import show_dashboard
+        show_dashboard(engine)
+        engine.activate_zen_mode()
+        return "Opening Options Dashboard, sir. Zen mode is active."
 
     def _run_lie_detect(self) -> str:
         """Single-statement lie detection using last recorded audio."""

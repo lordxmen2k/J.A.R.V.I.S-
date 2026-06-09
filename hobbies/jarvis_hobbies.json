@@ -2,7 +2,7 @@
   "current": [
     {
       "name": "astronomy",
-      "interest": 0.518255926112996,
+      "interest": 0.5056468053953678,
       "started": 1781012773.3142245,
       "last_explored": 0.0,
       "facts": []
@@ -27,5 +27,5 @@
     }
   ],
   "exploration_cooldown": 1781012773.313224,
-  "last_drift": 1781012773.3061357
+  "last_drift": 1781017136.6021497
 }
