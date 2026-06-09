@@ -1958,5 +1958,21 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1780985277.544324
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "Reading your hesitation. What's blocking you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780992091.370406
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "Makes me think there's a goal behind this. What are you pushing toward?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780993647.4077692
   }
 ]

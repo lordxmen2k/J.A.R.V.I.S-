@@ -41,6 +41,13 @@ except ImportError:
 SPX_TICKER = "^GSPC"
 VIX_TICKER = "^VIX"
 
+# Shared zen-mode log file (main process writes, dashboard subprocess reads)
+ZEN_LOG_DIR = Path(__file__).parent.parent / "outputs" / "zen_logs"
+ZEN_LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+def _zen_log_path(name: str) -> Path:
+    return ZEN_LOG_DIR / f"zen_{name.lower()}.txt"
+
 
 @dataclass
 class MarketSnapshot:
@@ -216,6 +223,14 @@ class OptionsEngine:
     # ════════════════════════════════════════════════════════════════════════════
 
     def _zen_loop(self):
+        """Monitor ALL tickers every 60 seconds with per-ticker logs."""
+        tickers = {
+            "SPX": "^GSPC",
+            "NDX": "^NDX",
+            "RUT": "^RUT",
+            "VIX": "^VIX",
+            "XSP": "^XSP",
+        }
         while not self._stop_event.is_set():
             # If dashboard was closed manually, stop zen mode automatically
             if self._dashboard_proc is not None:
@@ -227,20 +242,46 @@ class OptionsEngine:
                         self.say("Dashboard closed. Zen mode deactivated.")
                     return
             try:
-                snap = self._fetch_snapshot()
-                if snap:
-                    self._history.append(snap)
-                    self._maybe_alert(snap)
+                for name, ticker in tickers.items():
+                    snap = self._fetch_snapshot_for_ticker(name, ticker)
+                    if snap:
+                        self._history.append(snap)
+                        self._maybe_alert_for_ticker(name, snap)
             except Exception as e:
                 print(f"  [OptionsEngine] Zen loop error: {e}", flush=True)
             self._stop_event.wait(60.0)
 
-    def _maybe_alert(self, snap: MarketSnapshot):
+    def _zen_log(self, name: str, entry: str):
+            """Write a timestamped entry to the per-ticker zen log file."""
+            try:
+                path = _zen_log_path(name)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with open(path, "a", encoding="utf-8") as f:
+                    f.write(f"[{datetime.now().strftime('%H:%M:%S')}] {entry}\n")
+            except Exception:
+                pass
+
+    def _maybe_alert_for_ticker(self, name: str, snap: MarketSnapshot):
         now = time.time()
+
+        # Always log the observation (even if we don't speak it)
+        obs = (
+            f"OBSERVATION — {snap.spx_price:,.0f} | VIX {snap.vix:.1f} | "
+            f"Trend: {snap.trend} | Regime: {snap.vix_regime} | "
+            f"Support: {snap.nearest_support:,.0f} | Resistance: {snap.nearest_resistance:,.0f}"
+        )
+        self._zen_log(name, obs)
+
+        # Only speak alerts for SPX (primary index) to avoid TTS spam
+        if name != "SPX":
+            return
+
         if now - self._last_alert < self.COOLDOWN_SECONDS:
             return
 
         msg = None
+        alert_type = ""
+
         if snap.vix >= self.MIN_VIX_FOR_ENTRY and len(self._history) >= 2:
             prev = list(self._history)[-2]
             if prev.vix < self.MIN_VIX_FOR_ENTRY:
@@ -249,20 +290,23 @@ class OptionsEngine:
                     f"Fear is entering the market. Good time to scout credit spreads. "
                     f"{snap.time_to_entry}"
                 )
+                alert_type = "VIX CROSSING"
 
         if snap.vix >= self.MIN_VIX_FOR_ENTRY and msg is None:
             dist_to_support = abs(snap.spx_price - snap.nearest_support) / snap.spx_price * 100
             dist_to_resistance = abs(snap.spx_price - snap.nearest_resistance) / snap.spx_price * 100
             if dist_to_support < 0.5 or dist_to_resistance < 0.5:
                 msg = (
-                    f"SPX is at {snap.spx_price:,.0f}, near a key level. "
+                    f"{name} is at {snap.spx_price:,.0f}, near a key level. "
                     f"VIX is {snap.vix:.1f}. This is a high-probability zone. "
                     f"Consider entering a {snap.trend} spread."
                 )
+                alert_type = "KEY LEVEL"
 
         if msg and msg != self._last_alert_msg:
             self._last_alert = now
             self._last_alert_msg = msg
+            self._zen_log(name, f"ALERT ({alert_type}) — {msg}")
             if self.say:
                 self.say(msg)
             else:
@@ -273,20 +317,24 @@ class OptionsEngine:
     # ════════════════════════════════════════════════════════════════════════════
 
     def _fetch_snapshot(self) -> MarketSnapshot | None:
+        """Backward-compatible wrapper for SPX."""
+        return self._fetch_snapshot_for_ticker("SPX", "^GSPC")
+
+    def _fetch_snapshot_for_ticker(self, name: str, ticker: str) -> MarketSnapshot | None:
         if not _HAS_YFINANCE:
             return None
         try:
-            spx = yf.Ticker(SPX_TICKER)
+            t = yf.Ticker(ticker)
             vix = yf.Ticker(VIX_TICKER)
-            spx_hist = spx.history(period="5d", interval="1d")
+            t_hist = t.history(period="5d", interval="1d")
             vix_hist = vix.history(period="5d", interval="1d")
 
-            if spx_hist.empty or vix_hist.empty:
+            if t_hist.empty or vix_hist.empty:
                 return None
 
-            spx_price = float(spx_hist["Close"].iloc[-1])
-            spx_prev = float(spx_hist["Close"].iloc[-2]) if len(spx_hist) > 1 else spx_price
-            spx_change = (spx_price - spx_prev) / spx_prev * 100
+            price = float(t_hist["Close"].iloc[-1])
+            prev = float(t_hist["Close"].iloc[-2]) if len(t_hist) > 1 else price
+            change = (price - prev) / prev * 100
 
             vix_val = float(vix_hist["Close"].iloc[-1])
             vix_prev = float(vix_hist["Close"].iloc[-2]) if len(vix_hist) > 1 else vix_val
@@ -302,17 +350,25 @@ class OptionsEngine:
             else:
                 regime = "extreme"
 
-            if spx_change > 0.3:
-                trend = "bullish"
-            elif spx_change < -0.3:
-                trend = "bearish"
+            if name == "VIX":
+                if vix_change > 0.3:
+                    trend = "bullish"
+                elif vix_change < -0.3:
+                    trend = "bearish"
+                else:
+                    trend = "neutral"
             else:
-                trend = "neutral"
+                if change > 0.3:
+                    trend = "bullish"
+                elif change < -0.3:
+                    trend = "bearish"
+                else:
+                    trend = "neutral"
 
-            recent_low = float(spx_hist["Low"].min())
-            recent_high = float(spx_hist["High"].max())
-            sup = self._nearest_level(spx_price, recent_low, "down")
-            res = self._nearest_level(spx_price, recent_high, "up")
+            recent_low = float(t_hist["Low"].min())
+            recent_high = float(t_hist["High"].max())
+            sup = self._nearest_level(price, recent_low, "down")
+            res = self._nearest_level(price, recent_high, "up")
 
             if regime in ("elevated", "extreme"):
                 if trend == "bullish":
@@ -333,8 +389,8 @@ class OptionsEngine:
 
             return MarketSnapshot(
                 timestamp=time.time(),
-                spx_price=spx_price,
-                spx_change_pct=spx_change,
+                spx_price=price,
+                spx_change_pct=change,
                 vix=vix_val,
                 vix_regime=regime,
                 iv_rank=iv_rank,
@@ -398,7 +454,7 @@ if _HAS_QT:
             "NDX": "^NDX",
             "RUT": "^RUT",
             "VIX": "^VIX",
-            "XSP": "XSP",
+            "XSP": "^XSP",
         }
 
         def __init__(self, engine: OptionsEngine, parent=None):
@@ -531,6 +587,20 @@ if _HAS_QT:
             intel_frame.setLayout(igrid)
             main.addWidget(intel_frame)
 
+            # ═══ ZEN MODE LOG ═══
+            zen_frame = self._section()
+            zgrid = QVBoxLayout()
+            z_title = QLabel("📜  Zen Mode Log — What JARVIS Observed")
+            z_title.setStyleSheet("color: #00ccff; font-weight: bold; font-size: 15px;")
+            zgrid.addWidget(z_title)
+            lbl_zen = QTextEdit()
+            lbl_zen.setReadOnly(True)
+            lbl_zen.setMaximumHeight(250)
+            lbl_zen.setText("Zen mode not active yet. Say 'options zen mode' to start monitoring.")
+            zgrid.addWidget(lbl_zen)
+            zen_frame.setLayout(zgrid)
+            main.addWidget(zen_frame)
+
             chart_frame = self._section()
             cgrid = QVBoxLayout()
             c_title = QLabel("📈  What the Chart Should Look Like")
@@ -622,6 +692,7 @@ if _HAS_QT:
                 "lbl_updated": lbl_updated,
                 "lbl_market_status": lbl_market_status,
                 "lbl_intel": lbl_intel,
+                "lbl_zen": lbl_zen,
             }
             return tab
 
@@ -842,9 +913,29 @@ if _HAS_QT:
             w["lbl_chart"].setText(self._all_chart_texts(name, price, support, resistance, vix, width))
             w["lbl_play"].setText(self._all_trade_setups(name, price, support, resistance, vix, width))
             w["lbl_straight"].setText(self._all_straight_strategies(name, price, vix, width))
+            w["lbl_zen"].setText(self._read_zen_log(name))
+
+        def _read_zen_log(self, name: str) -> str:
+            """Read the per-ticker zen-mode log file."""
+            try:
+                path = _zen_log_path(name)
+                if not path.exists():
+                    return f"Zen mode not active yet for {name}. Say 'options zen mode' to start monitoring."
+                with open(path, "r", encoding="utf-8") as f:
+                    lines = f.readlines()
+                if not lines:
+                    return f"Zen mode active for {name} — no observations yet."
+                recent = lines[-30:]
+                return (
+                    f"📜  ZEN MODE LOG — {name}  —  Last {len(recent)} entry(ies)\n"
+                    f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
+                    + "".join(recent)
+                )
+            except Exception:
+                return "Zen log unavailable."
 
         def _intelligent_trader_text(self, name, price, support, resistance, vix, width, data) -> str:
-            """Pattern recognition engine — scores every possible trade and picks the top 3."""
+            """Pattern recognition engine — 3-tier confidence scoring."""
             if not _HAS_YFINANCE:
                 return "Market data unavailable."
 
@@ -922,14 +1013,14 @@ if _HAS_QT:
             elif c < o and prev_c > opens[-2] and c < opens[-2] and o > prev_c:
                 patterns.append("BEARISH ENGULFING — strong downward momentum")
 
-            # ── Signal Scoring (0-100 each category) ──
+            # ── Signal Scoring (0-100 total) ──
             trend_score = 0
             if price > sma5 > sma10 > sma20:
-                trend_score = 30  # Strong uptrend
+                trend_score = 30
             elif price < sma5 < sma10 < sma20:
-                trend_score = 30  # Strong downtrend
+                trend_score = 30
             elif abs(sma5 - sma20) / price < 0.005:
-                trend_score = 25  # Tight range = neutral
+                trend_score = 25
             elif price > sma20:
                 trend_score = 15
             else:
@@ -947,17 +1038,17 @@ if _HAS_QT:
             dist_to_sup = abs(price - support) / price * 100
             dist_to_res = abs(price - resistance) / price * 100
             if dist_to_sup < 0.3 and "HAMMER" in str(patterns):
-                sr_score = 20  # Bounce off support confirmed
+                sr_score = 20
             elif dist_to_res < 0.3 and "SHOOTING STAR" in str(patterns):
-                sr_score = 20  # Rejection at resistance confirmed
+                sr_score = 20
             elif dist_to_sup < 0.5:
                 sr_score = 12
             elif dist_to_res < 0.5:
                 sr_score = 12
             elif bb_pct < 0.1:
-                sr_score = 15  # At lower Bollinger
+                sr_score = 15
             elif bb_pct > 0.9:
-                sr_score = 15  # At upper Bollinger
+                sr_score = 15
 
             vol_score = min(10, int(vol_ratio * 5))
 
@@ -972,22 +1063,29 @@ if _HAS_QT:
             total_score = trend_score + pattern_score + sr_score + vol_score + vix_score
             confidence = min(99, int(total_score))
 
-            # ── Build Trade Candidates ──
-            candidates = []
+            # ── Helper ──
             rounded_price = round(price / 5) * 5
-
             def strike(delta):
                 return round((rounded_price + delta) / 5) * 5
 
-            # 1. Credit Spread (directional)
-            if confidence >= 95 and vix >= 18:
+            def _tier_label(conf):
+                if conf >= 80:
+                    return ("🟢 SNIPER", "#00ff88")
+                if conf >= 75:
+                    return ("🟡 ACTIVE TRADER", "#ffaa00")
+                return ("🔴 AGGRESSIVE", "#ff4444")
+
+            # ── Build ALL Trade Candidates (threshold = 70) ──
+            candidates = []
+
+            # 1. Credit spreads (directional)
+            if confidence >= 70 and vix >= 18:
                 if price > sma20 and macd > 0:
                     short_strike = strike(-width * 2)
                     long_strike = strike(-width * 3)
                     credit = width * 0.20
                     max_risk = (abs(long_strike - short_strike) * 100) - (credit * 100)
                     candidates.append({
-                        "rank": 1,
                         "strategy": f"BULL PUT SPREAD on {name}",
                         "confidence": confidence,
                         "action": f"SELL {name} Put @ {short_strike:,.0f}  +  BUY Put @ {long_strike:,.0f}",
@@ -1004,7 +1102,6 @@ if _HAS_QT:
                     credit = width * 0.20
                     max_risk = (abs(long_strike - short_strike) * 100) - (credit * 100)
                     candidates.append({
-                        "rank": 1,
                         "strategy": f"BEAR CALL SPREAD on {name}",
                         "confidence": confidence,
                         "action": f"SELL {name} Call @ {short_strike:,.0f}  +  BUY Call @ {long_strike:,.0f}",
@@ -1023,7 +1120,6 @@ if _HAS_QT:
                     credit = width * 0.30
                     max_risk = (width * 100) - (credit * 100)
                     candidates.append({
-                        "rank": 1,
                         "strategy": f"IRON CONDOR on {name}",
                         "confidence": confidence,
                         "action": f"SELL Put @ {sp:,.0f} + BUY Put @ {lp:,.0f} + SELL Call @ {sc:,.0f} + BUY Call @ {lc:,.0f}",
@@ -1035,13 +1131,11 @@ if _HAS_QT:
                         "stop_rule": f"If {name} breaks below {lp:,.0f} OR above {lc:,.0f}, exit immediately. Max loss capped at ${max_risk:.0f}.",
                     })
 
-            # 2. Straight directional (high conviction)
-            if confidence >= 95:
+            # 2. Straight directional (70+)
+            if confidence >= 70:
                 if rsi < 30 and price > sma50:
-                    # Oversold bounce in uptrend
                     debit = width * 0.25
                     candidates.append({
-                        "rank": 2,
                         "strategy": f"LONG CALL on {name}",
                         "confidence": min(99, confidence + 2),
                         "action": f"BUY {name} Call @ {rounded_price:,.0f} (at-the-money)",
@@ -1053,10 +1147,8 @@ if _HAS_QT:
                         "stop_rule": f"Cut at 50% loss = ${debit * 50:.0f}. If {name} breaks below {support:,.0f}, exit immediately.",
                     })
                 elif rsi > 70 and price < sma50:
-                    # Overbought drop in downtrend
                     debit = width * 0.25
                     candidates.append({
-                        "rank": 2,
                         "strategy": f"LONG PUT on {name}",
                         "confidence": min(99, confidence + 2),
                         "action": f"BUY {name} Put @ {rounded_price:,.0f} (at-the-money)",
@@ -1071,7 +1163,6 @@ if _HAS_QT:
                     if "BULLISH" in str(patterns):
                         debit = width * 0.18
                         candidates.append({
-                            "rank": 2,
                             "strategy": f"LONG STRANGLE on {name}",
                             "confidence": min(99, confidence + 3),
                             "action": f"BUY Put @ {strike(-width//2):,.0f} + BUY Call @ {strike(width//2):,.0f}",
@@ -1083,13 +1174,12 @@ if _HAS_QT:
                             "stop_rule": f"Cut at 50% loss = ${debit * 50:.0f}. If volatility collapses, exit.",
                         })
 
-            # 3. Income / theta play (lower confidence threshold if VIX high)
-            if vix >= 20 and adx < 25:
+            # 3. Income / theta play (70+)
+            if vix >= 18 and adx < 25 and confidence >= 70:
                 debit = width * 0.05
                 candidates.append({
-                    "rank": 3,
                     "strategy": f"CALENDAR SPREAD on {name}",
-                    "confidence": min(99, int(vix * 3.5)),
+                    "confidence": min(99, int(vix * 3.5) if int(vix * 3.5) >= 70 else confidence),
                     "action": f"SELL Call @ {rounded_price:,.0f} (30-day) + BUY Call @ {rounded_price:,.0f} (60-day)",
                     "debit": f"${debit * 100:.0f}",
                     "risk": f"${debit * 100:.0f}",
@@ -1101,10 +1191,23 @@ if _HAS_QT:
 
             # ── Format Output ──
             if not candidates:
+                mkt_status = ""
+                try:
+                    from datetime import datetime, time as dt_time
+                    import pytz
+                    et = pytz.timezone("US/Eastern")
+                    now_et = datetime.now(et)
+                    weekday = now_et.weekday()
+                    t = now_et.time()
+                    is_open = weekday < 5 and dt_time(9, 30) <= t <= dt_time(16, 0)
+                    if not is_open:
+                        mkt_status = "\n⚠️  MARKETS ARE CLOSED. No live price action, volume, or pattern formation. Scores will be low until 9:30 AM ET.\n"
+                except Exception:
+                    pass
                 return (
                     f"🧠  INTELLIGENT TRADER — Pattern Analysis\n"
                     f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
-                    f"No trades meet the 95% confidence threshold right now.\n\n"
+                    f"No trades meet the 70% confidence threshold right now.{mkt_status}\n"
                     f"Current signals for {name}:\n"
                     f"  • RSI: {rsi:.1f} {'(oversold)' if rsi < 30 else '(overbought)' if rsi > 70 else '(neutral)'}\n"
                     f"  • MACD: {macd:+.2f}\n"
@@ -1115,16 +1218,18 @@ if _HAS_QT:
                     f"  • VIX Score: {vix_score}/15\n"
                     f"  • Total Confidence: {confidence}%\n\n"
                     f"Patterns detected: {', '.join(patterns) if patterns else 'None'}\n\n"
-                    f"Wait for VIX to climb above 18 or a clear pattern to form."
+                    f"70% requires 3+ signals to align (trend + pattern + S/R). "
+                    f"During market hours with live volume, scores typically jump 20-40 points."
                 )
 
             lines = [
-                f"🧠  INTELLIGENT TRADER — Top {len(candidates)} Trade(s) for Today",
+                f"🧠  INTELLIGENT TRADER — {len(candidates)} Trade(s) Detected  •  Sorted by Confidence",
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n",
             ]
-            for c in sorted(candidates, key=lambda x: x["confidence"], reverse=True)[:3]:
+            for i, c in enumerate(sorted(candidates, key=lambda x: x["confidence"], reverse=True), 1):
+                tier_name, tier_color = _tier_label(c["confidence"])
                 lines.append(
-                    f"#{c['rank']}  {c['strategy']}  —  CONFIDENCE: {c['confidence']}%\n"
+                    f"#{i}  {tier_name}  |  {c['strategy']}  |  CONFIDENCE: {c['confidence']}%\n"
                     f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                     f"ACTION: {c['action']}\n"
                     f"{(c.get('credit') or c.get('debit'))} per contract\n"
