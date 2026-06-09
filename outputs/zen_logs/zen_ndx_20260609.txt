@@ -8,3 +8,5 @@
 [13:39:18] OBSERVATION — 28,789 | VIX 21.2 | Trend: bearish | Regime: elevated | Support: 28,195 | Resistance: 29,805
 [13:40:18] OBSERVATION — 28,789 | VIX 21.0 | Trend: bearish | Regime: elevated | Support: 28,195 | Resistance: 29,805
 [13:40:19] OBSERVATION — 28,789 | VIX 21.0 | Trend: bearish | Regime: elevated | Support: 28,195 | Resistance: 29,805
+[13:55:25] OBSERVATION — 28,790 | VIX 20.5 | Trend: bearish | Regime: elevated | Support: 28,195 | Resistance: 29,805
+[13:56:26] OBSERVATION — 28,800 | VIX 20.4 | Trend: bearish | Regime: elevated | Support: 28,195 | Resistance: 29,805

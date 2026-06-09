@@ -9733,6 +9733,7 @@ root.mainloop()
                 return "", intent
 
         # Handler dispatch
+        resp = None
         if intent == "greeting":
             resp = self.matrix.pick("greeting")
         elif intent == "farewell":

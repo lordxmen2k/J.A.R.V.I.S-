@@ -8,3 +8,5 @@
 [13:39:18] OBSERVATION — 21 | VIX 21.2 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
 [13:40:19] OBSERVATION — 21 | VIX 21.0 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
 [13:40:19] OBSERVATION — 21 | VIX 21.0 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:55:25] OBSERVATION — 21 | VIX 20.5 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[13:56:26] OBSERVATION — 20 | VIX 20.4 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
