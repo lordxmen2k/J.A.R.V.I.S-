@@ -2091,24 +2091,24 @@ if _HAS_QT:
             self.timer.stop()
             event.accept()
 
-    _DASHBOARD_LOCK_FILE = ZEN_LOG_DIR / ".dashboard_lock"
-
     def show_dashboard(engine: OptionsEngine, parent=None):
         """Launch the options dashboard in a separate subprocess with its own QApplication."""
         import subprocess, sys, tempfile
 
         # ── Process-level lock: prevents double launch across all callers ──
-        lock_file = OptionsEngine._DASHBOARD_LOCK_FILE
+        lock_file = ZEN_LOG_DIR / ".dashboard_lock"
         try:
             if lock_file.exists():
                 # Check if the locked PID is still alive
                 pid = int(lock_file.read_text().strip())
-                import psutil
-                if psutil.pid_exists(pid):
-                    print(f"  [Options] Dashboard already running (pid {pid}).", flush=True)
-                    return None
-                else:
-                    lock_file.unlink()
+                try:
+                    import psutil
+                    if psutil.pid_exists(pid):
+                        print(f"  [Options] Dashboard already running (pid {pid}).", flush=True)
+                        return None
+                except Exception:
+                    pass
+                lock_file.unlink()
         except Exception:
             pass
 

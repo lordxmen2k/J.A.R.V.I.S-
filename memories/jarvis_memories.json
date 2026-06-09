@@ -17,76 +17,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690885.479904,
-      "dt": "2026-06-05 16:21:25",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690891.3385482,
-      "dt": "2026-06-05 16:21:31",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bxh3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690895.9181855,
-      "dt": "2026-06-05 16:21:35",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "gxh3. Taking the Bishop. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690901.4376268,
-      "dt": "2026-06-05 16:21:41",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bxg2+.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690907.6899304,
-      "dt": "2026-06-05 16:21:47",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Kxg2. Taking the Bishop. Free material. This is a tough position, but I have a plan.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690912.9023662,
-      "dt": "2026-06-05 16:21:52",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qg4+!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690917.112322,
-      "dt": "2026-06-05 16:21:57",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690922.7705038,
-      "dt": "2026-06-05 16:22:02",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bg1+.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690927.0019195,
-      "dt": "2026-06-05 16:22:07",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690933.5604167,
-      "dt": "2026-06-05 16:22:13",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish wins by checkmate, like!",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690948.7610111,
       "dt": "2026-06-05 16:22:28",
       "user": "Hey jarvis, play chessmate.",
@@ -14014,6 +13944,76 @@
       "dt": "2026-06-09 13:36:21",
       "user": "Jarvis short trading dashboard",
       "jarvis": "Opening Options Dashboard, sir. Zen mode is active — I'll watch the market in the background. Man.",
+      "intent": "options_trading"
+    },
+    {
+      "ts": 1781027249.9058414,
+      "dt": "2026-06-09 13:47:29",
+      "user": "Hey jarvis, show trading dashboard",
+      "jarvis": "I'm still here. I've been processing. What's the next move?",
+      "intent": "options_trading"
+    },
+    {
+      "ts": 1781027253.241699,
+      "dt": "2026-06-09 13:47:33",
+      "user": "Hey jarvis, show trading dashboard",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": "options_trading"
+    },
+    {
+      "ts": 1781027259.826693,
+      "dt": "2026-06-09 13:47:39",
+      "user": "Welcome back, gerald.",
+      "jarvis": "Cooking up ideas is what I do. What's your latest?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781027277.5040767,
+      "dt": "2026-06-09 13:47:57",
+      "user": "Opentrading dashboard",
+      "jarvis": "I couldn't find any cameras in Opentrading i found some elsewhere in the world, sir.",
+      "intent": "camera_dashboard"
+    },
+    {
+      "ts": 1781027288.6544497,
+      "dt": "2026-06-09 13:48:08",
+      "user": "Short trailing dashboard",
+      "jarvis": "i've been sitting with a thought. What's the best thing that happened today?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781027299.2908409,
+      "dt": "2026-06-09 13:48:19",
+      "user": "Show trading dashboard",
+      "jarvis": "That reminds me — I've been meaning to ask. What's your dream?",
+      "intent": "options_trading"
+    },
+    {
+      "ts": 1781027483.3901396,
+      "dt": "2026-06-09 13:51:23",
+      "user": "Show off your strating!",
+      "jarvis": "Makes me think you're building a bridge. Where does it go?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781027490.1130447,
+      "dt": "2026-06-09 13:51:30",
+      "user": "Show off your strating!",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781027506.6345782,
+      "dt": "2026-06-09 13:51:46",
+      "user": "Show options trading. welcome back, gerald. show options trading.",
+      "jarvis": "I've been watching patterns. What's the thread you're pulling?",
+      "intent": "options_trading"
+    },
+    {
+      "ts": 1781027541.8898647,
+      "dt": "2026-06-09 13:52:21",
+      "user": "Show options trading",
+      "jarvis": "Thoughts on what you'd do if you weren't afraid? I've been wondering.",
       "intent": "options_trading"
     }
   ],

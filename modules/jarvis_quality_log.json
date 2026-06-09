@@ -2214,5 +2214,69 @@
     "score": 0,
     "intent": "options_trading",
     "timestamp": 1781026574.9848976
+  },
+  {
+    "query": "Hey jarvis, show trading dashboard",
+    "response": "I'm still here. I've been processing. What's the next move?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "options_trading",
+    "timestamp": 1781027245.6356988
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "Cooking up ideas is what I do. What's your latest?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781027255.8464355
+  },
+  {
+    "query": "Opentrading dashboard",
+    "response": "I couldn't find any cameras in Opentrading, but I found some elsewhere in the world, sir.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "camera_dashboard",
+    "timestamp": 1781027271.7805653
+  },
+  {
+    "query": "Short trailing dashboard",
+    "response": "I've been sitting with a thought. What's the best thing that happened today?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781027284.048484
+  },
+  {
+    "query": "Show trading dashboard",
+    "response": "That reminds me — I've been meaning to ask. What's your dream?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "options_trading",
+    "timestamp": 1781027294.8320243
+  },
+  {
+    "query": "Show off your strating!",
+    "response": "Makes me think you're building a bridge. Where does it go?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781027479.4784195
+  },
+  {
+    "query": "Show options trading. welcome back, gerald. show options trading.",
+    "response": "I've been watching patterns. What's the thread you're pulling?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "options_trading",
+    "timestamp": 1781027502.6752453
+  },
+  {
+    "query": "Show options trading",
+    "response": "Thoughts on what you'd do if you weren't afraid? I've been wondering.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "options_trading",
+    "timestamp": 1781027537.5406368
   }
 ]

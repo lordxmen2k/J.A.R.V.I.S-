@@ -9885,8 +9885,8 @@ root.mainloop()
             resp = self._handle_relax_enter(query or text)
         elif intent == "relax_mode_exit":
             resp = self._handle_relax_exit()
-        # v10: Knowledge Vault fallback — offline document search
-        elif self._vault is not None:
+        # v10: Knowledge Vault fallback — only when no handler set a response
+        elif self._vault is not None and not resp:
             vault_resp = self._handle_vault_query(text)
             if vault_resp:
                 resp = vault_resp

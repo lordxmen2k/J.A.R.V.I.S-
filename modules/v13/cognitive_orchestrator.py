@@ -689,10 +689,14 @@ class CognitiveOrchestrator:
 
         # ── DEFAULT: open dashboard + zen mode ──
         # "options trading", "options dashboard", "show me options", etc. → open the window
-        from modules.jarvis_options_trading import show_dashboard
-        show_dashboard(engine)
-        engine.activate_zen_mode()
-        return "Opening Options Dashboard, sir. Zen mode is active."
+        try:
+            from modules.jarvis_options_trading import show_dashboard
+            show_dashboard(engine)
+            engine.activate_zen_mode()
+            return "Opening Options Dashboard, sir. Zen mode is active."
+        except Exception as e:
+            print(f"  [Options] Dashboard launch failed: {e}", flush=True)
+            return f"I tried to open the options dashboard but hit an error: {e}"
 
     def _run_lie_detect(self) -> str:
         """Single-statement lie detection using last recorded audio."""
