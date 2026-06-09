@@ -228,6 +228,17 @@ class GhostChatV13(v12_module.GhostChat):
         if any(p in t for p in _NEWS_PATTERNS):
             return "morning_briefing"
 
+        # Options Trading — intercept before v12's IntentV2 misclassifies as stock_research
+        _OPTIONS_PATTERNS = (
+            "options dashboard", "open options", "show options", "options window",
+            "options monitor", "credit spread", "iron condor", "bull put",
+            "bear call", "zen mode", "stop zen mode", "end zen mode",
+            "options strategy", "options trading", "trade options",
+            "fidelity options", "options workflow",
+        )
+        if any(p in t for p in _OPTIONS_PATTERNS):
+            return "options_trading"
+
         result = _detect_intent(text)
         if isinstance(result, dict):
             return result.get("intent", "chat")
@@ -267,6 +278,22 @@ class GhostChatV13(v12_module.GhostChat):
             if not any(p in t for p in _pass_through):
                 print(f"  [Human Chess] Quiet mode — ignored: '{text}'", flush=True)
                 return "", "ignored"
+
+        # Wake-word guard: any "wake up" / "back to work" phrase stops zen mode
+        t_wake = text.lower().strip()
+        _WAKE_PHRASES = (
+            "wake up", "back to work", "i need you", "time to work",
+            "stop relaxing", "return to work", "i'm back", "im back",
+            "stop playing", "exit relax", "end relax",
+        )
+        if any(p in t_wake for p in _WAKE_PHRASES):
+            try:
+                from modules.jarvis_options_trading import get_engine as _get_options_engine
+                _opts_engine = _get_options_engine()
+                if _opts_engine._zen_active:
+                    _opts_engine.deactivate_zen_mode()
+            except Exception:
+                pass
 
         # Self-hearing guard: strip JARVIS's own echoed phrases from the mic input
         import re as _re_clean

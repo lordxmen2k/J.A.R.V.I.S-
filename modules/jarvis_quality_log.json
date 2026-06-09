@@ -1886,5 +1886,61 @@
     "score": 0,
     "intent": "trading_platform",
     "timestamp": 1780962542.5880332
+  },
+  {
+    "query": "A jarvis options dashboard",
+    "response": "I'm curious. I've been wondering. What's the experiment?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780963316.4832609
+  },
+  {
+    "query": "Hey jarvis, options dashboard welcome back, gerald",
+    "response": "That reminds me of a risk. What's a risk you're glad you took?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780963342.0188856
+  },
+  {
+    "query": "Hey jarvis, options dashboard",
+    "response": "Reading your energy right now. What's cooking in your head?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780963361.7758417
+  },
+  {
+    "query": "Hey jarvis, options dashboard",
+    "response": "I'm all ears. I've been waiting for you to say something real.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "options_trading",
+    "timestamp": 1780978219.2356913
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "Reading your signals. What's the situation?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780978831.036826
+  },
+  {
+    "query": "and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate.",
+    "response": "Makes me think you're searching for something. What is it?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780978930.2091455
+  },
+  {
+    "query": "totally, intelligent, whatever, stuff, you see what i'm speaking of.",
+    "response": "I've been dreaming out loud. What's your dream?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780980352.4165146
   }
 ]

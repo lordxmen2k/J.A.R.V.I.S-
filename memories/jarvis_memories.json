@@ -16,97 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690455.128427,
-      "dt": "2026-06-05 16:14:15",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "e6. I've seen this opening before. It worked well last time.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690460.5703402,
-      "dt": "2026-06-05 16:14:20",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played e4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690465.259216,
-      "dt": "2026-06-05 16:14:25",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Bb4. I recognize this position from a previous game.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690470.8380637,
-      "dt": "2026-06-05 16:14:30",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bd3, right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690475.309696,
-      "dt": "2026-06-05 16:14:35",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Nxd4. Taking the Pawn. Free material!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690480.578941,
-      "dt": "2026-06-05 16:14:40",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played e5. You know.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690485.6248167,
-      "dt": "2026-06-05 16:14:45",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Bxc3+. Taking the Knight, man. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690490.9675179,
-      "dt": "2026-06-05 16:14:50",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played bxc3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690494.7391708,
-      "dt": "2026-06-05 16:14:54",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "nc6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690499.7659514,
-      "dt": "2026-06-05 16:14:59",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played exf6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690504.0108564,
-      "dt": "2026-06-05 16:15:04",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qxf6. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690509.1685991,
-      "dt": "2026-06-05 16:15:09",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qc2.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690513.4798381,
-      "dt": "2026-06-05 16:15:13",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Nb4. This improves my position. I mean.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690518.850789,
       "dt": "2026-06-05 16:15:18",
       "user": "Hey jarvis, play chessmate.",
@@ -14014,6 +13923,97 @@
       "user": "Welcome back, gerald hey jarvis, option strategy for spx",
       "jarvis": "i'm ready when you are. Man. I've been thinking about our last talk.",
       "intent": "trading_platform"
+    },
+    {
+      "ts": 1780963320.5992205,
+      "dt": "2026-06-08 20:02:00",
+      "user": "A jarvis options dashboard",
+      "jarvis": "I'm curious. I've been wondering. What's the experiment?",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780963328.2916198,
+      "dt": "2026-06-08 20:02:08",
+      "user": "A jarvis options dashboard",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780963334.0765727,
+      "dt": "2026-06-08 20:02:14",
+      "user": "Hey jarvis, options dashboard welcome back, gerald",
+      "jarvis": "Pulling up BACK, man.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780963337.3562047,
+      "dt": "2026-06-08 20:02:17",
+      "user": "Hey jarvis, options dashboard welcome back, gerald",
+      "jarvis": "Generating charts...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780963346.7286904,
+      "dt": "2026-06-08 20:02:26",
+      "user": "Hey jarvis, options dashboard welcome back, gerald",
+      "jarvis": "That reminds me of a risk, man. What's a risk you're glad you took?",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780963365.9651096,
+      "dt": "2026-06-08 20:02:45",
+      "user": "Hey jarvis, options dashboard",
+      "jarvis": "Reading your energy right now. What's cooking in your head?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780978223.507993,
+      "dt": "2026-06-09 00:10:23",
+      "user": "Hey jarvis, options dashboard",
+      "jarvis": "I'm all ears. I've been waiting for you to say something real.",
+      "intent": "options_trading"
+    },
+    {
+      "ts": 1780978230.9937894,
+      "dt": "2026-06-09 00:10:30",
+      "user": "Hey jarvis, options dashboard",
+      "jarvis": "Welcome back, Gerald!",
+      "intent": "options_trading"
+    },
+    {
+      "ts": 1780978818.5683284,
+      "dt": "2026-06-09 00:20:18",
+      "user": "Hey jarvis, options dashboard",
+      "jarvis": "Options dashboard is open. It refreshes every 2 minutes with live market data.",
+      "intent": ""
+    },
+    {
+      "ts": 1780978824.977642,
+      "dt": "2026-06-09 00:20:24",
+      "user": "Hey jarvis, options dashboard",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780978834.8255565,
+      "dt": "2026-06-09 00:20:34",
+      "user": "Welcome back, gerald.",
+      "jarvis": "Reading your signals. What's the situation?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780978934.2280939,
+      "dt": "2026-06-09 00:22:14",
+      "user": "and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate and hate.",
+      "jarvis": "Makes me think you're searching for something. What is it?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780980356.1228983,
+      "dt": "2026-06-09 00:45:56",
+      "user": "totally, intelligent, whatever, stuff, you see what i'm speaking of.",
+      "jarvis": "I've been dreaming out loud. What's your dream?",
+      "intent": "chat"
     }
   ],
   "stock_history": {

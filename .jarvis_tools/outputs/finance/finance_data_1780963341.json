@@ -1,0 +1,45 @@
+{
+  "mode": "stock",
+  "stock": {
+    "source": "yfinance",
+    "symbol": "BACK",
+    "price": 0.04,
+    "change": -0.0,
+    "change_pct": -6.52,
+    "prev_close": 0.05,
+    "volume": 10300,
+    "avg_volume_20d": 6325,
+    "volume_spike": true,
+    "52_week_high": 0.21,
+    "52_week_low": 0.04,
+    "sma_20": 0.05,
+    "sma_50": 0.05,
+    "sma_200": 0.08,
+    "rsi_14": 52.11,
+    "market_cap": 222934,
+    "pe_ratio": -0.016925287,
+    "dividend_yield": null,
+    "beta": 1.709,
+    "eps": -2.98,
+    "sector": "Healthcare",
+    "industry": "Medical Care Facilities",
+    "company": "IMAC Holdings, Inc.",
+    "currency": "USD",
+    "analysis": "down -6.5% today \u2014 significant selling pressure. Price is below the 200-day moving average \u2014 long-term trend has turned down. RSI is 52.1 \u2014 neutral zone. Volume is spiking above the 20-day average \u2014 institutions may be active. P/E ratio of -0.0 is relatively low \u2014 could be value-priced."
+  },
+  "news": [
+    "Should You Buy or Sell IMAC Stock ? Get The Latest BACK Stock Analysis, Price Target, Earnings Estimates, Headlines, and Short Interest at MarketBeat.",
+    "Find the latest IMAC Holdings, Inc. ( BACK ) stock quote, history, news and other vital information to help you with your stock trading and investing.",
+    "Get real-time IMAC Holdings Inc ( BACK ) stock price, news , financials, community insights, and trading ideas. Join 10 million+ investors and traders tracking markets in real-time on Stocktwits.",
+    "A high-level overview of IMAC Holdings, Inc. ( BACK ) stock . View ( BACK ) real-time stock price, chart, news , analysis, analyst reviews and more.",
+    "BACK | Complete IMAC Holdings Inc. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview."
+  ],
+  "charts": {
+    "1W": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\BACK_chart_1W.png",
+    "1M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\BACK_chart_1M.png",
+    "3M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\BACK_chart_3M.png",
+    "6M": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\BACK_chart_6M.png",
+    "1Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\BACK_chart_1Y.png",
+    "5Y": "G:\\Python Projects\\J.A.R.V.I.S\\.jarvis_tools\\outputs\\finance\\BACK_chart_5Y.png"
+  }
+}

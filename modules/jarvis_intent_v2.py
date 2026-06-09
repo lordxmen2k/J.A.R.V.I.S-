@@ -71,6 +71,15 @@ _INTENT_PHRASES: dict[str, list[str]] = {
         "VIX trade", "Volatility trade", "Implied volatility crush",
         "Options entry", "When to sell options", "Best options strategy",
         "Fidelity options", "Think or swim", "Tastytrade",
+        # Dashboard / workflow phrases
+        "Options dashboard", "Open options dashboard", "Show options dashboard",
+        "Options window", "Open options window", "Options monitor",
+        "Options trading dashboard", "Launch options dashboard",
+        "Show me the options dashboard", "Pull up options dashboard",
+        "Start zen mode", "Stop zen mode", "End zen mode",
+        "Options zen mode", "Activate zen mode", "Deactivate zen mode",
+        "Fidelity options workflow", "Active trader pro options",
+        "How do I place a credit spread", "Walk me through an iron condor",
     ],
     "draw": [
         "Draw something", "Sketch a picture", "Paint me a scene",

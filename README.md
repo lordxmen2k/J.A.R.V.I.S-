@@ -430,6 +430,49 @@ JARVIS is your hands-on financial analyst. No API keys. No subscriptions. Real d
 
 **Data lives in:** `modules/jarvis_finance.py`, `modules/jarvis_finance_ui.py`
 
+### 💹 Options Trading *(v13+)* — Credit Spread Specialist
+
+JARVIS analyzes SPX and VIX in real time, recommends credit spread strategies, and opens a live-updating dashboard. Everything explained in plain English — no Greek letters unless you ask.
+
+**Voice commands:**
+
+| What you say | What happens |
+|---|---|
+| "Options dashboard" | Opens PyQt6 window with VIX traffic light, market numbers, trade setup steps, and Fidelity workflow. Zen mode auto-starts in the background. |
+| "Options zen mode" | Background monitor — JARVIS watches the market and speaks ONLY when a signal changes (VIX crosses thresholds, trend shifts) |
+| "Close window" | Closes dashboard + stops zen mode |
+| "Wake up" / "Back to work" | Stops zen mode, returns to normal |
+| "Stop zen mode" | Ends background monitoring |
+| "Fidelity options workflow" | Step-by-step walkthrough for Active Trader Pro + mobile app |
+| "Credit spread" or "Iron condor" | Market snapshot + strategy brief with exact strike recommendations |
+
+**Dashboard features:**
+- **VIX Traffic Light** — RED (VIX < 18): market too calm, don't trade. YELLOW (18–25): normal. GREEN (VIX >= 25): fear is high, premiums are fat — good time to sell spreads
+- **Live market numbers** — SPX price, VIX, trend direction, support/resistance levels
+- **Chart analogies** — explains what's happening in plain English ("The market is a rocket that ran out of fuel...")
+- **Trade setup steps** — exact strikes, width, credit estimate, max risk, profit target, stop loss
+- **Fidelity workflow** — both desktop (Active Trader Pro) and mobile app step-by-step instructions
+- **Auto-refresh** — updates every 2 minutes with fresh market data
+- **Launches in separate process** — dashboard lives in its own process so the voice loop never blocks
+
+**Zen mode:**
+- Auto-starts when you open the options dashboard
+- Runs in a background thread
+- Speaks ONLY when something meaningful changes — not on a timer
+- Tracks VIX regime crossings, trend shifts, and cooldown periods
+- No spam. No repetitive announcements. Signal changes only.
+- Auto-stops when you close the dashboard, say "close window", or say "wake up" / "back to work"
+
+**How it works:**
+1. Fetches SPX and VIX via yfinance
+2. Classifies volatility regime (low / normal / elevated / extreme)
+3. Calculates support and resistance from recent price action
+4. Recommends: Bull Put Spread (uptrend), Bear Call Spread (downtrend), or Iron Condor (sideways)
+5. Computes exact strike prices, spread width, and estimated credit
+6. Dashboard opens in a subprocess with its own QApplication — no Qt conflicts with the main voice loop
+
+**Data lives in:** `modules/jarvis_options_trading.py`
+
 ---
 
 ### 🎵 Music Composer *(v5+)*
@@ -1595,6 +1638,81 @@ Create `.jarvis_tools/telegram_config.json`:
 >
 > **You:** "Can you help me make my computer safe?"  
 > **JARVIS:** "Let me check a few things on your system... I found 2 things that need attention. Windows Firewall — the firewall blocks unauthorized network traffic. Windows Defender — Defender is your first line against malware. Without it, anything can walk in. Already good: UAC, BitLocker, Guest account, Remote Desktop. Want me to fix the first one — Windows Firewall?"
+
+---
+
+## Options Trading Module (v13)
+
+JARVIS now includes a dedicated **Options Trading Engine** for selling credit spreads on SPX (and other index ETFs) via Fidelity.
+
+### What It Does
+
+- **Monitors SPX + VIX** live from Yahoo Finance
+- **Tells you when to trade** using a simple traffic light system
+- **Shows you exactly what to do** in Fidelity — mobile app or desktop
+- **Explains everything like you're 5** — no Greek letters, no jargon
+
+### The Big Idea (Simple)
+
+You sell an options spread = someone pays YOU money today. You're betting the market stays above your short put (bullish) or below your short call (bearish). If you're right, you keep the money. If wrong, your safety net (the long leg) caps your loss.
+
+### Traffic Light System
+
+| Light | VIX | What It Means |
+|-------|-----|---------------|
+| 🟢 **GREEN** | ≥ 25 | People are scared. Insurance is expensive. Sell spreads and collect fat premiums. |
+| 🟡 **YELLOW** | 18–25 | Some fear. Be picky. Only trade clean setups. |
+| 🔴 **RED** | < 18 | Everyone is calm. Insurance is cheap. Don't sell spreads — wait for a storm. |
+
+### Voice Commands
+
+| Command | Action |
+|---------|--------|
+| *"Hey JARVIS, options strategy for SPX"* | Full strategy brief with levels, entry rules, Fidelity steps |
+| *"Hey JARVIS, options dashboard"* | Opens live-updating PyQt6 window |
+| *"Hey JARVIS, options zen mode"* | Background monitor — speaks only on signals |
+| *"Hey JARVIS, stop zen mode"* | Ends background monitor |
+| *"Hey JARVIS, fidelity workflow"* | Reads step-by-step order entry aloud |
+| *"Hey JARVIS, market update"* | Quick SPX/VIX snapshot |
+
+### Dashboard Window
+
+The dashboard refreshes **every 2 minutes** and shows:
+
+1. **🚦 Traffic Light** — should you trade right now?
+2. **📊 Market Numbers** — SPX, VIX, trend, support/resistance
+3. **📈 Chart Explanation** — what the chart should look like, explained with analogies (staircase, ping-pong, etc.)
+4. **🎯 Trade Setup** — exact strikes to use, how much you'll collect, max risk, when to close
+5. **📱 Fidelity Steps** — mobile app + Active Trader Pro instructions
+6. **⏱ Last Updated** — timestamp of latest refresh
+
+### Strategy Rules
+
+- **DTE:** 30–45 days (theta decay sweet spot)
+- **Short delta:** 0.10–0.15 (high probability of profit)
+- **Spread width:** $5–$25 on SPX
+- **Profit target:** Close at 50% of max profit
+- **Stop loss:** 2× credit received
+- **Entry only when:** VIX ≥ 18
+
+### Fidelity Order Steps (Mobile)
+
+1. Open app → Search → type **SPX**
+2. Tap **Options** tab
+3. Pick expiration (30–45 days out)
+4. Tap **Spread** → **Vertical**
+5. Set strikes: SHORT closer to price, LONG farther away (safety net)
+6. Enter quantity (1 contract = $100 per point)
+7. Review: Max Profit = credit. Max Loss = (width × $100) − profit.
+8. Submit as **LIMIT** order at mid-price
+9. After fill: set GTC "buy to close" at 50% of credit
+
+### SPX Special Notes
+
+- **European style** — no early assignment
+- **Cash settled** — no shares change hands
+- **Tax:** Section 1256 — 60% long-term, 40% short-term
+- **Each point = $100 per contract**
 
 ---
 

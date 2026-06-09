@@ -4325,6 +4325,12 @@ def detect_intent(text: str) -> dict:
         # Market overview
         "market": 2, "s&p": 3, "nasdaq": 3, "dow": 2, "vix": 2,
         "bullish": 3, "bearish": 3, "trend": 2,
+        # Options trading
+        "credit spread": 5, "sell spread": 5, "spread strategy": 5,
+        "iron condor": 5, "bull put": 5, "bear call": 5,
+        "premium": 3, "theta": 3, "collect premium": 4,
+        "options strategy": 5, "options trading": 5, "trade options": 5,
+        "zen mode": 4, "options dashboard": 5, "options monitor": 4,
     }
     finance_score = sum(w for kw, w in _FINANCE_KW.items() if kw in t)
     # Boost if dollar amount detected (portfolio context)
@@ -4352,7 +4358,10 @@ def detect_intent(text: str) -> dict:
         finance_score += 4
     # Classify into sub-intent
     if finance_score >= _THRESHOLD:
-        if any(k in t for k in ("robinhood", "fidelity", "schwab", "etrade", "webull", "td ameritrade", "interactive brokers", "platform", "broker")) and ("compare" in t or "vs" in t or "versus" in t or "or" in t):
+        # Options trading — most specific, check first
+        if any(k in t for k in ("credit spread", "sell spread", "spread strategy", "iron condor", "bull put", "bear call", "premium", "theta", "collect premium", "options strategy", "options trading", "trade options", "options dashboard", "options monitor", "zen mode")):
+            scores["options_trading"] = finance_score
+        elif any(k in t for k in ("robinhood", "fidelity", "schwab", "etrade", "webull", "td ameritrade", "interactive brokers", "platform", "broker")) and ("compare" in t or "vs" in t or "versus" in t or " or " in t):
             scores["trading_platform"] = finance_score
         elif any(k in t for k in ("explain", "teach me", "what is", "what are", "how does", "how do")) and any(k in t for k in ("options", "futures", "dividend", "etf", "iv", "implied volatility", "dca", "dollar cost averaging")):
             scores["financial_education"] = finance_score
@@ -4541,6 +4550,7 @@ def detect_intent(text: str) -> dict:
         "create_music", "create_recipe",
         "stock_research", "stock_price", "portfolio_advice",
         "financial_education", "trading_platform", "market_overview",
+        "options_trading",
         "camera_dashboard", "weather", "news", "activity", "portfolio", "market_status",
         "relax_mode_enter", "relax_mode_exit",
         "farewell",
@@ -4656,6 +4666,8 @@ def detect_intent(text: str) -> dict:
         return {"intent": "trading_platform", "query": payload}
     if best_intent == "market_overview":
         return {"intent": "market_overview", "query": payload}
+    if best_intent == "options_trading":
+        return {"intent": "options_trading", "query": payload}
 
     # v10: Proactive card intents — pass full text so handlers can extract details
     if best_intent == "camera_dashboard":
@@ -9066,6 +9078,33 @@ root.mainloop()
         except Exception as e:
             return f"I couldn't pull the market overview: {e}"
 
+    def handle_options_trading(self, query: str) -> str:
+        """Route options trading queries to the options engine."""
+        try:
+            from modules.jarvis_options_trading import OptionsEngine
+            engine = OptionsEngine()
+            q = query.lower().strip()
+            if any(p in q for p in ("dashboard", "open dashboard", "show dashboard", "options window")):
+                from modules.jarvis_options_trading import show_dashboard
+                show_dashboard(engine)
+                engine.activate_zen_mode()
+                return "Opening Options Dashboard, sir. Zen mode is active — I'll watch the market in the background."
+            if any(p in q for p in ("zen mode", "start zen", "activate zen")):
+                engine.activate_zen_mode()
+                return "Zen mode activated, sir. I'll monitor the market in the background."
+            if any(p in q for p in ("stop zen", "end zen", "deactivate zen")):
+                engine.deactivate_zen_mode()
+                return "Zen mode deactivated, sir."
+            if any(p in q for p in ("fidelity", "workflow", "steps", "how do i place")):
+                steps = engine.get_fidelity_steps()
+                return "Here are the Fidelity workflow steps, sir.\n\n" + steps
+            # Default: market snapshot + strategy brief
+            snap = engine.fetch_market_snapshot()
+            brief = engine.get_strategy_brief(snap)
+            return brief
+        except Exception as e:
+            return f"Options engine unavailable: {e}"
+
     # ── Proactive card handlers ─────────────────────────────────────────────
 
     def handle_camera_dashboard(self, query: str = "") -> str:
@@ -9227,6 +9266,15 @@ root.mainloop()
         return lines.get(activity, "Going to relax for a bit. Call me when you need me.")
 
     def _handle_relax_exit(self) -> str:
+        # Always deactivate options zen mode on wake-up / back-to-work
+        try:
+            from modules.jarvis_options_trading import get_engine as _get_options_engine
+            options_engine = _get_options_engine()
+            if options_engine._zen_active:
+                options_engine.deactivate_zen_mode()
+        except Exception:
+            pass
+
         if not self._relax_mode:
             return "I wasn't relaxing, sir, but I'm ready."
 
@@ -9417,6 +9465,20 @@ root.mainloop()
                 closed.append("finance dashboard")
             except Exception as e:
                 return f"Couldn't close finance dashboard: {e}"
+        # Options dashboard + zen mode
+        try:
+            from modules.jarvis_options_trading import get_engine as _get_options_engine
+            options_engine = _get_options_engine()
+            if options_engine._dashboard_proc is not None and options_engine._dashboard_proc.poll() is None:
+                options_engine._dashboard_proc.kill()
+                options_engine._dashboard_proc = None
+                options_engine.deactivate_zen_mode()
+                closed.append("options dashboard")
+            elif options_engine._zen_active:
+                options_engine.deactivate_zen_mode()
+                closed.append("zen mode")
+        except Exception:
+            pass
         if closed:
             return f"{' and '.join(closed).title()} closed."
         return _pick_fresh(["No window is open.", "Everything's already closed.", "Nothing to close right now.", "All clear. No windows open."]) or "No window is open."
@@ -9795,6 +9857,8 @@ root.mainloop()
             resp = self.handle_trading_platform(query)
         elif intent == "market_overview":
             resp = self.handle_market_overview(query)
+        elif intent == "options_trading":
+            resp = self.handle_options_trading(query or text)
         # v10: Proactive cards — on-demand voice triggers
         # Camera clarification takes priority over other intents
         if self._pending_camera_clarification is not None:
@@ -9822,6 +9886,8 @@ root.mainloop()
             resp = self._handle_relax_enter(query or text)
         elif intent == "relax_mode_exit":
             resp = self._handle_relax_exit()
+        elif intent == "options_trading":
+            resp = self.handle_options_trading(query or text)
         # v10: Knowledge Vault fallback — offline document search
         elif self._vault is not None:
             vault_resp = self._handle_vault_query(text)

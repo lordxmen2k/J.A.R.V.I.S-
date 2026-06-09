@@ -660,7 +660,7 @@ class CognitiveOrchestrator:
         if not _HAS_OPTIONS:
             return "Options trading module is not available."
 
-        engine = _get_options_engine(say_func=self.say_func)
+        engine = _get_options_engine(say_func=self.say)
         q = query.lower().strip()
 
         # ── Zen mode activation ──
@@ -673,7 +673,9 @@ class CognitiveOrchestrator:
         if any(p in q for p in ("dashboard", "show window", "open window", "trading screen", "display", "visual", "chart window")):
             from modules.jarvis_options_trading import show_dashboard
             show_dashboard(engine)
-            return "Options dashboard is open. It refreshes every 2 minutes with live market data."
+            # Auto-start zen mode so JARVIS monitors in the background while you watch
+            engine.activate_zen_mode()
+            return "Options dashboard is open and zen mode is active. I'll watch the market and tell you when something changes."
 
         # ── Fidelity workflow ──
         if any(p in q for p in ("fidelity", "how to place", "how do i enter", "order entry", "active trader")):
