@@ -2,7 +2,7 @@
   "current": [
     {
       "name": "watch repair",
-      "interest": 0.5977353181616321,
+      "interest": 0.45105373577959057,
       "started": 1780491143.8646743,
       "last_explored": 0.0,
       "facts": []
@@ -19,5 +19,5 @@
     }
   ],
   "exploration_cooldown": 1780165861.4441621,
-  "last_drift": 1780978263.7979498
+  "last_drift": 1780991124.406762
 }

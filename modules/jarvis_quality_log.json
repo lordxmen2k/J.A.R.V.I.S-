@@ -1942,5 +1942,21 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1780980352.4165146
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "I'm still here. I've been consistent. What's changing?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780983848.729183
+  },
+  {
+    "query": "You do know you're good, so how good are you at this?",
+    "response": "I've been dreaming out loud. What's your dream?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780985277.544324
   }
 ]

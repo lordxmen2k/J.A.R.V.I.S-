@@ -16,34 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690518.850789,
-      "dt": "2026-06-05 16:15:18",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played cxb4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690523.3538394,
-      "dt": "2026-06-05 16:15:23",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qxa1. Taking the Rook. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690529.0866675,
-      "dt": "2026-06-05 16:15:29",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Nf3.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690532.903221,
-      "dt": "2026-06-05 16:15:32",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qf6. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690538.0613456,
       "dt": "2026-06-05 16:15:38",
       "user": "Hey jarvis, play chessmate.",
@@ -14012,6 +13984,34 @@
       "ts": 1780980356.1228983,
       "dt": "2026-06-09 00:45:56",
       "user": "totally, intelligent, whatever, stuff, you see what i'm speaking of.",
+      "jarvis": "I've been dreaming out loud. What's your dream?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780983836.868485,
+      "dt": "2026-06-09 01:43:56",
+      "user": "Hey jarvis, options dashboard",
+      "jarvis": "Options dashboard is open and zen mode is active. I'll watch the market and tell you when something changes.",
+      "intent": ""
+    },
+    {
+      "ts": 1780983843.1952305,
+      "dt": "2026-06-09 01:44:03",
+      "user": "Hey jarvis, options dashboard",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1780983853.0088744,
+      "dt": "2026-06-09 01:44:13",
+      "user": "Welcome back, gerald.",
+      "jarvis": "i'm still here. I've been consistent, man. What's changing?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780985281.1823602,
+      "dt": "2026-06-09 02:08:01",
+      "user": "You do know you're good, so how good are you at this?",
       "jarvis": "I've been dreaming out loud. What's your dream?",
       "intent": "chat"
     }

@@ -4,7 +4,7 @@ modules/jarvis_options_trading.py
 ═══════════════════════════════════════════════════════════════════════════════
 JARVIS Options Trading Engine — Credit Spread Specialist (Simple Mode)
 
-For: SPX index options via Fidelity
+For: {name} index options via Fidelity
 Strategy: Selling credit spreads (like selling insurance — get paid upfront)
 
 The Big Idea (explain like I'm 5):
@@ -109,7 +109,7 @@ class OptionsEngine:
             self._monitor_thread.join(timeout=2.0)
         return "Options zen mode deactivated."
 
-    def get_strategy_brief(self, ticker: str = "SPX") -> str:
+    def get_strategy_brief(self, ticker: str = "{name}") -> str:
         snap = self._fetch_snapshot()
         if snap is None:
             return "I can't reach the market right now. Check your internet."
@@ -142,7 +142,7 @@ class OptionsEngine:
         return (
             "═══ How to Place the Trade in Fidelity ═══\n\n"
             "📱 MOBILE APP (Fidelity Investments):\n"
-            "  1. Open app → tap 'Search' → type 'SPX'\n"
+            "  1. Open app → tap 'Search' → type '{name}'\n"
             "  2. Tap 'Options' tab\n"
             "  3. Pick an expiration date (30-45 days away)\n"
             "  4. Tap 'Spread' at the bottom\n"
@@ -150,17 +150,17 @@ class OptionsEngine:
             "  6. Set your strikes:\n"
             "       • SHORT strike: closer to current price\n"
             "       • LONG strike: farther out (this is your insurance)\n"
-            "  7. Enter quantity (usually 1 = $100 per point on SPX)\n"
+            "  7. Enter quantity (usually 1 = $100 per point on {name})\n"
             "  8. Review: Max profit = credit. Max loss = width - credit.\n"
             "  9. Submit as LIMIT order at the MID price (between bid and ask)\n"
             "  10. After fill: set a GTC 'buy to close' at 50% of your credit\n\n"
             "💻 DESKTOP (Active Trader Pro):\n"
             "  1. Open ATP → Menu → 'Options' → 'Multi-Leg Option Ticket'\n"
-            "  2. Symbol: SPX\n"
+            "  2. Symbol: {name}\n"
             "  3. Strategy: Vertical Spread\n"
             "  4. Same strike logic as mobile\n"
             "  5. ATP shows you the risk graph before you submit\n\n"
-            "💡 SPX is special:\n"
+            "💡 {name} is special:\n"
             "  • European style — can't be assigned early\n"
             "  • Cash settled — no shares change hands\n"
             "  • Tax: 60% long-term, 40% short-term (Section 1256)\n"
@@ -172,7 +172,7 @@ class OptionsEngine:
         if snap is None:
             return "Market data is offline."
         return (
-            f"SPX {snap.spx_price:,.0f}, {snap.spx_change_pct:+.1f}%. "
+            f"{name} {snap.spx_price:,.0f}, {snap.spx_change_pct:+.1f}%. "
             f"VIX {snap.vix:.1f} — {snap.time_to_entry}"
         )
 
@@ -461,9 +461,14 @@ if _HAS_QT:
             hdr.setStyleSheet("color: #00ffcc; font-size: 22px; font-weight: bold;")
             main.addWidget(hdr)
 
+            header_row = QHBoxLayout()
             sub = QLabel(f"Options Analysis for {name}")
             sub.setStyleSheet("color: #8888aa; font-size: 13px;")
-            main.addWidget(sub)
+            header_row.addWidget(sub, alignment=Qt.AlignmentFlag.AlignLeft)
+            lbl_market_status = QLabel("Markets: —")
+            lbl_market_status.setStyleSheet("color: #ffaa00; font-size: 13px; font-weight: bold;")
+            header_row.addWidget(lbl_market_status, alignment=Qt.AlignmentFlag.AlignRight)
+            main.addLayout(header_row)
 
             light_frame = self._section()
             lgrid = QGridLayout()
@@ -511,6 +516,20 @@ if _HAS_QT:
 
             market_frame.setLayout(mgrid)
             main.addWidget(market_frame)
+
+            # ═══ INTELLIGENT TRADER ═══
+            intel_frame = self._section()
+            igrid = QVBoxLayout()
+            i_title = QLabel("🧠  Intelligent Trader — Top Picks for Today")
+            i_title.setStyleSheet("color: #00ff88; font-weight: bold; font-size: 15px;")
+            igrid.addWidget(i_title)
+            lbl_intel = QTextEdit()
+            lbl_intel.setReadOnly(True)
+            lbl_intel.setMaximumHeight(300)
+            lbl_intel.setText("Analyzing market patterns across all indices...")
+            igrid.addWidget(lbl_intel)
+            intel_frame.setLayout(igrid)
+            main.addWidget(intel_frame)
 
             chart_frame = self._section()
             cgrid = QVBoxLayout()
@@ -601,6 +620,8 @@ if _HAS_QT:
                 "lbl_straight": lbl_straight,
                 "lbl_fidelity": lbl_fidelity,
                 "lbl_updated": lbl_updated,
+                "lbl_market_status": lbl_market_status,
+                "lbl_intel": lbl_intel,
             }
             return tab
 
@@ -735,12 +756,31 @@ if _HAS_QT:
                 print(f"  [OptionsDashboard] Fetch error for {ticker}: {e}", flush=True)
                 return None
 
+        def _market_status(self) -> str:
+            from datetime import datetime, time as dt_time
+            import pytz
+            try:
+                et = pytz.timezone("US/Eastern")
+                now = datetime.now(et)
+                weekday = now.weekday()
+                t = now.time()
+                open_t = dt_time(9, 30)
+                close_t = dt_time(16, 0)
+                if weekday >= 5:
+                    return "Markets: CLOSED  •  Weekends: Closed  •  Hours: 9:30–4:00 ET"
+                if open_t <= t <= close_t:
+                    return "Markets: OPEN  •  Hours: 9:30–4:00 ET"
+                return "Markets: CLOSED  •  Hours: 9:30–4:00 ET"
+            except Exception:
+                return "Markets: 9:30–4:00 ET"
+
         def _set_no_data(self, name: str):
             w = self.tab_widgets[name]
             w["lbl_light"].setText("⚪ CHECKING...")
             w["lbl_light"].setStyleSheet("color: #888888; font-size: 32px; font-weight: bold;")
             w["lbl_why"].setText("Waiting for market data...")
             w["lbl_when"].setText("When to enter: —")
+            w["lbl_market_status"].setText(self._market_status())
 
         def _update_tab(self, name: str, data: dict):
             w = self.tab_widgets[name]
@@ -777,6 +817,7 @@ if _HAS_QT:
 
             w["lbl_when"].setText(f"When to enter: {data['time_to_entry']}")
             w["lbl_updated"].setText(f"Last updated: {datetime.now().strftime('%H:%M:%S')}")
+            w["lbl_market_status"].setText(self._market_status())
 
             w["lbl_price"].setText(f"{price:,.0f} ({data['change_pct']:+.2f}%)")
             w["lbl_price"].setStyleSheet(
@@ -796,11 +837,311 @@ if _HAS_QT:
             w["lbl_resistance"].setText(f"{resistance:,.0f}")
             w["lbl_ivrank"].setText(f"{data['iv_rank']}%")
 
-            w["lbl_chart"].setText(self._all_chart_texts(price, support, resistance, vix, width))
-            w["lbl_play"].setText(self._all_trade_setups(price, support, resistance, vix, width))
-            w["lbl_straight"].setText(self._all_straight_strategies(price, vix, width))
+            intel_text = self._intelligent_trader_text(name, price, support, resistance, vix, width, data)
+            w["lbl_intel"].setText(intel_text)
+            w["lbl_chart"].setText(self._all_chart_texts(name, price, support, resistance, vix, width))
+            w["lbl_play"].setText(self._all_trade_setups(name, price, support, resistance, vix, width))
+            w["lbl_straight"].setText(self._all_straight_strategies(name, price, vix, width))
 
-        def _all_chart_texts(self, price, support, resistance, vix, width) -> str:
+        def _intelligent_trader_text(self, name, price, support, resistance, vix, width, data) -> str:
+            """Pattern recognition engine — scores every possible trade and picks the top 3."""
+            if not _HAS_YFINANCE:
+                return "Market data unavailable."
+
+            ticker = self.TICKERS.get(name, "^GSPC")
+            try:
+                df = yf.Ticker(ticker).history(period="5d", interval="1h")
+                if df.empty or len(df) < 20:
+                    return "Collecting pattern data... check back in a few minutes."
+            except Exception:
+                return "Pattern analysis temporarily unavailable."
+
+            closes = df["Close"].values
+            highs = df["High"].values
+            lows = df["Low"].values
+            opens = df["Open"].values
+            volumes = df["Volume"].values
+
+            # ── Technical Indicators ──
+            def sma(period):
+                return sum(closes[-period:]) / period
+
+            sma5 = sma(5)
+            sma10 = sma(10)
+            sma20 = sma(20)
+            sma50 = sma(min(50, len(closes)))
+
+            # RSI
+            deltas = [closes[i] - closes[i-1] for i in range(1, len(closes))]
+            gains = [d if d > 0 else 0 for d in deltas[-14:]]
+            losses = [-d if d < 0 else 0 for d in deltas[-14:]]
+            avg_gain = sum(gains) / len(gains) if gains else 0
+            avg_loss = sum(losses) / len(losses) if losses else 0
+            rsi = 100 - (100 / (1 + avg_gain / (avg_loss + 1e-9)))
+
+            # MACD
+            ema12 = sum(closes[-12:]) / 12
+            ema26 = sum(closes[-26:]) / 26 if len(closes) >= 26 else ema12
+            macd = ema12 - ema26
+
+            # Bollinger Bands
+            bb_window = min(20, len(closes))
+            bb_mean = sum(closes[-bb_window:]) / bb_window
+            bb_std = (sum((c - bb_mean) ** 2 for c in closes[-bb_window:]) / bb_window) ** 0.5
+            bb_upper = bb_mean + 2 * bb_std
+            bb_lower = bb_mean - 2 * bb_std
+            bb_pct = (price - bb_lower) / (bb_upper - bb_lower + 1e-9)
+
+            # ADX (simplified)
+            trs = [max(highs[-i] - lows[-i], abs(highs[-i] - closes[-i-1]), abs(lows[-i] - closes[-i-1])) for i in range(1, min(15, len(closes)))]
+            atr = sum(trs) / len(trs) if trs else 0
+            adx = min(100, (atr / (price + 1e-9)) * 1000)
+
+            # Volume trend
+            vol_now = volumes[-1]
+            vol_avg = sum(volumes[-10:]) / 10
+            vol_ratio = vol_now / (vol_avg + 1e-9)
+
+            # ── Candlestick Patterns ──
+            o, h, l, c = opens[-1], highs[-1], lows[-1], closes[-1]
+            prev_c = closes[-2]
+            body = abs(c - o)
+            upper_shadow = h - max(c, o)
+            lower_shadow = min(c, o) - l
+            total_range = h - l
+
+            patterns = []
+            if body < total_range * 0.1:
+                patterns.append("DOJI — indecision, reversal likely")
+            elif lower_shadow > body * 2 and upper_shadow < body * 0.5 and c > o:
+                patterns.append("HAMMER — bullish reversal at support")
+            elif upper_shadow > body * 2 and lower_shadow < body * 0.5 and c < o:
+                patterns.append("SHOOTING STAR — bearish reversal at resistance")
+            elif c > o and prev_c < opens[-2] and c > opens[-2] and o < prev_c:
+                patterns.append("BULLISH ENGULFING — strong upward momentum")
+            elif c < o and prev_c > opens[-2] and c < opens[-2] and o > prev_c:
+                patterns.append("BEARISH ENGULFING — strong downward momentum")
+
+            # ── Signal Scoring (0-100 each category) ──
+            trend_score = 0
+            if price > sma5 > sma10 > sma20:
+                trend_score = 30  # Strong uptrend
+            elif price < sma5 < sma10 < sma20:
+                trend_score = 30  # Strong downtrend
+            elif abs(sma5 - sma20) / price < 0.005:
+                trend_score = 25  # Tight range = neutral
+            elif price > sma20:
+                trend_score = 15
+            else:
+                trend_score = 10
+
+            pattern_score = 0
+            if "ENGULFING" in str(patterns):
+                pattern_score = 25
+            elif "HAMMER" in str(patterns) or "SHOOTING STAR" in str(patterns):
+                pattern_score = 20
+            elif "DOJI" in str(patterns):
+                pattern_score = 15
+
+            sr_score = 0
+            dist_to_sup = abs(price - support) / price * 100
+            dist_to_res = abs(price - resistance) / price * 100
+            if dist_to_sup < 0.3 and "HAMMER" in str(patterns):
+                sr_score = 20  # Bounce off support confirmed
+            elif dist_to_res < 0.3 and "SHOOTING STAR" in str(patterns):
+                sr_score = 20  # Rejection at resistance confirmed
+            elif dist_to_sup < 0.5:
+                sr_score = 12
+            elif dist_to_res < 0.5:
+                sr_score = 12
+            elif bb_pct < 0.1:
+                sr_score = 15  # At lower Bollinger
+            elif bb_pct > 0.9:
+                sr_score = 15  # At upper Bollinger
+
+            vol_score = min(10, int(vol_ratio * 5))
+
+            vix_score = 0
+            if vix >= 25:
+                vix_score = 15
+            elif vix >= 18:
+                vix_score = 10
+            else:
+                vix_score = 5
+
+            total_score = trend_score + pattern_score + sr_score + vol_score + vix_score
+            confidence = min(99, int(total_score))
+
+            # ── Build Trade Candidates ──
+            candidates = []
+            rounded_price = round(price / 5) * 5
+
+            def strike(delta):
+                return round((rounded_price + delta) / 5) * 5
+
+            # 1. Credit Spread (directional)
+            if confidence >= 95 and vix >= 18:
+                if price > sma20 and macd > 0:
+                    short_strike = strike(-width * 2)
+                    long_strike = strike(-width * 3)
+                    credit = width * 0.20
+                    max_risk = (abs(long_strike - short_strike) * 100) - (credit * 100)
+                    candidates.append({
+                        "rank": 1,
+                        "strategy": f"BULL PUT SPREAD on {name}",
+                        "confidence": confidence,
+                        "action": f"SELL {name} Put @ {short_strike:,.0f}  +  BUY Put @ {long_strike:,.0f}",
+                        "credit": f"${credit * 100:.0f}",
+                        "risk": f"${max_risk:.0f}",
+                        "expires": "~35 days",
+                        "why": f"Strong uptrend (price > SMA20), MACD positive, VIX {vix:.1f} = good premium. Close at 50% profit.",
+                        "close_rule": f"Buy back at 50% of credit = ~${credit * 50:.0f} profit. Or let expire if {name} stays above {short_strike:,.0f}.",
+                        "stop_rule": f"If {name} breaks below {long_strike:,.0f}, exit immediately. Max loss capped at ${max_risk:.0f}.",
+                    })
+                elif price < sma20 and macd < 0:
+                    short_strike = strike(width * 2)
+                    long_strike = strike(width * 3)
+                    credit = width * 0.20
+                    max_risk = (abs(long_strike - short_strike) * 100) - (credit * 100)
+                    candidates.append({
+                        "rank": 1,
+                        "strategy": f"BEAR CALL SPREAD on {name}",
+                        "confidence": confidence,
+                        "action": f"SELL {name} Call @ {short_strike:,.0f}  +  BUY Call @ {long_strike:,.0f}",
+                        "credit": f"${credit * 100:.0f}",
+                        "risk": f"${max_risk:.0f}",
+                        "expires": "~35 days",
+                        "why": f"Downtrend confirmed (price < SMA20), MACD negative, VIX {vix:.1f} = elevated fear premium. Close at 50% profit.",
+                        "close_rule": f"Buy back at 50% of credit = ~${credit * 50:.0f} profit. Or let expire if {name} stays below {short_strike:,.0f}.",
+                        "stop_rule": f"If {name} breaks above {long_strike:,.0f}, exit immediately. Max loss capped at ${max_risk:.0f}.",
+                    })
+                elif abs(sma5 - sma20) / price < 0.008:
+                    sp = strike(-width * 2)
+                    lp = strike(-width * 3)
+                    sc = strike(width * 2)
+                    lc = strike(width * 3)
+                    credit = width * 0.30
+                    max_risk = (width * 100) - (credit * 100)
+                    candidates.append({
+                        "rank": 1,
+                        "strategy": f"IRON CONDOR on {name}",
+                        "confidence": confidence,
+                        "action": f"SELL Put @ {sp:,.0f} + BUY Put @ {lp:,.0f} + SELL Call @ {sc:,.0f} + BUY Call @ {lc:,.0f}",
+                        "credit": f"${credit * 100:.0f}",
+                        "risk": f"${max_risk:.0f}",
+                        "expires": "~35 days",
+                        "why": f"Market range-bound (SMA5 within 0.8% of SMA20), VIX {vix:.1f} = collecting premium both sides. Close at 50% profit.",
+                        "close_rule": f"Buy back entire position at 50% of total credit = ~${credit * 50:.0f} profit. Or let expire if {name} stays between {sp:,.0f} and {sc:,.0f}.",
+                        "stop_rule": f"If {name} breaks below {lp:,.0f} OR above {lc:,.0f}, exit immediately. Max loss capped at ${max_risk:.0f}.",
+                    })
+
+            # 2. Straight directional (high conviction)
+            if confidence >= 95:
+                if rsi < 30 and price > sma50:
+                    # Oversold bounce in uptrend
+                    debit = width * 0.25
+                    candidates.append({
+                        "rank": 2,
+                        "strategy": f"LONG CALL on {name}",
+                        "confidence": min(99, confidence + 2),
+                        "action": f"BUY {name} Call @ {rounded_price:,.0f} (at-the-money)",
+                        "debit": f"${debit * 100:.0f}",
+                        "risk": f"${debit * 100:.0f}",
+                        "expires": "~60 days",
+                        "why": f"RSI {rsi:.1f} = deeply oversold in uptrend. Mean reversion play. Price above SMA50 = long-term trend intact.",
+                        "close_rule": f"Sell at 100% profit. If up 50%, consider selling half.",
+                        "stop_rule": f"Cut at 50% loss = ${debit * 50:.0f}. If {name} breaks below {support:,.0f}, exit immediately.",
+                    })
+                elif rsi > 70 and price < sma50:
+                    # Overbought drop in downtrend
+                    debit = width * 0.25
+                    candidates.append({
+                        "rank": 2,
+                        "strategy": f"LONG PUT on {name}",
+                        "confidence": min(99, confidence + 2),
+                        "action": f"BUY {name} Put @ {rounded_price:,.0f} (at-the-money)",
+                        "debit": f"${debit * 100:.0f}",
+                        "risk": f"${debit * 100:.0f}",
+                        "expires": "~60 days",
+                        "why": f"RSI {rsi:.1f} = overbought in downtrend. Reversal play. Price below SMA50 = long-term trend down.",
+                        "close_rule": f"Sell at 100% profit. If down 50%, consider selling half.",
+                        "stop_rule": f"Cut at 50% loss = ${debit * 50:.0f}. If {name} breaks above {resistance:,.0f}, exit immediately.",
+                    })
+                elif "ENGULFING" in str(patterns):
+                    if "BULLISH" in str(patterns):
+                        debit = width * 0.18
+                        candidates.append({
+                            "rank": 2,
+                            "strategy": f"LONG STRANGLE on {name}",
+                            "confidence": min(99, confidence + 3),
+                            "action": f"BUY Put @ {strike(-width//2):,.0f} + BUY Call @ {strike(width//2):,.0f}",
+                            "debit": f"${debit * 100:.0f}",
+                            "risk": f"${debit * 100:.0f}",
+                            "expires": "~60 days",
+                            "why": f"Bullish Engulfing + volume spike (ratio {vol_ratio:.1f}x). Big move incoming. Strangle captures EITHER direction.",
+                            "close_rule": f"Sell at 50-100% profit. Close if move fizzles within 2 weeks.",
+                            "stop_rule": f"Cut at 50% loss = ${debit * 50:.0f}. If volatility collapses, exit.",
+                        })
+
+            # 3. Income / theta play (lower confidence threshold if VIX high)
+            if vix >= 20 and adx < 25:
+                debit = width * 0.05
+                candidates.append({
+                    "rank": 3,
+                    "strategy": f"CALENDAR SPREAD on {name}",
+                    "confidence": min(99, int(vix * 3.5)),
+                    "action": f"SELL Call @ {rounded_price:,.0f} (30-day) + BUY Call @ {rounded_price:,.0f} (60-day)",
+                    "debit": f"${debit * 100:.0f}",
+                    "risk": f"${debit * 100:.0f}",
+                    "expires": "Short leg: 30 days",
+                    "why": f"Low ADX ({adx:.1f}) = no trend. VIX {vix:.1f} = time decay pays. Calendar profits if {name} sits near {rounded_price:,.0f}.",
+                    "close_rule": f"Close short leg at 50% profit. Then sell another 30-day call against the long.",
+                    "stop_rule": f"If {name} moves >2% away from {rounded_price:,.0f}, close entire position. Cut at 50% loss.",
+                })
+
+            # ── Format Output ──
+            if not candidates:
+                return (
+                    f"🧠  INTELLIGENT TRADER — Pattern Analysis\n"
+                    f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
+                    f"No trades meet the 95% confidence threshold right now.\n\n"
+                    f"Current signals for {name}:\n"
+                    f"  • RSI: {rsi:.1f} {'(oversold)' if rsi < 30 else '(overbought)' if rsi > 70 else '(neutral)'}\n"
+                    f"  • MACD: {macd:+.2f}\n"
+                    f"  • Trend Score: {trend_score}/30\n"
+                    f"  • Pattern Score: {pattern_score}/25\n"
+                    f"  • Support/Resistance Score: {sr_score}/20\n"
+                    f"  • Volume Score: {vol_score}/10\n"
+                    f"  • VIX Score: {vix_score}/15\n"
+                    f"  • Total Confidence: {confidence}%\n\n"
+                    f"Patterns detected: {', '.join(patterns) if patterns else 'None'}\n\n"
+                    f"Wait for VIX to climb above 18 or a clear pattern to form."
+                )
+
+            lines = [
+                f"🧠  INTELLIGENT TRADER — Top {len(candidates)} Trade(s) for Today",
+                f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n",
+            ]
+            for c in sorted(candidates, key=lambda x: x["confidence"], reverse=True)[:3]:
+                lines.append(
+                    f"#{c['rank']}  {c['strategy']}  —  CONFIDENCE: {c['confidence']}%\n"
+                    f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+                    f"ACTION: {c['action']}\n"
+                    f"{(c.get('credit') or c.get('debit'))} per contract\n"
+                    f"Max Risk: {c['risk']}\n"
+                    f"Expiration: {c['expires']}\n\n"
+                    f"WHY: {c['why']}\n\n"
+                    f"✅ CLOSE: {c['close_rule']}\n"
+                    f"🛑 STOP: {c['stop_rule']}\n"
+                )
+            lines.append(
+                f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+                f"Raw signals: RSI={rsi:.1f}  MACD={macd:+.2f}  ADX={adx:.1f}  "
+                f"Vol={vol_ratio:.1f}x avg  BB%={bb_pct*100:.0f}%  Patterns: {', '.join(patterns) if patterns else 'None'}"
+            )
+            return "\n".join(lines)
+
+        def _all_chart_texts(self, name, price, support, resistance, vix, width) -> str:
             spx_price = price
             short_put = spx_price - width * 2
             long_put = spx_price - width * 3
@@ -820,7 +1161,7 @@ if _HAS_QT:
             texts = []
             texts.append(
                 f"IMAGINE THE CHART AS A STAIRCASE GOING UP\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"The 'floor' (support) is at {support:,.0f}.\n"
                 f"Your trade:\n"
                 f"  • Sell a put BELOW the floor (around {short_put:,.0f})\n"
@@ -831,7 +1172,7 @@ if _HAS_QT:
             )
             texts.append(
                 f"IMAGINE THE CHART AS A STAIRCASE GOING DOWN\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"The 'ceiling' (resistance) is at {resistance:,.0f}.\n"
                 f"Your trade:\n"
                 f"  • Sell a call ABOVE the ceiling (around {short_call:,.0f})\n"
@@ -842,7 +1183,7 @@ if _HAS_QT:
             )
             texts.append(
                 f"IMAGINE THE CHART AS A PING-PONG BALL BOUNCING BETWEEN TWO WALLS\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Bottom wall: {support:,.0f}\n"
                 f"Top wall: {resistance:,.0f}\n"
                 f"Your trade (Iron Condor):\n"
@@ -855,7 +1196,7 @@ if _HAS_QT:
             )
             texts.append(
                 f"IMAGINE THE CHART AS A MOUNTAIN PEAK\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Left slope: {left_slope:,.0f}\n"
                 f"Peak: {spx_price:,.0f}\n"
                 f"Right slope: {right_slope:,.0f}\n"
@@ -864,12 +1205,12 @@ if _HAS_QT:
                 f"• Sell 2 calls at the peak (~{spx_price:,.0f})\n"
                 f"• Buy 1 call at the right slope (~{right_slope:,.0f})\n"
                 f"You're betting the ball lands exactly on the peak.\n"
-                f"Maximum profit if SPX closes exactly at {spx_price:,.0f} at expiration.\n"
+                f"Maximum profit if {name} closes exactly at {spx_price:,.0f} at expiration.\n"
                 f"You lose a little if it lands on the slopes, lose everything if it goes past them."
             )
             texts.append(
                 f"IMAGINE THE CHART AS A VALLEY BETWEEN TWO MOUNTAINS\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Left mountain: {left_slope:,.0f}\n"
                 f"Valley floor: {spx_price:,.0f}\n"
                 f"Right mountain: {right_slope:,.0f}\n"
@@ -878,12 +1219,12 @@ if _HAS_QT:
                 f"• Buy 2 calls at the valley floor (~{spx_price:,.0f})\n"
                 f"• Sell 1 call at the right mountain (~{right_slope:,.0f})\n"
                 f"You're betting the ball does NOT land in the valley.\n"
-                f"Maximum profit if SPX goes past either mountain.\n"
+                f"Maximum profit if {name} goes past either mountain.\n"
                 f"You lose if it settles in the valley."
             )
             texts.append(
                 f"IMAGINE THE CHART AS A PING-PONG BALL BOUNCING BETWEEN TWO WALLS WITH A TIGHTROPE IN THE MIDDLE\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Bottom wall: {bottom_wall:,.0f}\n"
                 f"Top wall: {top_wall:,.0f}\n"
                 f"Tightrope: exactly {spx_price:,.0f}\n"
@@ -894,13 +1235,13 @@ if _HAS_QT:
                 f"• Buy a call even higher (safety net)\n"
                 f"• Both short strikes are the SAME — the tightrope\n"
                 f"You're betting the ball lands exactly on the tightrope.\n"
-                f"Maximum profit if SPX closes at exactly {spx_price:,.0f}.\n"
+                f"Maximum profit if {name} closes at exactly {spx_price:,.0f}.\n"
                 f"If it hits either wall, you still profit but less.\n"
                 f"If it breaks through the safety nets, you lose."
             )
             texts.append(
                 f"IMAGINE THE CHART AS A STAIRCASE GOING UP\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Bottom step: {bottom_step:,.0f}\n"
                 f"Top step: {top_step:,.0f}\n"
                 f"Your trade (Bull Call Spread):\n"
@@ -913,7 +1254,7 @@ if _HAS_QT:
             )
             texts.append(
                 f"IMAGINE THE CHART AS A STAIRCASE GOING DOWN\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Top step: {top_step:,.0f}\n"
                 f"Bottom step: {bottom_step:,.0f}\n"
                 f"Your trade (Bear Put Spread):\n"
@@ -926,7 +1267,7 @@ if _HAS_QT:
             )
             texts.append(
                 f"IMAGINE THE CHART AS A V-SHAPED VALLEY\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Valley floor: exactly {spx_price:,.0f}\n"
                 f"Your trade (Long Straddle):\n"
                 f"• Buy a call at the valley floor (~{spx_price:,.0f})\n"
@@ -938,7 +1279,7 @@ if _HAS_QT:
             )
             texts.append(
                 f"IMAGINE THE CHART AS A FLAT VALLEY BETWEEN TWO GENTLE HILLS\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Left hill: {left_hill:,.0f}\n"
                 f"Right hill: {right_hill:,.0f}\n"
                 f"Flat valley: everything in between\n"
@@ -952,19 +1293,19 @@ if _HAS_QT:
             )
             texts.append(
                 f"IMAGINE THE CHART AS A HILL THAT GROWS OVER TIME\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Hilltop: {spx_price:,.0f}\n"
                 f"Your trade (Calendar Spread):\n"
                 f"• Sell a call at the hilltop, expires soon (~{spx_price:,.0f}, near-term)\n"
                 f"• Buy a call at the hilltop, expires later (~{spx_price:,.0f}, longer-term)\n"
                 f"You're betting the ball stays near the hilltop while the near-term option decays.\n"
                 f"The near-term option dies faster than the long-term one.\n"
-                f"Maximum profit if SPX sits exactly at {spx_price:,.0f} when the short expires.\n"
-                f"You lose if SPX makes a big move before the short expires."
+                f"Maximum profit if {name} sits exactly at {spx_price:,.0f} when the short expires.\n"
+                f"You lose if {name} makes a big move before the short expires."
             )
             texts.append(
                 f"IMAGINE THE CHART AS A SLANTED HILL THAT SHIFTS OVER TIME\n"
-                f"SPX is at {spx_price:,.0f}.\n"
+                f"{name} is at {spx_price:,.0f}.\n"
                 f"Near-term hill: {near_term:,.0f}\n"
                 f"Long-term hill: {long_term:,.0f}\n"
                 f"Your trade (Diagonal Spread):\n"
@@ -977,7 +1318,7 @@ if _HAS_QT:
             )
             return "\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n".join(texts)
 
-        def _all_trade_setups(self, price, support, resistance, vix, width) -> str:
+        def _all_trade_setups(self, name, price, support, resistance, vix, width) -> str:
             spx_price = price
             short_put = spx_price - width * 2
             long_put = spx_price - width * 3
@@ -1020,8 +1361,8 @@ if _HAS_QT:
             texts.append(
                 f"🎯 BULL PUT SPREAD — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX stays above your short put.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} stays above your short put.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~35 days out\n"
                 f"Find the strike around {short_put:,.0f}\n"
                 f"   (this is your SHORT put — the one you SELL)\n"
@@ -1033,14 +1374,14 @@ if _HAS_QT:
                 f"Think of it like this:\n"
                 f"You're selling flood insurance to someone who lives on a hill.\n"
                 f"If it doesn't flood, you keep the premium.\n"
-                f"If it DOES flood (SPX drops through your strike),\n"
+                f"If it DOES flood ({name} drops through your strike),\n"
                 f"your own insurance (the long put) kicks in and caps your loss."
             )
             texts.append(
                 f"🎯 BEAR CALL SPREAD — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX stays below your short call.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} stays below your short call.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~35 days out\n"
                 f"Find the strike around {short_call:,.0f}\n"
                 f"   (this is your SHORT call — the one you SELL)\n"
@@ -1051,14 +1392,14 @@ if _HAS_QT:
                 f"Close at 50% profit\n"
                 f"Think of it like this:\n"
                 f"You're selling rocket insurance to someone on the ground.\n"
-                f"If they don't blast off (SPX stays below your strike),\n"
+                f"If they don't blast off ({name} stays below your strike),\n"
                 f"you keep the money. If they DO blast off, your safety net saves you."
             )
             texts.append(
                 f"🎯 IRON CONDOR — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX stays in the middle. You collect from BOTH sides.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} stays in the middle. You collect from BOTH sides.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~35 days out\n"
                 f"SELL a put around {short_put:,.0f}\n"
                 f"BUY a put around {long_put:,.0f} (safety net)\n"
@@ -1069,20 +1410,20 @@ if _HAS_QT:
                 f"Close at 50% profit\n"
                 f"Think of it like this:\n"
                 f"You're the house at a casino.\n"
-                f"You win if the ball (SPX) lands in the middle of the table.\n"
+                f"You win if the ball ({name}) lands in the middle of the table.\n"
                 f"You lose only if it lands on 0 or 00 (breaks your outer strikes)."
             )
             texts.append(
                 f"🎯 LONG BUTTERFLY SPREAD WITH CALLS — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX lands exactly at the middle strike. Pinpoint precision.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} lands exactly at the middle strike. Pinpoint precision.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~30 days out\n"
                 f"BUY a call at {left_slope:,.0f} (lower wing)\n"
                 f"SELL 2 calls at {spx_price:,.0f} (body — the peak)\n"
                 f"BUY a call at {right_slope:,.0f} (upper wing)\n"
                 f"You pay roughly ${long_bfly_debit:.2f} × 100 = ${long_bfly_debit*100:.0f} per butterfly\n"
-                f"Your max profit: ~${long_bfly_max_profit:.0f} if SPX closes exactly at {spx_price:,.0f}\n"
+                f"Your max profit: ~${long_bfly_max_profit:.0f} if {name} closes exactly at {spx_price:,.0f}\n"
                 f"Your max risk: the ${long_bfly_debit*100:.0f} you paid\n"
                 f"Close at 25-50% of max profit or let expire if near the peak\n"
                 f"Think of it like this:\n"
@@ -1093,33 +1434,33 @@ if _HAS_QT:
             texts.append(
                 f"🎯 SHORT BUTTERFLY SPREAD WITH CALLS — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX does NOT land in the middle. You want chaos.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} does NOT land in the middle. You want chaos.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~30 days out\n"
                 f"SELL a call at {left_slope:,.0f} (lower mountain)\n"
                 f"BUY 2 calls at {spx_price:,.0f} (valley floor)\n"
                 f"SELL a call at {right_slope:,.0f} (upper mountain)\n"
                 f"You collect roughly ${short_bfly_credit:.2f} × 100 = ${short_bfly_credit*100:.0f} per butterfly\n"
                 f"Your max profit: the ${short_bfly_credit*100:.0f} credit received\n"
-                f"Your max risk: ~${short_bfly_max_risk:.0f} if SPX closes exactly at {spx_price:,.0f}\n"
-                f"Close at 50% profit or if SPX drifts toward the valley\n"
+                f"Your max risk: ~${short_bfly_max_risk:.0f} if {name} closes exactly at {spx_price:,.0f}\n"
+                f"Close at 50% profit or if {name} drifts toward the valley\n"
                 f"Think of it like this:\n"
                 f"You're the insurance company selling lottery tickets.\n"
                 f"You win small most of the time.\n"
-                f"You lose big if someone hits the jackpot (SPX lands in the middle)."
+                f"You lose big if someone hits the jackpot ({name} lands in the middle)."
             )
             texts.append(
                 f"🎯 SHORT IRON BUTTERFLY — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX lands exactly at the center. Tighter range than Iron Condor.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} lands exactly at the center. Tighter range than Iron Condor.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~30 days out\n"
                 f"SELL a put at {spx_price:,.0f} (center strike)\n"
                 f"BUY a put at {bottom_wall:,.0f} (lower safety net)\n"
                 f"SELL a call at {spx_price:,.0f} (same center strike)\n"
                 f"BUY a call at {top_wall:,.0f} (upper safety net)\n"
                 f"You collect roughly ${short_iron_bfly_credit:.2f} × 100 = ${short_iron_bfly_credit*100:.0f} per contract\n"
-                f"Your max profit: ${short_iron_bfly_credit*100:.0f} if SPX closes exactly at {spx_price:,.0f}\n"
+                f"Your max profit: ${short_iron_bfly_credit*100:.0f} if {name} closes exactly at {spx_price:,.0f}\n"
                 f"Your max risk: ~${short_iron_bfly_max_risk:.0f} per contract\n"
                 f"Close at 25-50% profit or day before expiration\n"
                 f"Think of it like this:\n"
@@ -1130,15 +1471,15 @@ if _HAS_QT:
             texts.append(
                 f"🎯 BULL CALL SPREAD — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX goes up, but not too far. Moderate bullish.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} goes up, but not too far. Moderate bullish.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~45 days out\n"
                 f"BUY a call at {bottom_step:,.0f} (lower strike — where you start making money)\n"
                 f"SELL a call at {top_step:,.0f} (upper strike — where profit caps out)\n"
                 f"You pay roughly ${bull_call_debit:.2f} × 100 = ${bull_call_debit*100:.0f} per spread\n"
                 f"Your max profit: ${bull_call_max_profit:.0f} (width minus debit)\n"
                 f"Your max risk: the ${bull_call_debit*100:.0f} you paid\n"
-                f"Close at 50% profit or if SPX nears the upper strike\n"
+                f"Close at 50% profit or if {name} nears the upper strike\n"
                 f"Think of it like this:\n"
                 f"You're betting on a horse to finish in the money, but not win by a mile.\n"
                 f"You get paid for a modest rally.\n"
@@ -1147,15 +1488,15 @@ if _HAS_QT:
             texts.append(
                 f"🎯 BEAR PUT SPREAD — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX goes down, but not too far. Moderate bearish.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} goes down, but not too far. Moderate bearish.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~45 days out\n"
                 f"BUY a put at {top_step:,.0f} (upper strike — where you start making money)\n"
                 f"SELL a put at {bottom_step:,.0f} (lower strike — where profit caps out)\n"
                 f"You pay roughly ${bear_put_debit:.2f} × 100 = ${bear_put_debit*100:.0f} per spread\n"
                 f"Your max profit: ${bear_put_max_profit:.0f} (width minus debit)\n"
                 f"Your max risk: the ${bear_put_debit*100:.0f} you paid\n"
-                f"Close at 50% profit or if SPX nears the lower strike\n"
+                f"Close at 50% profit or if {name} nears the lower strike\n"
                 f"Think of it like this:\n"
                 f"You're betting on a storm, but not a hurricane.\n"
                 f"You get paid for a moderate drop.\n"
@@ -1164,8 +1505,8 @@ if _HAS_QT:
             texts.append(
                 f"🎯 LONG STRADDLE — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX makes a BIG move in EITHER direction. Volatility explosion.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} makes a BIG move in EITHER direction. Volatility explosion.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~60 days out (gives time for the move)\n"
                 f"BUY a call at {spx_price:,.0f} (at-the-money)\n"
                 f"BUY a put at {spx_price:,.0f} (same at-the-money strike)\n"
@@ -1181,8 +1522,8 @@ if _HAS_QT:
             texts.append(
                 f"🎯 LONG STRANGLE — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX makes a BIG move in EITHER direction, but cheaper than straddle.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} makes a BIG move in EITHER direction, but cheaper than straddle.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~60 days out\n"
                 f"BUY a put at {left_hill:,.0f} (slightly out-of-the-money)\n"
                 f"BUY a call at {right_hill:,.0f} (slightly out-of-the-money)\n"
@@ -1198,14 +1539,14 @@ if _HAS_QT:
             texts.append(
                 f"🎯 CALENDAR SPREAD — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX stays still while time kills the short option.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} stays still while time kills the short option.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration for SHORT leg: ~30 days out\n"
                 f"Pick expiration for LONG leg: ~60 days out\n"
                 f"SELL a call at {spx_price:,.0f} (30-day expiration)\n"
                 f"BUY a call at {spx_price:,.0f} (60-day expiration — same strike)\n"
                 f"You pay roughly ${calendar_debit:.2f} × 100 = ${calendar_debit*100:.0f} per calendar\n"
-                f"Your max profit: ~${calendar_max_profit:.0f} if SPX sits at {spx_price:,.0f} when short expires\n"
+                f"Your max profit: ~${calendar_max_profit:.0f} if {name} sits at {spx_price:,.0f} when short expires\n"
                 f"Your max risk: the ${calendar_debit*100:.0f} you paid\n"
                 f"Close the short at 50% profit or let it expire worthless, then sell another\n"
                 f"Think of it like this:\n"
@@ -1216,8 +1557,8 @@ if _HAS_QT:
             texts.append(
                 f"🎯 DIAGONAL SPREAD — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX drifts slowly in one direction while time kills the short.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} drifts slowly in one direction while time kills the short.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration for SHORT leg: ~30 days out\n"
                 f"Pick expiration for LONG leg: ~60 days out\n"
                 f"SELL a call at {near_term:,.0f} (30-day, lower strike)\n"
@@ -1225,7 +1566,7 @@ if _HAS_QT:
                 f"You pay roughly ${diagonal_debit:.2f} × 100 = ${diagonal_debit*100:.0f} per diagonal\n"
                 f"Your max profit: varies — directional gain + time decay\n"
                 f"Your max risk: the ${diagonal_debit*100:.0f} you paid\n"
-                f"Roll the short leg if SPX moves significantly\n"
+                f"Roll the short leg if {name} moves significantly\n"
                 f"Think of it like this:\n"
                 f"You're renting out a fixer-upper while owning the mansion next door.\n"
                 f"You collect rent AND hope the neighborhood improves.\n"
@@ -1233,7 +1574,7 @@ if _HAS_QT:
             )
             return "\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n".join(texts)
 
-        def _all_straight_strategies(self, price, vix, width) -> str:
+        def _all_straight_strategies(self, name, price, vix, width) -> str:
             spx_price = price
             long_call_debit = width * 0.25
             long_put_debit = width * 0.25
@@ -1250,8 +1591,8 @@ if _HAS_QT:
             texts.append(
                 f"🎯 LONG CALL — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX rockets UP. Fast and far.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} rockets UP. Fast and far.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~60 days out (buy time)\n"
                 f"BUY a call at {spx_price:,.0f} (at-the-money)\n"
                 f"You pay roughly ${long_call_debit:.0f} × 100 = ${long_call_debit*100:.0f} per call\n"
@@ -1267,12 +1608,12 @@ if _HAS_QT:
             texts.append(
                 f"🎯 LONG PUT — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX crashes DOWN. Fast and far.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} crashes DOWN. Fast and far.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~60 days out (buy time)\n"
                 f"BUY a put at {spx_price:,.0f} (at-the-money)\n"
                 f"You pay roughly ${long_put_debit:.0f} × 100 = ${long_put_debit*100:.0f} per put\n"
-                f"Your max profit: ~${spx_price:,.0f} × 100 = ${spx_price*100:.0f} (if SPX goes to zero)\n"
+                f"Your max profit: ~${spx_price:,.0f} × 100 = ${spx_price*100:.0f} (if {name} goes to zero)\n"
                 f"Your max risk: the ${long_put_debit*100:.0f} you paid\n"
                 f"Break-even at expiration: {spx_price:,.0f} - {long_put_debit:.0f} = {spx_price - long_put_debit:,.0f}\n"
                 f"Close at 50-100% profit or cut at 50% loss\n"
@@ -1284,8 +1625,8 @@ if _HAS_QT:
             texts.append(
                 f"🎯 OUT-OF-THE-MONEY LONG CALL — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX goes on a moonshot. Cheaper ticket, bigger move needed.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} goes on a moonshot. Cheaper ticket, bigger move needed.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~90 days out (buy LOTS of time)\n"
                 f"BUY a call at {otm_call:,.0f} (out-of-the-money)\n"
                 f"You pay roughly ${otm_call_debit:.0f} × 100 = ${otm_call_debit*100:.0f} per call\n"
@@ -1301,12 +1642,12 @@ if _HAS_QT:
             texts.append(
                 f"🎯 OUT-OF-THE-MONEY LONG PUT — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX collapses. Cheaper ticket, bigger crash needed.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} collapses. Cheaper ticket, bigger crash needed.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~90 days out (buy LOTS of time)\n"
                 f"BUY a put at {otm_put:,.0f} (out-of-the-money)\n"
                 f"You pay roughly ${otm_put_debit:.0f} × 100 = ${otm_put_debit*100:.0f} per put\n"
-                f"Your max profit: ~${otm_put:,.0f} × 100 = ${otm_put*100:.0f} (if SPX goes to zero)\n"
+                f"Your max profit: ~${otm_put:,.0f} × 100 = ${otm_put*100:.0f} (if {name} goes to zero)\n"
                 f"Your max risk: the ${otm_put_debit*100:.0f} you paid\n"
                 f"Break-even at expiration: {otm_put:,.0f} - {otm_put_debit:.0f} = {otm_put - otm_put_debit:,.0f}\n"
                 f"Close at 100%+ profit or cut at 50% loss\n"
@@ -1318,8 +1659,8 @@ if _HAS_QT:
             texts.append(
                 f"🎯 LEAPS CALL — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX goes up over the next 1-2 years. Time is on your side.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} goes up over the next 1-2 years. Time is on your side.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~18 months out (LEAPS)\n"
                 f"BUY a call at {leaps_call:,.0f} (slightly out-of-the-money)\n"
                 f"You pay roughly ${leaps_call_debit:.0f} × 100 = ${leaps_call_debit*100:.0f} per LEAPS\n"
@@ -1335,12 +1676,12 @@ if _HAS_QT:
             texts.append(
                 f"🎯 LEAPS PUT — Step by Step\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"THE BET: SPX crashes over the next 1-2 years. Long-term portfolio insurance.\n"
-                f"In Fidelity, search 'SPX' → Options\n"
+                f"THE BET: {name} crashes over the next 1-2 years. Long-term portfolio insurance.\n"
+                f"In Fidelity, search '{name}' → Options\n"
                 f"Pick expiration: ~18 months out (LEAPS)\n"
                 f"BUY a put at {leaps_put:,.0f} (deep out-of-the-money)\n"
                 f"You pay roughly ${leaps_put_debit:.0f} × 100 = ${leaps_put_debit*100:.0f} per LEAPS\n"
-                f"Your max profit: ~${leaps_put:,.0f} × 100 = ${leaps_put*100:.0f} (if SPX goes to zero)\n"
+                f"Your max profit: ~${leaps_put:,.0f} × 100 = ${leaps_put*100:.0f} (if {name} goes to zero)\n"
                 f"Your max risk: the ${leaps_put_debit*100:.0f} you paid\n"
                 f"Break-even at expiration: {leaps_put:,.0f} - {leaps_put_debit:.0f} = {leaps_put - leaps_put_debit:,.0f}\n"
                 f"Treat as insurance — let expire worthless if market rallies\n"
