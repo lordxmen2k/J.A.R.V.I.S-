@@ -336,3 +336,12 @@
 [10:19:55] OBSERVATION — 7,412 | VIX 17.7 | Trend: neutral | Regime: normal | Support: 7,365 | Resistance: 7,610
 [10:20:56] OBSERVATION — 7,410 | VIX 17.8 | Trend: neutral | Regime: normal | Support: 7,365 | Resistance: 7,610
 [10:21:57] OBSERVATION — 7,413 | VIX 17.7 | Trend: neutral | Regime: normal | Support: 7,365 | Resistance: 7,610
+[11:04:13] OBSERVATION — 7,388 | VIX 19.8 | Trend: bearish | Regime: normal | Support: 7,360 | Resistance: 7,485
+[11:04:13] ALERT (KEY LEVEL) — SPX is at 7,388, near a key level. VIX is 19.8. This is a high-probability zone. Consider entering a bearish spread.
+[11:05:29] OBSERVATION — 7,377 | VIX 19.9 | Trend: bearish | Regime: normal | Support: 7,360 | Resistance: 7,485
+[11:06:40] OBSERVATION — 7,386 | VIX 19.8 | Trend: bearish | Regime: normal | Support: 7,360 | Resistance: 7,485
+[11:07:41] OBSERVATION — 7,383 | VIX 19.6 | Trend: bearish | Regime: normal | Support: 7,360 | Resistance: 7,485
+[11:08:42] OBSERVATION — 7,383 | VIX 19.8 | Trend: bearish | Regime: normal | Support: 7,360 | Resistance: 7,485
+[11:09:43] OBSERVATION — 7,390 | VIX 19.5 | Trend: bearish | Regime: normal | Support: 7,360 | Resistance: 7,485
+[11:09:43] ALERT (KEY LEVEL) — SPX is at 7,390, near a key level. VIX is 19.5. This is a high-probability zone. Consider entering a bearish spread.
+[11:10:55] OBSERVATION — 7,395 | VIX 19.4 | Trend: bearish | Regime: normal | Support: 7,360 | Resistance: 7,485

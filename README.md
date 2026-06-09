@@ -438,13 +438,13 @@ JARVIS analyzes **SPX, NDX, RUT, VIX, XSP** (and any stock you search for) in re
 
 | What you say | What happens |
 |---|---|
-| "Options dashboard" | Opens PyQt6 window with 5 index tabs + search bar. Zen mode auto-starts in the background. |
-| "Options zen mode" | Background monitor — JARVIS watches every tab and speaks ONLY when a signal changes |
+| "Options trading" / "Options dashboard" | Opens PyQt6 window with 5 index tabs + search bar. Zen mode auto-starts in the background. |
+| "Options zen mode" | Background monitor only — no window. JARVIS watches every tab and speaks ONLY when a signal changes. |
 | "Close window" | Closes dashboard + stops zen mode |
 | "Wake up" / "Back to work" | Stops zen mode, returns to normal |
 | "Stop zen mode" | Ends background monitoring |
-| "Fidelity options workflow" | Step-by-step walkthrough for Active Trader Pro + mobile app |
-| "Credit spread" or "Iron condor" | Market snapshot + strategy brief with exact strike recommendations |
+| "Fidelity options workflow" | Step-by-step walkthrough for Active Trader Pro + mobile app (spoken only, no window) |
+| "SPX strategy brief" / "Credit spread" | Market snapshot + strategy brief with exact strike recommendations (spoken only, no window) |
 
 **Dashboard features:**
 - **5 Fixed Index Tabs** — SPX (^GSPC), NDX (^NDX), RUT (^RUT), VIX (^VIX), XSP (^XSP)
@@ -452,10 +452,11 @@ JARVIS analyzes **SPX, NDX, RUT, VIX, XSP** (and any stock you search for) in re
 - **VIX Traffic Light** — RED (VIX < 18): market too calm, don't trade. YELLOW (18–25): normal. GREEN (VIX >= 25): fear is high, premiums are fat — good time to sell spreads
 - **Market Status** — Top-right label shows OPEN / CLOSED with 9:30 AM – 4:00 PM ET hours on every tab
 - **Live market numbers** — Price, VIX, trend direction, support/resistance, IV rank
-- **Intelligent Trader** — Pattern recognition engine with 3-tier confidence scoring:
+- **Intelligent Trader** — Pattern recognition engine with 4-tier confidence scoring:
   - 🎯 **Sniper (80%+)** — High-conviction trade with exact ACTION, credit, risk, expiration, close target, and stop loss
-  - ⚡ **Active (75–79%)** — Good setup, proceed with standard sizing
-  - 🎲 **Aggressive (70–74%)** — Marginal setup, reduce size or wait
+  - ⚡ **Active Trader (70–79%)** — Good setup, proceed with standard sizing
+  - 🎲 **Aggressive (55–69%)** — Marginal setup, reduce size or wait for confirmation
+  - 🔴 **Watch (<55%)** — No trade. Signals not aligned. Wait for better setup
 - **Chart analogies** — 12 spread strategies explained in plain English ("The market is a rocket that ran out of fuel...")
 - **Trade setup steps** — Exact strikes, width, credit estimate, max risk, profit target, stop loss for every strategy
 - **Straight Call & Put** — 6 directional strategies with real-time price substitution
@@ -484,9 +485,9 @@ JARVIS analyzes **SPX, NDX, RUT, VIX, XSP** (and any stock you search for) in re
 - Auto-stops when you close the dashboard, say "close window", or say "wake up" / "back to work"
 
 **How it works:**
-1. Fetches price and VIX data via yfinance for every tab
-2. Classifies volatility regime (low / normal / elevated / extreme)
-3. Calculates support and resistance from recent 5-day price action
+1. Fetches **live intraday data** (5-minute candles during market hours) via yfinance for every tab — no stale daily closes
+2. Support and resistance computed from **today's actual intraday range** — updates as the market moves
+3. Classifies volatility regime (low / normal / elevated / extreme)
 4. Recommends: Bull Put Spread (uptrend), Bear Call Spread (downtrend), or Iron Condor (sideways)
 5. Computes exact strike prices, spread width, and estimated credit
 6. Intelligent Trader scores setups using SMA, RSI, MACD, Bollinger Bands, ADX, volume ratio, and candlestick patterns
@@ -1694,23 +1695,27 @@ You sell an options spread = someone pays YOU money today. You're betting the ma
 
 | Command | Action |
 |---------|--------|
-| *"Hey JARVIS, options strategy for SPX"* | Full strategy brief with levels, entry rules, Fidelity steps |
-| *"Hey JARVIS, options dashboard"* | Opens live-updating PyQt6 window |
-| *"Hey JARVIS, options zen mode"* | Background monitor — speaks only on signals |
+| *"Hey JARVIS, options trading"* | Opens live-updating PyQt6 dashboard + auto-starts zen mode |
+| *"Hey JARVIS, options dashboard"* | Same — opens dashboard + zen mode |
+| *"Hey JARVIS, options zen mode"* | Background monitor only — speaks on signals, no window |
 | *"Hey JARVIS, stop zen mode"* | Ends background monitor |
-| *"Hey JARVIS, fidelity workflow"* | Reads step-by-step order entry aloud |
-| *"Hey JARVIS, market update"* | Quick SPX/VIX snapshot |
+| *"Hey JARVIS, fidelity workflow"* | Reads step-by-step order entry aloud (spoken only, no window) |
+| *"Hey JARVIS, market update"* | Quick SPX/VIX snapshot (spoken only, no window) |
+| *"Hey JARVIS, SPX strategy brief"* | Full strategy brief with levels, entry rules (spoken only, no window) |
 
 ### Dashboard Window
 
-The dashboard refreshes **every 2 minutes** and shows:
+The dashboard refreshes **every 2 minutes** with **live 5-minute intraday data** and shows:
 
 1. **🚦 Traffic Light** — should you trade right now?
-2. **📊 Market Numbers** — SPX, VIX, trend, support/resistance
-3. **📈 Chart Explanation** — what the chart should look like, explained with analogies (staircase, ping-pong, etc.)
-4. **🎯 Trade Setup** — exact strikes to use, how much you'll collect, max risk, when to close
-5. **📱 Fidelity Steps** — mobile app + Active Trader Pro instructions
-6. **⏱ Last Updated** — timestamp of latest refresh
+2. **📊 Market Numbers** — live price, VIX, trend, today's support/resistance, IV rank
+3. **🧠 Intelligent Trader** — 4-tier confidence scoring (Sniper 80%+, Active 70–79%, Aggressive 55–69%, Watch <55%)
+4. **📈 Chart Explanation** — what the chart should look like, explained with analogies (staircase, ping-pong, etc.)
+5. **🎯 Trade Setup** — exact strikes to use, how much you'll collect, max risk, when to close
+6. **📱 Fidelity Steps** — mobile app + Active Trader Pro instructions, with stock-specific warnings
+7. **📜 Zen Mode Log** — per-ticker scrollable log of last 30 observations
+8. **🔍 Stock Search** — type any ticker (AAPL, NVDA, TSLA...) to add a closable tab with full analysis
+9. **⏱ Last Updated** — timestamp of latest refresh
 
 ### Strategy Rules
 
@@ -1719,7 +1724,7 @@ The dashboard refreshes **every 2 minutes** and shows:
 - **Spread width:** $5–$25 on SPX
 - **Profit target:** Close at 50% of max profit
 - **Stop loss:** 2× credit received
-- **Entry only when:** VIX ≥ 18
+- **Entry when:** VIX ≥ 15 (relaxed from 18 for more opportunities)
 
 ### Fidelity Order Steps (Mobile)
 
@@ -1733,12 +1738,16 @@ The dashboard refreshes **every 2 minutes** and shows:
 8. Submit as **LIMIT** order at mid-price
 9. After fill: set GTC "buy to close" at 50% of credit
 
-### SPX Special Notes
+### SPX (Index) vs Stock Options
 
-- **European style** — no early assignment
-- **Cash settled** — no shares change hands
-- **Tax:** Section 1256 — 60% long-term, 40% short-term
-- **Each point = $100 per contract**
+| | Index Options (SPX/NDX/RUT/XSP) | Stock Options (AAPL, NVDA, etc.) |
+|---|---|---|
+| **Style** | European — no early assignment | American — **can be exercised early** |
+| **Settlement** | Cash settled — no shares move | Physical delivery — **100 shares per contract** |
+| **Tax** | Section 1256 — 60% long-term / 40% short-term | Standard capital gains |
+| **Contract size** | $100 per index point | 100 shares |
+
+The dashboard automatically shows the correct Fidelity steps and risk warnings based on whether you're trading an index or a stock.
 
 ---
 

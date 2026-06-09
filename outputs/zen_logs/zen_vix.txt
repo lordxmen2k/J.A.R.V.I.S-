@@ -335,3 +335,10 @@
 [10:19:56] OBSERVATION — 18 | VIX 17.7 | Trend: bearish | Regime: normal | Support: 15 | Resistance: 25
 [10:20:56] OBSERVATION — 18 | VIX 17.8 | Trend: bearish | Regime: normal | Support: 15 | Resistance: 25
 [10:21:57] OBSERVATION — 18 | VIX 17.7 | Trend: bearish | Regime: normal | Support: 15 | Resistance: 25
+[11:04:29] OBSERVATION — 20 | VIX 19.8 | Trend: bullish | Regime: normal | Support: 15 | Resistance: 20
+[11:05:40] OBSERVATION — 20 | VIX 20.0 | Trend: neutral | Regime: elevated | Support: 15 | Resistance: 25
+[11:06:41] OBSERVATION — 20 | VIX 19.8 | Trend: neutral | Regime: normal | Support: 15 | Resistance: 25
+[11:07:41] OBSERVATION — 20 | VIX 19.6 | Trend: neutral | Regime: normal | Support: 15 | Resistance: 25
+[11:08:42] OBSERVATION — 20 | VIX 19.8 | Trend: neutral | Regime: normal | Support: 15 | Resistance: 25
+[11:09:54] OBSERVATION — 19 | VIX 19.5 | Trend: bearish | Regime: normal | Support: 15 | Resistance: 25
+[11:10:55] OBSERVATION — 19 | VIX 19.4 | Trend: neutral | Regime: normal | Support: 15 | Resistance: 25

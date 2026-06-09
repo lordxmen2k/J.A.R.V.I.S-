@@ -613,6 +613,37 @@ if _HAS_QT:
             self.tab_widgets.pop(ticker, None)
             self.engine.remove_stock_ticker(ticker)
 
+        def _copy_btn(self, text_edit: "QTextEdit") -> "QPushButton":
+            """Create a small copy button that copies the text edit's content to clipboard."""
+            btn = QPushButton("📋 Copy")
+            btn.setStyleSheet(
+                "background: #1a1a3a; color: #00ffcc; border: 1px solid #1a1a3a; "
+                "padding: 2px 8px; font-size: 11px; font-family: Consolas;"
+            )
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+
+            def _on_click():
+                text = text_edit.toPlainText()
+                from PyQt6.QtWidgets import QApplication
+                QApplication.clipboard().setText(text)
+                btn.setText("✓ Copied")
+                # Reset text after 1.5 seconds
+                from PyQt6.QtCore import QTimer
+                QTimer.singleShot(1500, lambda: btn.setText("📋 Copy"))
+
+            btn.clicked.connect(_on_click)
+            return btn
+
+        def _title_row(self, title_text: str, text_edit: "QTextEdit") -> "QHBoxLayout":
+            """Return a horizontal layout with title on left, copy button on right."""
+            row = QHBoxLayout()
+            title = QLabel(title_text)
+            title.setStyleSheet("color: #00ffcc; font-weight: bold; font-size: 15px;")
+            row.addWidget(title, alignment=Qt.AlignmentFlag.AlignLeft)
+            row.addStretch()
+            row.addWidget(self._copy_btn(text_edit), alignment=Qt.AlignmentFlag.AlignRight)
+            return row
+
         def _build_tab(self, name: str, is_stock: bool = False) -> QWidget:
             scroll = QScrollArea()
             scroll.setWidgetResizable(True)
@@ -695,13 +726,11 @@ if _HAS_QT:
             # ═══ INTELLIGENT TRADER ═══
             intel_frame = self._section()
             igrid = QVBoxLayout()
-            i_title = QLabel("🧠  Intelligent Trader — Top Picks for Today")
-            i_title.setStyleSheet("color: #00ff88; font-weight: bold; font-size: 15px;")
-            igrid.addWidget(i_title)
             lbl_intel = QTextEdit()
             lbl_intel.setReadOnly(True)
             lbl_intel.setMaximumHeight(300)
             lbl_intel.setText("Analyzing market patterns across all indices...")
+            igrid.addLayout(self._title_row("🧠  Intelligent Trader — Top Picks for Today", lbl_intel))
             igrid.addWidget(lbl_intel)
             intel_frame.setLayout(igrid)
             main.addWidget(intel_frame)
@@ -709,65 +738,55 @@ if _HAS_QT:
             # ═══ ZEN MODE LOG ═══
             zen_frame = self._section()
             zgrid = QVBoxLayout()
-            z_title = QLabel("📜  Zen Mode Log — What JARVIS Observed")
-            z_title.setStyleSheet("color: #00ccff; font-weight: bold; font-size: 15px;")
-            zgrid.addWidget(z_title)
             lbl_zen = QTextEdit()
             lbl_zen.setReadOnly(True)
             lbl_zen.setMaximumHeight(250)
             lbl_zen.setText("Zen mode not active yet. Say 'options zen mode' to start monitoring.")
+            zgrid.addLayout(self._title_row("📜  Zen Mode Log — What JARVIS Observed", lbl_zen))
             zgrid.addWidget(lbl_zen)
             zen_frame.setLayout(zgrid)
             main.addWidget(zen_frame)
 
             chart_frame = self._section()
             cgrid = QVBoxLayout()
-            c_title = QLabel("📈  What the Chart Should Look Like")
-            c_title.setStyleSheet("color: #00ccff; font-weight: bold; font-size: 15px;")
-            cgrid.addWidget(c_title)
             lbl_chart = QTextEdit()
             lbl_chart.setReadOnly(True)
             lbl_chart.setMaximumHeight(400)
             lbl_chart.setText("Waiting for market data...")
+            cgrid.addLayout(self._title_row("📈  What the Chart Should Look Like", lbl_chart))
             cgrid.addWidget(lbl_chart)
             chart_frame.setLayout(cgrid)
             main.addWidget(chart_frame)
 
             play_frame = self._section()
             pgrid = QVBoxLayout()
-            p_title = QLabel("🎯  The Trade Setup")
-            p_title.setStyleSheet("color: #ff66ff; font-weight: bold; font-size: 15px;")
-            pgrid.addWidget(p_title)
             lbl_play = QTextEdit()
             lbl_play.setReadOnly(True)
             lbl_play.setMaximumHeight(450)
             lbl_play.setText("Waiting for market data...")
+            pgrid.addLayout(self._title_row("🎯  The Trade Setup", lbl_play))
             pgrid.addWidget(lbl_play)
             play_frame.setLayout(pgrid)
             main.addWidget(play_frame)
 
             straight_frame = self._section()
             sgrid = QVBoxLayout()
-            s_title = QLabel("📈  Straight Call and Put Strategies")
-            s_title.setStyleSheet("color: #66ff66; font-weight: bold; font-size: 15px;")
-            sgrid.addWidget(s_title)
             lbl_straight = QTextEdit()
             lbl_straight.setReadOnly(True)
             lbl_straight.setMaximumHeight(350)
             lbl_straight.setText("Waiting for market data...")
+            sgrid.addLayout(self._title_row("📈  Straight Call and Put Strategies", lbl_straight))
             sgrid.addWidget(lbl_straight)
             straight_frame.setLayout(sgrid)
             main.addWidget(straight_frame)
 
             fidelity_frame = self._section()
             fgrid = QVBoxLayout()
-            f_title = QLabel("📱  How to Place the Trade in Fidelity")
-            f_title.setStyleSheet("color: #ffaa00; font-weight: bold; font-size: 15px;")
-            fgrid.addWidget(f_title)
             lbl_fidelity = QTextEdit()
             lbl_fidelity.setReadOnly(True)
             lbl_fidelity.setMaximumHeight(350)
             lbl_fidelity.setText(self._fidelity_text(name, is_stock))
+            fgrid.addLayout(self._title_row("📱  How to Place the Trade in Fidelity", lbl_fidelity))
             fgrid.addWidget(lbl_fidelity)
             fidelity_frame.setLayout(fgrid)
             main.addWidget(fidelity_frame)

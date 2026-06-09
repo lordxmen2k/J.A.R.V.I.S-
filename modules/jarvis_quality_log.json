@@ -2014,5 +2014,29 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1781014777.278464
+  },
+  {
+    "query": "Jarvis option dashboard.",
+    "response": "I'm patient. I've been waiting. What's ready?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1781017440.6060586
+  },
+  {
+    "query": "7,390 near a key level. vix is 19.5. this is a high probability zone. consider entering a bearish spread.",
+    "response": "Makes me think you're evolving. What's the next version?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "market_overview",
+    "timestamp": 1781017802.5386531
+  },
+  {
+    "query": "Close window",
+    "response": "Reading your ledger. What's the balance?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "close_window",
+    "timestamp": 1781017867.8204284
   }
 ]
