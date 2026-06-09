@@ -804,6 +804,69 @@ class ChessmateEngine:
                         # Conservative passed pawn bonus — reward progress but don't rush
                         score += (15 + progress * 10) * mult
 
+        # --- MATE BONUS: drive the lone king to the edge ---
+        # Only fire when one side is down to basically just a king
+        # (or king + 1 minor piece) — this is the conversion phase.
+        pieces = board.piece_map()
+        w_pieces = [p for p in pieces.values() if p.color == chess.WHITE]
+        b_pieces = [p for p in pieces.values() if p.color == chess.BLACK]
+        w_majors = sum(1 for p in w_pieces if p.piece_type in (chess.QUEEN, chess.ROOK))
+        b_majors = sum(1 for p in b_pieces if p.piece_type in (chess.QUEEN, chess.ROOK))
+        w_minors = sum(1 for p in w_pieces if p.piece_type in (chess.KNIGHT, chess.BISHOP))
+        b_minors = sum(1 for p in b_pieces if p.piece_type in (chess.KNIGHT, chess.BISHOP))
+        w_pawns  = sum(1 for p in w_pieces if p.piece_type == chess.PAWN)
+        b_pawns  = sum(1 for p in b_pieces if p.piece_type == chess.PAWN)
+
+        # White has mating material, Black is stripped
+        if w_majors >= 1 and b_majors == 0 and b_minors <= 1 and b_pawns == 0:
+            b_king = board.king(chess.BLACK)
+            if b_king is not None:
+                bf = chess.square_file(b_king)
+                br = chess.square_rank(b_king)
+                # Enemy king on edge = good for us
+                edge_dist = min(bf, 7-bf, br, 7-br)
+                score += (4 - edge_dist) * 80
+                # Enemy king in corner = mating net forming
+                if edge_dist == 0:
+                    score += 400
+                # Our queen/rook near enemy king
+                for sq, p in pieces.items():
+                    if p.color == chess.WHITE and p.piece_type in (chess.QUEEN, chess.ROOK):
+                        dist = max(abs(chess.square_file(sq) - bf), abs(chess.square_rank(sq) - br))
+                        if dist <= 2:
+                            score += 150
+                        elif dist <= 4:
+                            score += 80
+                # Our king near enemy king (in endgames, king helps mate)
+                w_king = board.king(chess.WHITE)
+                if w_king is not None:
+                    dist = max(abs(chess.square_file(w_king) - bf), abs(chess.square_rank(w_king) - br))
+                    if dist <= 2:
+                        score += 100
+
+        # Black has mating material, White is stripped
+        if b_majors >= 1 and w_majors == 0 and w_minors <= 1 and w_pawns == 0:
+            w_king = board.king(chess.WHITE)
+            if w_king is not None:
+                wf = chess.square_file(w_king)
+                wr = chess.square_rank(w_king)
+                edge_dist = min(wf, 7-wf, wr, 7-wr)
+                score -= (4 - edge_dist) * 80
+                if edge_dist == 0:
+                    score -= 400
+                for sq, p in pieces.items():
+                    if p.color == chess.BLACK and p.piece_type in (chess.QUEEN, chess.ROOK):
+                        dist = max(abs(chess.square_file(sq) - wf), abs(chess.square_rank(sq) - wr))
+                        if dist <= 2:
+                            score -= 150
+                        elif dist <= 4:
+                            score -= 80
+                b_king = board.king(chess.BLACK)
+                if b_king is not None:
+                    dist = max(abs(chess.square_file(b_king) - wf), abs(chess.square_rank(b_king) - wr))
+                    if dist <= 2:
+                        score -= 100
+
         return score if board.turn == chess.WHITE else -score
 
     def _pawn_structure_eval(self, board):

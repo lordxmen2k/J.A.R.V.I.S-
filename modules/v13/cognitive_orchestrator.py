@@ -87,6 +87,12 @@ except ImportError:
     _HAS_VOICE_ANALYZER = False
 
 try:
+    from modules.jarvis_options_trading import get_engine as _get_options_engine
+    _HAS_OPTIONS = True
+except ImportError:
+    _HAS_OPTIONS = False
+
+try:
     from modules.v13.lie_detector import LieDetector
     _HAS_LIE_DETECTOR = True
 except ImportError:
@@ -176,6 +182,7 @@ class CognitiveOrchestrator:
         "market_overview": "speak",
         "financial_education": "speak",
         "trading_platform": "speak",
+        "options_trading": "options",
 
         # Creative / expressive → speak
         "draw": "render",
@@ -379,6 +386,8 @@ class CognitiveOrchestrator:
             response = self._handle_vision(user_text, intent)
         elif mode == "voice":
             response = self._handle_voice(user_text, intent)
+        elif mode == "options":
+            response = self._handle_options(user_text, intent)
         else:
             response = self._handle_speak(user_text, intent)
 
@@ -645,6 +654,42 @@ class CognitiveOrchestrator:
             return self._run_voice_analysis()
 
         return self.ghost_respond(query)
+
+    def _handle_options(self, query: str, intent: str) -> str:
+        """Options trading strategy handler — credit spreads, zen mode, Fidelity workflow."""
+        if not _HAS_OPTIONS:
+            return "Options trading module is not available."
+
+        engine = _get_options_engine(say_func=self.say_func)
+        q = query.lower().strip()
+
+        # ── Zen mode activation ──
+        if any(p in q for p in ("zen mode", "zenmode", "monitor mode", "watch mode", "alert mode")):
+            if "stop" in q or "end" in q or "deactivate" in q or "off" in q:
+                return engine.deactivate_zen_mode()
+            return engine.activate_zen_mode()
+
+        # ── Open dashboard window ──
+        if any(p in q for p in ("dashboard", "show window", "open window", "trading screen", "display", "visual", "chart window")):
+            from modules.jarvis_options_trading import show_dashboard
+            show_dashboard(engine)
+            return "Options dashboard is open. It refreshes every 2 minutes with live market data."
+
+        # ── Fidelity workflow ──
+        if any(p in q for p in ("fidelity", "how to place", "how do i enter", "order entry", "active trader")):
+            return engine.get_fidelity_steps()
+
+        # ── Market update ──
+        if any(p in q for p in ("market update", "what's the market", "spx now", "vix now", "current levels")):
+            return engine.get_market_update()
+
+        # ── Default: strategy brief ──
+        ticker = "SPX"
+        for t in ("spx", "spy", "qqq", "ndx", "iwm", "tlt", "gld"):
+            if t in q:
+                ticker = t.upper()
+                break
+        return engine.get_strategy_brief(ticker)
 
     def _run_lie_detect(self) -> str:
         """Single-statement lie detection using last recorded audio."""

@@ -63,6 +63,15 @@ _INTENT_PHRASES: dict[str, list[str]] = {
         "Schwab review", "Etrade vs Webull", "Interactive Brokers",
         "Best for options trading", "Commission comparison",
     ],
+    "options_trading": [
+        "Options strategy", "Credit spread", "Debit spread", "Iron condor",
+        "Bull put spread", "Bear call spread", "SPX options", "SPY options",
+        "Sell premium", "Options income", "Theta decay", "Wheel strategy",
+        "Cash secured put", "Covered call", "Strangle", "Straddle",
+        "VIX trade", "Volatility trade", "Implied volatility crush",
+        "Options entry", "When to sell options", "Best options strategy",
+        "Fidelity options", "Think or swim", "Tastytrade",
+    ],
     "draw": [
         "Draw something", "Sketch a picture", "Paint me a scene",
         "Make art", "Create an image", "Visualize this", "Draw a whale",

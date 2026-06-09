@@ -6380,6 +6380,16 @@ class GhostChat:
             "meta": "META", "facebook": "META",
             "netflix": "NFLX", "nflx": "NFLX",
             "amd": "AMD", "intel": "INTC", "intc": "INTC",
+            "spx": "^GSPC", "s and p": "^GSPC", "s&p 500": "^GSPC",
+            "spy": "SPY",
+            "vix": "^VIX",
+            "ndx": "^NDX", "nasdaq 100": "^NDX",
+            "qqq": "QQQ",
+            "dow": "^DJI", "dow jones": "^DJI",
+            "rut": "^RUT", "russell": "^RUT",
+            "iwm": "IWM",
+            "tlt": "TLT",
+            "gld": "GLD",
         }
         symbol = None
         for name, tk in tickers.items():

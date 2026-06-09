@@ -41,7 +41,7 @@ DOMAIN_KEYWORDS: dict[str, list[str]] = {
     "survival": [
         "fire", "shelter", "tent", "cabin", "hide", "camouflage", "trap", "snare",
         "hunt", "hunting", "fishing", "fish", "spear", "bow", "arrow", "gun",
-        "compass", "map", "navigate", "lost", "rescue", "search", "evacuate",
+        "compass", "map", "navigate", "lost", "rescue", "evacuate",
         "escape", "defend", "weapon", "knife", "axe", "rope", "knot", "paracord",
         "waterproof", "insulate", "warmth", "cold", "hypothermia", "frostbite",
         "heat stroke", "dehydration", "wilderness", "bushcraft", "camping",
@@ -230,7 +230,7 @@ DOMAIN_PRIORITY = [
     "medical", "survival", "water_sanitation", "food_agriculture",
     "engineering", "energy", "chemistry", "physics", "math",
     "computing", "electronics", "radio_comms",
-    "law", "history", "military", "psychology", "religion_philosophy",
+    "finance", "law", "history", "military", "psychology", "religion_philosophy",
     "geography", "arts_music", "crafts", "language", "literature",
 ]
 

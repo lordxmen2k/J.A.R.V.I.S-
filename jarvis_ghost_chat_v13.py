@@ -83,6 +83,8 @@ class GhostChatV13(v12_module.GhostChat):
         "vision_query",
         # Voice
         "voice_analysis", "lie_detect",
+        # Options Trading
+        "options_trading",
     })
 
     def __init__(self):

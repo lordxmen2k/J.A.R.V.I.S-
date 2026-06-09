@@ -16,69 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690399.4985454,
-      "dt": "2026-06-05 16:13:19",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qxg6+, man.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690403.197908,
-      "dt": "2026-06-05 16:13:23",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Rf7. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690409.2595532,
-      "dt": "2026-06-05 16:13:29",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish wins by checkmate. Right!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690424.684157,
-      "dt": "2026-06-05 16:13:44",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qxf7#.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690429.9781554,
-      "dt": "2026-06-05 16:13:49",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played d4, right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690434.254655,
-      "dt": "2026-06-05 16:13:54",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Nf6. This is a known line in my opening book.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690439.6588197,
-      "dt": "2026-06-05 16:13:59",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played c4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690444.9373336,
-      "dt": "2026-06-05 16:14:04",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "nc6. I've seen this opening before. It worked well last time!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690450.2482498,
-      "dt": "2026-06-05 16:14:10",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Nc3.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690455.128427,
       "dt": "2026-06-05 16:14:15",
       "user": "Hey jarvis, play chessmate.",
@@ -14014,6 +13951,69 @@
       "user": "Hey jarvis, play basketball!",
       "jarvis": "Back in the game, sir.",
       "intent": ""
+    },
+    {
+      "ts": 1780959241.7354465,
+      "dt": "2026-06-08 18:54:01",
+      "user": "Hey jarvis, i need a winning strategy for trading options, especially selling spreads, credit spreads. i need a strategy for spx.",
+      "jarvis": "Welcome back, Gerald. Man.",
+      "intent": ""
+    },
+    {
+      "ts": 1780959244.9946384,
+      "dt": "2026-06-08 18:54:04",
+      "user": "Hey jarvis, i need a winning strategy for trading options, especially selling spreads, credit spreads. i need a strategy for spx.",
+      "jarvis": "Pulling up SPX...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780959249.5561185,
+      "dt": "2026-06-08 18:54:09",
+      "user": "Hey jarvis, i need a winning strategy for trading options, especially selling spreads, credit spreads. i need a strategy for spx.",
+      "jarvis": "Makes me think you're playing a long game. What's the goal?",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780959270.0276184,
+      "dt": "2026-06-08 18:54:30",
+      "user": "I need a trading options selling spread strategy, credit spread strategy for spx.",
+      "jarvis": "Pulling up SPX...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780959276.39258,
+      "dt": "2026-06-08 18:54:36",
+      "user": "I need a trading options selling spread strategy, credit spread strategy for spx.",
+      "jarvis": "I've been reading Past Year 19 Quantum Mechanics Books Recommended. What about you?",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780959321.8165123,
+      "dt": "2026-06-08 18:55:21",
+      "user": "Hey jarvis, search for a trading options selling spread strategy for spx",
+      "jarvis": "From First Aid for Snake Bites: Immediate Actions\n1. Keep the victim calm and still. Movement spreads venom. 2. Keep the bitten limb at or below heart level. 3. Remove jewelry or tight clothing before swelling starts. 4. Call emergency services immediately. Also from First Aid for Snake Bites: Follow-up Care\nMonitor for shock: pale skin, rapid pulse, shallow breathing. If breathing stops, begin rescue breathing. Record the time of the bite for medical staff.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1780959916.305398,
+      "dt": "2026-06-08 19:05:16",
+      "user": "it, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never,",
+      "jarvis": "I've been reading 1984. Man. What about you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780961366.6790345,
+      "dt": "2026-06-08 19:29:26",
+      "user": "and sound.",
+      "jarvis": "I've been learning from everything I read. What's next?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780962547.149288,
+      "dt": "2026-06-08 19:49:07",
+      "user": "Welcome back, gerald hey jarvis, option strategy for spx",
+      "jarvis": "i'm ready when you are. Man. I've been thinking about our last talk.",
+      "intent": "trading_platform"
     }
   ],
   "stock_history": {

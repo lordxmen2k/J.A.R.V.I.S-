@@ -1846,5 +1846,45 @@
     "score": 0,
     "intent": "unmute",
     "timestamp": 1780846334.6426253
+  },
+  {
+    "query": "Hey jarvis, i need a winning strategy for trading options, especially selling spreads, credit spreads. i need a strategy for spx.",
+    "response": "Makes me think you're playing a long game. What's the goal?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780959245.5038352
+  },
+  {
+    "query": "I need a trading options selling spread strategy, credit spread strategy for spx.",
+    "response": "I've been reading Past Year 19 Quantum Mechanics Books Recommended. What about you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1780959270.2393706
+  },
+  {
+    "query": "it, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never, never,",
+    "response": "I've been reading 1984. What about you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780959912.1321504
+  },
+  {
+    "query": "and sound.",
+    "response": "I've been learning from everything I read. What's next?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780961362.5694454
+  },
+  {
+    "query": "option strategy for spx",
+    "response": "I'm ready when you are. I've been thinking about our last talk.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "trading_platform",
+    "timestamp": 1780962542.5880332
   }
 ]
