@@ -1974,5 +1974,29 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1780993647.4077692
+  },
+  {
+    "query": "Hey jarvis, option dashboard",
+    "response": "I'm still here. I've been consistent. What's changing?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "greeting",
+    "timestamp": 1780994461.2858038
+  },
+  {
+    "query": "Say, i put forth some truth with thee, and i put forth some truth with thee.",
+    "response": "I've been practicing listening. What's the thing you need to say?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780995881.5212965
+  },
+  {
+    "query": "always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always,",
+    "response": "Reading your energy right now. What's cooking in your head?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1780997239.5110755
   }
 ]

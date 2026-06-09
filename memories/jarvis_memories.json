@@ -16,41 +16,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690566.7891676,
-      "dt": "2026-06-05 16:16:06",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bxa1. Right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690570.26001,
-      "dt": "2026-06-05 16:16:10",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "d6. This improves my position!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690575.8435075,
-      "dt": "2026-06-05 16:16:15",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bf6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690579.998624,
-      "dt": "2026-06-05 16:16:19",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "e5. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690585.606148,
-      "dt": "2026-06-05 16:16:25",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qd2.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780690589.0487838,
       "dt": "2026-06-05 16:16:29",
       "user": "Hey jarvis, play chessmate.",
@@ -14013,6 +13978,41 @@
       "dt": "2026-06-09 04:27:32",
       "user": "Welcome back, gerald.",
       "jarvis": "Makes me think there's a goal behind this. What are you pushing toward?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780994465.4142594,
+      "dt": "2026-06-09 04:41:05",
+      "user": "Hey jarvis, option dashboard",
+      "jarvis": "I'm still here. I've been consistent. What's changing?",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780994473.1161878,
+      "dt": "2026-06-09 04:41:13",
+      "user": "Hey jarvis, option dashboard",
+      "jarvis": "Welcome back, Gerald!",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780994480.6437492,
+      "dt": "2026-06-09 04:41:20",
+      "user": "Hey jarvis, options dashboard welcome back, gerald",
+      "jarvis": "Options dashboard is open and zen mode is active. I'll watch the market and tell you when something changes.",
+      "intent": "greeting"
+    },
+    {
+      "ts": 1780995885.8459933,
+      "dt": "2026-06-09 05:04:45",
+      "user": "Say, i put forth some truth with thee, and i put forth some truth with thee.",
+      "jarvis": "I've been practicing listening. What's the thing you need to say?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1780997243.7086926,
+      "dt": "2026-06-09 05:27:23",
+      "user": "always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always, never, like, hate, always,",
+      "jarvis": "Reading your energy right now. What's cooking in your head?",
       "intent": "chat"
     }
   ],

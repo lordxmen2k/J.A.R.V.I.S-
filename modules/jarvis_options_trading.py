@@ -93,6 +93,7 @@ class OptionsEngine:
         self._last_alert_msg = ""
         self._alert_counts: dict[str, int] = {}
         self._dashboard_proc: subprocess.Popen | None = None
+        self._stock_tickers: dict[str, str] = {}  # name -> yfinance symbol
 
     # ════════════════════════════════════════════════════════════════════════════
     #  Public API
@@ -222,9 +223,17 @@ class OptionsEngine:
     #  Background Zen Loop
     # ════════════════════════════════════════════════════════════════════════════
 
+    def add_stock_ticker(self, name: str, symbol: str):
+        """Register a stock ticker for zen-mode monitoring."""
+        self._stock_tickers[name] = symbol
+
+    def remove_stock_ticker(self, name: str):
+        """Unregister a stock ticker from zen-mode monitoring."""
+        self._stock_tickers.pop(name, None)
+
     def _zen_loop(self):
         """Monitor ALL tickers every 60 seconds with per-ticker logs."""
-        tickers = {
+        base_tickers = {
             "SPX": "^GSPC",
             "NDX": "^NDX",
             "RUT": "^RUT",
@@ -242,10 +251,13 @@ class OptionsEngine:
                         self.say("Dashboard closed. Zen mode deactivated.")
                     return
             try:
-                for name, ticker in tickers.items():
+                all_tickers = {**base_tickers, **self._stock_tickers}
+                for name, ticker in all_tickers.items():
                     snap = self._fetch_snapshot_for_ticker(name, ticker)
                     if snap:
-                        self._history.append(snap)
+                        # History is only used for SPX alert logic
+                        if name == "SPX":
+                            self._history.append(snap)
                         self._maybe_alert_for_ticker(name, snap)
             except Exception as e:
                 print(f"  [OptionsEngine] Zen loop error: {e}", flush=True)
@@ -433,7 +445,7 @@ try:
     from PyQt6.QtWidgets import (
         QDialog, QVBoxLayout, QHBoxLayout, QWidget, QLabel,
         QPushButton, QGridLayout, QFrame, QScrollArea, QCheckBox,
-        QProgressBar, QTextEdit, QComboBox
+        QProgressBar, QTextEdit, QComboBox, QLineEdit, QTabBar
     )
     from PyQt6.QtCore import Qt, QTimer
     from PyQt6.QtGui import QFont, QColor
@@ -490,12 +502,31 @@ if _HAS_QT:
 
             self.tabs = QTabWidget()
             self.tab_widgets: dict[str, dict] = {}
+            self._stock_tickers: dict[str, str] = {}
 
             for name in self.TICKERS:
                 tab_widget = self._build_tab(name)
                 self.tabs.addTab(tab_widget, name)
 
+            # Search bar for adding stock tabs
+            search_row = QHBoxLayout()
+            search_label = QLabel("🔍 Search Stock:")
+            search_label.setStyleSheet("color: #8888aa; font-size: 13px;")
+            self.search_box = QLineEdit()
+            self.search_box.setPlaceholderText("e.g. AAPL, NVDA, TSLA")
+            self.search_box.setStyleSheet("color: #cccccc; background: #0f0f24; border: 1px solid #1a1a3a; padding: 6px; font-family: Consolas;")
+            self.search_box.setMaximumWidth(200)
+            self.search_box.returnPressed.connect(self._on_search_stock)
+            search_btn = QPushButton("Add")
+            search_btn.setStyleSheet("background: #1a1a3a; color: #00ffcc; border: 1px solid #1a1a3a; padding: 6px 12px; font-family: Consolas;")
+            search_btn.clicked.connect(self._on_search_stock)
+            search_row.addWidget(search_label)
+            search_row.addWidget(self.search_box)
+            search_row.addWidget(search_btn)
+            search_row.addStretch()
+
             outer = QVBoxLayout()
+            outer.addLayout(search_row)
             outer.addWidget(self.tabs)
             self.setLayout(outer)
 
@@ -505,7 +536,57 @@ if _HAS_QT:
             self._last_refresh = 0.0
             self._refresh()
 
-        def _build_tab(self, name: str) -> QWidget:
+            # Tab close handler — only stock tabs can be closed
+            self.tabs.setTabsClosable(True)
+            self.tabs.tabCloseRequested.connect(self._on_tab_close_requested)
+
+        def _on_tab_close_requested(self, index: int):
+            name = self.tabs.tabText(index)
+            if name in self.TICKERS:
+                return  # Fixed tabs cannot be closed
+            self.tabs.removeTab(index)
+            self._stock_tickers.pop(name, None)
+            self.tab_widgets.pop(name, None)
+            self.engine.remove_stock_ticker(name)
+
+        def _on_search_stock(self):
+            ticker = self.search_box.text().strip().upper()
+            if not ticker:
+                return
+            all_tabs = [self.tabs.tabText(i) for i in range(self.tabs.count())]
+            if ticker in all_tabs:
+                self.tabs.setCurrentIndex(all_tabs.index(ticker))
+                self.search_box.clear()
+                return
+            if not _HAS_YFINANCE:
+                self.search_box.setText("yfinance unavailable")
+                return
+            try:
+                df = yf.Ticker(ticker).history(period="5d", interval="1d")
+                if df.empty:
+                    self.search_box.setText(f"{ticker} — no data")
+                    return
+            except Exception:
+                self.search_box.setText(f"{ticker} — invalid")
+                return
+            self._stock_tickers[ticker] = ticker
+            self.engine.add_stock_ticker(ticker, ticker)
+            tab_widget = self._build_tab(ticker, is_stock=True)
+            idx = self.tabs.addTab(tab_widget, ticker)
+            self.tabs.setCurrentIndex(idx)
+            self.search_box.clear()
+            self._refresh()
+
+        def _remove_stock_tab(self, ticker: str):
+            for i in range(self.tabs.count()):
+                if self.tabs.tabText(i) == ticker:
+                    self.tabs.removeTab(i)
+                    break
+            self._stock_tickers.pop(ticker, None)
+            self.tab_widgets.pop(ticker, None)
+            self.engine.remove_stock_ticker(ticker)
+
+        def _build_tab(self, name: str, is_stock: bool = False) -> QWidget:
             scroll = QScrollArea()
             scroll.setWidgetResizable(True)
             inner = QWidget()
@@ -525,6 +606,17 @@ if _HAS_QT:
             lbl_market_status.setStyleSheet("color: #ffaa00; font-size: 13px; font-weight: bold;")
             header_row.addWidget(lbl_market_status, alignment=Qt.AlignmentFlag.AlignRight)
             main.addLayout(header_row)
+
+            if is_stock:
+                company_frame = self._section()
+                cgrid = QVBoxLayout()
+                lbl_company = QTextEdit()
+                lbl_company.setReadOnly(True)
+                lbl_company.setMaximumHeight(120)
+                lbl_company.setText(self._company_info(name))
+                cgrid.addWidget(lbl_company)
+                company_frame.setLayout(cgrid)
+                main.addWidget(company_frame)
 
             light_frame = self._section()
             lgrid = QGridLayout()
@@ -648,15 +740,22 @@ if _HAS_QT:
             lbl_fidelity = QTextEdit()
             lbl_fidelity.setReadOnly(True)
             lbl_fidelity.setMaximumHeight(350)
-            lbl_fidelity.setText(self._fidelity_text(name))
+            lbl_fidelity.setText(self._fidelity_text(name, is_stock))
             fgrid.addWidget(lbl_fidelity)
             fidelity_frame.setLayout(fgrid)
             main.addWidget(fidelity_frame)
 
-            risk = QLabel(
-                f"⚠️  REMEMBER: You can lose money. Never risk more than 2% of your account on one trade.\n"
-                f"   {name} options are $100 per point. A 25-point spread = $2,500 max risk per contract."
-            )
+            if is_stock:
+                risk_text = (
+                    f"⚠️  REMEMBER: You can lose money. Never risk more than 2% of your account on one trade.\n"
+                    f"   {name} options = 100 shares per contract. A $5 spread = $500 max risk per contract."
+                )
+            else:
+                risk_text = (
+                    f"⚠️  REMEMBER: You can lose money. Never risk more than 2% of your account on one trade.\n"
+                    f"   {name} options are $100 per point. A 25-point spread = $2,500 max risk per contract."
+                )
+            risk = QLabel(risk_text)
             risk.setStyleSheet("color: #ff4444; font-size: 12px; padding: 8px;")
             risk.setWordWrap(True)
             main.addWidget(risk)
@@ -693,6 +792,7 @@ if _HAS_QT:
                 "lbl_market_status": lbl_market_status,
                 "lbl_intel": lbl_intel,
                 "lbl_zen": lbl_zen,
+                "is_stock": is_stock,
             }
             return tab
 
@@ -711,7 +811,77 @@ if _HAS_QT:
             lbl.setStyleSheet("color: #ffffff; font-size: 16px; font-weight: bold;")
             return lbl
 
-        def _fidelity_text(self, symbol: str) -> str:
+        def _company_info(self, ticker: str) -> str:
+            if not _HAS_YFINANCE:
+                return "Company data unavailable."
+            try:
+                t = yf.Ticker(ticker)
+                info = t.info
+                name = info.get("shortName", ticker)
+                sector = info.get("sector", "Unknown")
+                mkt_cap = info.get("marketCap", 0)
+                pe = info.get("trailingPE", 0)
+                div_yield = info.get("dividendYield", 0) or 0
+                div_yield = div_yield * 100
+                low52 = info.get("fiftyTwoWeekLow", 0)
+                high52 = info.get("fiftyTwoWeekHigh", 0)
+                if mkt_cap >= 1e12:
+                    cap_str = f"${mkt_cap/1e12:.1f}T"
+                elif mkt_cap >= 1e9:
+                    cap_str = f"${mkt_cap/1e9:.1f}B"
+                else:
+                    cap_str = f"${mkt_cap/1e6:.1f}M"
+                lines = [
+                    f"🏢  {name} ({ticker})  •  {sector}  •  Market Cap: {cap_str}",
+                    f"📊  52-Week: ${low52:,.2f} - ${high52:,.2f}" + (f"  •  P/E: {pe:.1f}" if pe else ""),
+                ]
+                if div_yield > 0:
+                    lines.append(f"💰  Dividend: {div_yield:.2f}%  •  ⚠️  Early assignment risk on short calls near ex-div")
+                else:
+                    lines.append("💰  No dividend  •  Lower assignment risk")
+                lines.append("")
+                lines.append("⚠️  AMERICAN-STYLE OPTIONS: You or buyer can exercise early.")
+                lines.append("    Short put assigned = you BUY 100 shares per contract.")
+                lines.append("    Short call assigned = you SELL 100 shares per contract.")
+                return "\n".join(lines)
+            except Exception:
+                return f"Company info for {ticker} unavailable."
+
+        def _fidelity_text(self, symbol: str, is_stock: bool = False) -> str:
+            if is_stock:
+                return (
+                    f"═══ MOBILE APP (easiest) ═══\n\n"
+                    f"1. Open Fidelity app → tap Search → type '{symbol}'\n"
+                    f"2. Tap the 'Options' tab\n"
+                    f"3. Pick an expiration date (30-45 days from now)\n"
+                    f"4. Tap 'Spread' at the bottom\n"
+                    f"5. Choose 'Vertical'\n"
+                    f"6. Set two prices (strikes):\n"
+                    f"     SHORT = closer to current {symbol} price\n"
+                    f"     LONG = farther away (your safety net)\n"
+                    f"7. Enter quantity (1 contract = 100 shares)\n"
+                    f"8. Review the numbers:\n"
+                    f"     Max Profit = credit received\n"
+                    f"     Max Loss = (width × 100) - credit\n"
+                    f"9. Submit as LIMIT order at the middle price\n"
+                    f"10. After it fills: set a 'buy to close' order at 50% profit\n\n"
+                    f"═══ DESKTOP (Active Trader Pro) ═══\n\n"
+                    f"1. Menu → Options → Multi-Leg Option Ticket\n"
+                    f"2. Symbol: {symbol}\n"
+                    f"3. Strategy: Vertical Spread\n"
+                    f"4. Same strike logic as mobile\n"
+                    f"5. ATP shows a risk graph — green = profit zone, red = loss zone\n"
+                    f"6. Submit and monitor\n\n"
+                    f"═══ {symbol} STOCK OPTIONS — IMPORTANT ═══\n\n"
+                    f"• American style — CAN be exercised early (especially before ex-dividend)\n"
+                    f"• Physical delivery — if assigned, you buy/sell 100 shares per contract\n"
+                    f"• Each contract = 100 shares. {symbol} at $200 = $20,000 notional\n"
+                    f"• Tax: short-term gains unless held >1 year (NOT Section 1256)\n"
+                    f"• Close short options before expiration to avoid assignment\n\n"
+                    f"⚠️  ASSIGNMENT RISK:\n"
+                    f"If short put and {symbol} drops below strike at expiry → you BUY 100 shares.\n"
+                    f"If short call and {symbol} rises above strike at expiry → you SELL 100 shares."
+                )
             return (
                 f"═══ MOBILE APP (easiest) ═══\n\n"
                 f"1. Open Fidelity app → tap Search → type '{symbol}'\n"
@@ -744,7 +914,9 @@ if _HAS_QT:
 
         def _refresh(self):
             self._last_refresh = time.time()
-            for name, ticker in self.TICKERS.items():
+            all_tickers = dict(self.TICKERS)
+            all_tickers.update(self._stock_tickers)
+            for name, ticker in all_tickers.items():
                 data = self._fetch_for_ticker(name, ticker)
                 if data is None:
                     self._set_no_data(name)
@@ -908,7 +1080,8 @@ if _HAS_QT:
             w["lbl_resistance"].setText(f"{resistance:,.0f}")
             w["lbl_ivrank"].setText(f"{data['iv_rank']}%")
 
-            intel_text = self._intelligent_trader_text(name, price, support, resistance, vix, width, data)
+            ticker = self.TICKERS.get(name) or self._stock_tickers.get(name, "^GSPC")
+            intel_text = self._intelligent_trader_text(name, ticker, price, support, resistance, vix, width, data)
             w["lbl_intel"].setText(intel_text)
             w["lbl_chart"].setText(self._all_chart_texts(name, price, support, resistance, vix, width))
             w["lbl_play"].setText(self._all_trade_setups(name, price, support, resistance, vix, width))
@@ -934,12 +1107,11 @@ if _HAS_QT:
             except Exception:
                 return "Zen log unavailable."
 
-        def _intelligent_trader_text(self, name, price, support, resistance, vix, width, data) -> str:
+        def _intelligent_trader_text(self, name, ticker, price, support, resistance, vix, width, data) -> str:
             """Pattern recognition engine — 3-tier confidence scoring."""
             if not _HAS_YFINANCE:
                 return "Market data unavailable."
 
-            ticker = self.TICKERS.get(name, "^GSPC")
             try:
                 df = yf.Ticker(ticker).history(period="5d", interval="1h")
                 if df.empty or len(df) < 20:
