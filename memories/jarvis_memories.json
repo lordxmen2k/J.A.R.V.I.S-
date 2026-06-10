@@ -17,202 +17,6 @@
   },
   "conversations": [
     {
-      "ts": 1780690963.249302,
-      "dt": "2026-06-05 16:22:43",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "c3. I recognize this position from a previous game.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690968.6941092,
-      "dt": "2026-06-05 16:22:48",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played e6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690973.638244,
-      "dt": "2026-06-05 16:22:53",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qa4. I've seen this opening before. It worked well last time.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690979.2504745,
-      "dt": "2026-06-05 16:22:59",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played c5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690984.1789355,
-      "dt": "2026-06-05 16:23:04",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "d3. Developing my piece — piece activity is key!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690989.3442893,
-      "dt": "2026-06-05 16:23:09",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Qc7.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690993.8022532,
-      "dt": "2026-06-05 16:23:13",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "e5. Seizing the center. Classic and strong.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780690997.202506,
-      "dt": "2026-06-05 16:23:17",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played e5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691005.7715275,
-      "dt": "2026-06-05 16:23:25",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "be3. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691010.9137611,
-      "dt": "2026-06-05 16:23:30",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Nc6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691015.0705318,
-      "dt": "2026-06-05 16:23:35",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Nbd2. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691020.4956768,
-      "dt": "2026-06-05 16:23:40",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played d5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691024.8097177,
-      "dt": "2026-06-05 16:23:44",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "exd5. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691031.039374,
-      "dt": "2026-06-05 16:23:51",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Nxd5, man!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691035.4036074,
-      "dt": "2026-06-05 16:23:55",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Bg5. This improves my position!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691041.631017,
-      "dt": "2026-06-05 16:24:01",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bd7. You know.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691045.6099157,
-      "dt": "2026-06-05 16:24:05",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Be2. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691050.9707325,
-      "dt": "2026-06-05 16:24:10",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played h6, right.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691054.9515953,
-      "dt": "2026-06-05 16:24:14",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Be3. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691059.888907,
-      "dt": "2026-06-05 16:24:19",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Be7.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691064.1575046,
-      "dt": "2026-06-05 16:24:24",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "O-O. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691069.8105152,
-      "dt": "2026-06-05 16:24:29",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played f5.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691074.1589448,
-      "dt": "2026-06-05 16:24:34",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qc4. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691079.4845092,
-      "dt": "2026-06-05 16:24:39",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Be6.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691084.192093,
-      "dt": "2026-06-05 16:24:44",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Bxc5. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691089.9015362,
-      "dt": "2026-06-05 16:24:49",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Nf4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691094.1463332,
-      "dt": "2026-06-05 16:24:54",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qb5. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691099.6513317,
-      "dt": "2026-06-05 16:24:59",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played a6.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780691103.621232,
       "dt": "2026-06-05 16:25:03",
       "user": "Hey jarvis, play chessmate.",
@@ -14015,6 +13819,202 @@
       "user": "Welcome back, gerald.",
       "jarvis": "I hit an error I couldn't fix: UnboundLocalError. Check the terminal for details.",
       "intent": "chat"
+    },
+    {
+      "ts": 1781027905.643651,
+      "dt": "2026-06-09 13:58:25",
+      "user": "Hrb, show options trading",
+      "jarvis": "Opening Options Dashboard, sir. Zen mode is active.",
+      "intent": ""
+    },
+    {
+      "ts": 1781027911.4702268,
+      "dt": "2026-06-09 13:58:31",
+      "user": "Hrb, show options trading",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1781027921.1015491,
+      "dt": "2026-06-09 13:58:41",
+      "user": "Welcome back, gerald.",
+      "jarvis": "that reminds me — I've been meaning to check in. How are you?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781028193.4561832,
+      "dt": "2026-06-09 14:03:13",
+      "user": "always, never, love",
+      "jarvis": "Thoughts on what you just said? I've been thinking about it.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781028302.4441617,
+      "dt": "2026-06-09 14:05:02",
+      "user": "Screw you, dude.",
+      "jarvis": "That reminds me of a risk. What's a risk you're glad you took?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781028713.017461,
+      "dt": "2026-06-09 14:11:53",
+      "user": "Ugh.",
+      "jarvis": "I'm tracking. I've been following. What's the destination?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781038464.6403766,
+      "dt": "2026-06-09 16:54:24",
+      "user": "I don't know what i'm saying. i don't know what i'm saying. i don't know what i'm saying.",
+      "jarvis": "WisdomTree U.S. MidCap Dividend Fund (DON) is at $55.78, up 0.68 (1.23%) today, above its 20-day average and RSI shows it's overbought.",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1781038481.4701977,
+      "dt": "2026-06-09 16:54:41",
+      "user": "I don't know what i'm saying. i don't know what i'm saying. i don't know what i'm saying.",
+      "jarvis": "Markets are closed, sir. SCHD led your watchlist, up +0.25%, while MSTR was down 7.99%. Overall: VTI -0.24%, SCHD +0.25%, IBIT -2.09%.",
+      "intent": "stock_price"
+    },
+    {
+      "ts": 1781038509.467264,
+      "dt": "2026-06-09 16:55:09",
+      "user": "Ha ha ha",
+      "jarvis": "I've been sitting with a thought. What's the best thing that happened today?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781038525.8900099,
+      "dt": "2026-06-09 16:55:25",
+      "user": "Oh, man.",
+      "jarvis": "Thoughts on life, the universe, everything? I've been wondering.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781038538.569978,
+      "dt": "2026-06-09 16:55:38",
+      "user": "JARVIS ugh!",
+      "jarvis": "Unmuted.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1781039024.8901494,
+      "dt": "2026-06-09 17:03:44",
+      "user": "on each inside.",
+      "jarvis": "Reading your weather report. What's the forecast?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781039233.3171525,
+      "dt": "2026-06-09 17:07:13",
+      "user": "the 31st marine expedition.",
+      "jarvis": "Makes me think you're writing something. What's the title?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781039337.094927,
+      "dt": "2026-06-09 17:08:57",
+      "user": "when you can drink a quart of human blood.",
+      "jarvis": "Reading your energy shift. What just changed?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781039665.52907,
+      "dt": "2026-06-09 17:14:25",
+      "user": "Jarvis really is...",
+      "jarvis": "Go ahead.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1781039694.8695848,
+      "dt": "2026-06-09 17:14:54",
+      "user": "is a stop, not now, so all you want to have traded is $50, price of $200.",
+      "jarvis": "Pulling up TO...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781039698.2487266,
+      "dt": "2026-06-09 17:14:58",
+      "user": "is a stop, not now, so all you want to have traded is $50, price of $200.",
+      "jarvis": "Couldn't pull data for TO, man.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781039714.743266,
+      "dt": "2026-06-09 17:15:14",
+      "user": "Thank you for watching!",
+      "jarvis": "No problem. I've been practicing being useful.",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781039737.233125,
+      "dt": "2026-06-09 17:15:37",
+      "user": "where you're...",
+      "jarvis": "Reading your signals. What's the situation?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781039757.2278807,
+      "dt": "2026-06-09 17:15:57",
+      "user": "yourself, but your downside is not. your downside is fixed. it's limited to whatever you initially paid for that option, and you'll never lose more than that amount. so that brings us to the issue.",
+      "jarvis": "i've been curious about your world. What's something I don't know?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781039803.6704552,
+      "dt": "2026-06-09 17:16:43",
+      "user": "and not to get rid of quick. most people who try to do this end up like this.",
+      "jarvis": "That reminds me of a happy memory. What's yours?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781039817.666632,
+      "dt": "2026-06-09 17:16:57",
+      "user": "let alone leave with a coffin. jarvis, that's enough.",
+      "jarvis": "i'm back, Gerald. Right.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1781039865.630379,
+      "dt": "2026-06-09 17:17:45",
+      "user": "or the other one.",
+      "jarvis": "Reading the room. What's the temperature?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781039886.1966507,
+      "dt": "2026-06-09 17:18:06",
+      "user": "And so, JARVIS..",
+      "jarvis": "Go ahead.",
+      "intent": "unmute"
+    },
+    {
+      "ts": 1781039952.792817,
+      "dt": "2026-06-09 17:19:12",
+      "user": "Let's see how this shakes out if apple goes up. so this is the profit and loss profile for if apple goes up to $200.",
+      "jarvis": "Pulling up AAPL...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781039955.7908378,
+      "dt": "2026-06-09 17:19:15",
+      "user": "Let's see how this shakes out if apple goes up. so this is the profit and loss profile for if apple goes up to $200.",
+      "jarvis": "Generating charts...",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781039964.93273,
+      "dt": "2026-06-09 17:19:24",
+      "user": "Let's see how this shakes out if apple goes up. so this is the profit and loss profile for if apple goes up to $200.",
+      "jarvis": "Opened the research dashboard for AAPL.",
+      "intent": "stock_research"
+    },
+    {
+      "ts": 1781040118.4683604,
+      "dt": "2026-06-09 17:21:58",
+      "user": "doesn't apply.",
+      "jarvis": "Couldn't pull data for DOESN. Check the symbol and try again.",
+      "intent": "stock_price"
     }
   ],
   "stock_history": {

@@ -1,9 +1,9 @@
 {
   "current": [
     {
-      "name": "astronomy",
-      "interest": 0.5143961984283881,
-      "started": 1781012773.3142245,
+      "name": "trail running",
+      "interest": 0.8018190266626397,
+      "started": 1781053212.9162345,
       "last_explored": 0.0,
       "facts": []
     }
@@ -24,8 +24,16 @@
       "last_explored": 0.0,
       "facts": [],
       "ended": 1781012773.3061357
+    },
+    {
+      "name": "astronomy",
+      "interest": 0.2184128980771236,
+      "started": 1781012773.3142245,
+      "last_explored": 0.0,
+      "facts": [],
+      "ended": 1781053212.9096973
     }
   ],
-  "exploration_cooldown": 1781012773.313224,
-  "last_drift": 1781024344.92905
+  "exploration_cooldown": 1781053212.9162345,
+  "last_drift": 1781053212.9096973
 }

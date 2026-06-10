@@ -1,0 +1,18 @@
+{
+  "trade_id": "13cf5f36",
+  "date": "2026-06-09T21:42:18.231177",
+  "underlying_price": 182,
+  "current_value": 4.08,
+  "unrealized_pl": 158.33,
+  "unrealized_pl_pct": 0.02,
+  "days_held": 5,
+  "dte_remaining": 25,
+  "is_at_profit_target": true,
+  "is_at_stop_loss": false,
+  "breakeven": 182.5,
+  "max_profit": 999999.99,
+  "max_loss": 250.0,
+  "status_text": "Winning +$158 (0%)",
+  "price_safe": true,
+  "distance_to_short": 1.11
+}

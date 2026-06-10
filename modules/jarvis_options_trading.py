@@ -579,6 +579,24 @@ if _HAS_QT:
             market_btn.clicked.connect(self._on_market_overview)
             search_row.addWidget(market_btn)
 
+            entry_btn = QPushButton("➕ New Trade")
+            entry_btn.setStyleSheet(
+                "background: #1a1a3a; color: #00ff88; border: 1px solid #1a1a3a; "
+                "padding: 6px 14px; font-family: Consolas; font-size: 12px;"
+            )
+            entry_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            entry_btn.clicked.connect(self._on_trade_entry)
+            search_row.addWidget(entry_btn)
+
+            port_btn = QPushButton("📁 Portfolio")
+            port_btn.setStyleSheet(
+                "background: #1a1a3a; color: #00ccff; border: 1px solid #1a1a3a; "
+                "padding: 6px 14px; font-family: Consolas; font-size: 12px;"
+            )
+            port_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            port_btn.clicked.connect(self._on_trade_portfolio)
+            search_row.addWidget(port_btn)
+
             search_row.addStretch()
 
             outer = QVBoxLayout()
@@ -2086,6 +2104,577 @@ if _HAS_QT:
                 f"But if the neighborhood burns, you're the only one with a payout."
             )
             return "\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n".join(texts)
+
+        def closeEvent(self, event):
+            self.timer.stop()
+            event.accept()
+
+        # ═════════════════════════════════════════════════════════════════════════
+        #  Trade Entry & Portfolio — Fidelity-Style Simulator
+        # ═════════════════════════════════════════════════════════════════════════
+
+        def _on_trade_entry(self):
+            """Open the guided trade entry window."""
+            dlg = TradeEntryDialog(self)
+            dlg.show()
+
+        def _on_trade_portfolio(self):
+            """Open the live trade portfolio window."""
+            dlg = TradePortfolioDialog(self)
+            dlg.show()
+
+    # ───────────────────────────────────────────────────────────────────────────
+    #  Trade Entry Dialog (Fidelity-Style Guided Mode)
+    # ───────────────────────────────────────────────────────────────────────────
+
+    class TradeEntryDialog(QDialog):
+        """Guided trade entry with Fidelity-style explanations."""
+
+        STRATEGIES = [
+            "Bull Put Spread",
+            "Bear Call Spread",
+            "Iron Condor",
+            "Long Call",
+            "Long Put",
+            "Calendar Spread",
+            "Long Strangle",
+        ]
+
+        STRATEGY_HELP = {
+            "Bull Put Spread": (
+                "You SELL a put near the current price and BUY a put further down.\n"
+                "You get paid upfront. If the market stays above your short put, you keep the money."
+            ),
+            "Bear Call Spread": (
+                "You SELL a call near the current price and BUY a call further up.\n"
+                "You get paid upfront. If the market stays below your short call, you keep the money."
+            ),
+            "Iron Condor": (
+                "You sell BOTH a bull put spread AND a bear call spread.\n"
+                "You collect premium from both sides. The market must stay between your short strikes."
+            ),
+            "Long Call": (
+                "You BUY a call option. You pay money upfront.\n"
+                "If the market goes up, your call becomes more valuable."
+            ),
+            "Long Put": (
+                "You BUY a put option. You pay money upfront.\n"
+                "If the market goes down, your put becomes more valuable."
+            ),
+            "Calendar Spread": (
+                "You SELL a short-term option and BUY a longer-term option at the same strike.\n"
+                "You profit from the faster time decay of the short option."
+            ),
+            "Long Strangle": (
+                "You BUY both a put and a call at different strikes.\n"
+                "You profit if the market moves big in EITHER direction."
+            ),
+        }
+
+        def __init__(self, parent=None):
+            super().__init__(parent)
+            self.setWindowTitle("JARVIS — Trade Entry (Simulated)")
+            self.setMinimumSize(650, 900)
+            self.setStyleSheet("""
+                QDialog { background: #0a0a1a; }
+                QLabel { color: #cccccc; font-family: Consolas; font-size: 13px; }
+                QLineEdit, QComboBox, QSpinBox, QDateEdit {
+                    background: #0f0f24; color: #cccccc; border: 1px solid #1a1a3a;
+                    padding: 6px; font-family: Consolas;
+                }
+                QTextEdit {
+                    background: #0f0f24; color: #cccccc; border: 1px solid #1a1a3a;
+                    font-family: Consolas; font-size: 12px;
+                }
+                QPushButton {
+                    background: #1a1a3a; color: #00ffcc; border: 1px solid #1a1a3a;
+                    padding: 8px 16px; font-family: Consolas;
+                }
+                QPushButton:hover { background: #2a2a4a; }
+                QCheckBox { color: #8888aa; font-family: Consolas; }
+            """)
+
+            from PyQt6.QtWidgets import (
+                QVBoxLayout, QHBoxLayout, QFormLayout, QLineEdit, QComboBox,
+                QSpinBox, QDateEdit, QCheckBox, QTextEdit, QPushButton,
+                QLabel, QFrame, QGroupBox, QMessageBox
+            )
+            from PyQt6.QtCore import Qt, QDate
+
+            self.sim = None
+            try:
+                from modules.jarvis_options_trade_simulator import TradeSimulator, validate_trade_inputs, get_live_price
+                self.sim = TradeSimulator()
+                self._get_live_price = get_live_price
+            except Exception:
+                self._get_live_price = lambda t: None
+
+            main = QVBoxLayout(self)
+            main.setSpacing(14)
+            main.setContentsMargins(20, 20, 20, 20)
+
+            hdr = QLabel("📊  NEW TRADE — Fidelity Style")
+            hdr.setStyleSheet("color: #00ffcc; font-size: 20px; font-weight: bold;")
+            main.addWidget(hdr)
+
+            self.guided = QCheckBox("🎓 Guided Mode — explain every field")
+            self.guided.setChecked(True)
+            self.guided.stateChanged.connect(self._toggle_guided)
+            main.addWidget(self.guided)
+
+            # ── Symbol ──
+            sym_row = QHBoxLayout()
+            self.sym_input = QLineEdit()
+            self.sym_input.setPlaceholderText("SPX, AAPL, NVDA...")
+            self.sym_input.textChanged.connect(self._auto_fetch_price)
+            sym_row.addWidget(QLabel("Symbol:"))
+            sym_row.addWidget(self.sym_input)
+            self.sym_fetch = QPushButton("↻ Price")
+            self.sym_fetch.setMaximumWidth(80)
+            self.sym_fetch.clicked.connect(self._auto_fetch_price)
+            sym_row.addWidget(self.sym_fetch)
+            main.addLayout(sym_row)
+            self.sym_help = self._help_label("The ticker you want to trade options on.")
+            main.addWidget(self.sym_help)
+
+            # ── Strategy ──
+            self.strategy = QComboBox()
+            self.strategy.addItems(self.STRATEGIES)
+            self.strategy.currentTextChanged.connect(self._on_strategy_change)
+            main.addWidget(QLabel("Strategy:"))
+            main.addWidget(self.strategy)
+            self.strat_help = self._help_label(self.STRATEGY_HELP["Bull Put Spread"])
+            main.addWidget(self.strat_help)
+
+            # ── Strikes ──
+            strike_box = QGroupBox("Strikes")
+            strike_box.setStyleSheet("QGroupBox { color: #ffaa00; border: 1px solid #1a1a3a; }")
+            sgrid = QFormLayout()
+            self.sp_input = QLineEdit(); self.sp_input.setPlaceholderText("Short Put")
+            self.lp_input = QLineEdit(); self.lp_input.setPlaceholderText("Long Put")
+            self.sc_input = QLineEdit(); self.sc_input.setPlaceholderText("Short Call")
+            self.lc_input = QLineEdit(); self.lc_input.setPlaceholderPlaceholder("Long Call")
+            sgrid.addRow("Short Put:", self.sp_input)
+            sgrid.addRow("Long Put:", self.lp_input)
+            sgrid.addRow("Short Call:", self.sc_input)
+            sgrid.addRow("Long Call:", self.lc_input)
+            strike_box.setLayout(sgrid)
+            main.addWidget(strike_box)
+            self.strike_help = self._help_label(
+                "Short strike = closer to current price. Long strike = your safety net farther away."
+            )
+            main.addWidget(self.strike_help)
+
+            # ── Credit / Debit & Qty ──
+            cd_row = QHBoxLayout()
+            self.credit_input = QLineEdit()
+            self.credit_input.setPlaceholderText("Credit per contract")
+            self.credit_input.textChanged.connect(self._update_review)
+            self.qty_input = QSpinBox()
+            self.qty_input.setRange(1, 100)
+            self.qty_input.setValue(1)
+            self.qty_input.valueChanged.connect(self._update_review)
+            cd_row.addWidget(QLabel("Credit/Debit ($):"))
+            cd_row.addWidget(self.credit_input)
+            cd_row.addWidget(QLabel("Contracts:"))
+            cd_row.addWidget(self.qty_input)
+            main.addLayout(cd_row)
+            self.credit_help = self._help_label(
+                "CREDIT = they pay you (selling spreads). DEBIT = you pay (buying options)."
+            )
+            main.addWidget(self.credit_help)
+
+            # ── Expiration ──
+            exp_row = QHBoxLayout()
+            self.exp_input = QDateEdit()
+            self.exp_input.setCalendarPopup(True)
+            self.exp_input.setDate(QDate.currentDate().addDays(35))
+            self.exp_input.dateChanged.connect(self._update_review)
+            exp_row.addWidget(QLabel("Expiration:"))
+            exp_row.addWidget(self.exp_input)
+            main.addLayout(exp_row)
+            self.exp_help = self._help_label("30–45 days is the sweet spot for credit spreads.")
+            main.addWidget(self.exp_help)
+
+            # ── Underlying Price ──
+            und_row = QHBoxLayout()
+            self.und_input = QLineEdit()
+            self.und_input.setPlaceholderText("Current underlying price")
+            self.und_input.textChanged.connect(self._update_review)
+            und_row.addWidget(QLabel("Underlying Price:"))
+            und_row.addWidget(self.und_input)
+            main.addLayout(und_row)
+
+            # ── Review Panel ──
+            review_frame = QGroupBox("📋 Order Review")
+            review_frame.setStyleSheet("QGroupBox { color: #00ff88; border: 1px solid #1a1a3a; }")
+            rgrid = QVBoxLayout()
+            self.review_text = QTextEdit()
+            self.review_text.setReadOnly(True)
+            self.review_text.setMaximumHeight(180)
+            self.review_text.setText("Fill in the fields above to see your trade review.")
+            rgrid.addWidget(self.review_text)
+            review_frame.setLayout(rgrid)
+            main.addWidget(review_frame)
+
+            # ── Submit ──
+            self.submit_btn = QPushButton("✅ SUBMIT TRADE (Simulated)")
+            self.submit_btn.setStyleSheet(
+                "background: #1a3a1a; color: #00ff88; border: 1px solid #1a3a1a; padding: 12px; font-size: 14px; font-weight: bold;"
+            )
+            self.submit_btn.clicked.connect(self._submit_trade)
+            main.addWidget(self.submit_btn)
+
+            self._on_strategy_change("Bull Put Spread")
+            self._toggle_guided()
+
+        def _help_label(self, text: str) -> QLabel:
+            lbl = QLabel(text)
+            lbl.setStyleSheet("color: #555577; font-size: 11px; font-style: italic;")
+            lbl.setWordWrap(True)
+            return lbl
+
+        def _toggle_guided(self):
+            show = self.guided.isChecked()
+            for w in [self.sym_help, self.strat_help, self.strike_help, self.credit_help, self.exp_help]:
+                w.setVisible(show)
+
+        def _auto_fetch_price(self):
+            sym = self.sym_input.text().strip().upper()
+            if not sym or self._get_live_price is None:
+                return
+            price = self._get_live_price(sym)
+            if price:
+                self.und_input.setText(f"{price:.2f}")
+
+        def _on_strategy_change(self, strategy: str):
+            self.strat_help.setText(self.STRATEGY_HELP.get(strategy, ""))
+            # Show/hide strike fields based on strategy
+            if strategy == "Bull Put Spread":
+                self.sp_input.setEnabled(True); self.lp_input.setEnabled(True)
+                self.sc_input.setEnabled(False); self.lc_input.setEnabled(False)
+            elif strategy == "Bear Call Spread":
+                self.sp_input.setEnabled(False); self.lp_input.setEnabled(False)
+                self.sc_input.setEnabled(True); self.lc_input.setEnabled(True)
+            elif strategy == "Iron Condor":
+                self.sp_input.setEnabled(True); self.lp_input.setEnabled(True)
+                self.sc_input.setEnabled(True); self.lc_input.setEnabled(True)
+            elif strategy in ("Long Call", "Long Put"):
+                self.sp_input.setEnabled(False); self.lp_input.setEnabled(False)
+                self.sc_input.setEnabled(False); self.lc_input.setEnabled(False)
+            elif strategy == "Calendar Spread":
+                self.sp_input.setEnabled(False); self.lp_input.setEnabled(False)
+                self.sc_input.setEnabled(False); self.lc_input.setEnabled(False)
+            elif strategy == "Long Strangle":
+                self.sp_input.setEnabled(True); self.lp_input.setEnabled(False)
+                self.sc_input.setEnabled(True); self.lc_input.setEnabled(False)
+            self._update_review()
+
+        def _update_review(self):
+            try:
+                from modules.jarvis_options_trade_simulator import validate_trade_inputs
+                data = self._collect_data()
+                ok, err = validate_trade_inputs(data)
+                if not ok:
+                    self.review_text.setText(f"⚠️  {err}\n\nComplete the form to see trade details.")
+                    return
+
+                ticker = data["ticker"]
+                strategy = data["strategy"]
+                credit = data["entry_credit"]
+                qty = data["quantity"]
+                sp = data.get("short_put")
+                lp = data.get("long_put")
+                sc = data.get("short_call")
+                lc = data.get("long_call")
+                und = data["entry_underlying"]
+                exp = data["expiration_date"]
+                dte = data["dte_at_entry"]
+
+                lines = [f"Symbol: {ticker}  |  Strategy: {strategy}", f"Expiration: {exp}  |  DTE: {dte}", ""]
+
+                if strategy in ("Bull Put Spread", "Bear Call Spread", "Iron Condor"):
+                    width = 0
+                    if strategy == "Bull Put Spread" and sp and lp:
+                        width = abs(sp - lp)
+                        breakeven = sp - credit
+                    elif strategy == "Bear Call Spread" and sc and lc:
+                        width = abs(lc - sc)
+                        breakeven = sc + credit
+                    elif strategy == "Iron Condor" and sp and lp and sc and lc:
+                        put_width = abs(sp - lp)
+                        call_width = abs(lc - sc)
+                        width = min(put_width, call_width)
+                        breakeven = f"{sp - credit} / {sc + credit}"
+                    else:
+                        breakeven = "N/A"
+
+                    max_profit = credit * 100 * qty
+                    max_loss = (width * 100 - credit * 100) * qty if width else 0
+                    lines.append(f"Max Profit: ${max_profit:.0f}  (credit kept)")
+                    lines.append(f"Max Loss:   ${max_loss:.0f}  (width minus credit)")
+                    lines.append(f"Breakeven:  {breakeven}")
+                    lines.append(f"Profit Target (50%): ${max_profit * 0.5:.0f}")
+                    lines.append(f"Stop Loss (2× credit): ${max_loss:.0f}")
+
+                elif strategy in ("Long Call", "Long Put"):
+                    strike = sc if strategy == "Long Call" else sp
+                    cost = credit * 100 * qty
+                    lines.append(f"Cost: ${cost:.0f}  (debit paid)")
+                    lines.append(f"Max Profit: Unlimited  (if {ticker} moves strongly)")
+                    lines.append(f"Max Loss: ${cost:.0f}  (premium paid)")
+                    if strike:
+                        be = strike + credit if strategy == "Long Call" else strike - credit
+                        lines.append(f"Breakeven: {be:.2f}")
+
+                self.review_text.setText("\n".join(lines))
+            except Exception:
+                pass
+
+        def _collect_data(self) -> dict:
+            from datetime import datetime
+            ticker = self.sym_input.text().strip().upper()
+            strategy = self.strategy.currentText()
+            credit = self.credit_input.text().strip()
+            qty = self.qty_input.value()
+            exp = self.exp_input.date().toString("yyyy-MM-dd")
+            und = self.und_input.text().strip()
+            dte = (datetime.strptime(exp, "%Y-%m-%d") - datetime.now()).days
+
+            data = {
+                "ticker": ticker,
+                "strategy": strategy,
+                "entry_credit": float(credit) if credit else 0.0,
+                "quantity": qty,
+                "expiration_date": exp,
+                "entry_underlying": float(und) if und else 0.0,
+                "dte_at_entry": max(1, dte),
+                "short_put": float(self.sp_input.text()) if self.sp_input.text() else None,
+                "long_put": float(self.lp_input.text()) if self.lp_input.text() else None,
+                "short_call": float(self.sc_input.text()) if self.sc_input.text() else None,
+                "long_call": float(self.lc_input.text()) if self.lc_input.text() else None,
+            }
+            return data
+
+        def _submit_trade(self):
+            try:
+                from modules.jarvis_options_trade_simulator import SimulatedTrade
+                data = self._collect_data()
+                if not self.sim:
+                    QMessageBox.critical(self, "Error", "Trade simulator not loaded.")
+                    return
+
+                ok, err = self.sim.validate_trade_inputs(data)
+                if not ok:
+                    QMessageBox.warning(self, "Validation Error", err)
+                    return
+
+                is_credit = data["strategy"] in ("Bull Put Spread", "Bear Call Spread", "Iron Condor", "Calendar Spread")
+                trade = SimulatedTrade(
+                    id="",
+                    ticker=data["ticker"],
+                    strategy=data["strategy"],
+                    side="CREDIT" if is_credit else "DEBIT",
+                    short_put=data.get("short_put"),
+                    long_put=data.get("long_put"),
+                    short_call=data.get("short_call"),
+                    long_call=data.get("long_call"),
+                    entry_credit=data["entry_credit"],
+                    quantity=data["quantity"],
+                    entry_date=datetime.now().isoformat(),
+                    expiration_date=data["expiration_date"],
+                    entry_underlying=data["entry_underlying"],
+                    dte_at_entry=data["dte_at_entry"],
+                    status="OPEN",
+                    close_date=None,
+                    close_credit=None,
+                    profit_loss=None,
+                    profit_loss_pct=None,
+                    notes="",
+                    is_stock=data["ticker"] not in ("SPX", "NDX", "RUT", "VIX", "XSP"),
+                )
+                tid = self.sim.add_trade(trade)
+                QMessageBox.information(self, "Trade Submitted", f"Trade {tid} submitted successfully!\n\nOpen the Portfolio window to track it.")
+                self.accept()
+            except Exception as e:
+                QMessageBox.critical(self, "Error", f"Failed to submit trade:\n{e}")
+
+    # ───────────────────────────────────────────────────────────────────────────
+    #  Trade Portfolio Dialog (Live P&L Tracker)
+    # ───────────────────────────────────────────────────────────────────────────
+
+    class TradePortfolioDialog(QDialog):
+        """Live portfolio tracker with P&L for all simulated trades."""
+
+        def __init__(self, parent=None):
+            super().__init__(parent)
+            self.setWindowTitle("JARVIS — Trade Portfolio (Simulated)")
+            self.setMinimumSize(900, 700)
+            self.setStyleSheet("""
+                QDialog { background: #0a0a1a; }
+                QLabel { color: #cccccc; font-family: Consolas; font-size: 13px; }
+                QTableWidget {
+                    background: #0f0f24; color: #cccccc; border: 1px solid #1a1a3a;
+                    gridline-color: #1a1a3a; font-family: Consolas; font-size: 12px;
+                }
+                QTableWidget::item:selected { background: #1a1a3a; }
+                QHeaderView::section {
+                    background: #1a1a3a; color: #00ffcc; padding: 6px; font-family: Consolas;
+                    border: 1px solid #1a1a3a;
+                }
+                QPushButton {
+                    background: #1a1a3a; color: #ff4444; border: 1px solid #1a1a3a;
+                    padding: 4px 10px; font-family: Consolas; font-size: 11px;
+                }
+                QPushButton:hover { background: #3a1a1a; }
+            """)
+
+            from PyQt6.QtWidgets import (
+                QVBoxLayout, QHBoxLayout, QTableWidget, QTableWidgetItem,
+                QPushButton, QLabel, QHeaderView, QMessageBox
+            )
+            from PyQt6.QtCore import Qt, QTimer
+
+            self.sim = None
+            self._get_live_price = lambda t: None
+            try:
+                from modules.jarvis_options_trade_simulator import TradeSimulator, get_live_price, calculate_current_pl
+                self.sim = TradeSimulator()
+                self._get_live_price = get_live_price
+                self._calculate_pl = calculate_current_pl
+            except Exception as e:
+                print(f"  [Portfolio] Simulator import error: {e}", flush=True)
+
+            main = QVBoxLayout(self)
+            main.setSpacing(14)
+            main.setContentsMargins(20, 20, 20, 20)
+
+            hdr = QLabel("📈  SIMULATED TRADE PORTFOLIO")
+            hdr.setStyleSheet("color: #00ffcc; font-size: 20px; font-weight: bold;")
+            main.addWidget(hdr)
+
+            # Summary bar
+            self.summary_lbl = QLabel("Loading portfolio...")
+            self.summary_lbl.setStyleSheet("color: #8888aa; font-size: 13px; padding: 8px; background: #0f0f24; border: 1px solid #1a1a3a;")
+            main.addWidget(self.summary_lbl)
+
+            # Open trades table
+            self.open_table = QTableWidget()
+            self.open_table.setColumnCount(9)
+            self.open_table.setHorizontalHeaderLabels([
+                "Ticker", "Strategy", "Entry", "DTE", "Qty", "P&L", "P&L%", "Status", "Action"
+            ])
+            self.open_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+            self.open_table.horizontalHeader().setSectionResizeMode(8, QHeaderView.ResizeMode.Fixed)
+            self.open_table.setColumnWidth(8, 80)
+            self.open_table.setMaximumHeight(350)
+            main.addWidget(QLabel("🟢 OPEN TRADES"))
+            main.addWidget(self.open_table)
+
+            # Closed trades table
+            self.closed_table = QTableWidget()
+            self.closed_table.setColumnCount(7)
+            self.closed_table.setHorizontalHeaderLabels([
+                "Ticker", "Strategy", "Entry", "Close", "P&L", "P&L%", "Result"
+            ])
+            self.closed_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+            self.closed_table.setMaximumHeight(200)
+            main.addWidget(QLabel("🔴 CLOSED TRADES"))
+            main.addWidget(self.closed_table)
+
+            # Refresh button
+            refresh_btn = QPushButton("🔄 Refresh")
+            refresh_btn.setStyleSheet("color: #00ffcc;")
+            refresh_btn.clicked.connect(self._refresh)
+            main.addWidget(refresh_btn, alignment=Qt.AlignmentFlag.AlignRight)
+
+            self._refresh()
+
+            # Auto-refresh every 30 seconds
+            self.timer = QTimer(self)
+            self.timer.timeout.connect(self._refresh)
+            self.timer.start(30000)
+
+        def _refresh(self):
+            if not self.sim:
+                self.summary_lbl.setText("Trade simulator not available.")
+                return
+
+            open_trades = self.sim.get_open_trades()
+            closed_trades = self.sim.get_closed_trades()
+            summary = self.sim.get_portfolio_summary()
+
+            # Update summary
+            pl_color = "#00ff88" if summary["total_realized_pl"] >= 0 else "#ff4444"
+            self.summary_lbl.setText(
+                f"Open: {summary['open_trades']}  |  Closed: {summary['closed_trades']}  |  "
+                f"Realized P&L: <span style='color:{pl_color}'>${summary['total_realized_pl']:+.0f}</span>  |  "
+                f"Win Rate: {summary['win_rate']:.0f}%  |  "
+                f"Trades: {summary['total_trades']}"
+            )
+            self.summary_lbl.setTextFormat(Qt.TextFormat.RichText)
+
+            # Open trades
+            self.open_table.setRowCount(len(open_trades))
+            for i, t in enumerate(open_trades):
+                price = self._get_live_price(t.ticker) or t.entry_underlying
+                pl_data = self._calculate_pl(t, price) if hasattr(self, '_calculate_pl') else {}
+
+                self.open_table.setItem(i, 0, QTableWidgetItem(t.ticker))
+                self.open_table.setItem(i, 1, QTableWidgetItem(t.strategy))
+                self.open_table.setItem(i, 2, QTableWidgetItem(f"${t.entry_credit:.2f}"))
+                self.open_table.setItem(i, 3, QTableWidgetItem(str(pl_data.get("dte_remaining", "—"))))
+                self.open_table.setItem(i, 4, QTableWidgetItem(str(t.quantity)))
+
+                pl = pl_data.get("unrealized_pl", 0)
+                pl_pct = pl_data.get("unrealized_pl_pct", 0)
+                pl_item = QTableWidgetItem(f"${pl:+.0f}")
+                pl_item.setForeground(Qt.GlobalColor.green if pl >= 0 else Qt.GlobalColor.red)
+                self.open_table.setItem(i, 5, pl_item)
+
+                pl_pct_item = QTableWidgetItem(f"{pl_pct:+.1f}%")
+                pl_pct_item.setForeground(Qt.GlobalColor.green if pl_pct >= 0 else Qt.GlobalColor.red)
+                self.open_table.setItem(i, 6, pl_pct_item)
+
+                status = pl_data.get("status_text", "Open")
+                self.open_table.setItem(i, 7, QTableWidgetItem(status))
+
+                close_btn = QPushButton("Close")
+                close_btn.setProperty("trade_id", t.id)
+                close_btn.clicked.connect(self._make_close_handler(t.id))
+                self.open_table.setCellWidget(i, 8, close_btn)
+
+            # Closed trades
+            self.closed_table.setRowCount(len(closed_trades))
+            for i, t in enumerate(closed_trades):
+                self.closed_table.setItem(i, 0, QTableWidgetItem(t.ticker))
+                self.closed_table.setItem(i, 1, QTableWidgetItem(t.strategy))
+                self.closed_table.setItem(i, 2, QTableWidgetItem(f"${t.entry_credit:.2f}"))
+                self.closed_table.setItem(i, 3, QTableWidgetItem(f"${t.close_credit or 0:.2f}"))
+                pl = t.profit_loss or 0
+                pl_item = QTableWidgetItem(f"${pl:+.0f}")
+                pl_item.setForeground(Qt.GlobalColor.green if pl >= 0 else Qt.GlobalColor.red)
+                self.closed_table.setItem(i, 4, pl_item)
+                pl_pct = t.profit_loss_pct or 0
+                pl_pct_item = QTableWidgetItem(f"{pl_pct:+.1f}%")
+                pl_pct_item.setForeground(Qt.GlobalColor.green if pl_pct >= 0 else Qt.GlobalColor.red)
+                self.closed_table.setItem(i, 5, pl_pct_item)
+                result = "✅ Win" if pl >= 0 else "❌ Loss"
+                self.closed_table.setItem(i, 6, QTableWidgetItem(result))
+
+        def _make_close_handler(self, trade_id: str):
+            def handler():
+                try:
+                    from PyQt6.QtWidgets import QInputDialog
+                    credit, ok = QInputDialog.getDouble(
+                        self, "Close Trade", "Credit to close (per contract):", 0.05, 0, 9999, 2
+                    )
+                    if ok:
+                        self.sim.close_trade(trade_id, credit)
+                        self._refresh()
+                except Exception as e:
+                    QMessageBox.critical(self, "Error", f"Close failed: {e}")
+            return handler
 
         def closeEvent(self, event):
             self.timer.stop()

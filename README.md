@@ -463,6 +463,8 @@ JARVIS analyzes **SPX, NDX, RUT, VIX, XSP** (and any stock you search for) in re
 - **Fidelity workflow** — Both desktop (Active Trader Pro) and mobile app step-by-step instructions, with **stock-specific warnings** (early assignment risk, physical settlement)
 - **Zen Mode Log** — Per-ticker scrollable log showing last 30 observations, refreshed every 60 seconds
 - **Auto-refresh** — Updates every 2 minutes with fresh market data
+- **➕ New Trade** — Fidelity-style guided trade entry window. Symbol search, strategy picker with plain-English explanations, strike inputs, credit/debit, quantity, expiration picker. Live order review shows max profit, max loss, breakeven, profit target, and stop loss before you submit. Guided Mode checkbox explains every field.
+- **📁 Portfolio** — Live simulated trade tracker. Open trades table with real-time P&L, DTE countdown, profit-target alerts (50%), and stop-loss warnings. Closed trades table with win/loss history. Summary bar: total realized P&L, win rate, open/closed counts. Auto-refreshes every 30 seconds.
 - **Launches in separate process** — Dashboard lives in its own subprocess with its own QApplication — no Qt conflicts with the main voice loop
 
 **Index vs Stock Options — JARVIS knows the difference:**
@@ -491,7 +493,8 @@ JARVIS analyzes **SPX, NDX, RUT, VIX, XSP** (and any stock you search for) in re
 4. Recommends: Bull Put Spread (uptrend), Bear Call Spread (downtrend), or Iron Condor (sideways)
 5. Computes exact strike prices, spread width, and estimated credit
 6. Intelligent Trader scores setups using SMA, RSI, MACD, Bollinger Bands, ADX, volume ratio, and candlestick patterns
-7. Dashboard opens in a subprocess with its own QApplication — no Qt conflicts with the main voice loop
+7. Trade Simulator stores all entries in `outputs/options_trades/trades.json` with daily P&L snapshots
+8. Dashboard opens in a subprocess with its own QApplication — no Qt conflicts with the main voice loop
 
 **Data lives in:** `modules/jarvis_options_trading.py`
 
@@ -1229,7 +1232,8 @@ backup/jarvis_basketball_sim_WORKING_YYYYMMDD_HHMMSS.py
 | `jarvis_ui_holographic.py` | OpenGL holographic visualization |
 | `modules/jarvis_finance.py` | **(v5+)** Stock data, technicals, portfolio builder, market overview, news |
 | `modules/jarvis_finance_ui.py` | **(v5+)** Dashboard generators — charts, tables, dark-themed tkinter windows |
-| `modules/jarvis_options_trading.py` | **(v13+)** Options Trading Dashboard — PyQt6 tabbed interface, credit spread engine, Intelligent Trader, zen mode |
+| `modules/jarvis_options_trading.py` | **(v13+)** Options Trading Dashboard — PyQt6 tabbed interface, credit spread engine, Intelligent Trader, zen mode, trade simulator |
+| `modules/jarvis_options_trade_simulator.py` | **(v13+)** Trade simulator engine — P&L tracking, expiration simulation, portfolio summary, Fidelity-style validation |
 | `modules/jarvis_music.py` | **(v5+)** Music composition engine — lyrics, instrumental, phoneme synthesis |
 | `modules/jarvis_music_v6.py` | **(v6)** PyWORLD + Edge TTS vocal pipeline |
 | `modules/jarvis_music_v7.py` | **(v7)** Bark neural vocals + numpy instrumentals + pydub mixing |
@@ -1715,7 +1719,9 @@ The dashboard refreshes **every 2 minutes** with **live 5-minute intraday data**
 6. **📱 Fidelity Steps** — mobile app + Active Trader Pro instructions, with stock-specific warnings
 7. **📜 Zen Mode Log** — per-ticker scrollable log of last 30 observations
 8. **🔍 Stock Search** — type any ticker (AAPL, NVDA, TSLA...) to add a closable tab with full analysis
-9. **⏱ Last Updated** — timestamp of latest refresh
+9. **➕ New Trade** — Fidelity-style guided entry with live order review
+10. **📁 Portfolio** — live simulated trade tracker with P&L, DTE, profit target alerts
+11. **⏱ Last Updated** — timestamp of latest refresh
 
 ### Strategy Rules
 
@@ -1725,6 +1731,24 @@ The dashboard refreshes **every 2 minutes** with **live 5-minute intraday data**
 - **Profit target:** Close at 50% of max profit
 - **Stop loss:** 2× credit received
 - **Entry when:** VIX ≥ 15 (relaxed from 18 for more opportunities)
+
+### Trade Simulator
+
+JARVIS tracks your simulated trades like a real brokerage:
+
+| Feature | Detail |
+|---|---|
+| **Entry** | Guided form with strategy picker, strikes, credit/debit, quantity, expiration |
+| **Order Review** | Live calculation of max profit, max loss, breakeven, profit target, stop loss |
+| **Guided Mode** | Checkbox explains every field in plain English |
+| **Portfolio** | Open trades with live P&L, DTE countdown, 50% profit target alerts, stop-loss warnings |
+| **Close Trade** | Enter exit credit — realized P&L calculated instantly |
+| **History** | Closed trades table with win/loss breakdown |
+| **Stats** | Total realized P&L, win rate, average winner/loser, best/worst trade |
+| **Storage** | `outputs/options_trades/trades.json` — all trades persisted |
+| **Snapshots** | Daily P&L snapshots for charting trade progression |
+
+**Supported strategies:** Bull Put Spread, Bear Call Spread, Iron Condor, Long Call, Long Put, Calendar Spread, Long Strangle
 
 ### Fidelity Order Steps (Mobile)
 

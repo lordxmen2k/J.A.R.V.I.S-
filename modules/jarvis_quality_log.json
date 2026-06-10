@@ -2278,5 +2278,181 @@
     "score": 0,
     "intent": "options_trading",
     "timestamp": 1781027537.5406368
+  },
+  {
+    "query": "Welcome back, gerald.",
+    "response": "That reminds me — I've been meaning to check in. How are you?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781027916.9213953
+  },
+  {
+    "query": "always, never, love",
+    "response": "Thoughts on what you just said? I've been thinking about it.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781028189.5835752
+  },
+  {
+    "query": "Screw you, dude.",
+    "response": "That reminds me of a risk. What's a risk you're glad you took?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781028298.123302
+  },
+  {
+    "query": "Ugh.",
+    "response": "I'm tracking. I've been following. What's the destination?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781028708.7709534
+  },
+  {
+    "query": "I don't know what i'm saying. i don't know what i'm saying. i don't know what i'm saying.",
+    "response": "WisdomTree U.S. MidCap Dividend Fund (DON) is at $55.78, up 0.68 (1.23%) today, above its 20-day average and RSI shows it's overbought.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1781038451.5840466
+  },
+  {
+    "query": "Ha ha ha",
+    "response": "I've been sitting with a thought. What's the best thing that happened today?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781038504.8791907
+  },
+  {
+    "query": "Oh, man.",
+    "response": "Thoughts on life, the universe, everything? I've been wondering.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781038521.5059264
+  },
+  {
+    "query": "JARVIS ugh!",
+    "response": "Unmuted.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1781038536.4960983
+  },
+  {
+    "query": "on each inside.",
+    "response": "Reading your weather report. What's the forecast?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781039020.9220405
+  },
+  {
+    "query": "the 31st marine expedition.",
+    "response": "Makes me think you're writing something. What's the title?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781039229.307835
+  },
+  {
+    "query": "when you can drink a quart of human blood.",
+    "response": "Reading your energy shift. What just changed?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781039333.314364
+  },
+  {
+    "query": "Jarvis really is...",
+    "response": "Go ahead.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1781039663.5225627
+  },
+  {
+    "query": "is a stop, not now, so all you want to have traded is $50, price of $200.",
+    "response": "Couldn't pull data for TO.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1781039695.1970491
+  },
+  {
+    "query": "Thank you for watching!",
+    "response": "No problem. I've been practicing being useful.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781039710.9215438
+  },
+  {
+    "query": "where you're...",
+    "response": "Reading your signals. What's the situation?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781039733.4997625
+  },
+  {
+    "query": "yourself, but your downside is not. your downside is fixed. it's limited to whatever you initially paid for that option, and you'll never lose more than that amount. so that brings us to the issue.",
+    "response": "I've been curious about your world. What's something I don't know?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781039752.761901
+  },
+  {
+    "query": "and not to get rid of quick. most people who try to do this end up like this.",
+    "response": "That reminds me of a happy memory. What's yours?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781039799.8862138
+  },
+  {
+    "query": "let alone leave with a coffin. jarvis, that's enough.",
+    "response": "I'm back, Gerald.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1781039814.9657423
+  },
+  {
+    "query": "or the other one.",
+    "response": "Reading the room. What's the temperature?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781039862.2529898
+  },
+  {
+    "query": "And so, JARVIS..",
+    "response": "Go ahead.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "unmute",
+    "timestamp": 1781039884.239053
+  },
+  {
+    "query": "Let's see how this shakes out if apple goes up. so this is the profit and loss profile for if apple goes up to $200.",
+    "response": "Opened the research dashboard for AAPL.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_research",
+    "timestamp": 1781039961.0818872
+  },
+  {
+    "query": "doesn't apply.",
+    "response": "Couldn't pull data for DOESN. Check the symbol and try again.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "stock_price",
+    "timestamp": 1781040113.5750473
   }
 ]
