@@ -2253,7 +2253,7 @@ if _HAS_QT:
             self.sp_input = QLineEdit(); self.sp_input.setPlaceholderText("Short Put")
             self.lp_input = QLineEdit(); self.lp_input.setPlaceholderText("Long Put")
             self.sc_input = QLineEdit(); self.sc_input.setPlaceholderText("Short Call")
-            self.lc_input = QLineEdit(); self.lc_input.setPlaceholderPlaceholder("Long Call")
+            self.lc_input = QLineEdit(); self.lc_input.setPlaceholderText("Long Call")
             sgrid.addRow("Short Put:", self.sp_input)
             sgrid.addRow("Long Put:", self.lp_input)
             sgrid.addRow("Short Call:", self.sc_input)

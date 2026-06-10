@@ -17,34 +17,6 @@
   },
   "conversations": [
     {
-      "ts": 1780691103.621232,
-      "dt": "2026-06-05 16:25:03",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qa4. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691109.2002048,
-      "dt": "2026-06-05 16:25:09",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Nxe2+!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691115.2702837,
-      "dt": "2026-06-05 16:25:15",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Kh1. This improves my position. This is a tough position, but I have a plan.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691120.5305855,
-      "dt": "2026-06-05 16:25:20",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Bxc5.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780691125.5011427,
       "dt": "2026-06-05 16:25:25",
       "user": "Hey jarvis, play chessmate.",
@@ -14015,6 +13987,34 @@
       "user": "doesn't apply.",
       "jarvis": "Couldn't pull data for DOESN. Check the symbol and try again.",
       "intent": "stock_price"
+    },
+    {
+      "ts": 1781060772.5493786,
+      "dt": "2026-06-09 23:06:12",
+      "user": "options trading",
+      "jarvis": "Opening Options Dashboard, sir. Zen mode is active.",
+      "intent": ""
+    },
+    {
+      "ts": 1781060779.4122572,
+      "dt": "2026-06-09 23:06:19",
+      "user": "options trading",
+      "jarvis": "Welcome back, Gerald. Right.",
+      "intent": ""
+    },
+    {
+      "ts": 1781060789.5725324,
+      "dt": "2026-06-09 23:06:29",
+      "user": "New trade welcome back gerald, right?",
+      "jarvis": "I'm still processing. I've been turning it over. What's your take?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781060798.6424043,
+      "dt": "2026-06-09 23:06:38",
+      "user": "New trade.",
+      "jarvis": "Makes me think there's more to this. What's the full picture?",
+      "intent": "chat"
     }
   ],
   "stock_history": {

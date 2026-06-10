@@ -2454,5 +2454,21 @@
     "score": 0,
     "intent": "stock_price",
     "timestamp": 1781040113.5750473
+  },
+  {
+    "query": "New trade welcome back gerald, right?",
+    "response": "I'm still processing. I've been turning it over. What's your take?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781060785.1832058
+  },
+  {
+    "query": "New trade.",
+    "response": "Makes me think there's more to this. What's the full picture?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781060794.5593348
   }
 ]
