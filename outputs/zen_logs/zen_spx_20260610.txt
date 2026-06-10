@@ -1,0 +1,3 @@
+[11:06:30] OBSERVATION — 7,340 | VIX 21.0 | Trend: neutral | Regime: elevated | Support: 7,325 | Resistance: 7,400
+[11:06:30] ALERT (KEY LEVEL) — SPX is at 7,340, near a key level. VIX is 21.0. This is a high-probability zone. Consider entering a neutral spread.
+[11:07:48] OBSERVATION — 7,333 | VIX 21.1 | Trend: bearish | Regime: elevated | Support: 7,325 | Resistance: 7,400

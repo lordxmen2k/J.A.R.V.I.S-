@@ -17,48 +17,6 @@
   },
   "conversations": [
     {
-      "ts": 1780691125.5011427,
-      "dt": "2026-06-05 16:25:25",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691130.4185867,
-      "dt": "2026-06-05 16:25:30",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played b5!",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691134.6790454,
-      "dt": "2026-06-05 16:25:34",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Qh4. This improves my position.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691139.8789358,
-      "dt": "2026-06-05 16:25:39",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Nf4.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691144.5204144,
-      "dt": "2026-06-05 16:25:44",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Nxe5. Taking the Pawn. Free material.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691149.9694698,
-      "dt": "2026-06-05 16:25:49",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played g5.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780691154.86909,
       "dt": "2026-06-05 16:25:54",
       "user": "Hey jarvis, play chessmate.",
@@ -14014,6 +13972,48 @@
       "dt": "2026-06-09 23:06:38",
       "user": "New trade.",
       "jarvis": "Makes me think there's more to this. What's the full picture?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781103989.8619337,
+      "dt": "2026-06-10 11:06:29",
+      "user": "Options dashboard",
+      "jarvis": "Good morning, sir. It is Wednesday, June 10, 11:05 AM. Weather in Pompano Beach, FL: clear skies, 72 degrees Fahrenheit. Market is open. Here is your watchlist:\n  VTI at 361.74, down 0.53 percent. SCHD at 32.47, up 0.26 percent. IBIT at 35.1, down 0.13 percent. MSTR at 118.06, up 0.89 percent. COIN at 158.49, up 1.92 percent. You have no pending reminders.",
+      "intent": ""
+    },
+    {
+      "ts": 1781103992.737344,
+      "dt": "2026-06-10 11:06:32",
+      "user": "Options dashboard",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1781103997.1454206,
+      "dt": "2026-06-10 11:06:37",
+      "user": "Options dashboard",
+      "jarvis": "Opening Options Dashboard, sir. Zen mode is active.",
+      "intent": ""
+    },
+    {
+      "ts": 1781104007.5705378,
+      "dt": "2026-06-10 11:06:47",
+      "user": "Options dashboard",
+      "jarvis": "sPX is at 7,340, near a key level. VIX is 21.0. This is a high-probability zone. Consider entering a neutral spread.",
+      "intent": ""
+    },
+    {
+      "ts": 1781104337.682563,
+      "dt": "2026-06-10 11:12:17",
+      "user": "You can't control the army. what's wrong, dude? they wanna bounce. yo, special shock. they wanna... yo, special shock. machiavelli said the first method for estimating the intelligence of a ruler is to look at the men he has around him. if a man surrounds himself with flatterers, cowards, and people who only agree with him, he is not truly legal. he is controlled by the need to feel safe. strong leaders do the opposite. they keep shots. even though you leave shit, you know what i mean? you have a choice in what program you're on. successful person. for the ones who know i made this back. pull yourself together. give it a hard time. even when you're mad at them, they think the world of you. not gonna lie, you guys could have really bad communication. it seems like there has been some pretty massive misunderstanding. but the sun brings light to whatever it touches. so this shows a chance for redemption and healing. and that this person's feelings haven't really lessened for you. something about your energy, your presence, is very, very life-giving to this person. it has potential, at least, for them to step into their masculine energy in a really healthy way. whether they're a woman, man, whatever, that's that ability to healthily assert themselves, grow, create, etc. solar energy brings heavenly...",
+      "jarvis": "From First Aid for Snake Bites: Follow-up Care\nMonitor for shock: pale skin, rapid pulse, shallow breathing. If breathing stops, begin rescue breathing. Record the time of the bite for medical staff. Also from First Aid for Snake Bites: Immediate Actions\n1. Keep the victim calm and still. Movement spreads venom. 2. Keep the bitten limb at or below heart level. 3. Remove jewelry or tight clothing before swelling starts. 4. Call emergency services immediately.",
+      "intent": ""
+    },
+    {
+      "ts": 1781105007.6962123,
+      "dt": "2026-06-10 11:23:27",
+      "user": ", , , , , , , ,",
+      "jarvis": "talk to me. I've been thinking about your situation.",
       "intent": "chat"
     }
   ],

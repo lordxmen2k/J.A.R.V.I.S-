@@ -1,0 +1,2 @@
+[11:06:48] OBSERVATION — 21 | VIX 20.9 | Trend: neutral | Regime: elevated | Support: 20 | Resistance: 25
+[11:07:48] OBSERVATION — 21 | VIX 21.1 | Trend: neutral | Regime: elevated | Support: 20 | Resistance: 25

@@ -2596,6 +2596,9 @@ if _HAS_QT:
             self.timer.start(30000)
 
         def _refresh(self):
+            from PyQt6.QtWidgets import QTableWidgetItem
+            from PyQt6.QtCore import Qt
+
             if not self.sim:
                 self.summary_lbl.setText("Trade simulator not available.")
                 return
