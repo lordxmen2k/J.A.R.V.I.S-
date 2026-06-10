@@ -306,6 +306,16 @@ class GhostChatV13(v12_module.GhostChat):
             r"^h\.?a\.?r\.?v\.?i\.?s\.?\s*",
             "", clean_text, flags=_re_clean.IGNORECASE
         ).strip()
+        # Strip zen alert echoes that cause market_overview misfires
+        _ZEN_ALERT_PATTERNS = (
+            r"spx is at \d+[,.]?\d*.*?near a key level.*?vix is \d+\.?\d*",
+            r"spx is at \d+[,.]?\d*.*?vix is \d+\.?\d*.*?consider entering",
+            r"vix just crossed \d+.*?fear is entering",
+            r"this is a high.probability zone",
+            r"consider entering a .*?spread",
+        )
+        for pat in _ZEN_ALERT_PATTERNS:
+            clean_text = _re_clean.sub(pat, "", clean_text, flags=_re_clean.IGNORECASE).strip()
         # If stripping emptied the string, fall back to original
         if not clean_text:
             clean_text = text.strip()

@@ -1,2 +1,13 @@
 [11:06:47] OBSERVATION — 28,838 | VIX 20.9 | Trend: bearish | Regime: elevated | Support: 28,750 | Resistance: 29,215
 [11:07:48] OBSERVATION — 28,804 | VIX 21.1 | Trend: bearish | Regime: elevated | Support: 28,750 | Resistance: 29,215
+[11:29:12] OBSERVATION — 28,785 | VIX 21.8 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:30:13] OBSERVATION — 28,765 | VIX 21.9 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:31:14] OBSERVATION — 28,805 | VIX 22.2 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:32:15] OBSERVATION — 28,770 | VIX 22.0 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:33:16] OBSERVATION — 28,762 | VIX 22.1 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:34:29] OBSERVATION — 28,748 | VIX 22.1 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:35:30] OBSERVATION — 28,744 | VIX 22.0 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:36:31] OBSERVATION — 28,741 | VIX 21.9 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:37:32] OBSERVATION — 28,752 | VIX 21.9 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:38:33] OBSERVATION — 28,730 | VIX 21.6 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215
+[11:39:45] OBSERVATION — 28,731 | VIX 21.5 | Trend: bearish | Regime: elevated | Support: 28,635 | Resistance: 29,215

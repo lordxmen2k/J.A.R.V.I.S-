@@ -9053,8 +9053,15 @@ root.mainloop()
         except Exception as e:
             return f"I couldn't pull up platform info: {e}"
 
+    _last_market_overview_time: float = 0.0
+
     def handle_market_overview(self, query: str) -> str:
         """Market overview dashboard with major indices."""
+        # Cooldown: prevent rapid re-opens (self-hearing, accidental triggers)
+        now = time.time()
+        if now - self._last_market_overview_time < 300.0:  # 5 minutes
+            return "Market overview is already open, sir."
+        self._last_market_overview_time = now
         try:
             from modules.jarvis_finance import fetch_market_overview, format_market_overview
             from modules.jarvis_finance_ui import build_market_overview_window

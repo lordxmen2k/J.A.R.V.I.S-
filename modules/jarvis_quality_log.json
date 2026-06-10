@@ -2478,5 +2478,21 @@
     "score": 0,
     "intent": "chat",
     "timestamp": 1781105003.7861023
+  },
+  {
+    "query": "Spx is at 7319, near a key level, vix is 22.1, this is a high probability zone, consider entering a bearish spread right.",
+    "response": "Opened the market overview dashboard.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "market_overview",
+    "timestamp": 1781105679.4712064
+  },
+  {
+    "query": "Spx is at 7320 near a key level. vix is 21.5. this is a high probability zone. consider entering a bearish spread.",
+    "response": "Opened the market overview dashboard.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "market_overview",
+    "timestamp": 1781105993.863719
   }
 ]

@@ -1,3 +1,17 @@
 [11:06:30] OBSERVATION — 7,340 | VIX 21.0 | Trend: neutral | Regime: elevated | Support: 7,325 | Resistance: 7,400
 [11:06:30] ALERT (KEY LEVEL) — SPX is at 7,340, near a key level. VIX is 21.0. This is a high-probability zone. Consider entering a neutral spread.
 [11:07:48] OBSERVATION — 7,333 | VIX 21.1 | Trend: bearish | Regime: elevated | Support: 7,325 | Resistance: 7,400
+[11:28:53] OBSERVATION — 7,336 | VIX 21.8 | Trend: neutral | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:28:53] ALERT (KEY LEVEL) — SPX is at 7,336, near a key level. VIX is 21.8. This is a high-probability zone. Consider entering a neutral spread.
+[11:30:13] OBSERVATION — 7,327 | VIX 21.9 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:31:14] OBSERVATION — 7,333 | VIX 22.2 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:32:15] OBSERVATION — 7,327 | VIX 22.0 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:33:16] OBSERVATION — 7,326 | VIX 22.1 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:34:17] OBSERVATION — 7,319 | VIX 22.1 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:34:17] ALERT (KEY LEVEL) — SPX is at 7,319, near a key level. VIX is 22.1. This is a high-probability zone. Consider entering a bearish spread.
+[11:35:29] OBSERVATION — 7,324 | VIX 22.0 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:36:31] OBSERVATION — 7,324 | VIX 21.9 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:37:32] OBSERVATION — 7,325 | VIX 21.9 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:38:32] OBSERVATION — 7,320 | VIX 21.6 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:39:33] OBSERVATION — 7,320 | VIX 21.5 | Trend: bearish | Regime: elevated | Support: 7,305 | Resistance: 7,400
+[11:39:33] ALERT (KEY LEVEL) — SPX is at 7,320, near a key level. VIX is 21.5. This is a high-probability zone. Consider entering a bearish spread.
