@@ -2243,6 +2243,14 @@ if _HAS_QT:
                     background: #0f0f24; color: #cccccc; border: 1px solid #1a1a3a;
                     padding: 6px; font-family: Consolas;
                 }
+                QSpinBox::up-button, QSpinBox::down-button {
+                    background: #1a1a3a; width: 18px; border: 1px solid #1a1a3a;
+                }
+                QSpinBox::up-button:hover, QSpinBox::down-button:hover {
+                    background: #2a2a4a;
+                }
+                QSpinBox::up-arrow { image: none; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 6px solid #00ffcc; }
+                QSpinBox::down-arrow { image: none; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid #00ffcc; }
                 QTextEdit {
                     background: #0f0f24; color: #cccccc; border: 1px solid #1a1a3a;
                     font-family: Consolas; font-size: 12px;
@@ -2776,10 +2784,10 @@ if _HAS_QT:
                     lines.append(f"Short Call:    {sc:.2f}")
                 if lc is not None:
                     lines.append(f"Long Call:     {lc:.2f}")
-            elif strategy == "Long Call" and sc is not None:
-                lines.append(f"Long Call:     {sc:.2f}")
-            elif strategy == "Long Put" and sp is not None:
-                lines.append(f"Long Put:      {sp:.2f}")
+            elif strategy == "Long Call" and lc is not None:
+                lines.append(f"Long Call:     {lc:.2f}")
+            elif strategy == "Long Put" and lp is not None:
+                lines.append(f"Long Put:      {lp:.2f}")
             elif strategy == "Calendar Spread" and sc is not None:
                 lines.append(f"Strike:        {sc:.2f}")
             elif strategy == "Long Strangle":
@@ -2818,7 +2826,7 @@ if _HAS_QT:
                 lines.append(f"Stop Loss:     ${max_loss:.2f} (2× credit)")
 
             elif strategy in ("Long Call", "Long Put"):
-                strike = sc if strategy == "Long Call" else sp
+                strike = lc if strategy == "Long Call" else lp
                 cost = credit * 100 * qty
                 be = f"{(strike + credit):.2f}" if (strategy == "Long Call" and strike is not None) else (f"{(strike - credit):.2f}" if strike is not None else "N/A")
                 lines.append(f"Max Profit:    Unlimited")
@@ -3011,13 +3019,334 @@ if _HAS_QT:
             self.fld_exp.setDate(QDate.currentDate().addDays(35))
             self._show_step(0)
 
+    class _RiskGauge(QWidget):
+        """Visual price-to-strike gauge for training."""
+
+        def __init__(self, trade, parent=None):
+            super().__init__(parent)
+            self.trade = trade
+            self.current_price = trade.entry_underlying
+            self.setMinimumHeight(70)
+            self.setMaximumHeight(70)
+
+        def set_price(self, price: float):
+            self.current_price = price
+            self.update()
+
+        def paintEvent(self, event):
+            from PyQt6.QtGui import QPainter, QColor, QPen, QFont
+            from PyQt6.QtCore import Qt
+
+            painter = QPainter(self)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            w, h = self.width(), self.height()
+            margin = 10
+            bar_y = h // 2
+            bar_h = 16
+
+            # Determine range
+            prices = [self.trade.entry_underlying]
+            for s in (self.trade.short_put, self.trade.long_put, self.trade.short_call, self.trade.long_call):
+                if s is not None and s > 0:
+                    prices.append(s)
+            if not prices:
+                prices = [self.current_price * 0.9, self.current_price * 1.1]
+            min_p, max_p = min(prices), max(prices)
+            pad = (max_p - min_p) * 0.15 if max_p != min_p else max_p * 0.1
+            min_p -= pad
+            max_p += pad
+            if max_p == min_p:
+                max_p = min_p + 1
+
+            def _x(val: float) -> int:
+                return margin + int((val - min_p) / (max_p - min_p) * (w - 2 * margin))
+
+            # Draw zones
+            if self.trade.strategy == "Bull Put Spread" and self.trade.short_put and self.trade.long_put:
+                sp, lp = self.trade.short_put, self.trade.long_put
+                # Safe (above sp)
+                painter.fillRect(_x(sp), bar_y - bar_h // 2, w - margin - _x(sp), bar_h, QColor("#1a4a1a"))
+                # Danger (between)
+                painter.fillRect(_x(lp), bar_y - bar_h // 2, _x(sp) - _x(lp), bar_h, QColor("#4a3a1a"))
+                # Loss (below lp)
+                painter.fillRect(margin, bar_y - bar_h // 2, _x(lp) - margin, bar_h, QColor("#4a1a1a"))
+                # Strike labels
+                painter.setPen(QPen(QColor("#cccccc")))
+                painter.setFont(QFont("Consolas", 8))
+                painter.drawText(_x(lp) - 20, bar_y + bar_h + 14, f"LP {lp:.1f}")
+                painter.drawText(_x(sp) - 20, bar_y + bar_h + 14, f"SP {sp:.1f}")
+
+            elif self.trade.strategy == "Bear Call Spread" and self.trade.short_call and self.trade.long_call:
+                sc, lc = self.trade.short_call, self.trade.long_call
+                painter.fillRect(margin, bar_y - bar_h // 2, _x(sc) - margin, bar_h, QColor("#1a4a1a"))
+                painter.fillRect(_x(sc), bar_y - bar_h // 2, _x(lc) - _x(sc), bar_h, QColor("#4a3a1a"))
+                painter.fillRect(_x(lc), bar_y - bar_h // 2, w - margin - _x(lc), bar_h, QColor("#4a1a1a"))
+                painter.setPen(QPen(QColor("#cccccc")))
+                painter.setFont(QFont("Consolas", 8))
+                painter.drawText(_x(sc) - 20, bar_y + bar_h + 14, f"SC {sc:.1f}")
+                painter.drawText(_x(lc) - 20, bar_y + bar_h + 14, f"LC {lc:.1f}")
+
+            elif self.trade.strategy == "Iron Condor":
+                sp, lp, sc, lc = self.trade.short_put, self.trade.long_put, self.trade.short_call, self.trade.long_call
+                if sp and lp:
+                    painter.fillRect(margin, bar_y - bar_h // 2, _x(lp) - margin, bar_h, QColor("#4a1a1a"))
+                    painter.fillRect(_x(lp), bar_y - bar_h // 2, _x(sp) - _x(lp), bar_h, QColor("#4a3a1a"))
+                if sc and lc:
+                    painter.fillRect(_x(sc), bar_y - bar_h // 2, _x(lc) - _x(sc), bar_h, QColor("#4a3a1a"))
+                    painter.fillRect(_x(lc), bar_y - bar_h // 2, w - margin - _x(lc), bar_h, QColor("#4a1a1a"))
+                safe_left = _x(sp) if sp else margin
+                safe_right = _x(sc) if sc else w - margin
+                painter.fillRect(safe_left, bar_y - bar_h // 2, safe_right - safe_left, bar_h, QColor("#1a4a1a"))
+                painter.setPen(QPen(QColor("#cccccc")))
+                painter.setFont(QFont("Consolas", 8))
+                if lp: painter.drawText(_x(lp) - 20, bar_y + bar_h + 14, f"LP {lp:.1f}")
+                if sp: painter.drawText(_x(sp) - 20, bar_y + bar_h + 14, f"SP {sp:.1f}")
+                if sc: painter.drawText(_x(sc) - 20, bar_y + bar_h + 14, f"SC {sc:.1f}")
+                if lc: painter.drawText(_x(lc) - 20, bar_y + bar_h + 14, f"LC {lc:.1f}")
+
+            elif self.trade.strategy in ("Long Call", "Long Put"):
+                strike = self.trade.long_call or self.trade.long_put or 0.0
+                if self.trade.strategy == "Long Call":
+                    painter.fillRect(margin, bar_y - bar_h // 2, _x(strike) - margin, bar_h, QColor("#4a1a1a"))
+                    painter.fillRect(_x(strike), bar_y - bar_h // 2, w - margin - _x(strike), bar_h, QColor("#1a4a1a"))
+                else:
+                    painter.fillRect(margin, bar_y - bar_h // 2, _x(strike) - margin, bar_h, QColor("#1a4a1a"))
+                    painter.fillRect(_x(strike), bar_y - bar_h // 2, w - margin - _x(strike), bar_h, QColor("#4a1a1a"))
+                painter.setPen(QPen(QColor("#cccccc")))
+                painter.setFont(QFont("Consolas", 8))
+                painter.drawText(_x(strike) - 20, bar_y + bar_h + 14, f"Strike {strike:.1f}")
+
+            else:
+                painter.fillRect(margin, bar_y - bar_h // 2, w - 2 * margin, bar_h, QColor("#1a1a3a"))
+
+            # Draw border
+            painter.setPen(QPen(QColor("#555577"), 1))
+            painter.drawRect(margin, bar_y - bar_h // 2, w - 2 * margin, bar_h)
+
+            # Draw current price marker
+            cx = _x(self.current_price)
+            cx = max(margin, min(w - margin, cx))
+            painter.setPen(QPen(QColor("#00ffcc"), 2))
+            painter.drawLine(cx, bar_y - bar_h // 2 - 8, cx, bar_y + bar_h // 2 + 8)
+            painter.setPen(QPen(QColor("#00ffcc")))
+            painter.setFont(QFont("Consolas", 9, QFont.Weight.Bold))
+            painter.drawText(cx - 30, bar_y - bar_h // 2 - 10, 60, 12, Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom, f"${self.current_price:.2f}")
+
+            painter.end()
+
+
+    class TradeDetailDialog(QDialog):
+        """Detailed real-time / simulated trade view for training."""
+
+        def __init__(self, trade, simulator, price_source_func, parent=None):
+            super().__init__(parent)
+            self.trade = trade
+            self.sim = simulator
+            self._price_source = price_source_func  # callable -> (price, is_simulated)
+            self.setWindowTitle(f"JARVIS — Trade Detail: {trade.ticker}")
+            self.setMinimumSize(650, 580)
+            self.setStyleSheet("""
+                QDialog { background: #0a0a1a; }
+                QLabel { color: #cccccc; font-family: Consolas; font-size: 12px; }
+                QPushButton {
+                    background: #1a1a3a; color: #ff4444; border: 1px solid #1a1a3a;
+                    padding: 6px 14px; font-family: Consolas; font-size: 12px;
+                }
+                QPushButton:hover { background: #3a1a1a; }
+                QTextEdit {
+                    background: #0f0f24; color: #aaaaaa; border: 1px solid #1a1a3a;
+                    font-family: Consolas; font-size: 12px; padding: 8px;
+                }
+            """)
+
+            from PyQt6.QtWidgets import (
+                QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QPushButton,
+                QTextEdit, QFrame, QMessageBox
+            )
+            from PyQt6.QtCore import Qt, QTimer
+
+            main = QVBoxLayout(self)
+            main.setSpacing(12)
+            main.setContentsMargins(20, 20, 20, 20)
+
+            # Header
+            hdr = QLabel(f"📊 {trade.ticker} — {trade.strategy} ({trade.side})")
+            hdr.setStyleSheet("color: #00ffcc; font-size: 18px; font-weight: bold;")
+            main.addWidget(hdr)
+
+            # Sub header
+            self.sub_hdr = QLabel(f"Qty: {trade.quantity}  |  Entry: ${trade.entry_credit:.2f}  |  Entry Price: ${trade.entry_underlying:.2f}")
+            self.sub_hdr.setStyleSheet("color: #8888aa; font-size: 12px;")
+            main.addWidget(self.sub_hdr)
+
+            # Metrics grid
+            grid = QGridLayout()
+            grid.setSpacing(10)
+
+            def _make_lbl(text, color="#cccccc"):
+                lbl = QLabel(text)
+                lbl.setStyleSheet(f"color: {color}; font-family: Consolas; font-size: 13px; padding: 4px; background: #0f0f24; border: 1px solid #1a1a3a;")
+                return lbl
+
+            self.lbl_current_price = _make_lbl("—")
+            self.lbl_pl = _make_lbl("—")
+            self.lbl_pl_pct = _make_lbl("—")
+            self.lbl_dte = _make_lbl("—")
+            self.lbl_max_profit = _make_lbl("—")
+            self.lbl_max_loss = _make_lbl("—")
+            self.lbl_breakeven = _make_lbl("—")
+            self.lbl_status = _make_lbl("—")
+
+            grid.addWidget(QLabel("Current Price:"), 0, 0)
+            grid.addWidget(self.lbl_current_price, 0, 1)
+            grid.addWidget(QLabel("P&L:"), 0, 2)
+            grid.addWidget(self.lbl_pl, 0, 3)
+            grid.addWidget(QLabel("P&L %:"), 1, 0)
+            grid.addWidget(self.lbl_pl_pct, 1, 1)
+            grid.addWidget(QLabel("DTE Remaining:"), 1, 2)
+            grid.addWidget(self.lbl_dte, 1, 3)
+            grid.addWidget(QLabel("Max Profit:"), 2, 0)
+            grid.addWidget(self.lbl_max_profit, 2, 1)
+            grid.addWidget(QLabel("Max Loss:"), 2, 2)
+            grid.addWidget(self.lbl_max_loss, 2, 3)
+            grid.addWidget(QLabel("Breakeven:"), 3, 0)
+            grid.addWidget(self.lbl_breakeven, 3, 1)
+            grid.addWidget(QLabel("Status:"), 3, 2)
+            grid.addWidget(self.lbl_status, 3, 3)
+
+            main.addLayout(grid)
+
+            # Risk gauge
+            self.gauge = _RiskGauge(trade)
+            main.addWidget(self.gauge)
+
+            # Explanation box
+            main.addWidget(QLabel("🧠 What's happening:"))
+            self.explain_box = QTextEdit()
+            self.explain_box.setReadOnly(True)
+            self.explain_box.setMaximumHeight(120)
+            main.addWidget(self.explain_box)
+
+            # Buttons
+            btn_row = QHBoxLayout()
+            self.close_btn = QPushButton("💰 Close This Trade")
+            self.close_btn.setStyleSheet("color: #ffaa00;")
+            self.close_btn.clicked.connect(self._close_trade)
+
+            self.refresh_btn = QPushButton("🔄 Refresh")
+            self.refresh_btn.setStyleSheet("color: #00ffcc;")
+            self.refresh_btn.clicked.connect(self._refresh)
+
+            ok_btn = QPushButton("OK")
+            ok_btn.setStyleSheet("color: #00ffcc;")
+            ok_btn.clicked.connect(self.accept)
+
+            btn_row.addWidget(self.close_btn)
+            btn_row.addWidget(self.refresh_btn)
+            btn_row.addStretch()
+            btn_row.addWidget(ok_btn)
+            main.addLayout(btn_row)
+
+            self._refresh()
+
+            # Auto-refresh every 2 seconds
+            self.timer = QTimer(self)
+            self.timer.timeout.connect(self._refresh)
+            self.timer.start(2000)
+
+        def _refresh(self):
+            from PyQt6.QtCore import Qt
+            try:
+                from modules.jarvis_options_trade_simulator import calculate_current_pl, explain_trade_status
+            except Exception:
+                return
+
+            price, is_sim = self._price_source()
+            if price is None:
+                price = self.trade.entry_underlying
+
+            # Check if parent portfolio is simulating
+            sim_day = 0
+            simulating = False
+            try:
+                sim_day = getattr(self.parent(), '_sim_day', 0)
+                simulating = getattr(self.parent(), '_simulating', False)
+            except Exception:
+                pass
+
+            if simulating and sim_day > 0:
+                from modules.jarvis_options_trade_simulator import _today
+                from datetime import timedelta
+                ref_date = _today() + timedelta(days=sim_day)
+                pl_data = calculate_current_pl(self.trade, price, reference_date=ref_date)
+            else:
+                pl_data = calculate_current_pl(self.trade, price)
+            pl_data["current_underlying"] = price  # inject for explain
+
+            self.gauge.set_price(price)
+
+            self.lbl_current_price.setText(f"${price:.2f}{' (SIM)' if is_sim else ''}")
+            self.lbl_current_price.setStyleSheet("color: #00ffcc; font-family: Consolas; font-size: 13px; padding: 4px; background: #0f0f24; border: 1px solid #1a1a3a;")
+
+            pl = pl_data.get("unrealized_pl", 0)
+            pl_pct = pl_data.get("unrealized_pl_pct", 0)
+            color = "#00ff88" if pl >= 0 else "#ff4444"
+            self.lbl_pl.setText(f"${pl:+.0f}")
+            self.lbl_pl.setStyleSheet(f"color: {color}; font-family: Consolas; font-size: 13px; padding: 4px; background: #0f0f24; border: 1px solid #1a1a3a;")
+            self.lbl_pl_pct.setText(f"{pl_pct:+.1f}%")
+            self.lbl_pl_pct.setStyleSheet(f"color: {color}; font-family: Consolas; font-size: 13px; padding: 4px; background: #0f0f24; border: 1px solid #1a1a3a;")
+
+            self.lbl_dte.setText(str(pl_data.get("dte_remaining", "—")))
+            self.lbl_max_profit.setText(f"${pl_data.get('max_profit', 0):.0f}")
+            self.lbl_max_loss.setText(f"${pl_data.get('max_loss', 0):.0f}")
+            self.lbl_breakeven.setText(f"${pl_data.get('breakeven', 0):.2f}")
+
+            status = pl_data.get("status_text", "Open")
+            self.lbl_status.setText(status)
+            self.lbl_status.setStyleSheet(f"color: {color}; font-family: Consolas; font-size: 13px; padding: 4px; background: #0f0f24; border: 1px solid #1a1a3a;")
+
+            explanation = explain_trade_status(self.trade, pl_data)
+            self.explain_box.setPlainText(explanation)
+
+        def _close_trade(self):
+            from PyQt6.QtWidgets import QInputDialog
+            try:
+                credit, ok = QInputDialog.getDouble(
+                    self, "Close Trade", "Credit to close (per contract):", 0.05, 0, 9999, 2
+                )
+                if ok and self.sim:
+                    self.sim.close_trade(self.trade.id, credit)
+                    self._refresh()
+                    self.close_btn.setEnabled(False)
+                    self.close_btn.setText("✅ Closed")
+            except Exception as e:
+                QMessageBox.critical(self, "Error", f"Close failed: {e}")
+
+        def closeEvent(self, event):
+            self.timer.stop()
+            event.accept()
+
+
     class TradePortfolioDialog(QDialog):
-        """Live portfolio tracker with P&L for all simulated trades."""
+        """Live portfolio tracker with P&L for all simulated trades.
+
+        Includes **Simulation Mode** (fast-forward time with random price walks)
+        and **Trade Detail** pop-ups for training.
+        """
+
+        # Speed presets: label -> milliseconds per simulated day
+        SIM_SPEEDS = {
+            "⚡ 0.5s = 1 day": 500,
+            "1s = 1 day": 1000,
+            "2s = 1 day": 2000,
+            "5s = 1 day": 5000,
+            "10s = 1 day": 10000,
+        }
 
         def __init__(self, parent=None):
             super().__init__(parent)
             self.setWindowTitle("JARVIS — Trade Portfolio (Simulated)")
-            self.setMinimumSize(900, 700)
+            self.setMinimumSize(950, 780)
             self.setStyleSheet("""
                 QDialog { background: #0a0a1a; }
                 QLabel { color: #cccccc; font-family: Consolas; font-size: 13px; }
@@ -3035,11 +3364,15 @@ if _HAS_QT:
                     padding: 4px 10px; font-family: Consolas; font-size: 11px;
                 }
                 QPushButton:hover { background: #3a1a1a; }
+                QComboBox {
+                    background: #0f0f24; color: #cccccc; border: 1px solid #1a1a3a;
+                    font-family: Consolas; font-size: 11px; padding: 3px;
+                }
             """)
 
             from PyQt6.QtWidgets import (
                 QVBoxLayout, QHBoxLayout, QTableWidget, QTableWidgetItem,
-                QPushButton, QLabel, QHeaderView, QMessageBox
+                QPushButton, QLabel, QHeaderView, QMessageBox, QComboBox
             )
             from PyQt6.QtCore import Qt, QTimer
 
@@ -3053,13 +3386,59 @@ if _HAS_QT:
             except Exception as e:
                 print(f"  [Portfolio] Simulator import error: {e}", flush=True)
 
+            # ── Simulation state ──
+            self._simulating = False
+            self._sim_day = 0
+            self._sim_paths: dict[str, list[float]] = {}   # ticker -> price list
+            self._sim_speed_ms = 1000
+            self._sim_timer = QTimer(self)
+            self._sim_timer.timeout.connect(self._sim_tick)
+            self._sim_detail_dialogs: list = []  # keep refs so they update
+
             main = QVBoxLayout(self)
-            main.setSpacing(14)
+            main.setSpacing(12)
             main.setContentsMargins(20, 20, 20, 20)
 
             hdr = QLabel("📈  SIMULATED TRADE PORTFOLIO")
             hdr.setStyleSheet("color: #00ffcc; font-size: 20px; font-weight: bold;")
             main.addWidget(hdr)
+
+            # ── Simulation toolbar ──
+            sim_bar = QHBoxLayout()
+            sim_bar.setSpacing(10)
+
+            self.sim_banner = QLabel("LIVE MARKET — click ▶ to simulate time")
+            self.sim_banner.setStyleSheet(
+                "color: #8888aa; font-size: 12px; padding: 6px 10px; "
+                "background: #0f0f24; border: 1px solid #1a1a3a; border-radius: 4px;"
+            )
+            sim_bar.addWidget(self.sim_banner, stretch=1)
+
+            self.sim_speed = QComboBox()
+            for label in self.SIM_SPEEDS:
+                self.sim_speed.addItem(label)
+            self.sim_speed.setCurrentIndex(1)  # 1s default
+            self.sim_speed.currentTextChanged.connect(self._sim_speed_changed)
+            sim_bar.addWidget(QLabel("Speed:"))
+            sim_bar.addWidget(self.sim_speed)
+
+            self.btn_sim_start = QPushButton("▶ Simulate")
+            self.btn_sim_start.setStyleSheet("color: #00ff88;")
+            self.btn_sim_start.clicked.connect(self._start_simulation)
+            sim_bar.addWidget(self.btn_sim_start)
+
+            self.btn_sim_stop = QPushButton("⏹ Stop")
+            self.btn_sim_stop.setStyleSheet("color: #ff4444;")
+            self.btn_sim_stop.clicked.connect(self._stop_simulation)
+            self.btn_sim_stop.setEnabled(False)
+            sim_bar.addWidget(self.btn_sim_stop)
+
+            self.btn_sim_reset = QPushButton("↺ Reset")
+            self.btn_sim_reset.setStyleSheet("color: #ffaa00;")
+            self.btn_sim_reset.clicked.connect(self._reset_simulation)
+            sim_bar.addWidget(self.btn_sim_reset)
+
+            main.addLayout(sim_bar)
 
             # Summary bar
             self.summary_lbl = QLabel("Loading portfolio...")
@@ -3075,8 +3454,10 @@ if _HAS_QT:
             self.open_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
             self.open_table.horizontalHeader().setSectionResizeMode(8, QHeaderView.ResizeMode.Fixed)
             self.open_table.setColumnWidth(8, 80)
-            self.open_table.setMaximumHeight(350)
-            main.addWidget(QLabel("🟢 OPEN TRADES"))
+            self.open_table.setMaximumHeight(320)
+            self.open_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+            self.open_table.cellDoubleClicked.connect(self._on_table_double_click)
+            main.addWidget(QLabel("🟢 OPEN TRADES  (double-click ticker for detail view)"))
             main.addWidget(self.open_table)
 
             # Closed trades table
@@ -3086,23 +3467,174 @@ if _HAS_QT:
                 "Ticker", "Strategy", "Entry", "Close", "P&L", "P&L%", "Result"
             ])
             self.closed_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-            self.closed_table.setMaximumHeight(200)
+            self.closed_table.setMaximumHeight(180)
             main.addWidget(QLabel("🔴 CLOSED TRADES"))
             main.addWidget(self.closed_table)
 
-            # Refresh button
+            # Bottom button row
+            btn_row = QHBoxLayout()
             refresh_btn = QPushButton("🔄 Refresh")
             refresh_btn.setStyleSheet("color: #00ffcc;")
             refresh_btn.clicked.connect(self._refresh)
-            main.addWidget(refresh_btn, alignment=Qt.AlignmentFlag.AlignRight)
+            btn_row.addWidget(refresh_btn)
+            btn_row.addStretch()
+            main.addLayout(btn_row)
 
             self._refresh()
 
-            # Auto-refresh every 30 seconds
+            # Auto-refresh every 30 seconds (live mode only)
             self.timer = QTimer(self)
             self.timer.timeout.connect(self._refresh)
             self.timer.start(30000)
 
+        # ── Price source ──
+        def _get_price_for_trade(self, trade) -> tuple[float, bool]:
+            """Return (price, is_simulated)."""
+            if self._simulating and trade.ticker in self._sim_paths:
+                path = self._sim_paths[trade.ticker]
+                if self._sim_day < len(path):
+                    return path[self._sim_day], True
+                # Reached end of path — freeze at last price
+                return path[-1], True
+            live = self._get_live_price(trade.ticker)
+            if live is not None:
+                return live, False
+            return trade.entry_underlying, False
+
+        # ── Simulation controls ──
+        def _sim_speed_changed(self, text: str):
+            self._sim_speed_ms = self.SIM_SPEEDS.get(text, 1000)
+            if self._simulating:
+                self._sim_timer.stop()
+                self._sim_timer.start(self._sim_speed_ms)
+
+        def _start_simulation(self):
+            if not self.sim:
+                return
+            open_trades = self.sim.get_open_trades()
+            if not open_trades:
+                QMessageBox.information(self, "Simulation", "No open trades to simulate.")
+                return
+
+            import random
+            from modules.jarvis_options_trade_simulator import simulate_gbm_path, _parse_iso_date, _today
+
+            # Generate paths for each unique ticker
+            self._sim_paths = {}
+            self._sim_day = 0
+            tickers_seen = set()
+            for t in open_trades:
+                if t.ticker in tickers_seen:
+                    continue
+                tickers_seen.add(t.ticker)
+
+                # Days to simulate = max DTE among trades for this ticker
+                max_dte = 0
+                for tr in open_trades:
+                    if tr.ticker == t.ticker:
+                        try:
+                            exp = _parse_iso_date(tr.expiration_date)
+                            dte = max(0, (exp.date() - _today().date()).days)
+                            max_dte = max(max_dte, dte)
+                        except Exception:
+                            max_dte = max(max_dte, tr.dte_at_entry)
+                if max_dte <= 0:
+                    max_dte = t.dte_at_entry
+
+                start_price = self._get_live_price(t.ticker) or t.entry_underlying
+                # Volatility: use VIX-ish default 0.25, or higher for single names
+                vol = 0.30 if t.ticker not in ("SPX", "SPXW", "NDX", "RUT", "XSP") else 0.20
+                seed = random.randint(0, 999999)
+                self._sim_paths[t.ticker] = simulate_gbm_path(start_price, max_dte, annual_volatility=vol, seed=seed)
+
+            self._simulating = True
+            self._sim_timer.start(self._sim_speed_ms)
+            self.btn_sim_start.setEnabled(False)
+            self.btn_sim_stop.setEnabled(True)
+            self._update_sim_banner()
+            self._refresh()
+
+        def _stop_simulation(self):
+            self._simulating = False
+            self._sim_timer.stop()
+            self.btn_sim_start.setEnabled(True)
+            self.btn_sim_stop.setEnabled(False)
+            self.sim_banner.setText("⏹ SIMULATION STOPPED — back to live prices")
+            self.sim_banner.setStyleSheet(
+                "color: #ff4444; font-size: 12px; padding: 6px 10px; "
+                "background: #1a0a0a; border: 1px solid #3a1a1a; border-radius: 4px;"
+            )
+            self._refresh()
+
+        def _reset_simulation(self):
+            self._stop_simulation()
+            self._sim_day = 0
+            self._sim_paths = {}
+            self.sim_banner.setText("LIVE MARKET — click ▶ to simulate time")
+            self.sim_banner.setStyleSheet(
+                "color: #8888aa; font-size: 12px; padding: 6px 10px; "
+                "background: #0f0f24; border: 1px solid #1a1a3a; border-radius: 4px;"
+            )
+            self._refresh()
+
+        def _sim_tick(self):
+            if not self._simulating:
+                return
+            self._sim_day += 1
+            self._update_sim_banner()
+            self._refresh()
+
+            # Check if all paths exhausted
+            all_done = True
+            for ticker, path in self._sim_paths.items():
+                if self._sim_day < len(path):
+                    all_done = False
+                    break
+            if all_done:
+                self._stop_simulation()
+                self.sim_banner.setText("✅ SIMULATION COMPLETE — all trades reached expiration")
+                self.sim_banner.setStyleSheet(
+                    "color: #00ff88; font-size: 12px; padding: 6px 10px; "
+                    "background: #0a1a0a; border: 1px solid #1a3a1a; border-radius: 4px;"
+                )
+
+        def _update_sim_banner(self):
+            if not self._simulating:
+                return
+            # Show day counter and a sample price
+            sample_ticker = next(iter(self._sim_paths), "")
+            sample_path = self._sim_paths.get(sample_ticker, [])
+            sample_price = sample_path[self._sim_day] if self._sim_day < len(sample_path) else sample_path[-1] if sample_path else 0
+            total_days = len(sample_path) - 1 if sample_path else 0
+            self.sim_banner.setText(
+                f"🔴 SIMULATION — Day {self._sim_day}/{total_days}  |  {sample_ticker} ${sample_price:.2f}"
+            )
+            self.sim_banner.setStyleSheet(
+                "color: #ffaa00; font-size: 12px; padding: 6px 10px; "
+                "background: #1a0f0a; border: 1px solid #3a2a1a; border-radius: 4px;"
+            )
+
+        # ── Detail view ──
+        def _on_table_double_click(self, row, column):
+            if column != 0:
+                return
+            open_trades = self.sim.get_open_trades() if self.sim else []
+            if row < 0 or row >= len(open_trades):
+                return
+            trade = open_trades[row]
+            self._open_detail(trade)
+
+        def _open_detail(self, trade):
+            dlg = TradeDetailDialog(
+                trade,
+                self.sim,
+                lambda t=trade: self._get_price_for_trade(t),
+                parent=self,
+            )
+            dlg.show()
+            self._sim_detail_dialogs.append(dlg)
+
+        # ── Refresh / tables ──
         def _refresh(self):
             from PyQt6.QtWidgets import QTableWidgetItem
             from PyQt6.QtCore import Qt
@@ -3128,13 +3660,22 @@ if _HAS_QT:
             # Open trades
             self.open_table.setRowCount(len(open_trades))
             for i, t in enumerate(open_trades):
-                price = self._get_live_price(t.ticker) or t.entry_underlying
-                pl_data = self._calculate_pl(t, price) if hasattr(self, '_calculate_pl') else {}
+                price, is_sim = self._get_price_for_trade(t)
+                if is_sim and self._simulating and self._sim_day > 0:
+                    from modules.jarvis_options_trade_simulator import _today
+                    from datetime import timedelta
+                    ref_date = _today() + timedelta(days=self._sim_day)
+                    pl_data = self._calculate_pl(t, price, reference_date=ref_date) if hasattr(self, '_calculate_pl') else {}
+                else:
+                    pl_data = self._calculate_pl(t, price) if hasattr(self, '_calculate_pl') else {}
 
-                self.open_table.setItem(i, 0, QTableWidgetItem(t.ticker))
+                ticker_item = QTableWidgetItem(t.ticker)
+                ticker_item.setToolTip("Double-click to open detail view")
+                self.open_table.setItem(i, 0, ticker_item)
                 self.open_table.setItem(i, 1, QTableWidgetItem(t.strategy))
                 self.open_table.setItem(i, 2, QTableWidgetItem(f"${t.entry_credit:.2f}"))
-                self.open_table.setItem(i, 3, QTableWidgetItem(str(pl_data.get("dte_remaining", "—"))))
+                dte = pl_data.get("dte_remaining", "—")
+                self.open_table.setItem(i, 3, QTableWidgetItem(str(dte)))
                 self.open_table.setItem(i, 4, QTableWidgetItem(str(t.quantity)))
 
                 pl = pl_data.get("unrealized_pl", 0)
@@ -3148,6 +3689,8 @@ if _HAS_QT:
                 self.open_table.setItem(i, 6, pl_pct_item)
 
                 status = pl_data.get("status_text", "Open")
+                if is_sim:
+                    status = f"[SIM] {status}"
                 self.open_table.setItem(i, 7, QTableWidgetItem(status))
 
                 close_btn = QPushButton("Close")
@@ -3189,6 +3732,12 @@ if _HAS_QT:
 
         def closeEvent(self, event):
             self.timer.stop()
+            self._sim_timer.stop()
+            for dlg in getattr(self, '_sim_detail_dialogs', []):
+                try:
+                    dlg.close()
+                except Exception:
+                    pass
             event.accept()
 
     def show_dashboard(engine: OptionsEngine, parent=None):

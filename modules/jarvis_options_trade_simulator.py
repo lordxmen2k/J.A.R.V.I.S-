@@ -318,6 +318,7 @@ def calculate_current_pl(
     trade: SimulatedTrade,
     current_underlying: float,
     current_vix: float | None = None,
+    reference_date: datetime | None = None,
 ) -> dict[str, Any]:
     """
     Returns estimated current P&L metrics for an open or closed trade.
@@ -354,7 +355,7 @@ def calculate_current_pl(
             "distance_to_short": 0.0,
         }
 
-    now = _today()
+    now = reference_date if reference_date is not None else _today()
     try:
         entry_dt = _parse_iso_date(trade.entry_date)
     except Exception:
@@ -1011,3 +1012,179 @@ class TradeSimulator:
             "best_trade": _summarize(best),
             "worst_trade": _summarize(worst),
         }
+
+
+# ---------------------------------------------------------------------------
+# Simulation Engine
+# ---------------------------------------------------------------------------
+
+
+def simulate_gbm_path(
+    start_price: float,
+    days: int,
+    annual_volatility: float = 0.25,
+    daily_drift: float = 0.0,
+    seed: int | None = None,
+) -> list[float]:
+    """
+    Generate a Geometric Brownian Motion price path.
+
+    Parameters
+    ----------
+    start_price
+        Starting underlying price.
+    days
+        Number of trading days to simulate.
+    annual_volatility
+        Annualized volatility (e.g. 0.25 for 25%).
+    daily_drift
+        Daily mean return (e.g. 0.0002 ≈ 5% annual).
+    seed
+        Optional RNG seed for reproducible paths.
+
+    Returns
+    -------
+    list[float]
+        Price for each simulated day (including day 0 = start_price).
+    """
+    import random
+
+    if seed is not None:
+        random.seed(seed)
+
+    dt = 1.0 / 252.0  # one trading day
+    sigma = annual_volatility
+    prices: list[float] = [start_price]
+    price = start_price
+
+    for _ in range(days):
+        z = random.gauss(0.0, 1.0)
+        price *= math.exp((daily_drift - 0.5 * sigma * sigma) * dt + sigma * math.sqrt(dt) * z)
+        price = max(0.01, price)  # prevent negative / zero
+        prices.append(price)
+
+    return prices
+
+
+def explain_trade_status(trade: SimulatedTrade, pl_data: dict[str, Any]) -> str:
+    """
+    Return a human-readable explanation of what is happening with the trade.
+
+    Example:
+        "Price is $4.50 above the short put (180). Safe zone. Time decay is
+         working in your favor. 12 DTE remaining."
+    """
+    parts: list[str] = []
+
+    price_safe = pl_data.get("price_safe", False)
+    distance = pl_data.get("distance_to_short", 0.0)
+    dte = pl_data.get("dte_remaining", 0)
+    days_held = pl_data.get("days_held", 0)
+    unrealized_pl = pl_data.get("unrealized_pl", 0.0)
+    unrealized_pl_pct = pl_data.get("unrealized_pl_pct", 0.0)
+    current_value = pl_data.get("current_value", 0.0)
+    breakeven = pl_data.get("breakeven", 0.0)
+
+    # --- Strategy-specific wording ---
+    if trade.strategy == "Bull Put Spread":
+        sp = trade.short_put or 0.0
+        lp = trade.long_put or 0.0
+        if price_safe:
+            parts.append(f"Price is ${abs(distance / 100.0 * sp):.2f} above the short put ({sp:.1f}). Safe zone.")
+        else:
+            parts.append(f"Price is ${abs(distance / 100.0 * sp):.2f} below the short put ({sp:.1f}). Danger zone.")
+            if lp > 0 and pl_data.get("current_underlying", sp) <= lp:
+                parts.append(f"Price has breached the long put ({lp:.1f}). Maximum loss zone.")
+
+    elif trade.strategy == "Bear Call Spread":
+        sc = trade.short_call or 0.0
+        lc = trade.long_call or 0.0
+        if price_safe:
+            parts.append(f"Price is ${abs(distance / 100.0 * sc):.2f} below the short call ({sc:.1f}). Safe zone.")
+        else:
+            parts.append(f"Price is ${abs(distance / 100.0 * sc):.2f} above the short call ({sc:.1f}). Danger zone.")
+            if lc > 0 and pl_data.get("current_underlying", sc) >= lc:
+                parts.append(f"Price has breached the long call ({lc:.1f}). Maximum loss zone.")
+
+    elif trade.strategy == "Iron Condor":
+        sp = trade.short_put or 0.0
+        sc = trade.short_call or 0.0
+        underlying = pl_data.get("current_underlying", trade.entry_underlying)
+        if underlying >= sp and underlying <= sc:
+            parts.append(f"Price ${underlying:.2f} is between the short put ({sp:.1f}) and short call ({sc:.1f}). Profit zone.")
+        elif underlying < sp:
+            parts.append(f"Price ${underlying:.2f} is below the short put ({sp:.1f}). Put side in danger.")
+        else:
+            parts.append(f"Price ${underlying:.2f} is above the short call ({sc:.1f}). Call side in danger.")
+
+    elif trade.strategy == "Long Call":
+        strike = trade.long_call or 0.0
+        underlying = pl_data.get("current_underlying", trade.entry_underlying)
+        intrinsic = max(0.0, underlying - strike)
+        time_val = max(0.0, current_value - intrinsic)
+        if underlying > strike:
+            parts.append(f"Price ${underlying:.2f} is ${underlying - strike:.2f} above strike ({strike:.1f}). In-the-money.")
+        else:
+            parts.append(f"Price ${underlying:.2f} is ${strike - underlying:.2f} below strike ({strike:.1f}). Out-of-the-money.")
+        parts.append(f"Intrinsic value: ${intrinsic:.2f} | Time value: ${time_val:.2f} per share.")
+
+    elif trade.strategy == "Long Put":
+        strike = trade.long_put or 0.0
+        underlying = pl_data.get("current_underlying", trade.entry_underlying)
+        intrinsic = max(0.0, strike - underlying)
+        time_val = max(0.0, current_value - intrinsic)
+        if underlying < strike:
+            parts.append(f"Price ${underlying:.2f} is ${strike - underlying:.2f} below strike ({strike:.1f}). In-the-money.")
+        else:
+            parts.append(f"Price ${underlying:.2f} is ${underlying - strike:.2f} above strike ({strike:.1f}). Out-of-the-money.")
+        parts.append(f"Intrinsic value: ${intrinsic:.2f} | Time value: ${time_val:.2f} per share.")
+
+    elif trade.is_stock:
+        underlying = pl_data.get("current_underlying", trade.entry_underlying)
+        change = ((underlying - trade.entry_underlying) / trade.entry_underlying) * 100.0 if trade.entry_underlying else 0.0
+        parts.append(f"Stock price ${underlying:.2f} — {change:+.2f}% from entry.")
+
+    # --- Generic P&L / time info ---
+    if unrealized_pl >= 0:
+        parts.append(f"P&L is +${unrealized_pl:.0f} ({unrealized_pl_pct:.0f}% of max profit).")
+    else:
+        parts.append(f"P&L is ${unrealized_pl:.0f} ({unrealized_pl_pct:.0f}%).")
+
+    if dte > 0:
+        parts.append(f"{dte} DTE remaining. Held for {days_held} day{'s' if days_held != 1 else ''}.")
+    else:
+        parts.append("Expired today.")
+
+    if trade.side == "CREDIT" and dte <= 21:
+        parts.append("Time decay accelerates — theta working fastest in final 3 weeks.")
+    elif trade.side == "DEBIT" and dte <= 21:
+        parts.append("Time decay is eating value — consider closing or rolling.")
+
+    breakeven = pl_data.get("breakeven", 0.0)
+    if breakeven > 0 and trade.strategy not in ("Long Call", "Long Put"):
+        parts.append(f"Breakeven is ${breakeven:.2f}.")
+
+    return " ".join(parts)
+
+
+def simulate_trade_lifecycle(
+    trade: SimulatedTrade,
+    price_path: list[float],
+    vix_path: list[float] | None = None,
+) -> list[dict[str, Any]]:
+    """
+    Run a trade through a full price path day-by-day.
+
+    Returns a list of daily snapshots (one per element in *price_path*).
+    Each snapshot is the result of ``calculate_current_pl`` for that day,
+    augmented with ``simulated_day`` and ``simulated_price``.
+    """
+    snapshots: list[dict[str, Any]] = []
+    for day_idx, price in enumerate(price_path):
+        vix = vix_path[day_idx] if vix_path else None
+        pl_data = calculate_current_pl(trade, price, vix)
+        pl_data["simulated_day"] = day_idx
+        pl_data["simulated_price"] = round(price, 2)
+        pl_data["explanation"] = explain_trade_status(trade, pl_data)
+        snapshots.append(pl_data)
+    return snapshots

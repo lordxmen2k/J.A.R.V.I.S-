@@ -1,0 +1,16 @@
+[19:35:00] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:36:01] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:37:02] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:38:03] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:39:04] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:40:05] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:41:07] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:42:08] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:43:09] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:44:10] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:45:11] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:46:12] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:47:13] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:48:14] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:49:15] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295
+[19:50:16] OBSERVATION — 292 | VIX 22.2 | Trend: bullish | Regime: elevated | Support: 285 | Resistance: 295

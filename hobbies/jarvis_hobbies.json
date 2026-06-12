@@ -2,7 +2,7 @@
   "current": [
     {
       "name": "trail running",
-      "interest": 0.8057332937314636,
+      "interest": 0.7788155780304543,
       "started": 1781053212.9162345,
       "last_explored": 0.0,
       "facts": []
@@ -35,5 +35,5 @@
     }
   ],
   "exploration_cooldown": 1781053212.9162345,
-  "last_drift": 1781104030.6897757
+  "last_drift": 1781148868.0352323
 }

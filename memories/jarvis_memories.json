@@ -17,41 +17,6 @@
   },
   "conversations": [
     {
-      "ts": 1780691204.253896,
-      "dt": "2026-06-05 16:26:44",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691209.2203035,
-      "dt": "2026-06-05 16:26:49",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Be7.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691213.6870995,
-      "dt": "2026-06-05 16:26:53",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691218.8990579,
-      "dt": "2026-06-05 16:26:58",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish played Rg8.",
-      "intent": "relax_mode_enter"
-    },
-    {
-      "ts": 1780691223.369168,
-      "dt": "2026-06-05 16:27:03",
-      "user": "Hey jarvis, play chessmate.",
-      "jarvis": "Stockfish has pressure. I need to defend carefully.",
-      "intent": "relax_mode_enter"
-    },
-    {
       "ts": 1780691228.4890482,
       "dt": "2026-06-05 16:27:08",
       "user": "Hey jarvis, play chessmate.",
@@ -14015,6 +13980,41 @@
       "user": "Spx is at 7320 near a key level. vix is 21.5. this is a high probability zone. consider entering a bearish spread.",
       "jarvis": "Opened the market overview dashboard.",
       "intent": "market_overview"
+    },
+    {
+      "ts": 1781134362.3007987,
+      "dt": "2026-06-10 19:32:42",
+      "user": "options trading.",
+      "jarvis": "Welcome back, Gerald.",
+      "intent": ""
+    },
+    {
+      "ts": 1781134366.7531068,
+      "dt": "2026-06-10 19:32:46",
+      "user": "options trading.",
+      "jarvis": "Opening Options Dashboard, sir. Zen mode is active.",
+      "intent": ""
+    },
+    {
+      "ts": 1781134377.5291548,
+      "dt": "2026-06-10 19:32:57",
+      "user": "options trading.",
+      "jarvis": "SPX is at 7,268, near a key level. VIX is 22.2. This is a high-probability zone. Consider entering a bearish spread.",
+      "intent": ""
+    },
+    {
+      "ts": 1781134812.5610783,
+      "dt": "2026-06-10 19:40:12",
+      "user": "like, hate, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love",
+      "jarvis": "Reading your diary. What's the entry?",
+      "intent": "chat"
+    },
+    {
+      "ts": 1781149082.422886,
+      "dt": "2026-06-10 23:38:02",
+      "user": "That's all.",
+      "jarvis": "Later, Gerald. I've been learning from you!",
+      "intent": "farewell"
     }
   ],
   "stock_history": {

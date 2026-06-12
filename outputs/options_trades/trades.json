@@ -90,5 +90,28 @@
     "profit_loss_pct": 50.0,
     "notes": "",
     "is_stock": false
+  },
+  {
+    "id": "10d4b725",
+    "ticker": "AAPL",
+    "strategy": "Long Call",
+    "side": "DEBIT",
+    "short_put": null,
+    "long_put": null,
+    "short_call": null,
+    "long_call": 295.0,
+    "entry_credit": 3.0,
+    "quantity": 1,
+    "entry_date": "2026-06-10T19:42:05.986425",
+    "expiration_date": "2026-07-15",
+    "entry_underlying": 291.5,
+    "dte_at_entry": 34,
+    "status": "OPEN",
+    "close_date": null,
+    "close_credit": null,
+    "profit_loss": null,
+    "profit_loss_pct": null,
+    "notes": "",
+    "is_stock": true
   }
 ]

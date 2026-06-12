@@ -2494,5 +2494,21 @@
     "score": 0,
     "intent": "market_overview",
     "timestamp": 1781105993.863719
+  },
+  {
+    "query": "like, hate, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love, love",
+    "response": "Reading your diary. What's the entry?",
+    "follow_up": "",
+    "score": 0,
+    "intent": "chat",
+    "timestamp": 1781134809.3424234
+  },
+  {
+    "query": "That's all.",
+    "response": "Later, Gerald. I've been learning from you.",
+    "follow_up": "",
+    "score": 0,
+    "intent": "farewell",
+    "timestamp": 1781149078.7976644
   }
 ]
